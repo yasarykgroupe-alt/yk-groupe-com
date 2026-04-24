@@ -1,0 +1,44 @@
+---
+/**
+ * CtaBand — bande CTA finale rouge dégradée avec H2 + bouton.
+ * Utilisée en fin de plusieurs pages pour pousser vers /contact/.
+ */
+interface Props {
+  title?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  title = 'Prêt à booster votre visibilité à Clermont-Ferrand&nbsp;?',
+  ctaLabel = 'Devis gratuit en 24h',
+  ctaHref = '/contact/',
+} = Astro.props;
+---
+
+<section class="bg-noir-111 pb-24 pt-4 lg:pb-32" aria-label="Passer à l'action">
+  <div class="yk-container">
+    <div
+      class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-rouge to-rouge-sombre px-8 py-14 md:px-16 md:py-20 lg:px-20"
+    >
+      <!-- Cercle décoratif -->
+      <span
+        class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/5"
+        aria-hidden="true"></span>
+
+      <div class="relative z-10 flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
+        <h2
+          class="max-w-xl text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+          set:html={title}
+        />
+        <a
+          href={ctaHref}
+          class="inline-flex flex-shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-white px-9 py-4 text-sm font-bold text-rouge transition-transform hover:-translate-y-0.5"
+        >
+          {ctaLabel}
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

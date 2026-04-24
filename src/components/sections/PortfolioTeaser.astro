@@ -1,0 +1,102 @@
+---
+/**
+ * PortfolioTeaser — aperçu de 6 projets clients sur l'accueil avec CTA vers /nos-realisations/.
+ * Images en placeholder gradient tant que les visuels ne sont pas fournis.
+ */
+
+const projects = [
+  {
+    title: 'Kaan Auto',
+    category: 'Automobile · Site vitrine',
+    href: '/nos-realisations/',
+  },
+  {
+    title: 'Pro Façade Toiture',
+    category: 'Artisan BTP · Site vitrine + SEO',
+    href: '/nos-realisations/',
+  },
+  {
+    title: 'Kine Rehab 63',
+    category: 'Santé · Site vitrine',
+    href: '/nos-realisations/',
+  },
+  {
+    title: 'Habitat Construction',
+    category: 'BTP · Site vitrine',
+    href: '/nos-realisations/',
+  },
+  {
+    title: 'Hookah Shop',
+    category: 'E-commerce · WooCommerce + SEO',
+    href: '/nos-realisations/',
+  },
+  {
+    title: 'Mike Artisan Peintre',
+    category: 'Artisan · Site vitrine + Google Ads',
+    href: '/nos-realisations/',
+  },
+];
+---
+
+<section class="bg-noir-16 py-24 lg:py-32" aria-labelledby="portfolio-heading">
+  <div class="yk-container">
+    <!-- Header -->
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="yk-section-label mb-4">Ils nous font confiance</p>
+      <h2
+        id="portfolio-heading"
+        class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl lg:text-5xl"
+      >
+        Nos dernières réalisations <span class="text-white/70">en Auvergne</span>
+      </h2>
+      <p class="mt-6 text-base leading-relaxed text-white/50">
+        Sites internet pour TPE/PME, boutiques e-commerce, stratégies SEO à Clermont-Ferrand.
+        Rejoignez nos 150+ clients satisfaits.
+      </p>
+    </div>
+
+    <!-- Grid projets -->
+    <div class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        projects.map((project) => (
+          <a
+            href={project.href}
+            class="group relative flex h-[320px] flex-col justify-end overflow-hidden rounded-xl bg-gradient-to-br from-noir-1a to-noir-1f p-6 transition-transform hover:-translate-y-1"
+          >
+            {/* Overlay gradient bas */}
+            <span
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"
+              aria-hidden="true"
+            />
+
+            {/* Barre rouge gauche au hover */}
+            <span
+              class="pointer-events-none absolute left-0 top-[15%] h-[70%] w-0.5 bg-rouge opacity-0 transition-opacity group-hover:opacity-100"
+              aria-hidden="true"
+            />
+
+            {/* Contenu */}
+            <div class="relative z-10">
+              <p class="text-[11px] font-semibold uppercase tracking-[1px] text-white/55">
+                {project.category}
+              </p>
+              <h3 class="mt-1.5 text-lg font-extrabold leading-tight tracking-tight text-white">
+                {project.title}
+              </h3>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <!-- CTA vers page complète -->
+    <div class="mt-14 text-center">
+      <a
+        href="/nos-realisations/"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-white/60 transition-colors hover:text-rouge"
+      >
+        Voir toutes nos réalisations <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>

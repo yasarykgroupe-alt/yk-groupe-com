@@ -1,0 +1,68 @@
+---
+/**
+ * Button — bouton réutilisable en 3 variants (primary rouge / outline / ghost)
+ * Rendu en <a> si href fourni, sinon <button>.
+ */
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'outline' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  type?: 'button' | 'submit' | 'reset';
+  target?: '_self' | '_blank';
+  rel?: string;
+  class?: string;
+  ariaLabel?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  target,
+  rel,
+  class: className = '',
+  ariaLabel,
+} = Astro.props;
+
+const baseClasses =
+  'inline-flex items-center justify-center gap-2 font-bold tracking-wide transition-all rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2';
+
+const variantClasses = {
+  primary:
+    'text-white shadow-btn-rouge hover:shadow-btn-rouge-hover hover:-translate-y-0.5 bg-gradient-to-br from-rouge to-rouge-sombre',
+  outline:
+    'text-white border border-white/20 bg-transparent hover:border-rouge/50 hover:bg-rouge/5',
+  ghost:
+    'text-rouge hover:text-rouge-clair',
+};
+
+const sizeClasses = {
+  sm: 'px-5 py-2.5 text-sm',
+  md: 'px-8 py-4 text-sm',
+  lg: 'px-10 py-5 text-base',
+};
+
+const classes = [baseClasses, variantClasses[variant], sizeClasses[size], className].join(' ');
+
+const isExternal = target === '_blank';
+const autoRel = isExternal ? 'noopener noreferrer' : undefined;
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      class={classes}
+      target={target}
+      rel={rel ?? autoRel}
+      aria-label={ariaLabel}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes} aria-label={ariaLabel}>
+      <slot />
+    </button>
+  )
+}

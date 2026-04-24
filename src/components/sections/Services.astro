@@ -1,0 +1,105 @@
+---
+/**
+ * Services — 3 cards de services principaux avec lien vers les sous-pages.
+ * Chaque card est cliquable entièrement (colonne = lien).
+ */
+
+const services = [
+  {
+    icon: '🌐',
+    title: 'Site Vitrine',
+    description:
+      'Sites vitrine WordPress ou Astro professionnels, rapides, optimisés SEO dès la livraison et conçus pour convertir à Clermont-Ferrand.',
+    href: '/creation-de-site-internet/site-vitrine/',
+    cta: 'En savoir plus',
+    num: '01',
+  },
+  {
+    icon: '🛒',
+    title: 'Site E-Commerce',
+    description:
+      'Boutiques e-commerce WooCommerce performantes, sécurisées et pensées pour maximiser vos conversions en Auvergne.',
+    href: '/creation-de-site-internet/site-e-commerce/',
+    cta: 'En savoir plus',
+    num: '02',
+  },
+  {
+    icon: '📈',
+    title: 'Référencement SEO & Google Ads',
+    description:
+      "Visibilité Google durable avec le référencement SEO local à Clermont-Ferrand et campagnes Google Ads ciblées sur votre zone.",
+    href: '/strategie-digitale/referencement-seo/',
+    cta: 'Booster ma visibilité',
+    num: '03',
+  },
+];
+---
+
+<section class="bg-noir-111 py-24 lg:py-32" aria-labelledby="services-heading">
+  <div class="yk-container">
+    <!-- Header -->
+    <div class="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
+      <div>
+        <p class="yk-section-label mb-4">Nos services</p>
+        <h2
+          id="services-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl lg:text-5xl"
+        >
+          Des solutions digitales sur mesure<br />
+          <span class="text-white/70">pour les TPE/PME d'Auvergne</span>
+        </h2>
+      </div>
+      <p class="text-base leading-relaxed text-white/50 lg:max-w-md">
+        Création web, référencement SEO et marketing digital à Clermont-Ferrand — tout ce dont
+        votre entreprise a besoin pour croître en ligne en Auvergne.
+      </p>
+    </div>
+
+    <!-- Grid cards -->
+    <div class="mt-16 grid gap-px bg-white/5 lg:grid-cols-3">
+      {
+        services.map((service) => (
+          <a
+            href={service.href}
+            class="group relative block overflow-hidden bg-noir-1a p-10 transition-colors hover:bg-noir-1f md:p-12"
+          >
+            {/* Barre rouge top au hover */}
+            <span
+              class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-rouge to-transparent opacity-0 transition-opacity group-hover:opacity-100"
+              aria-hidden="true"
+            />
+
+            {/* Icône */}
+            <div
+              class="mb-8 inline-flex h-14 w-14 items-center justify-center rounded-xl border border-rouge/20 bg-rouge/10 text-2xl"
+              aria-hidden="true"
+            >
+              {service.icon}
+            </div>
+
+            {/* Titre */}
+            <h3 class="mb-4 text-xl font-bold leading-tight text-white md:text-2xl">
+              {service.title}
+            </h3>
+
+            {/* Description */}
+            <p class="mb-10 text-sm leading-relaxed text-white/50">{service.description}</p>
+
+            {/* CTA */}
+            <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-rouge transition-colors group-hover:text-rouge-clair">
+              {service.cta} <span aria-hidden="true">→</span>
+            </span>
+
+            {/* Numéro décoratif */}
+            <span
+              class="pointer-events-none absolute bottom-8 right-10 select-none text-7xl font-black leading-none text-white/[0.03]"
+              aria-hidden="true"
+            >
+              {service.num}
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,90 @@
+---
+/**
+ * About — section "notre approche / projet client" avec 3 points et CTA.
+ * Pattern épuré (pas de visuel lourd en placeholder) — design plus éditorial.
+ */
+import Button from '@components/ui/Button.astro';
+
+const points = [
+  {
+    title: 'Ancrage local fort',
+    description:
+      "Basés à Gerzat, nous connaissons le marché auvergnat, ses spécificités, ses saisons et ses consommateurs.",
+  },
+  {
+    title: 'Résultats mesurables',
+    description:
+      "Chaque stratégie est orientée ROI — trafic, conversions, prospects qualifiés. Vous voyez les résultats dès les premiers mois.",
+  },
+  {
+    title: 'Suivi personnalisé',
+    description:
+      "Un interlocuteur dédié, des points réguliers, une vraie relation humaine. Pas de hotline, pas de chatbot.",
+  },
+];
+---
+
+<section class="bg-noir-16 py-24 lg:py-32" aria-labelledby="about-heading">
+  <div class="yk-container">
+    <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-24">
+      <!-- Colonne gauche : carte-visuel (placeholder design) -->
+      <div class="relative min-h-[380px] lg:min-h-[500px]" aria-hidden="true">
+        <!-- Card principale fond sombre -->
+        <div
+          class="absolute inset-0 flex items-center justify-center rounded-3xl border border-rouge/20 bg-gradient-to-br from-noir-1a to-noir-1f italic text-white/40"
+        >
+          <span class="text-sm">Image équipe / bureau YK Groupe</span>
+        </div>
+        <!-- Badge flottant top-gauche -->
+        <div
+          class="absolute -left-5 top-10 inline-block rounded-xl bg-rouge px-5 py-3.5 text-sm font-bold text-white shadow-btn-rouge"
+        >
+          🏆 Top agence Auvergne
+        </div>
+        <!-- Card stat flottante bas-droite -->
+        <div
+          class="absolute -right-5 bottom-10 min-w-[160px] rounded-2xl border border-white/5 bg-noir-1f p-7 shadow-card"
+        >
+          <div class="text-4xl font-black leading-none text-rouge">4</div>
+          <div class="mt-1 text-xs text-white/50">ans à vos côtés</div>
+        </div>
+      </div>
+
+      <!-- Colonne droite : texte + points -->
+      <div>
+        <p class="yk-section-label mb-4">Notre approche</p>
+        <h2
+          id="about-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+        >
+          Ce n'est pas juste du business,<br />
+          c'est <span class="text-rouge">votre projet</span> qui compte
+        </h2>
+
+        <ul class="mt-10 space-y-6">
+          {
+            points.map((point) => (
+              <li class="flex gap-4">
+                <span
+                  class="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-rouge"
+                  style="box-shadow: 0 0 12px #B2353B;"
+                  aria-hidden="true"
+                />
+                <div>
+                  <h3 class="mb-1 text-base font-bold text-white">{point.title}</h3>
+                  <p class="text-sm leading-relaxed text-white/50">{point.description}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-10">
+          <Button href="/notre-histoire/" variant="outline" size="sm">
+            Découvrir notre histoire <span aria-hidden="true">→</span>
+          </Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,88 @@
+---
+/**
+ * FaqTeaser — 3-4 questions clés sur l'accueil avec CTA vers /faq/.
+ * Utilise <details> natif HTML (0 JS, accessibilité parfaite).
+ */
+
+const faqs = [
+  {
+    question: "Combien coûte la création d'un site vitrine chez YK Groupe ?",
+    answer:
+      "Un site vitrine professionnel WordPress ou Astro démarre à 1 500 € HT pour 5-7 pages clés en main, incluant optimisation SEO, responsive mobile, certificat SSL et formation. Nous établissons un devis détaillé gratuit sous 24h après échange avec vous pour comprendre vos besoins spécifiques.",
+  },
+  {
+    question: 'En combien de temps mon site sera-t-il livré ?',
+    answer:
+      "Un site vitrine standard est livré en 2 à 3 semaines, un site e-commerce en 4 à 6 semaines, selon la complexité et la réactivité de validation. Nous respectons les délais annoncés dans le devis — c'est un engagement contractuel.",
+  },
+  {
+    question: "Intervenez-vous uniquement à Clermont-Ferrand ?",
+    answer:
+      "Nous sommes basés à Gerzat et intervenons dans toute l'Auvergne : Clermont-Ferrand, Aubière, Cournon-d'Auvergne, Riom, Issoire, Chamalières, Beaumont et les communes alentour. Pour les projets hors Auvergne, nous travaillons à distance (visio, partage d'écran, reporting mensuel).",
+  },
+  {
+    question: 'Quels résultats puis-je attendre de votre SEO local ?',
+    answer:
+      "Les premiers résultats SEO sont visibles dès 3 mois (améliorations Google Business Profile, positionnement sur requêtes longue traîne), avec un impact significatif à 6 mois (positionnement top 10 sur mots-clés locaux principaux). Chaque client reçoit un reporting mensuel détaillé (trafic, positions, conversions).",
+  },
+];
+---
+
+<section class="bg-noir-111 py-24 lg:py-32" aria-labelledby="faq-heading">
+  <div class="yk-container">
+    <div class="mx-auto max-w-3xl">
+      <div class="text-center">
+        <p class="yk-section-label mb-4">Questions fréquentes</p>
+        <h2
+          id="faq-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+        >
+          Vous vous demandez…
+        </h2>
+      </div>
+
+      <div class="mt-14 space-y-3">
+        {
+          faqs.map((faq) => (
+            <details class="group rounded-xl border border-white/5 bg-noir-1a transition-colors open:border-rouge/30 hover:border-white/10">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 p-6 md:p-8">
+                <span class="text-base font-semibold leading-snug text-white md:text-lg">
+                  {faq.question}
+                </span>
+                <span
+                  class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-white/10 text-white/60 transition-all group-open:rotate-45 group-open:border-rouge/50 group-open:text-rouge"
+                  aria-hidden="true"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  >
+                    <line x1="7" y1="2" x2="7" y2="12" />
+                    <line x1="2" y1="7" x2="12" y2="7" />
+                  </svg>
+                </span>
+              </summary>
+              <div class="px-6 pb-6 md:px-8 md:pb-8">
+                <p class="text-sm leading-relaxed text-white/60 md:text-base">{faq.answer}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+
+      <div class="mt-12 text-center">
+        <a
+          href="/faq/"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-white/60 transition-colors hover:text-rouge"
+        >
+          Voir toutes les questions <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

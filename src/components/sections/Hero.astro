@@ -1,0 +1,98 @@
+---
+/**
+ * Hero — section d'accueil principale.
+ * Fond sombre dégradé + grid pattern subtile + H1 gradient + 2 CTAs + 3 stats.
+ * Design hérité du mockup WordPress mais recodé proprement.
+ */
+import Button from '@components/ui/Button.astro';
+---
+
+<section class="relative overflow-hidden bg-gradient-to-br from-noir-111 to-noir-1a pt-32 pb-20 lg:min-h-screen lg:pt-40 lg:pb-24 flex items-center">
+  <!-- Glow rouge en arrière-plan (droite) -->
+  <div
+    class="pointer-events-none absolute inset-y-0 right-0 hidden w-[60%] lg:block"
+    aria-hidden="true"
+    style="background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(178,53,59,0.15) 0%, transparent 70%);"
+  >
+  </div>
+
+  <!-- Grid pattern subtile -->
+  <div
+    class="pointer-events-none absolute inset-0 opacity-50"
+    aria-hidden="true"
+    style="
+      background-image:
+        linear-gradient(rgba(178,53,59,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(178,53,59,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+    "
+  >
+  </div>
+
+  <div class="yk-container relative z-10">
+    <div class="max-w-3xl">
+      <!-- Badge -->
+      <p
+        class="mb-8 inline-flex items-center gap-2 rounded-full border border-rouge/30 bg-rouge/15 px-4 py-2 text-xs font-semibold uppercase tracking-[1px] text-rouge-clair"
+      >
+        <span
+          class="h-1.5 w-1.5 rounded-full bg-rouge animate-pulse-slow"
+          aria-hidden="true"></span>
+        Agence Web · Clermont-Ferrand
+      </p>
+
+      <!-- H1 avec gradient sur la fin -->
+      <h1 class="text-hero-sm font-extrabold leading-[1.05] tracking-tight text-white md:text-hero-md lg:text-hero-lg">
+        Votre agence web qui génère
+        <span
+          class="block bg-gradient-to-br from-rouge-clair via-rouge to-rouge-sombre bg-clip-text text-transparent"
+        >
+          des résultats concrets
+        </span>
+      </h1>
+
+      <!-- Accroche -->
+      <p class="mt-8 max-w-xl text-lg leading-relaxed text-white/60">
+        YK Groupe accompagne les TPE/PME d'Auvergne dans leur transformation digitale — sites
+        internet performants, référencement SEO local et campagnes Google Ads qui convertissent
+        vraiment. Devis gratuit sous 24h.
+      </p>
+
+      <!-- CTAs -->
+      <div class="mt-10 flex flex-wrap gap-4">
+        <Button href="/contact/" variant="primary">
+          Demander un devis gratuit
+          <span aria-hidden="true">→</span>
+        </Button>
+        <Button href="/nos-realisations/" variant="outline">
+          <span aria-hidden="true">▶</span>
+          Voir nos réalisations
+        </Button>
+      </div>
+
+      <!-- Stats -->
+      <div class="mt-16 grid max-w-xl grid-cols-3 gap-8 border-t border-white/5 pt-10">
+        <div>
+          <div class="text-4xl font-extrabold tracking-tight text-rouge md:text-5xl">150+</div>
+          <div class="mt-1.5 text-xs uppercase tracking-wide text-white/50">
+            Clients accompagnés
+          </div>
+        </div>
+        <div class="border-l border-white/5 pl-6 md:pl-8">
+          <div class="text-4xl font-extrabold tracking-tight text-rouge md:text-5xl">4 ans</div>
+          <div class="mt-1.5 text-xs uppercase tracking-wide text-white/50">
+            D'expertise locale
+          </div>
+        </div>
+        <div class="border-l border-white/5 pl-6 md:pl-8">
+          <div class="text-4xl font-extrabold tracking-tight text-rouge md:text-5xl">100%</div>
+          <div class="mt-1.5 text-xs uppercase tracking-wide text-white/50">
+            Satisfaction client
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
