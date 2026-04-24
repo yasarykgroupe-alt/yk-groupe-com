@@ -89,7 +89,7 @@ export const localBusinessSchema = {
   geo: YK_GPS,
   areaServed: YK_AREA_SERVED,
   openingHoursSpecification: YK_OPENING_HOURS,
-  // telephone: À remplir par user dans tache-a-effectuer.md
+  telephone: '+33635061066',
 };
 
 // ─── WebSite (toutes pages) ───────────────────────────────────
