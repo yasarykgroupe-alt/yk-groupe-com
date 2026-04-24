@@ -81,22 +81,37 @@ import Button from '@components/ui/Button.astro';
         </Button>
       </div>
 
-      <!-- Stats -->
-      <div class="mt-16 grid max-w-xl grid-cols-3 gap-8 border-t border-white/10 pt-10">
+      <!-- Stats avec animation de comptage -->
+      <div class="mt-16 grid max-w-xl grid-cols-3 gap-8 border-t border-white/10 pt-10" id="hero-stats">
         <div>
-          <div class="text-4xl font-extrabold tracking-tight text-rouge md:text-5xl">150+</div>
+          <div
+            class="text-4xl font-extrabold tracking-tight text-rouge md:text-5xl"
+            data-counter="150"
+            data-suffix="+"
+            aria-label="150+ clients accompagnés"
+          >150+</div>
           <div class="mt-1.5 text-xs uppercase tracking-wide text-white/50">
             Clients accompagnés
           </div>
         </div>
         <div class="border-l border-white/10 pl-6 md:pl-8">
-          <div class="text-4xl font-extrabold tracking-tight text-rouge md:text-5xl">4 ans</div>
+          <div
+            class="text-4xl font-extrabold tracking-tight text-rouge md:text-5xl"
+            data-counter="4"
+            data-suffix=" ans"
+            aria-label="4 ans d'expertise locale"
+          >4 ans</div>
           <div class="mt-1.5 text-xs uppercase tracking-wide text-white/50">
             D'expertise locale
           </div>
         </div>
         <div class="border-l border-white/10 pl-6 md:pl-8">
-          <div class="text-4xl font-extrabold tracking-tight text-rouge md:text-5xl">100%</div>
+          <div
+            class="text-4xl font-extrabold tracking-tight text-rouge md:text-5xl"
+            data-counter="100"
+            data-suffix="%"
+            aria-label="100% satisfaction client"
+          >100%</div>
           <div class="mt-1.5 text-xs uppercase tracking-wide text-white/50">
             Satisfaction client
           </div>
@@ -105,3 +120,38 @@ import Button from '@components/ui/Button.astro';
     </div>
   </div>
 </section>
+
+<script>
+  // Animation de comptage des stats au scroll
+  const counterEls = document.querySelectorAll<HTMLElement>('[data-counter]');
+  if (counterEls.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const animate = (el: HTMLElement) => {
+      const target = parseInt(el.dataset.counter ?? '0', 10);
+      const suffix = el.dataset.suffix ?? '';
+      const duration = 1800;
+      const start = performance.now();
+      const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+
+      const tick = (now: number) => {
+        const progress = Math.min((now - start) / duration, 1);
+        el.textContent = Math.round(easeOut(progress) * target) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animate(entry.target as HTMLElement);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    counterEls.forEach((el) => observer.observe(el));
+  }
+</script>

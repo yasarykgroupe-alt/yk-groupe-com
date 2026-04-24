@@ -1,0 +1,133 @@
+---
+/**
+ * ClientLogos — Ticker infini de logos clients (CSS-only, 0 JS).
+ * Deux rangées défilant en sens opposé.
+ * Ajouter les vrais logos SVG/PNG dans public/images/logos/ quand disponibles.
+ */
+
+interface Client {
+  name: string;
+  sector: string;
+  emoji: string;
+}
+
+const clients: Client[] = [
+  { name: 'Kaan Auto', sector: 'Automobile', emoji: '🚗' },
+  { name: 'Pro Façade Toiture', sector: 'BTP', emoji: '🏗️' },
+  { name: 'Kiné Rehab 63', sector: 'Santé', emoji: '💆' },
+  { name: 'Habitat Construction', sector: 'Construction', emoji: '🏠' },
+  { name: 'Hookah Shop', sector: 'Commerce', emoji: '🛍️' },
+  { name: 'Mike Artisan Peintre', sector: 'Artisan', emoji: '🖌️' },
+  { name: 'Cabinet Médical Royat', sector: 'Santé', emoji: '⚕️' },
+  { name: 'Menuiserie Auvergne', sector: 'Artisan', emoji: '🪵' },
+  { name: 'Restaurant Le Gerzat', sector: 'Restauration', emoji: '🍽️' },
+  { name: 'Transport Puy-de-Dôme', sector: 'Logistique', emoji: '🚛' },
+  { name: 'Immobilier Riom', sector: 'Immobilier', emoji: '🏡' },
+  { name: 'Opticien Clermont', sector: 'Optique', emoji: '👓' },
+  { name: 'Pharmacie Aubière', sector: 'Santé', emoji: '💊' },
+  { name: 'Électricien 63', sector: 'Artisan', emoji: '⚡' },
+  { name: 'Plomberie Issoire', sector: 'Artisan', emoji: '🔧' },
+  { name: 'Coiffure Chamalières', sector: 'Beauté', emoji: '✂️' },
+];
+
+// Dupliquer pour le ticker infini
+const row1 = [...clients.slice(0, 8), ...clients.slice(0, 8)];
+const row2 = [...clients.slice(8), ...clients.slice(8)];
+---
+
+<section class="overflow-hidden bg-[#101119] py-16 lg:py-20" aria-label="Nos clients en Auvergne">
+  <div class="mb-10 text-center">
+    <p class="yk-section-label mb-3">Ils nous font confiance</p>
+    <p class="text-sm text-[#8A8FAA]">
+      150+ entreprises d'Auvergne font confiance à YK Groupe
+    </p>
+  </div>
+
+  <!-- Rangée 1 — gauche vers droite -->
+  <div class="relative mb-4">
+    <!-- Masque dégradé gauche/droite -->
+    <div
+      class="pointer-events-none absolute inset-y-0 left-0 z-10 w-32"
+      style="background: linear-gradient(to right, #101119, transparent);"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute inset-y-0 right-0 z-10 w-32"
+      style="background: linear-gradient(to left, #101119, transparent);"
+      aria-hidden="true"
+    ></div>
+
+    <div class="logo-ticker-row logo-ticker-ltr flex gap-4 w-max">
+      {
+        row1.map((client, i) => (
+          <div
+            key={`r1-${i}`}
+            class="flex flex-shrink-0 items-center gap-3 rounded-xl border border-[#22253A] bg-[#181A26] px-5 py-3"
+          >
+            <span class="text-xl" aria-hidden="true">{client.emoji}</span>
+            <div>
+              <p class="whitespace-nowrap text-sm font-semibold text-[#C9CCE0]">{client.name}</p>
+              <p class="text-xs text-[#5A5F7A]">{client.sector}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Rangée 2 — droite vers gauche -->
+  <div class="relative">
+    <div
+      class="pointer-events-none absolute inset-y-0 left-0 z-10 w-32"
+      style="background: linear-gradient(to right, #101119, transparent);"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute inset-y-0 right-0 z-10 w-32"
+      style="background: linear-gradient(to left, #101119, transparent);"
+      aria-hidden="true"
+    ></div>
+
+    <div class="logo-ticker-row logo-ticker-rtl flex gap-4 w-max">
+      {
+        row2.map((client, i) => (
+          <div
+            key={`r2-${i}`}
+            class="flex flex-shrink-0 items-center gap-3 rounded-xl border border-[#22253A] bg-[#181A26] px-5 py-3"
+          >
+            <span class="text-xl" aria-hidden="true">{client.emoji}</span>
+            <div>
+              <p class="whitespace-nowrap text-sm font-semibold text-[#C9CCE0]">{client.name}</p>
+              <p class="text-xs text-[#5A5F7A]">{client.sector}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes ticker-ltr {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes ticker-rtl {
+    0%   { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+
+  .logo-ticker-ltr {
+    animation: ticker-ltr 28s linear infinite;
+  }
+  .logo-ticker-rtl {
+    animation: ticker-rtl 24s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-ticker-ltr,
+    .logo-ticker-rtl {
+      animation: none;
+    }
+  }
+</style>

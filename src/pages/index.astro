@@ -1,10 +1,13 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Hero from '@components/sections/Hero.astro';
+import ClientLogos from '@components/sections/ClientLogos.astro';
 import Services from '@components/sections/Services.astro';
 import About from '@components/sections/About.astro';
 import Process from '@components/sections/Process.astro';
+import TestimonialsGrid from '@components/sections/TestimonialsGrid.astro';
 import PortfolioTeaser from '@components/sections/PortfolioTeaser.astro';
+import ClientsMap from '@components/sections/ClientsMap.astro';
 import FaqTeaser from '@components/sections/FaqTeaser.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
@@ -32,10 +35,13 @@ const frontmatter: SeoFrontmatter = {
 
 <BaseLayout {frontmatter}>
   <Hero />
+  <ClientLogos />
   <Services />
   <About />
   <Process />
+  <TestimonialsGrid />
   <PortfolioTeaser />
+  <ClientsMap />
   <FaqTeaser />
   <CtaBand
     title="Prêt à booster votre visibilité à Clermont-Ferrand&nbsp;?"
