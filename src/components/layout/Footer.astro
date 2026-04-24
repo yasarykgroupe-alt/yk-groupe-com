@@ -43,24 +43,25 @@ const footerCols = [
         <a href="/" class="text-xl font-extrabold tracking-tight text-white">
           YK<span class="text-rouge">/</span>GROUPE
         </a>
-        <p class="mt-4 text-sm leading-relaxed text-white/50">
+        <p class="mt-4 text-sm leading-relaxed text-white/60">
           Votre agence digitale de proximité à Clermont-Ferrand. Impactez, Connectez.
         </p>
       </div>
 
-      <!-- Colonnes nav -->
+      <!-- Colonnes nav — h2 au lieu de h4 pour respecter la hiérarchie sémantique,
+           visuellement stylé en petit caps -->
       {
         footerCols.map((col) => (
           <div>
-            <h4 class="mb-5 text-xs font-bold uppercase tracking-[2px] text-white/40">
+            <h2 class="mb-5 text-xs font-bold uppercase tracking-[2px] text-white/55">
               {col.title}
-            </h4>
+            </h2>
             <ul class="space-y-2.5">
               {col.links.map((link) => (
                 <li>
                   <a
                     href={link.href}
-                    class="text-sm text-white/60 transition-colors hover:text-white"
+                    class="text-sm text-white/70 transition-colors hover:text-white"
                   >
                     {link.label}
                   </a>
@@ -72,17 +73,17 @@ const footerCols = [
       }
     </div>
 
-    <!-- Bottom : copyright + légal -->
+    <!-- Bottom : copyright + légal — contraste AA (≥ 4.5:1) -->
     <div
-      class="mt-16 flex flex-col items-start justify-between gap-3 border-t border-white/5 pt-8 text-xs text-white/30 sm:flex-row sm:items-center"
+      class="mt-16 flex flex-col items-start justify-between gap-3 border-t border-white/5 pt-8 text-xs text-white/55 sm:flex-row sm:items-center"
     >
       <span>YK Groupe © {currentYear} — Gerzat, Clermont-Ferrand</span>
       <div class="flex gap-4">
-        <a href="/mentions-legales/" class="transition-colors hover:text-white/60">
+        <a href="/mentions-legales/" class="transition-colors hover:text-white">
           Mentions légales
         </a>
-        <span class="opacity-40">·</span>
-        <a href="/politique-de-cookies/" class="transition-colors hover:text-white/60">
+        <span class="opacity-50" aria-hidden="true">·</span>
+        <a href="/politique-de-cookies/" class="transition-colors hover:text-white">
           Politique de cookies
         </a>
       </div>
