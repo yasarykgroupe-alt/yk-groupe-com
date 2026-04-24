@@ -1,0 +1,157 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Réseaux sociaux Clermont-Ferrand | YK Groupe',
+  description:
+    "Gestion réseaux sociaux à Clermont-Ferrand : Instagram, Facebook, LinkedIn. Community management pour TPE/PME d'Auvergne par YK Groupe.",
+  keywords: [
+    'gestion réseaux sociaux Clermont-Ferrand',
+    'community management Auvergne',
+    'Instagram Facebook Puy-de-Dôme',
+    'agence social media Gerzat',
+    'community manager Clermont-Ferrand',
+  ],
+  ogImage: '/og/default.jpg',
+  noindex: false,
+  schema: {
+    type: 'Service',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Stratégie digitale', url: '/strategie-digitale/' },
+      { name: 'Réseaux sociaux', url: '/strategie-digitale/reseaux-sociaux/' },
+    ],
+    service: {
+      name: 'Gestion des réseaux sociaux',
+      description:
+        'Community management et création de contenu social media pour les entreprises à Clermont-Ferrand et en Auvergne.',
+      areaServed: ['Clermont-Ferrand', 'Gerzat', 'Auvergne', 'Puy-de-Dôme'],
+    },
+  },
+};
+
+const platforms = [
+  {
+    name: 'Instagram',
+    desc: 'Construisez une communauté visuelle engagée autour de votre marque à Clermont-Ferrand. Reels, stories, publications — on crée du contenu qui génère de la notoriété et des contacts.',
+    best: 'Commerce, restauration, beauté, artisanat, tourisme',
+  },
+  {
+    name: 'Facebook',
+    desc: 'La plateforme de référence en Auvergne pour toucher une audience locale large. Pages entreprise optimisées, publications régulières, gestion des avis et des messages clients.',
+    best: 'Toutes les activités locales, B2C et B2B',
+  },
+  {
+    name: 'LinkedIn',
+    desc: 'Développez votre réseau professionnel et positionnez-vous comme expert de votre secteur en Auvergne. Idéal pour les prestataires B2B, consultants et professions libérales.',
+    best: 'B2B, consultants, professions libérales, RH',
+  },
+];
+
+const services = [
+  { title: 'Stratégie éditoriale', detail: 'Calendrier éditorial mensuel adapté à votre activité et à votre audience locale en Auvergne.' },
+  { title: 'Création de contenu', detail: 'Visuels professionnels, légendes engageantes, hashtags stratégiques — tout est créé par notre équipe.' },
+  { title: 'Planification et publication', detail: 'Publication aux meilleurs moments pour maximiser la portée organique de vos posts à Clermont-Ferrand.' },
+  { title: 'Community management', detail: 'Réponse aux commentaires et messages, gestion des avis, animation de la communauté.' },
+  { title: 'Stories et Reels', detail: 'Formats courts et engageants qui boostent votre visibilité sur Instagram et Facebook.' },
+  { title: 'Reporting mensuel', detail: "Taux d'engagement, portée, croissance de la communauté — tous vos indicateurs clés en un coup d'œil." },
+];
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Stratégie digitale"
+  title="Gestion réseaux sociaux<br /><span class='text-rouge'>Clermont-Ferrand</span>"
+  subtitle="Instagram, Facebook, LinkedIn — YK Groupe gère votre présence sociale pour fidéliser votre communauté en Auvergne et attirer de nouveaux clients à Clermont-Ferrand."
+>
+  <!-- Plateformes -->
+  <section class="bg-noir-1a py-20 lg:py-28" aria-labelledby="platforms-heading">
+    <div class="yk-container">
+      <div class="mb-14">
+        <p class="yk-section-label mb-4">Plateformes gérées</p>
+        <h2
+          id="platforms-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+        >
+          Les bons réseaux<br />
+          <span class="text-white/60">pour votre activité</span>
+        </h2>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+        {
+          platforms.map((p) => (
+            <div class="rounded-xl border border-white/5 bg-noir-111 p-7">
+              <h3 class="text-xl font-bold text-white">{p.name}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-white/55">{p.desc}</p>
+              <p class="mt-5 rounded-lg bg-rouge/10 px-3 py-2 text-xs font-medium text-rouge/90">
+                {p.best}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Services inclus -->
+  <section class="bg-noir-111 py-20 lg:py-28" aria-labelledby="services-heading">
+    <div class="yk-container">
+      <div class="grid gap-14 lg:grid-cols-2 lg:items-start lg:gap-20">
+        <div>
+          <p class="yk-section-label mb-4">Ce qu'on fait pour vous</p>
+          <h2
+            id="services-heading"
+            class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+          >
+            Une présence sociale<br />
+            <span class="text-white/60">professionnelle et cohérente</span>
+          </h2>
+          <p class="mt-5 text-sm leading-relaxed text-white/55">
+            Gérer ses réseaux sociaux prend du temps, de la créativité et une connaissance fine des
+            algorithmes. En confiant votre community management à YK Groupe, vous vous concentrez
+            sur votre cœur de métier pendant que votre audience à Clermont-Ferrand et en Auvergne
+            grandit chaque semaine.
+          </p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          {
+            services.map((s) => (
+              <div class="rounded-xl border border-white/5 bg-noir-1a p-5">
+                <p class="text-sm font-bold text-white">{s.title}</p>
+                <p class="mt-2 text-xs leading-relaxed text-white/50">{s.detail}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Liens internes -->
+  <section class="bg-noir-1a py-12">
+    <div class="yk-container">
+      <p class="mb-4 text-sm font-semibold text-white/60">Complétez votre stratégie digitale :</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/strategie-digitale/referencement-seo/" class="rounded-lg border border-white/10 px-4 py-2 text-sm text-white/70 transition-colors hover:border-rouge/30 hover:text-white">
+          Référencement SEO →
+        </a>
+        <a href="/strategie-digitale/google-ads/" class="rounded-lg border border-white/10 px-4 py-2 text-sm text-white/70 transition-colors hover:border-rouge/30 hover:text-white">
+          Google Ads →
+        </a>
+        <a href="/creation-de-site-internet/" class="rounded-lg border border-white/10 px-4 py-2 text-sm text-white/70 transition-colors hover:border-rouge/30 hover:text-white">
+          Création de site →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Déléguez vos réseaux sociaux à des professionnels&nbsp;?"
+    ctaLabel="Devis gratuit en 24h"
+    ctaHref="/contact/"
+  />
+</PageLayout>

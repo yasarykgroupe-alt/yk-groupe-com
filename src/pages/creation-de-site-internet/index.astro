@@ -1,0 +1,195 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Création site internet Clermont-Ferrand | YK Groupe',
+  description:
+    'Création de site internet professionnel à Clermont-Ferrand : vitrine, e-commerce, hébergement. YK Groupe, votre agence web en Auvergne.',
+  keywords: [
+    'création site internet Clermont-Ferrand',
+    'agence web Auvergne',
+    'site professionnel Puy-de-Dôme',
+    'création site internet Gerzat',
+    'site internet TPE PME Auvergne',
+  ],
+  ogImage: '/og/default.jpg',
+  noindex: false,
+  schema: {
+    type: 'Service',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Création web', url: '/creation-de-site-internet/' },
+    ],
+    service: {
+      name: 'Création de site internet',
+      description:
+        'Conception et développement de sites web professionnels pour les TPE et PME à Clermont-Ferrand et en Auvergne.',
+      areaServed: ['Clermont-Ferrand', 'Gerzat', 'Auvergne', 'Puy-de-Dôme'],
+    },
+  },
+};
+
+const services = [
+  {
+    title: 'Site vitrine',
+    description:
+      'Un site vitrine professionnel, rapide et optimisé pour le SEO local. Idéal pour présenter votre activité, vos services et convertir vos visiteurs en clients à Clermont-Ferrand.',
+    href: '/creation-de-site-internet/site-vitrine/',
+    features: ['Design sur mesure', 'Optimisation SEO locale', 'Responsive mobile', 'Livraison 3-4 semaines'],
+    num: '01',
+  },
+  {
+    title: 'Site e-commerce',
+    description:
+      "Une boutique en ligne performante et sécurisée avec WooCommerce. Vendez vos produits 24h/24 en Auvergne et partout en France avec une expérience d'achat irréprochable.",
+    href: '/creation-de-site-internet/site-e-commerce/',
+    features: ['WooCommerce expert', 'Paiement sécurisé SSL', 'Gestion stock & commandes', 'Fiches produits SEO'],
+    num: '02',
+  },
+  {
+    title: 'Hébergement web',
+    description:
+      "L'hébergement de votre site directement géré par YK Groupe : serveurs rapides, sauvegarde automatique, SSL inclus et support technique disponible. Votre site en ligne 99,9% du temps.",
+    href: '/creation-de-site-internet/hebergement-web/',
+    features: ['SSL / HTTPS inclus', 'Sauvegardes quotidiennes', 'Temps de réponse < 200ms', 'Support inclus'],
+    num: '03',
+  },
+];
+
+const whyUs = [
+  { label: 'Code 100% sur mesure', detail: 'Zéro template générique, chaque site est conçu pour votre activité et vos clients.' },
+  { label: 'Lighthouse 100/100', detail: 'Performance maximale dès la livraison. LCP < 1s, CLS < 0.05, INP < 100ms.' },
+  { label: 'SEO intégré dès le départ', detail: 'Structure SEO native, Schema.org, balises, vitesse — Google adore nos sites.' },
+  { label: 'Suivi et formation inclus', detail: 'On vous montre comment gérer votre site et on reste disponibles après la livraison.' },
+  { label: 'Agence locale Auvergne', detail: "Basés à Gerzat, on se déplace chez vous à Clermont-Ferrand et dans tout le Puy-de-Dôme." },
+  { label: 'Devis gratuit sous 24h', detail: 'Réponse rapide, sans engagement. On prend le temps de comprendre votre projet.' },
+];
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Création web"
+  title="Création de site internet<br /><span class='text-rouge'>à Clermont-Ferrand</span>"
+  subtitle="Des sites web professionnels, performants et optimisés pour le SEO local. YK Groupe crée votre présence en ligne sur mesure pour les TPE et PME d'Auvergne."
+>
+  <!-- Services cards -->
+  <section class="bg-noir-1a py-20 lg:py-28" aria-labelledby="services-heading">
+    <div class="yk-container">
+      <div class="mb-14">
+        <p class="yk-section-label mb-4">Nos offres web</p>
+        <h2
+          id="services-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+        >
+          Choisissez la solution adaptée<br />
+          <span class="text-white/60">à votre activité</span>
+        </h2>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+        {
+          services.map((s) => (
+            <a
+              href={s.href}
+              class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/5 bg-noir-111 p-8 transition-all hover:border-rouge/30 hover:shadow-card"
+            >
+              <span class="pointer-events-none absolute right-6 top-6 select-none text-6xl font-black text-white/[0.04]" aria-hidden="true">
+                {s.num}
+              </span>
+
+              <h3 class="text-xl font-bold text-white">{s.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-white/55">{s.description}</p>
+
+              <ul class="mt-6 space-y-2">
+                {s.features.map((f) => (
+                  <li class="flex items-center gap-2 text-sm text-white/70">
+                    <svg class="h-4 w-4 flex-shrink-0 text-rouge" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
+                    </svg>
+                    {f}
+                  </li>
+                ))}
+              </ul>
+
+              <span class="mt-auto inline-flex items-center gap-1.5 pt-8 text-sm font-semibold text-rouge transition-colors group-hover:text-rouge-clair">
+                En savoir plus
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Pourquoi nous -->
+  <section class="bg-noir-111 py-20 lg:py-28" aria-labelledby="why-heading">
+    <div class="yk-container">
+      <div class="grid gap-14 lg:grid-cols-2 lg:items-start lg:gap-20">
+        <div>
+          <p class="yk-section-label mb-4">Pourquoi YK Groupe</p>
+          <h2
+            id="why-heading"
+            class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+          >
+            Une agence web locale<br />
+            <span class="text-white/60">qui livre des résultats</span>
+          </h2>
+          <p class="mt-5 text-sm leading-relaxed text-white/55">
+            À Clermont-Ferrand comme à Gerzat, Aubière, Chamalières ou Cournon-d'Auvergne, les
+            entreprises ont besoin d'une agence web qui comprend leur marché local. YK Groupe
+            combine expertise technique de haut niveau et connaissance du tissu économique
+            auvergnate pour livrer des sites qui convertissent vraiment.
+          </p>
+
+          <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {
+              whyUs.map((item) => (
+                <div class="rounded-xl border border-white/5 bg-noir-1a p-5">
+                  <p class="text-sm font-bold text-white">{item.label}</p>
+                  <p class="mt-1 text-xs leading-relaxed text-white/50">{item.detail}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Process -->
+        <div>
+          <p class="yk-section-label mb-4">Notre méthode</p>
+          <h2 class="text-2xl font-extrabold text-white">Comment ça se passe ?</h2>
+          <div class="mt-8 space-y-6">
+            {
+              [
+                { step: '01', title: 'Appel découverte', text: 'On prend 30 minutes pour comprendre votre activité, vos concurrents locaux et vos objectifs. Gratuit, sans engagement.' },
+                { step: '02', title: 'Devis & planning', text: 'Vous recevez un devis détaillé sous 24h avec les livrables, les délais et le tarif. Pas de surprise.' },
+                { step: '03', title: 'Conception & développement', text: 'On conçoit le design et on développe votre site en suivant les meilleurs standards du web. Vous êtes consulté à chaque étape clé.' },
+                { step: '04', title: 'Livraison & suivi', text: 'Mise en ligne, formation à la gestion du site, et suivi des performances SEO sur les 3 premiers mois.' },
+              ].map((p) => (
+                <div class="flex gap-5">
+                  <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-rouge/10 text-xs font-bold text-rouge">
+                    {p.step}
+                  </span>
+                  <div>
+                    <p class="text-sm font-bold text-white">{p.title}</p>
+                    <p class="mt-1 text-sm leading-relaxed text-white/55">{p.text}</p>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Votre site internet professionnel à Clermont-Ferrand&nbsp;?"
+    ctaLabel="Devis gratuit en 24h"
+    ctaHref="/contact/"
+  />
+</PageLayout>

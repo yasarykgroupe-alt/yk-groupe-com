@@ -1,0 +1,197 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Stratégie digitale Clermont-Ferrand | YK Groupe',
+  description:
+    'Agence de stratégie digitale à Clermont-Ferrand : SEO, Google Ads, réseaux sociaux. YK Groupe booste la visibilité des TPE/PME en Auvergne.',
+  keywords: [
+    'stratégie digitale Clermont-Ferrand',
+    'marketing digital Auvergne',
+    'agence digitale Clermont-Ferrand',
+    'SEO Google Ads réseaux sociaux Puy-de-Dôme',
+    'visibilité internet Gerzat',
+  ],
+  ogImage: '/og/default.jpg',
+  noindex: false,
+  schema: {
+    type: 'Service',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Stratégie digitale', url: '/strategie-digitale/' },
+    ],
+    service: {
+      name: 'Stratégie digitale',
+      description:
+        'SEO, Google Ads et community management pour les TPE et PME à Clermont-Ferrand et en Auvergne.',
+      areaServed: ['Clermont-Ferrand', 'Gerzat', 'Auvergne', 'Puy-de-Dôme'],
+    },
+  },
+};
+
+const services = [
+  {
+    title: 'Référencement SEO',
+    description:
+      'Positionnement durable sur Google. On optimise votre site pour les requêtes locales à Clermont-Ferrand et en Auvergne — et on vous génère du trafic qualifié sans payer chaque clic.',
+    href: '/strategie-digitale/referencement-seo/',
+    features: ['SEO local Clermont-Ferrand', 'Audit + stratégie sur mesure', 'Contenu SEO optimisé', 'Rapports mensuels'],
+    num: '01',
+  },
+  {
+    title: 'Google Ads',
+    description:
+      "Campagnes publicitaires rentables sur Google Search, Display et Shopping. Vos annonces s'affichent devant les bons clients au bon moment en Auvergne.",
+    href: '/strategie-digitale/google-ads/',
+    features: ['Search, Display, Shopping', 'Ciblage local précis', 'Optimisation ROI continue', 'Rapports de performance'],
+    num: '02',
+  },
+  {
+    title: 'Réseaux sociaux',
+    description:
+      'Instagram, Facebook, LinkedIn — on gère votre présence sociale pour fidéliser votre communauté en Auvergne et attirer de nouveaux clients à Clermont-Ferrand.',
+    href: '/strategie-digitale/reseaux-sociaux/',
+    features: ['Instagram, Facebook, LinkedIn', 'Création de contenu local', 'Community management', "Rapports d'engagement"],
+    num: '03',
+  },
+];
+
+const kpis = [
+  { value: '+340%', label: 'de trafic organique moyen', detail: 'pour nos clients SEO après 6 mois' },
+  { value: '× 3', label: 'de visibilité Google Maps', detail: 'grâce au SEO local Clermont-Ferrand' },
+  { value: '< 2€', label: 'coût par clic moyen', detail: 'sur nos campagnes Google Ads locales' },
+  { value: '150+', label: 'clients accompagnés', detail: 'en Auvergne depuis 2022' },
+];
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Stratégie digitale"
+  title="Boostez votre visibilité<br /><span class='text-rouge'>à Clermont-Ferrand</span>"
+  subtitle="SEO, Google Ads, réseaux sociaux — YK Groupe pilote votre stratégie digitale pour générer plus de trafic qualifié et plus de clients pour votre entreprise en Auvergne."
+>
+  <!-- KPIs -->
+  <section class="bg-noir-111 py-14 lg:py-16">
+    <div class="yk-container">
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {
+          kpis.map((k) => (
+            <div class="rounded-xl border border-white/5 bg-noir-1a p-5 text-center">
+              <p class="text-3xl font-black text-rouge">{k.value}</p>
+              <p class="mt-1 text-sm font-semibold text-white">{k.label}</p>
+              <p class="mt-0.5 text-xs text-white/40">{k.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Services cards -->
+  <section class="bg-noir-1a py-20 lg:py-28" aria-labelledby="services-heading">
+    <div class="yk-container">
+      <div class="mb-14">
+        <p class="yk-section-label mb-4">Nos leviers digitaux</p>
+        <h2
+          id="services-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+        >
+          Tous les leviers pour<br />
+          <span class="text-white/60">dominer votre marché local</span>
+        </h2>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+        {
+          services.map((s) => (
+            <a
+              href={s.href}
+              class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/5 bg-noir-111 p-8 transition-all hover:border-rouge/30 hover:shadow-card"
+            >
+              <span class="pointer-events-none absolute right-6 top-6 select-none text-6xl font-black text-white/[0.04]" aria-hidden="true">
+                {s.num}
+              </span>
+
+              <h3 class="text-xl font-bold text-white">{s.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-white/55">{s.description}</p>
+
+              <ul class="mt-6 space-y-2">
+                {s.features.map((f) => (
+                  <li class="flex items-center gap-2 text-sm text-white/70">
+                    <svg class="h-4 w-4 flex-shrink-0 text-rouge" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
+                    </svg>
+                    {f}
+                  </li>
+                ))}
+              </ul>
+
+              <span class="mt-auto inline-flex items-center gap-1.5 pt-8 text-sm font-semibold text-rouge transition-colors group-hover:text-rouge-clair">
+                Découvrir
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Approche -->
+  <section class="bg-noir-111 py-20 lg:py-28">
+    <div class="yk-container">
+      <div class="grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">
+        <div>
+          <p class="yk-section-label mb-4">Notre approche</p>
+          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl">
+            Une stratégie sur mesure,<br />
+            <span class="text-white/60">pas un forfait générique</span>
+          </h2>
+          <div class="mt-6 space-y-4 text-sm leading-relaxed text-white/60">
+            <p>
+              À Clermont-Ferrand comme à Riom, Issoire ou Pont-du-Château, chaque marché local est
+              différent. Avant de toucher à votre SEO ou de créer votre première annonce Google Ads,
+              on commence par analyser votre concurrence locale, vos clients cibles et les mots-clés
+              qui génèrent réellement des contacts qualifiés en Auvergne.
+            </p>
+            <p>
+              Résultat : une stratégie digitale cohérente, mesurable et rentable — pas une série de
+              cases cochées sur un brief standardisé.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-5">
+          {
+            [
+              { step: '01', title: 'Audit & analyse concurrentielle', text: 'On analyse votre marché local, vos concurrents sur Google et les opportunités de positionnement à Clermont-Ferrand.' },
+              { step: '02', title: 'Stratégie & objectifs chiffrés', text: "On définit des KPIs clairs (trafic, classements, CPA) et un plan d'action sur 3, 6 et 12 mois." },
+              { step: '03', title: 'Exécution & optimisation', text: 'On met en œuvre la stratégie et on ajuste en continu selon les données réelles de vos performances.' },
+              { step: '04', title: 'Rapports et transparence', text: 'Rapport mensuel clair et lisible, appel de suivi pour faire le point et ajuster le cap si nécessaire.' },
+            ].map((p) => (
+              <div class="flex gap-5 rounded-xl border border-white/5 bg-noir-1a p-5">
+                <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-rouge/10 text-xs font-bold text-rouge">
+                  {p.step}
+                </span>
+                <div>
+                  <p class="text-sm font-bold text-white">{p.title}</p>
+                  <p class="mt-1 text-xs leading-relaxed text-white/55">{p.text}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Boostez votre visibilité digitale en Auvergne&nbsp;?"
+    ctaLabel="Audit gratuit en 24h"
+    ctaHref="/contact/"
+  />
+</PageLayout>

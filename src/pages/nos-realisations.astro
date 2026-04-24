@@ -1,0 +1,204 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Réalisations — Portfolio agence web | YK Groupe',
+  description:
+    'Découvrez les réalisations de YK Groupe : sites vitrine, e-commerce, SEO pour 150+ clients en Auvergne. Clermont-Ferrand, Gerzat et au-delà.',
+  keywords: [
+    'réalisations agence web Auvergne',
+    'portfolio YK Groupe',
+    'sites internet Clermont-Ferrand',
+    'exemples sites vitrine Puy-de-Dôme',
+    'références agence web Gerzat',
+  ],
+  ogImage: '/og/default.jpg',
+  noindex: false,
+  schema: {
+    type: 'CollectionPage',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Nos réalisations', url: '/nos-realisations/' },
+    ],
+  },
+};
+
+const projects = [
+  {
+    client: 'Kaan Auto',
+    sector: 'Automobile',
+    services: ['Site vitrine', 'SEO local'],
+    location: 'Clermont-Ferrand',
+    result: 'Top 3 Google "garage auto Clermont-Ferrand" en 3 mois',
+    color: 'from-blue-900/30 to-blue-950/50',
+  },
+  {
+    client: 'Pro Façade Toiture',
+    sector: 'Artisan BTP',
+    services: ['Site vitrine', 'Google Ads'],
+    location: 'Puy-de-Dôme',
+    result: '+280% de demandes de devis depuis la refonte',
+    color: 'from-orange-900/30 to-orange-950/50',
+  },
+  {
+    client: 'Kiné Rehab 63',
+    sector: 'Santé',
+    services: ['Site vitrine', 'SEO local'],
+    location: 'Aubière',
+    result: 'Fiche Google optimisée — 200+ avis positifs',
+    color: 'from-teal-900/30 to-teal-950/50',
+  },
+  {
+    client: 'Habitat Construction',
+    sector: 'Construction',
+    services: ['Site vitrine', 'SEO', 'Google Ads'],
+    location: 'Clermont-Ferrand',
+    result: '× 4 de leads qualifiés en 6 mois',
+    color: 'from-stone-900/30 to-stone-950/50',
+  },
+  {
+    client: 'Hookah Shop',
+    sector: 'Commerce',
+    services: ['Site e-commerce', 'SEO'],
+    location: 'Clermont-Ferrand',
+    result: 'Boutique en ligne lancée — 50+ commandes/mois',
+    color: 'from-purple-900/30 to-purple-950/50',
+  },
+  {
+    client: 'Mike Artisan Peintre',
+    sector: 'Artisan',
+    services: ['Site vitrine', 'Réseaux sociaux'],
+    location: 'Riom',
+    result: 'Calendrier complet 2 mois après la mise en ligne',
+    color: 'from-yellow-900/30 to-yellow-950/50',
+  },
+];
+
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Portfolio"
+  title="Nos réalisations<br /><span class='text-rouge'>en Auvergne</span>"
+  subtitle="150+ projets livrés à des entreprises de Clermont-Ferrand, Gerzat, Riom, Aubière et dans tout le Puy-de-Dôme. Des résultats concrets, mesurables, durables."
+>
+  <!-- Projets -->
+  <section class="bg-noir-1a py-20 lg:py-28" aria-labelledby="projects-heading">
+    <div class="yk-container">
+      <h2 id="projects-heading" class="sr-only">Nos projets clients</h2>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          projects.map((p) => (
+            <article class="group overflow-hidden rounded-2xl border border-white/5 bg-noir-111">
+              <!-- Visuel placeholder -->
+              <div class:list={['relative h-44 bg-gradient-to-br', p.color, 'flex items-center justify-center']}>
+                <div class="text-center">
+                  <p class="text-2xl font-black text-white/80">{p.client}</p>
+                  <p class="mt-1 text-xs text-white/40">{p.location}</p>
+                </div>
+                <span
+                  class="absolute inset-0 flex items-center justify-center bg-noir-111/0 text-sm font-semibold text-white opacity-0 backdrop-blur-sm transition-all group-hover:bg-noir-111/60 group-hover:opacity-100"
+                  aria-hidden="true"
+                >
+                  [Photo à venir]
+                </span>
+              </div>
+
+              <!-- Info -->
+              <div class="p-6">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-bold text-white">{p.client}</h3>
+                    <p class="text-xs text-white/40">{p.sector} · {p.location}</p>
+                  </div>
+                </div>
+
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  {p.services.map((s) => (
+                    <span class="rounded-full bg-rouge/10 px-2.5 py-0.5 text-xs font-medium text-rouge/90">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+
+                <div class="mt-4 rounded-lg border border-white/5 bg-noir-1a p-3">
+                  <p class="text-xs font-semibold text-white/40">Résultat</p>
+                  <p class="mt-1 text-sm text-white/80">{p.result}</p>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="mt-12 text-center">
+        <p class="text-sm text-white/40">
+          Ces visuels sont des placeholders — les captures d'écran clients seront ajoutées prochainement.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Témoignages placeholder -->
+  <section class="bg-noir-111 py-20 lg:py-28" aria-labelledby="testimonials-heading">
+    <div class="yk-container">
+      <div class="mb-12 text-center">
+        <p class="yk-section-label mb-4">Témoignages clients</p>
+        <h2
+          id="testimonials-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+        >
+          Ce que disent nos clients<br />
+          <span class="text-white/60">en Auvergne</span>
+        </h2>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        {
+          [
+            {
+              text: 'YK Groupe a transformé notre présence en ligne. En moins de 4 mois, on était en top 3 Google sur nos mots-clés principaux à Clermont-Ferrand.',
+              name: 'Client Pro Façade Toiture',
+              role: 'Artisan, Puy-de-Dôme',
+            },
+            {
+              text: "Très réactifs, professionnels et ils connaissent vraiment le marché local. Notre chiffre d'affaires a augmenté significativement grâce au SEO et au site.",
+              name: 'Client Kaan Auto',
+              role: 'Garage automobile, Clermont-Ferrand',
+            },
+            {
+              text: "On recommande YK Groupe à toutes les entreprises d'Auvergne qui veulent être visibles sur Google. Des résultats concrets et une équipe à l'écoute.",
+              name: 'Client Habitat Construction',
+              role: 'Constructeur, Clermont-Ferrand',
+            },
+          ].map((t) => (
+            <blockquote class="rounded-xl border border-white/5 bg-noir-1a p-6">
+              <svg
+                class="mb-4 h-6 w-6 text-rouge/50"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+              </svg>
+              <p class="text-sm leading-relaxed text-white/70">{t.text}</p>
+              <footer class="mt-5">
+                <p class="text-sm font-semibold text-white">{t.name}</p>
+                <p class="text-xs text-white/40">{t.role}</p>
+              </footer>
+            </blockquote>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Votre projet sera notre prochaine réalisation&nbsp;?"
+    ctaLabel="Parler de mon projet"
+    ctaHref="/contact/"
+  />
+</PageLayout>

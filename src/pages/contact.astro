@@ -1,0 +1,337 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Contactez YK Groupe — Devis gratuit 24h',
+  description:
+    'Contactez YK Groupe, agence web à Clermont-Ferrand. Devis gratuit en 24h pour votre site internet, SEO ou Google Ads en Auvergne.',
+  keywords: [
+    'contact agence web Clermont-Ferrand',
+    'devis site internet Gerzat',
+    'devis SEO Auvergne',
+    'contact YK Groupe',
+  ],
+  ogImage: '/og/default.jpg',
+  schema: {
+    type: 'ContactPage',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Contact', url: '/contact/' },
+    ],
+  },
+  noindex: false,
+};
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Contact"
+  title="Parlons de votre projet<br /><span class='text-rouge'>à Clermont-Ferrand</span>"
+  subtitle="Devis gratuit sous 24h, sans engagement. On prend le temps de comprendre votre projet avant de vous proposer la meilleure solution."
+>
+  <section class="bg-noir-1a py-20 lg:py-28">
+    <div class="yk-container">
+      <div class="grid gap-14 lg:grid-cols-[1fr_380px] lg:items-start lg:gap-20">
+        <!-- Formulaire -->
+        <div>
+          <form
+            id="contact-form"
+            novalidate
+            aria-label="Formulaire de contact"
+            class="space-y-6"
+          >
+            <div class="grid gap-6 sm:grid-cols-2">
+              <div>
+                <label for="name" class="mb-2 block text-sm font-semibold text-white">
+                  Votre nom <span class="text-rouge" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  minlength="2"
+                  autocomplete="name"
+                  class="w-full rounded-lg border border-white/10 bg-noir-111 px-4 py-3 text-sm text-white placeholder-white/30 transition-colors focus:border-rouge/50 focus:outline-none focus:ring-1 focus:ring-rouge/50"
+                  placeholder="Jean Dupont"
+                  aria-required="true"
+                />
+                <p id="name-error" class="mt-1.5 hidden text-xs text-rouge" role="alert"></p>
+              </div>
+
+              <div>
+                <label for="email" class="mb-2 block text-sm font-semibold text-white">
+                  Votre email <span class="text-rouge" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  class="w-full rounded-lg border border-white/10 bg-noir-111 px-4 py-3 text-sm text-white placeholder-white/30 transition-colors focus:border-rouge/50 focus:outline-none focus:ring-1 focus:ring-rouge/50"
+                  placeholder="jean@exemple.fr"
+                  aria-required="true"
+                />
+                <p id="email-error" class="mt-1.5 hidden text-xs text-rouge" role="alert"></p>
+              </div>
+            </div>
+
+            <div>
+              <label for="phone" class="mb-2 block text-sm font-semibold text-white">
+                Téléphone <span class="text-white/40 font-normal">(optionnel)</span>
+              </label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                autocomplete="tel"
+                class="w-full rounded-lg border border-white/10 bg-noir-111 px-4 py-3 text-sm text-white placeholder-white/30 transition-colors focus:border-rouge/50 focus:outline-none focus:ring-1 focus:ring-rouge/50"
+                placeholder="+33 6 00 00 00 00"
+              />
+            </div>
+
+            <div>
+              <label for="subject" class="mb-2 block text-sm font-semibold text-white">
+                Votre besoin <span class="text-rouge" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="subject"
+                name="subject"
+                required
+                class="w-full rounded-lg border border-white/10 bg-noir-111 px-4 py-3 text-sm text-white transition-colors focus:border-rouge/50 focus:outline-none focus:ring-1 focus:ring-rouge/50"
+                aria-required="true"
+              >
+                <option value="" disabled selected class="text-white/40">Sélectionnez une option</option>
+                <option value="site-vitrine">Création site vitrine</option>
+                <option value="site-ecommerce">Création site e-commerce</option>
+                <option value="seo">Référencement SEO</option>
+                <option value="google-ads">Campagne Google Ads</option>
+                <option value="reseaux-sociaux">Réseaux sociaux</option>
+                <option value="hebergement">Hébergement web</option>
+                <option value="autre">Autre / Je ne sais pas encore</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message" class="mb-2 block text-sm font-semibold text-white">
+                Décrivez votre projet <span class="text-rouge" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                required
+                minlength="20"
+                rows="5"
+                class="w-full resize-none rounded-lg border border-white/10 bg-noir-111 px-4 py-3 text-sm text-white placeholder-white/30 transition-colors focus:border-rouge/50 focus:outline-none focus:ring-1 focus:ring-rouge/50"
+                placeholder="Présentez votre activité, vos objectifs, votre budget approximatif..."
+                aria-required="true"
+              ></textarea>
+              <p id="message-error" class="mt-1.5 hidden text-xs text-rouge" role="alert"></p>
+            </div>
+
+            <!-- Turnstile widget (si clé configurée) -->
+            {
+              turnstileSiteKey && (
+                <div
+                  class="cf-turnstile"
+                  data-sitekey={turnstileSiteKey}
+                  data-theme="dark"
+                  data-language="fr"
+                />
+              )
+            }
+
+            <!-- Messages globaux -->
+            <div id="form-success" class="hidden rounded-xl border border-teal-500/30 bg-teal-950/40 px-5 py-4 text-sm text-teal-300" role="alert" aria-live="polite">
+              <strong class="block font-bold">Message envoyé !</strong>
+              On vous répondra sous 24h. Merci de votre confiance.
+            </div>
+            <div id="form-error" class="hidden rounded-xl border border-rouge/30 bg-rouge/10 px-5 py-4 text-sm text-rouge" role="alert" aria-live="polite">
+              Une erreur s'est produite. Veuillez réessayer ou nous écrire directement par email.
+            </div>
+
+            <button
+              type="submit"
+              id="submit-btn"
+              class="yk-btn-primary w-full justify-center sm:w-auto"
+              aria-label="Envoyer le message"
+            >
+              <span id="btn-label">Envoyer le message</span>
+              <svg id="btn-arrow" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+              <svg id="btn-spinner" class="hidden h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Coordonnées -->
+        <aside aria-label="Nos coordonnées">
+          <div class="rounded-2xl border border-white/5 bg-noir-111 p-7 space-y-6">
+            <div>
+              <p class="yk-section-label mb-3">Où nous trouver</p>
+              <address class="not-italic space-y-3">
+                <div class="flex items-start gap-3">
+                  <svg class="mt-0.5 h-5 w-5 flex-shrink-0 text-rouge" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <div>
+                    <p class="text-sm font-semibold text-white">YK Groupe</p>
+                    <p class="text-sm text-white/55">Gerzat (63360)<br />Clermont-Ferrand, Auvergne</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <svg class="h-5 w-5 flex-shrink-0 text-rouge" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                  <a href="tel:+33XXXXXXXXX" class="text-sm text-white/70 hover:text-white transition-colors">
+                    [Téléphone à compléter]
+                  </a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <svg class="h-5 w-5 flex-shrink-0 text-rouge" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  <a href="mailto:contact@yk-groupe.com" class="text-sm text-white/70 hover:text-white transition-colors">
+                    contact@yk-groupe.com
+                  </a>
+                </div>
+              </address>
+            </div>
+
+            <div class="border-t border-white/5 pt-5">
+              <p class="yk-section-label mb-3">Horaires</p>
+              <div class="space-y-1.5 text-sm text-white/55">
+                <div class="flex justify-between">
+                  <span>Lundi — Vendredi</span>
+                  <span class="font-medium text-white/70">9h — 18h</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Samedi</span>
+                  <span class="font-medium text-white/70">Sur RDV</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Dimanche</span>
+                  <span class="font-medium text-white/40">Fermé</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-5">
+              <p class="text-xs font-bold uppercase tracking-[2px] text-white/40 mb-3">Réponse garantie</p>
+              <div class="flex items-center gap-2.5 rounded-lg bg-rouge/10 px-4 py-3">
+                <svg class="h-5 w-5 text-rouge flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <p class="text-sm text-white/80">
+                  <strong class="font-bold text-white">Sous 24h</strong> les jours ouvrés
+                </p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+{turnstileSiteKey && (
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+)}
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+  const btnLabel = document.getElementById('btn-label');
+  const btnArrow = document.getElementById('btn-arrow');
+  const btnSpinner = document.getElementById('btn-spinner');
+  const formSuccess = document.getElementById('form-success');
+  const formError = document.getElementById('form-error');
+
+  function setLoading(loading: boolean) {
+    if (!submitBtn || !btnLabel || !btnArrow || !btnSpinner) return;
+    submitBtn.disabled = loading;
+    btnLabel.textContent = loading ? 'Envoi en cours...' : 'Envoyer le message';
+    btnArrow?.classList.toggle('hidden', loading);
+    btnSpinner?.classList.toggle('hidden', !loading);
+  }
+
+  function showError(fieldId: string, msg: string) {
+    const el = document.getElementById(`${fieldId}-error`);
+    if (el) { el.textContent = msg; el.classList.remove('hidden'); }
+  }
+
+  function clearErrors() {
+    ['name', 'email', 'message'].forEach((id) => {
+      const el = document.getElementById(`${id}-error`);
+      if (el) { el.textContent = ''; el.classList.add('hidden'); }
+    });
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrors();
+    formSuccess?.classList.add('hidden');
+    formError?.classList.add('hidden');
+
+    const data = new FormData(form);
+    const name = (data.get('name') as string)?.trim();
+    const email = (data.get('email') as string)?.trim();
+    const message = (data.get('message') as string)?.trim();
+
+    let valid = true;
+    if (!name || name.length < 2) {
+      showError('name', 'Veuillez saisir votre nom (2 caractères minimum).'); valid = false;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showError('email', 'Veuillez saisir une adresse email valide.'); valid = false;
+    }
+    if (!message || message.length < 20) {
+      showError('message', 'Veuillez décrire votre projet (20 caractères minimum).'); valid = false;
+    }
+    if (!valid) return;
+
+    // Token Turnstile (si présent)
+    const turnstileInput = form.querySelector('[name="cf-turnstile-response"]') as HTMLInputElement | null;
+    const turnstile = turnstileInput?.value || '';
+
+    setLoading(true);
+
+    try {
+      const res = await fetch('/api/contact/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          phone: (data.get('phone') as string)?.trim() || undefined,
+          subject: data.get('subject') || undefined,
+          message,
+          turnstile,
+        }),
+      });
+
+      if (res.ok) {
+        form.reset();
+        formSuccess?.classList.remove('hidden');
+        formSuccess?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        formError?.classList.remove('hidden');
+      }
+    } catch {
+      formError?.classList.remove('hidden');
+    } finally {
+      setLoading(false);
+    }
+  });
+</script>

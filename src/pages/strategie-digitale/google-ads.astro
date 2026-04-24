@@ -1,0 +1,194 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Google Ads Clermont-Ferrand — Agence SEA | YK Groupe',
+  description:
+    'Campagnes Google Ads à Clermont-Ferrand : Search, Display, Shopping. YK Groupe gère vos annonces pour maximiser votre ROI en Auvergne.',
+  keywords: [
+    'Google Ads Clermont-Ferrand',
+    'agence Google Ads Auvergne',
+    'campagne SEA Puy-de-Dôme',
+    'publicité Google Gerzat',
+    'agence publicitaire Google Clermont',
+  ],
+  ogImage: '/og/default.jpg',
+  noindex: false,
+  schema: {
+    type: 'Service',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Stratégie digitale', url: '/strategie-digitale/' },
+      { name: 'Google Ads', url: '/strategie-digitale/google-ads/' },
+    ],
+    service: {
+      name: 'Gestion campagnes Google Ads',
+      description:
+        'Création et optimisation de campagnes Google Ads pour les entreprises à Clermont-Ferrand et en Auvergne.',
+      areaServed: ['Clermont-Ferrand', 'Gerzat', 'Auvergne', 'Puy-de-Dôme'],
+    },
+  },
+};
+
+const campaignTypes = [
+  {
+    title: 'Google Search',
+    detail: 'Annonces textuelles au sommet des résultats Google. Vos clients vous trouvent au moment précis où ils cherchent vos services à Clermont-Ferrand.',
+    best: 'Idéal pour : services, artisans, professions libérales',
+  },
+  {
+    title: 'Google Shopping',
+    detail: 'Fiches produits avec photo et prix directement dans Google. Parfait pour les boutiques e-commerce qui veulent vendre leurs produits en Auvergne et partout en France.',
+    best: 'Idéal pour : e-commerce, boutiques locales',
+  },
+  {
+    title: 'Google Display',
+    detail: 'Bannières visuelles sur des millions de sites partenaires Google. Renforcez votre notoriété à Clermont-Ferrand et faites du remarketing auprès des visiteurs de votre site.',
+    best: 'Idéal pour : notoriété, remarketing, lancement',
+  },
+  {
+    title: 'Performance Max',
+    detail: "La campagne Google la plus intelligente — elle combine tous les canaux (Search, Display, YouTube, Maps) et s'optimise automatiquement pour maximiser vos conversions.",
+    best: 'Idéal pour : maximiser les leads et les ventes',
+  },
+];
+
+const process = [
+  { step: '01', title: 'Audit de votre situation', text: 'Analyse de votre marché, de vos concurrents sur Google Ads et de votre budget potentiel. On définit ensemble les objectifs réalistes.' },
+  { step: '02', title: 'Création des campagnes', text: "Sélection des mots-clés, rédaction des annonces, configuration du ciblage géographique sur Clermont-Ferrand et l'Auvergne." },
+  { step: '03', title: 'Lancement et optimisation', text: 'On lance les campagnes, on surveille les performances en temps réel et on ajuste les enchères quotidiennement pour maximiser votre ROI.' },
+  { step: '04', title: 'Rapport mensuel', text: "Rapport de performance clair : impressions, clics, coût par acquisition, retour sur investissement. Zéro jargon, zéro zone d'ombre." },
+];
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Stratégie digitale"
+  title="Agence Google Ads<br /><span class='text-rouge'>Clermont-Ferrand</span>"
+  subtitle="Des campagnes Google Ads rentables à Clermont-Ferrand et en Auvergne. YK Groupe gère vos annonces pour générer des leads qualifiés et maximiser votre retour sur investissement."
+>
+  <!-- Types de campagnes -->
+  <section class="bg-noir-1a py-20 lg:py-28" aria-labelledby="campaigns-heading">
+    <div class="yk-container">
+      <div class="mb-14">
+        <p class="yk-section-label mb-4">Nos campagnes Google Ads</p>
+        <h2
+          id="campaigns-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+        >
+          Chaque euro investi<br />
+          <span class="text-white/60">rapporte un maximum</span>
+        </h2>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {
+          campaignTypes.map((c) => (
+            <div class="rounded-xl border border-white/5 bg-noir-111 p-7">
+              <h3 class="text-lg font-bold text-white">{c.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-white/55">{c.detail}</p>
+              <p class="mt-4 rounded-lg bg-rouge/10 px-3 py-2 text-xs font-medium text-rouge/90">
+                {c.best}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Process + Why us -->
+  <section class="bg-noir-111 py-20 lg:py-28">
+    <div class="yk-container">
+      <div class="grid gap-14 lg:grid-cols-2 lg:items-start lg:gap-20">
+        <!-- Process -->
+        <div>
+          <p class="yk-section-label mb-4">Comment ça se passe</p>
+          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl">
+            De zéro à rentable<br />
+            <span class="text-white/60">en 4 étapes</span>
+          </h2>
+
+          <div class="mt-10 space-y-5">
+            {
+              process.map((p) => (
+                <div class="flex gap-5">
+                  <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-rouge/10 text-xs font-bold text-rouge">
+                    {p.step}
+                  </span>
+                  <div>
+                    <p class="text-sm font-bold text-white">{p.title}</p>
+                    <p class="mt-1 text-sm leading-relaxed text-white/55">{p.text}</p>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Why us -->
+        <div>
+          <p class="yk-section-label mb-4">Pourquoi nous</p>
+          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl">
+            Un gestionnaire certifié<br />
+            <span class="text-white/60">qui connaît votre marché</span>
+          </h2>
+
+          <div class="mt-8 space-y-4">
+            {
+              [
+                {
+                  title: 'Certification Google Partner',
+                  text: "Notre équipe est certifiée Google Ads. On maîtrise les dernières fonctionnalités et les meilleures pratiques d'optimisation.",
+                },
+                {
+                  title: 'Ciblage local ultra-précis',
+                  text: 'On cible exactement les zones qui comptent pour vous : Clermont-Ferrand, Gerzat, Aubière, Riom, Issoire... à la commune près.',
+                },
+                {
+                  title: 'Transparent sur les coûts',
+                  text: 'Vous savez exactement combien vous payez en budget pub et combien vous payez en honoraires de gestion. Zéro opacité.',
+                },
+                {
+                  title: 'Flexibilité sans engagement',
+                  text: "Vous gardez le contrôle de votre budget Google Ads. On s'adapte à vos saisons et vos objectifs commerciaux.",
+                },
+              ].map((item) => (
+                <div class="rounded-xl border border-white/5 bg-noir-1a p-5">
+                  <p class="text-sm font-bold text-white">{item.title}</p>
+                  <p class="mt-1 text-xs leading-relaxed text-white/50">{item.text}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Liens internes -->
+  <section class="bg-noir-1a py-12">
+    <div class="yk-container">
+      <p class="mb-4 text-sm font-semibold text-white/60">En complément du Google Ads :</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/strategie-digitale/referencement-seo/" class="rounded-lg border border-white/10 px-4 py-2 text-sm text-white/70 transition-colors hover:border-rouge/30 hover:text-white">
+          Référencement SEO →
+        </a>
+        <a href="/strategie-digitale/reseaux-sociaux/" class="rounded-lg border border-white/10 px-4 py-2 text-sm text-white/70 transition-colors hover:border-rouge/30 hover:text-white">
+          Réseaux sociaux →
+        </a>
+        <a href="/creation-de-site-internet/" class="rounded-lg border border-white/10 px-4 py-2 text-sm text-white/70 transition-colors hover:border-rouge/30 hover:text-white">
+          Création de site →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Lancez vos campagnes Google Ads à Clermont-Ferrand&nbsp;?"
+    ctaLabel="Audit gratuit en 24h"
+    ctaHref="/contact/"
+  />
+</PageLayout>

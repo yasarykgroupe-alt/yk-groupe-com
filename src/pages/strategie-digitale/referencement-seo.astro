@@ -1,0 +1,216 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Référencement SEO Clermont-Ferrand | YK Groupe',
+  description:
+    "Agence SEO à Clermont-Ferrand spécialisée en référencement local. Positionnement top 3 Google pour les TPE/PME d'Auvergne. Audit gratuit.",
+  keywords: [
+    'référencement SEO Clermont-Ferrand',
+    'agence SEO Auvergne',
+    'SEO local Gerzat',
+    'référencement naturel Puy-de-Dôme',
+    'agence référencement Clermont-Ferrand',
+  ],
+  ogImage: '/og/default.jpg',
+  noindex: false,
+  schema: {
+    type: 'Service',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Stratégie digitale', url: '/strategie-digitale/' },
+      { name: 'Référencement SEO', url: '/strategie-digitale/referencement-seo/' },
+    ],
+    service: {
+      name: 'Référencement SEO local',
+      description:
+        'Optimisation du référencement naturel Google pour les entreprises à Clermont-Ferrand et en Auvergne.',
+      areaServed: [
+        'Clermont-Ferrand', 'Gerzat', 'Auvergne', 'Puy-de-Dôme',
+        'Riom', 'Issoire', 'Aubière', 'Cournon-d\'Auvergne',
+      ],
+    },
+  },
+};
+
+const pillars = [
+  {
+    title: 'SEO technique',
+    detail: 'Vitesse de chargement (Core Web Vitals), structure HTML sémantique, sitemap, robots.txt, Schema.org — les fondations qui font aimer votre site par Google.',
+    items: ['Audit technique complet', 'Core Web Vitals (LCP < 1s)', 'Schema.org LocalBusiness', 'Sitemap XML optimisé'],
+  },
+  {
+    title: 'SEO on-page',
+    detail: 'Balises title et meta, structure H1/H2/H3, densité de mots-clés, maillage interne, optimisation des URLs — chaque page devient un aimant à trafic qualifié.',
+    items: ['Optimisation balises meta', 'Structure de mots-clés', 'Cocon sémantique', 'Maillage interne stratégique'],
+  },
+  {
+    title: 'SEO local',
+    detail: "Google Business Profile optimisé, citations locales, avis clients, Schema.org LocalBusiness avec géolocalisation — dominez les recherches locales à Clermont-Ferrand et en Auvergne.",
+    items: ['Google Business Profile', 'Citations locales', 'Avis clients stratégie', 'Cible communes Auvergne'],
+  },
+  {
+    title: 'Contenu SEO',
+    detail: "Rédaction d'articles, pages services et fiches locales optimisées pour vos mots-clés cibles. Un contenu de qualité qui positionne et convertit.",
+    items: ['Articles de blog SEO', 'Pages services optimisées', 'Fiches locales (63)', 'Contenu à longue traîne'],
+  },
+];
+
+const results = [
+  { metric: 'Top 3', label: 'sur "agence web Clermont-Ferrand"', timeframe: 'en 4 mois' },
+  { metric: '+340%', label: 'de trafic organique', timeframe: 'après 6 mois en moyenne' },
+  { metric: '× 3', label: 'de visibilité Google Maps locale', timeframe: 'grâce au SEO local' },
+  { metric: '0€', label: 'de coût par clic SEO organique', timeframe: 'vs Google Ads payant' },
+];
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Stratégie digitale"
+  title="Agence SEO<br /><span class='text-rouge'>Clermont-Ferrand</span>"
+  subtitle="Positionnez votre entreprise en top 3 Google à Clermont-Ferrand et en Auvergne. YK Groupe développe une stratégie SEO locale sur mesure pour générer du trafic qualifié sans publicité payante."
+>
+  <!-- Résultats -->
+  <section class="bg-noir-111 py-14">
+    <div class="yk-container">
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {
+          results.map((r) => (
+            <div class="rounded-xl border border-white/5 bg-noir-1a p-5 text-center">
+              <p class="text-3xl font-black text-rouge">{r.metric}</p>
+              <p class="mt-1 text-sm font-semibold text-white">{r.label}</p>
+              <p class="mt-0.5 text-xs text-white/40">{r.timeframe}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Les 4 piliers SEO -->
+  <section class="bg-noir-1a py-20 lg:py-28" aria-labelledby="pillars-heading">
+    <div class="yk-container">
+      <div class="mb-14">
+        <p class="yk-section-label mb-4">Notre approche SEO</p>
+        <h2
+          id="pillars-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+        >
+          Les 4 piliers du SEO local<br />
+          <span class="text-white/60">à Clermont-Ferrand</span>
+        </h2>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {
+          pillars.map((p) => (
+            <div class="rounded-xl border border-white/5 bg-noir-111 p-8">
+              <h3 class="text-lg font-bold text-white">{p.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-white/55">{p.detail}</p>
+              <ul class="mt-5 space-y-2">
+                {p.items.map((item) => (
+                  <li class="flex items-center gap-2 text-sm text-white/70">
+                    <svg class="h-4 w-4 flex-shrink-0 text-rouge" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
+                    </svg>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Zone géographique -->
+  <section class="bg-noir-111 py-20 lg:py-28">
+    <div class="yk-container">
+      <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
+        <div>
+          <p class="yk-section-label mb-4">SEO local Auvergne</p>
+          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl">
+            On connaît votre marché<br />
+            <span class="text-white/60">local par cœur</span>
+          </h2>
+          <p class="mt-5 text-sm leading-relaxed text-white/60">
+            Le SEO local à Clermont-Ferrand ne s'improvise pas. On sait quelles requêtes tapent vos
+            clients potentiels à Aubière, Cournon-d'Auvergne, Chamalières, Beaumont, Riom ou
+            Issoire. Et on sait comment positionner votre entreprise exactement là où ils cherchent.
+          </p>
+          <p class="mt-4 text-sm leading-relaxed text-white/60">
+            Notre connaissance du Puy-de-Dôme et de l'Auvergne, combinée à nos compétences
+            techniques SEO avancées, vous donne un avantage décisif sur les concurrents qui confient
+            leur référencement à des agences parisiennes qui ne connaissent pas votre territoire.
+          </p>
+
+          <div class="mt-8">
+            <p class="text-xs font-bold uppercase tracking-[2px] text-white/40">Villes couvertes</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              {
+                [
+                  'Clermont-Ferrand', 'Gerzat', 'Aubière', 'Cournon-d\'Auvergne',
+                  'Chamalières', 'Beaumont', 'Ceyrat', 'Riom', 'Issoire',
+                  'Royat', 'Pont-du-Château', 'Lempdes', 'Aulnat', 'Cébazat',
+                ].map((city) => (
+                  <span class="rounded-full border border-white/10 px-3 py-1 text-xs text-white/60">
+                    {city}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Process -->
+        <div class="space-y-5">
+          {
+            [
+              { step: '01', title: 'Audit SEO offert', text: "On analyse votre site actuel, votre positionnement Google et vos concurrents locaux. C'est gratuit et sans engagement." },
+              { step: '02', title: 'Stratégie de mots-clés', text: 'On identifie les requêtes à fort potentiel pour votre activité à Clermont-Ferrand et en Auvergne.' },
+              { step: '03', title: 'Optimisations techniques + contenu', text: 'On implémente les corrections techniques et on produit le contenu optimisé pour vos cibles.' },
+              { step: '04', title: 'Suivi mensuel & rapports', text: "Rapport de positionnement clair chaque mois avec l'évolution de vos classements et du trafic organique." },
+            ].map((p) => (
+              <div class="flex gap-5 rounded-xl border border-white/5 bg-noir-1a p-5">
+                <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-rouge/10 text-xs font-bold text-rouge">
+                  {p.step}
+                </span>
+                <div>
+                  <p class="text-sm font-bold text-white">{p.title}</p>
+                  <p class="mt-1 text-xs leading-relaxed text-white/55">{p.text}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Liens internes -->
+  <section class="bg-noir-1a py-12">
+    <div class="yk-container">
+      <p class="mb-4 text-sm font-semibold text-white/60">Complémentez votre SEO avec :</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/strategie-digitale/google-ads/" class="rounded-lg border border-white/10 px-4 py-2 text-sm text-white/70 transition-colors hover:border-rouge/30 hover:text-white">
+          Google Ads →
+        </a>
+        <a href="/strategie-digitale/reseaux-sociaux/" class="rounded-lg border border-white/10 px-4 py-2 text-sm text-white/70 transition-colors hover:border-rouge/30 hover:text-white">
+          Réseaux sociaux →
+        </a>
+        <a href="/creation-de-site-internet/site-vitrine/" class="rounded-lg border border-white/10 px-4 py-2 text-sm text-white/70 transition-colors hover:border-rouge/30 hover:text-white">
+          Créer votre site vitrine →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Audit SEO gratuit pour votre site à Clermont-Ferrand&nbsp;?"
+    ctaLabel="Demander mon audit gratuit"
+    ctaHref="/contact/"
+  />
+</PageLayout>

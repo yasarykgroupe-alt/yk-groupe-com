@@ -1,0 +1,357 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Notre histoire — Agence digitale YK Groupe Gerzat',
+  description:
+    "Découvrez l'histoire de YK Groupe, agence digitale fondée à Gerzat en 2022. 150+ clients en Auvergne, expertise web, SEO et Google Ads.",
+  keywords: [
+    'agence digitale Auvergne',
+    'histoire YK Groupe',
+    'agence web Gerzat',
+    'Yasar KESKIN',
+    'agence numérique Clermont-Ferrand',
+  ],
+  ogImage: '/og/default.jpg',
+  noindex: false,
+  schema: {
+    type: 'AboutPage',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Notre histoire', url: '/notre-histoire/' },
+    ],
+  },
+};
+
+const values = [
+  {
+    title: 'Proximité',
+    description:
+      "Basés à Gerzat, à deux pas de Clermont-Ferrand, nous travaillons avec les entreprises d'Auvergne en nous déplaçant directement chez vous.",
+    icon: 'map-pin',
+  },
+  {
+    title: 'Performance',
+    description:
+      'Chaque site livré est optimisé pour la vitesse, le SEO et les conversions. Pas de template, pas de raccourci — du travail sur mesure.',
+    icon: 'zap',
+  },
+  {
+    title: 'Transparence',
+    description:
+      "Vous suivez l'avancement de votre projet en temps réel. Pas de surprise sur les délais ni les tarifs : on s'engage et on tient parole.",
+    icon: 'eye',
+  },
+  {
+    title: 'Résultats',
+    description:
+      "Notre objectif n'est pas de livrer un beau site, mais de vous apporter des clients. Chaque décision technique sert cet unique objectif.",
+    icon: 'chart',
+  },
+];
+
+const milestones = [
+  {
+    year: '2022',
+    event: 'Fondation de YK Groupe à Gerzat',
+    detail:
+      "Yasar KESKIN crée l'agence avec une conviction : les TPE/PME d'Auvergne méritent des sites aussi performants que les grandes entreprises.",
+  },
+  {
+    year: '2023',
+    event: '50+ clients accompagnés',
+    detail:
+      "La confiance s'étend à Clermont-Ferrand, Riom, Issoire, Aubière et Cournon-d'Auvergne. Les premiers résultats SEO commencent à transformer des investissements en chiffre d'affaires.",
+  },
+  {
+    year: '2024',
+    event: 'Expansion des services digitaux',
+    detail:
+      "Lancement des offres Google Ads et community management. L'agence accompagne ses clients sur l'ensemble de leur présence numérique.",
+  },
+  {
+    year: '2025',
+    event: '150+ clients — refonte full code',
+    detail:
+      'Pour rester à la pointe, YK Groupe adopte les technologies les plus performantes du marché (Astro, TypeScript) et livre des sites Lighthouse 100/100.',
+  },
+];
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Notre histoire"
+  title="L'agence digitale de proximité<br /><span class='text-rouge'>pour l'Auvergne</span>"
+  subtitle="Fondée en 2022 à Gerzat, YK Groupe accompagne les TPE et PME d'Auvergne dans leur transformation numérique : sites web, SEO, Google Ads et réseaux sociaux."
+>
+  <!-- Intro / Mission -->
+  <section class="bg-noir-1a py-20 lg:py-28">
+    <div class="yk-container">
+      <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
+        <div>
+          <p class="yk-section-label mb-4">Notre mission</p>
+          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl">
+            Impactez. Connectez.<br />
+            <span class="text-white/60">Votre succès digital commence ici.</span>
+          </h2>
+          <div class="mt-6 space-y-4 text-sm leading-relaxed text-white/60">
+            <p>
+              YK Groupe est née d'une frustration : voir des entrepreneurs ambitieux de
+              Clermont-Ferrand, Gerzat, Riom et de toute l'Auvergne se contenter de sites lents,
+              mal référencés et invisibles sur Google — simplement parce qu'ils n'avaient pas accès
+              aux mêmes ressources que les grandes entreprises.
+            </p>
+            <p>
+              Notre réponse : une agence digitale de proximité qui livre des sites web
+              professionnels, performants et optimisés pour le référencement local, avec la même
+              rigueur qu'une grande agence parisienne, mais avec la connaissance du tissu économique
+              local et la réactivité d'une équipe dédiée.
+            </p>
+            <p>
+              Aujourd'hui, plus de 150 clients nous font confiance pour leur présence en ligne en
+              Auvergne. Des artisans de Lempdes aux professions libérales de Ceyrat, des commerces
+              de Royat aux PME de Pont-du-Château — nous connaissons votre marché et vos clients.
+            </p>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 gap-4">
+          {
+            [
+              { num: '150+', label: 'clients accompagnés', sub: 'en Auvergne' },
+              { num: '2022', label: 'année de fondation', sub: 'à Gerzat' },
+              { num: '100%', label: 'Lighthouse score', sub: 'sur chaque livraison' },
+              { num: "4 ans", label: "d'expertise digitale", sub: "web, SEO, Ads" },
+            ].map((stat) => (
+              <div class="rounded-xl border border-white/5 bg-noir-111 p-6">
+                <p class="text-3xl font-black text-rouge">{stat.num}</p>
+                <p class="mt-1 text-sm font-semibold text-white">{stat.label}</p>
+                <p class="text-xs text-white/40">{stat.sub}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valeurs -->
+  <section class="bg-noir-111 py-20 lg:py-28" aria-labelledby="values-heading">
+    <div class="yk-container">
+      <div class="mb-14 text-center">
+        <p class="yk-section-label mb-4">Ce qui nous guide</p>
+        <h2
+          id="values-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+        >
+          Nos valeurs
+        </h2>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {
+          values.map((v) => (
+            <div class="rounded-xl border border-white/5 bg-noir-1a p-7">
+              <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-rouge/20 bg-rouge/10">
+                {v.icon === 'map-pin' && (
+                  <svg
+                    class="h-5 w-5 text-rouge"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                )}
+                {v.icon === 'zap' && (
+                  <svg
+                    class="h-5 w-5 text-rouge"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <polygon
+                      points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                )}
+                {v.icon === 'eye' && (
+                  <svg
+                    class="h-5 w-5 text-rouge"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                    />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                )}
+                {v.icon === 'chart' && (
+                  <svg
+                    class="h-5 w-5 text-rouge"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <line
+                      x1="18"
+                      y1="20"
+                      x2="18"
+                      y2="10"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <line
+                      x1="12"
+                      y1="20"
+                      x2="12"
+                      y2="4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <line
+                      x1="6"
+                      y1="20"
+                      x2="6"
+                      y2="14"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                )}
+              </div>
+              <h3 class="mb-3 text-base font-bold text-white">{v.title}</h3>
+              <p class="text-sm leading-relaxed text-white/55">{v.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="bg-noir-1a py-20 lg:py-28" aria-labelledby="timeline-heading">
+    <div class="yk-container">
+      <div class="mb-14">
+        <p class="yk-section-label mb-4">Notre parcours</p>
+        <h2
+          id="timeline-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+        >
+          4 ans de croissance continue
+        </h2>
+      </div>
+
+      <div class="relative space-y-0">
+        {
+          milestones.map((m, i) => (
+            <div class="relative flex gap-8 pb-12 last:pb-0">
+              <!-- Ligne verticale -->
+              {i < milestones.length - 1 && (
+                <span
+                  class="absolute left-[19px] top-10 h-full w-0.5 bg-gradient-to-b from-rouge/40 to-transparent"
+                  aria-hidden="true"
+                />
+              )}
+
+              <!-- Dot -->
+              <div class="relative flex-shrink-0">
+                <div class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-rouge bg-noir-111">
+                  <div class="h-2 w-2 rounded-full bg-rouge" />
+                </div>
+              </div>
+
+              <!-- Content -->
+              <div class="pb-2">
+                <span class="text-xs font-bold text-rouge">{m.year}</span>
+                <h3 class="mt-1 text-lg font-bold text-white">{m.event}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-white/55">{m.detail}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder -->
+  <section class="bg-noir-111 py-20 lg:py-28">
+    <div class="yk-container">
+      <div class="max-w-3xl">
+        <p class="yk-section-label mb-4">Le fondateur</p>
+        <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl">
+          Yasar KESKIN
+        </h2>
+        <p class="mt-2 text-sm text-rouge">Fondateur & Directeur — YK Groupe, Gerzat</p>
+        <div class="mt-6 space-y-4 text-sm leading-relaxed text-white/60">
+          <p>
+            Passionné par le web depuis plus de 10 ans, Yasar a créé YK Groupe avec une vision
+            claire : permettre aux entrepreneurs d'Auvergne de rivaliser avec n'importe quelle
+            entreprise sur Google, quelle que soit leur taille.
+          </p>
+          <p>
+            Formé aux méthodologies des meilleures agences digitales françaises, il maîtrise
+            l'ensemble de la chaîne de valeur numérique : conception UX, développement front-end
+            performant, stratégie SEO locale, et pilotage de campagnes Google Ads à fort ROI.
+          </p>
+          <p>
+            Sa conviction : un site web n'est pas une dépense, c'est un investissement. Chaque
+            projet est traité avec cet objectif — générer un retour mesurable pour votre
+            entreprise à Clermont-Ferrand et en Auvergne.
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="/nos-realisations/" class="yk-btn-primary text-sm">
+            Voir nos réalisations
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </a>
+          <a href="/contact/" class="yk-btn-outline text-sm">
+            Nous contacter
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Prêt à lancer votre projet digital en Auvergne&nbsp;?"
+    ctaLabel="Devis gratuit en 24h"
+    ctaHref="/contact/"
+  />
+</PageLayout>

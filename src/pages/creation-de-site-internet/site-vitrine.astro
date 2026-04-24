@@ -1,0 +1,209 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Création site vitrine Clermont-Ferrand | YK Groupe',
+  description:
+    "Création de site vitrine professionnel à Clermont-Ferrand. Rapide, SEO-friendly, sur mesure pour TPE/PME d'Auvergne. Devis gratuit sous 24h.",
+  keywords: [
+    'création site vitrine Clermont-Ferrand',
+    'site vitrine Auvergne',
+    'agence web site vitrine Gerzat',
+    'site vitrine TPE PME 63',
+    'site vitrine professionnel Puy-de-Dôme',
+  ],
+  ogImage: '/og/default.jpg',
+  noindex: false,
+  schema: {
+    type: 'Service',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Création web', url: '/creation-de-site-internet/' },
+      { name: 'Site vitrine', url: '/creation-de-site-internet/site-vitrine/' },
+    ],
+    service: {
+      name: 'Création de site vitrine',
+      description:
+        'Création de sites vitrine professionnels pour les TPE et PME à Clermont-Ferrand et en Auvergne.',
+      areaServed: ['Clermont-Ferrand', 'Gerzat', 'Auvergne', 'Puy-de-Dôme'],
+    },
+  },
+};
+
+const features = [
+  {
+    title: 'Design sur mesure',
+    detail: 'Votre site reflète votre identité de marque. Aucun template générique — chaque page est conçue pour vos clients et votre marché local en Auvergne.',
+  },
+  {
+    title: 'Performance Lighthouse 100',
+    detail: 'LCP < 1 seconde, CLS < 0.05, INP < 100ms. Les meilleurs scores de performance web pour une expérience utilisateur irréprochable sur mobile et desktop.',
+  },
+  {
+    title: 'SEO local intégré',
+    detail: 'Structure optimisée pour Google, Schema.org LocalBusiness, balises meta, maillage interne — votre site commence à se référencer dès la mise en ligne à Clermont-Ferrand.',
+  },
+  {
+    title: 'Responsive mobile-first',
+    detail: "60% de votre trafic vient du mobile. Votre site s'adapte parfaitement à tous les écrans, de l'iPhone au grand écran.",
+  },
+  {
+    title: 'Formulaires et calls-to-action',
+    detail: "Formulaires de contact, boutons d'appel et CTAs stratégiques placés pour maximiser les demandes de devis et les appels téléphoniques.",
+  },
+  {
+    title: 'Sécurité HTTPS incluse',
+    detail: 'Certificat SSL, headers de sécurité, protection contre les attaques les plus courantes. Vos visiteurs et Google font confiance à votre site.',
+  },
+];
+
+const included = [
+  "Jusqu'à 8 pages (accueil, services, à propos, réalisations, contact…)",
+  'Design responsive sur mesure',
+  'Optimisation SEO on-page complète',
+  'Schema.org LocalBusiness (SEO local)',
+  'Formulaire de contact sécurisé anti-spam',
+  'Intégration Google Analytics / Cloudflare Analytics',
+  'Optimisation images AVIF + WebP',
+  'Certificat SSL inclus',
+  'Formation à la gestion du site',
+  'Suivi des performances SEO (3 mois)',
+];
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Création web"
+  title="Site vitrine professionnel<br /><span class='text-rouge'>à Clermont-Ferrand</span>"
+  subtitle="Un site vitrine rapide, beau et optimisé pour Google. YK Groupe crée votre site vitrine sur mesure pour convertir vos visiteurs en clients en Auvergne."
+>
+  <!-- Features -->
+  <section class="bg-noir-1a py-20 lg:py-28" aria-labelledby="features-heading">
+    <div class="yk-container">
+      <div class="mb-14">
+        <p class="yk-section-label mb-4">Ce qu'on livre</p>
+        <h2
+          id="features-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+        >
+          Un site vitrine qui<br />
+          <span class="text-white/60">travaille pour vous 24h/24</span>
+        </h2>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          features.map((f) => (
+            <div class="rounded-xl border border-white/5 bg-noir-111 p-7">
+              <div class="mb-4 h-1.5 w-12 rounded-full bg-rouge" />
+              <h3 class="mb-3 text-base font-bold text-white">{f.title}</h3>
+              <p class="text-sm leading-relaxed text-white/55">{f.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Ce qui est inclus -->
+  <section class="bg-noir-111 py-20 lg:py-28">
+    <div class="yk-container">
+      <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
+        <div>
+          <p class="yk-section-label mb-4">Contenu de l'offre</p>
+          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl">
+            Tout est inclus.<br />
+            <span class="text-white/60">Pas de surprise.</span>
+          </h2>
+          <p class="mt-5 text-sm leading-relaxed text-white/55">
+            Artisans, professions libérales, commerces, PME de Gerzat à Issoire — notre offre site
+            vitrine comprend tout ce dont vous avez besoin pour être visible sur Google et convertir
+            vos visiteurs en clients à Clermont-Ferrand et en Auvergne.
+          </p>
+
+          <ul class="mt-8 space-y-3">
+            {
+              included.map((item) => (
+                <li class="flex items-start gap-3 text-sm text-white/70">
+                  <svg
+                    class="mt-0.5 h-4 w-4 flex-shrink-0 text-rouge"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
+                  </svg>
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-white/5 bg-noir-1a p-8 lg:p-10">
+          <p class="text-xs font-bold uppercase tracking-[3px] text-white/40">Délais</p>
+          <p class="mt-2 text-4xl font-black text-white">
+            3 à 4 <span class="text-rouge">semaines</span>
+          </p>
+          <p class="mt-2 text-sm text-white/50">Du brief à la mise en ligne</p>
+
+          <div class="my-8 border-t border-white/5" />
+
+          <p class="text-xs font-bold uppercase tracking-[3px] text-white/40">
+            Pour qui c'est fait
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {
+              [
+                'Artisans',
+                'Commerçants',
+                'Professions libérales',
+                'Restaurants',
+                'PME locales',
+                'Associations',
+                'Consultants',
+                'Prestataires de service',
+              ].map((tag) => (
+                <span class="rounded-full border border-white/10 px-3 py-1 text-xs text-white/60">
+                  {tag}
+                </span>
+              ))
+            }
+          </div>
+
+          <div class="my-8 border-t border-white/5" />
+
+          <a
+            href="/contact/"
+            class="yk-btn-primary block w-full justify-center text-center text-sm"
+          >
+            Demander un devis gratuit
+          </a>
+          <p class="mt-3 text-center text-xs text-white/40">Réponse sous 24h, sans engagement</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social proof / lien réalisations -->
+  <section class="bg-noir-1a py-16 lg:py-20">
+    <div class="yk-container text-center">
+      <p class="text-sm text-white/50">
+        150+ sites vitrine livrés à des entreprises d'Auvergne.
+        <a href="/nos-realisations/" class="ml-1 font-semibold text-rouge hover:text-rouge-clair">
+          Voir nos réalisations →
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Votre site vitrine à Clermont-Ferrand en 3 semaines&nbsp;?"
+    ctaLabel="Devis gratuit en 24h"
+    ctaHref="/contact/"
+  />
+</PageLayout>

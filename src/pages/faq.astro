@@ -1,0 +1,192 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const faqs = [
+  {
+    question: "Combien coûte la création d'un site internet à Clermont-Ferrand ?",
+    answer: "Le tarif dépend de la complexité du projet. Un site vitrine professionnel débute autour de 1 200 à 2 500 €, un site e-commerce entre 2 500 et 6 000 €, et les projets plus complexes sont devisés sur mesure. Tous nos devis sont gratuits et remis sous 24h — sans engagement de votre côté.",
+  },
+  {
+    question: "Combien de temps faut-il pour créer un site internet ?",
+    answer: "Un site vitrine standard est livré en 3 à 4 semaines. Un site e-commerce prend généralement 4 à 6 semaines selon la taille du catalogue. Ces délais incluent la conception, le développement, les aller-retours de validation et la mise en ligne. On s'engage sur des délais réalistes et on les tient.",
+  },
+  {
+    question: "Quelle est la différence entre un site vitrine et un site e-commerce ?",
+    answer: "Un site vitrine présente votre entreprise, vos services et vos coordonnées pour générer des contacts (appels, formulaires). Un site e-commerce permet en plus de vendre vos produits en ligne avec panier, paiement sécurisé et gestion des commandes. On vous aide à choisir la solution adaptée à votre activité à Clermont-Ferrand.",
+  },
+  {
+    question: "Pourrai-je gérer mon site moi-même après la livraison ?",
+    answer: "Oui, absolument. Tous nos sites sont livrés avec une formation complète pour que vous puissiez modifier les textes, ajouter des photos, publier des articles de blog ou mettre à jour vos produits sans compétences techniques. On reste disponibles pour vous accompagner si besoin.",
+  },
+  {
+    question: "Mon site sera-t-il optimisé pour les mobiles ?",
+    answer: "Oui, systématiquement. Tous nos sites sont développés en mobile-first : ils s'adaptent parfaitement à tous les écrans (smartphones, tablettes, PC). Avec plus de 60% du trafic web venant du mobile en France, c'est une priorité non négociable pour vos visiteurs comme pour Google.",
+  },
+  {
+    question: "Que comprend le référencement SEO que vous proposez ?",
+    answer: "Notre offre SEO couvre 4 axes : le SEO technique (vitesse, Core Web Vitals, structure), le SEO on-page (balises, mots-clés, contenu), le SEO local (Google Business Profile, citations locales pour Clermont-Ferrand et l'Auvergne) et le SEO de contenu (articles, pages optimisées). On vous fournit un rapport mensuel transparent.",
+  },
+  {
+    question: "Proposez-vous de la maintenance après la livraison du site ?",
+    answer: "Oui. On propose des contrats de maintenance mensuels qui comprennent les mises à jour WordPress et des plugins, les sauvegardes automatiques, la surveillance de la sécurité et un support technique prioritaire. C'est facultatif — vous pouvez aussi prendre en main la maintenance vous-même si vous préférez.",
+  },
+  {
+    question: "Êtes-vous vraiment basés à Clermont-Ferrand ?",
+    answer: "On est basés à Gerzat, à quelques minutes de Clermont-Ferrand. On intervient dans toute l'Auvergne : Riom, Issoire, Aubière, Cournon-d'Auvergne, Chamalières, Lempdes, Pont-du-Château et au-delà. On peut se déplacer chez vous pour les réunions importantes.",
+  },
+  {
+    question: "Pouvez-vous refaire mon site WordPress existant ?",
+    answer: "Oui, la refonte de sites WordPress existants fait partie de nos prestations courantes. On réalise d'abord un audit de votre site actuel, on identifie les points d'amélioration (performance, SEO, design, conversion) et on vous propose une refonte complète ou partielle selon vos besoins et votre budget.",
+  },
+  {
+    question: "Les données de mes clients sont-elles en sécurité ?",
+    answer: "Oui. Tous nos sites sont sécurisés : HTTPS avec SSL, headers de sécurité (HSTS, CSP, X-Frame-Options), protection anti-spam sur les formulaires et sauvegarde régulière des données. Nos formulaires de contact respectent le RGPD — pas de cookies tracking sans consentement, données hébergées en Europe.",
+  },
+  {
+    question: "Comment se passe le premier rendez-vous ?",
+    answer: "On commence par un appel découverte gratuit de 30 à 45 minutes pour comprendre votre activité, votre cible, vos concurrents et vos objectifs. Pas de jargon technique — on écoute d'abord. À la suite, on vous envoie un devis détaillé sous 24h avec un planning de réalisation clair.",
+  },
+  {
+    question: "Quelle est votre zone d'intervention géographique ?",
+    answer: "On accompagne des entreprises dans tout le Puy-de-Dôme et l'Auvergne : Clermont-Ferrand, Gerzat, Aubière, Cournon-d'Auvergne, Chamalières, Beaumont, Ceyrat, Riom, Issoire, Royat, Pont-du-Château, Lempdes, Aulnat, Cébazat, Mozac et bien d'autres. Pour les projets 100% digitaux (SEO, Google Ads), on travaille également avec des entreprises partout en France.",
+  },
+];
+
+const frontmatter: SeoFrontmatter = {
+  title: 'FAQ agence web Clermont-Ferrand | YK Groupe',
+  description:
+    'Questions fréquentes sur nos services web à Clermont-Ferrand : tarifs, délais, SEO, e-commerce. YK Groupe répond à toutes vos questions.',
+  ogImage: '/og/default.jpg',
+  keywords: [
+    'FAQ agence web Clermont-Ferrand',
+    'questions création site internet',
+    'tarifs agence web Auvergne',
+    'délais création site Puy-de-Dôme',
+    'foire aux questions YK Groupe',
+  ],
+  schema: {
+    type: 'FAQPage',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'FAQ', url: '/faq/' },
+    ],
+    faq: faqs,
+  },
+  noindex: false,
+};
+---
+
+<PageLayout
+  {frontmatter}
+  badge="FAQ"
+  title="Questions fréquentes<br /><span class='text-rouge'>sur nos services</span>"
+  subtitle="Toutes les réponses à vos questions sur la création de site internet, le SEO et Google Ads à Clermont-Ferrand. Si vous ne trouvez pas votre réponse, contactez-nous."
+>
+  <!-- FAQ Accordion -->
+  <section class="bg-noir-1a py-20 lg:py-28" aria-labelledby="faq-heading">
+    <div class="yk-container">
+      <h2 id="faq-heading" class="sr-only">Questions fréquentes</h2>
+
+      <div class="mx-auto max-w-3xl space-y-3">
+        {
+          faqs.map((faq) => (
+            <details
+              class="group rounded-xl border border-white/5 bg-noir-111 open:border-rouge/20"
+              name="faq"
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5">
+                <span class="text-sm font-semibold text-white md:text-base">
+                  {faq.question}
+                </span>
+                <span
+                  class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-white/10 text-white/50 transition-all group-open:border-rouge/30 group-open:bg-rouge/10 group-open:text-rouge"
+                  aria-hidden="true"
+                >
+                  <svg
+                    class="h-3.5 w-3.5 transition-transform group-open:rotate-45"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                  </svg>
+                </span>
+              </summary>
+              <div class="px-6 pb-5">
+                <p class="text-sm leading-relaxed text-white/60">{faq.answer}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+
+      <div class="mt-14 text-center">
+        <p class="text-sm text-white/50">Votre question n'est pas dans la liste ?</p>
+        <a
+          href="/contact/"
+          class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-rouge hover:text-rouge-clair"
+        >
+          Posez-la nous directement
+          <svg
+            class="h-4 w-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Liens internes -->
+  <section class="bg-noir-111 py-16 lg:py-20">
+    <div class="yk-container">
+      <p class="yk-section-label mb-8">Nos services à Clermont-Ferrand</p>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          [
+            { label: 'Création site vitrine', href: '/creation-de-site-internet/site-vitrine/', desc: 'Sites professionnels optimisés SEO' },
+            { label: 'Création site e-commerce', href: '/creation-de-site-internet/site-e-commerce/', desc: 'Boutiques WooCommerce sur mesure' },
+            { label: 'Référencement SEO', href: '/strategie-digitale/referencement-seo/', desc: 'Top 3 Google à Clermont-Ferrand' },
+            { label: 'Google Ads', href: '/strategie-digitale/google-ads/', desc: 'Campagnes publicitaires rentables' },
+            { label: 'Réseaux sociaux', href: '/strategie-digitale/reseaux-sociaux/', desc: 'Community management Auvergne' },
+            { label: 'Nos réalisations', href: '/nos-realisations/', desc: '150+ clients accompagnés' },
+          ].map((link) => (
+            <a
+              href={link.href}
+              class="flex items-center justify-between rounded-xl border border-white/5 bg-noir-1a p-5 transition-all hover:border-rouge/20"
+            >
+              <div>
+                <p class="text-sm font-semibold text-white">{link.label}</p>
+                <p class="text-xs text-white/40">{link.desc}</p>
+              </div>
+              <svg
+                class="h-4 w-4 text-rouge/70"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Une question ? Parlons de votre projet à Clermont-Ferrand !"
+    ctaLabel="Nous contacter"
+    ctaHref="/contact/"
+  />
+</PageLayout>

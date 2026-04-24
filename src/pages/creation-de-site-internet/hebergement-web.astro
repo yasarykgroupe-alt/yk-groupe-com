@@ -1,0 +1,203 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Hébergement web professionnel Auvergne | YK Groupe',
+  description:
+    'Hébergement web professionnel en Auvergne : serveurs rapides, sauvegarde automatique, SSL inclus. Votre site en ligne 99,9% du temps avec YK Groupe.',
+  keywords: [
+    'hébergement web professionnel Auvergne',
+    'hébergement WordPress Clermont-Ferrand',
+    'hébergement site internet Gerzat',
+    'hébergement mutualisé Puy-de-Dôme',
+    'maintenance site web Clermont-Ferrand',
+  ],
+  ogImage: '/og/default.jpg',
+  noindex: false,
+  schema: {
+    type: 'Service',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Création web', url: '/creation-de-site-internet/' },
+      { name: 'Hébergement web', url: '/creation-de-site-internet/hebergement-web/' },
+    ],
+    service: {
+      name: 'Hébergement web professionnel',
+      description:
+        'Hébergement et maintenance de sites web pour les entreprises en Auvergne et à Clermont-Ferrand.',
+      areaServed: ['Clermont-Ferrand', 'Gerzat', 'Auvergne', 'Puy-de-Dôme'],
+    },
+  },
+};
+
+const features = [
+  {
+    title: 'Serveurs haute performance',
+    detail: 'Infrastructure SSD NVMe, PHP 8.3, HTTP/3, Brotli et CDN global. Votre site charge en moins de 200ms partout en France.',
+  },
+  {
+    title: 'SSL / HTTPS automatique',
+    detail: "Certificat SSL Let's Encrypt ou premium inclus et renouvelé automatiquement. Google et vos visiteurs font confiance à votre site.",
+  },
+  {
+    title: 'Sauvegardes quotidiennes',
+    detail: 'Sauvegarde automatique de votre site et de votre base de données chaque jour. Restauration en un clic en cas de problème.',
+  },
+  {
+    title: 'Uptime 99,9%',
+    detail: 'Monitoring 24h/24, alertes instantanées en cas de panne. Si votre site tombe, on le remet en ligne dans les minutes qui suivent.',
+  },
+  {
+    title: 'Mises à jour et maintenance',
+    detail: 'WordPress, plugins, thème, PHP — tout est mis à jour régulièrement par notre équipe pour garantir la sécurité et la compatibilité.',
+  },
+  {
+    title: 'Support technique inclus',
+    detail: "Une question, un bug, un problème d'email ? Notre équipe à Gerzat répond dans la journée, en français, sans jargon technique.",
+  },
+];
+
+const plans = [
+  {
+    name: 'Essentiel',
+    ideal: "Sites vitrine jusqu'à 20 pages",
+    highlight: false,
+    features: ["5 Go d'espace disque", 'SSL inclus', 'Sauvegardes hebdomadaires', 'Support email', '1 compte email professionnel'],
+  },
+  {
+    name: 'Pro',
+    ideal: 'Sites vitrine et e-commerce actifs',
+    highlight: true,
+    features: ["20 Go d'espace disque", 'SSL premium', 'Sauvegardes quotidiennes', 'Support prioritaire', '5 comptes email', 'Monitoring uptime', 'Mises à jour incluses'],
+  },
+  {
+    name: 'Business',
+    ideal: "E-commerce et sites à fort trafic",
+    highlight: false,
+    features: ["50 Go d'espace disque", 'SSL premium EV', 'Sauvegardes temps réel', 'Support téléphonique', 'Emails illimités', 'CDN global', 'Rapports mensuels'],
+  },
+];
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Création web"
+  title="Hébergement web professionnel<br /><span class='text-rouge'>en Auvergne</span>"
+  subtitle="Votre site web hébergé par des professionnels à Gerzat. Serveurs rapides, SSL inclus, sauvegardes automatiques et support technique réactif — on s'occupe de tout."
+>
+  <!-- Features -->
+  <section class="bg-noir-1a py-20 lg:py-28" aria-labelledby="features-heading">
+    <div class="yk-container">
+      <div class="mb-14">
+        <p class="yk-section-label mb-4">Inclus dans l'hébergement</p>
+        <h2
+          id="features-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+        >
+          Votre site en ligne<br />
+          <span class="text-white/60">sans vous en préoccuper</span>
+        </h2>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          features.map((f) => (
+            <div class="rounded-xl border border-white/5 bg-noir-111 p-7">
+              <div class="mb-4 h-1.5 w-12 rounded-full bg-rouge" />
+              <h3 class="mb-3 text-base font-bold text-white">{f.title}</h3>
+              <p class="text-sm leading-relaxed text-white/55">{f.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Plans -->
+  <section class="bg-noir-111 py-20 lg:py-28" aria-labelledby="plans-heading">
+    <div class="yk-container">
+      <div class="mb-14 text-center">
+        <p class="yk-section-label mb-4">Nos formules</p>
+        <h2
+          id="plans-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+        >
+          Un hébergement adapté<br />
+          <span class="text-white/60">à chaque projet</span>
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-sm text-white/50">
+          Tous nos plans incluent un accompagnement humain. Pas de ticket automatisé — vous parlez
+          directement à notre équipe à Gerzat.
+        </p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+        {
+          plans.map((plan) => (
+            <div
+              class:list={[
+                'relative rounded-2xl border p-8',
+                plan.highlight
+                  ? 'border-rouge/40 bg-noir-1a shadow-btn-rouge'
+                  : 'border-white/5 bg-noir-1a',
+              ]}
+            >
+              {plan.highlight && (
+                <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-rouge px-4 py-1 text-xs font-bold text-white">
+                  Populaire
+                </span>
+              )}
+
+              <h3 class="text-xl font-bold text-white">{plan.name}</h3>
+              <p class="mt-1 text-xs text-white/40">{plan.ideal}</p>
+
+              <div class="my-6 border-t border-white/5" />
+
+              <ul class="space-y-3">
+                {plan.features.map((f) => (
+                  <li class="flex items-center gap-2.5 text-sm text-white/70">
+                    <svg
+                      class="h-4 w-4 flex-shrink-0 text-rouge"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      aria-hidden="true"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
+                    </svg>
+                    {f}
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href="/contact/"
+                class:list={[
+                  'mt-8 block rounded-lg px-6 py-3 text-center text-sm font-semibold transition-colors',
+                  plan.highlight
+                    ? 'bg-rouge text-white hover:bg-rouge-sombre'
+                    : 'border border-white/10 text-white/70 hover:border-rouge/40 hover:text-white',
+                ]}
+              >
+                Demander un devis
+              </a>
+            </div>
+          ))
+        }
+      </div>
+
+      <p class="mt-8 text-center text-xs text-white/40">
+        Tarifs sur devis selon votre projet. Engagement mensuel ou annuel. Résiliation sans frais.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Hébergez votre site avec des professionnels en Auvergne&nbsp;?"
+    ctaLabel="Demander un devis"
+    ctaHref="/contact/"
+  />
+</PageLayout>

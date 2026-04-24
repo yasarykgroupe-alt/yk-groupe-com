@@ -1,0 +1,68 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+interface Props {
+  frontmatter: SeoFrontmatter;
+  title: string;
+  subtitle?: string;
+  badge?: string;
+}
+
+const { frontmatter, title, subtitle, badge } = Astro.props;
+const breadcrumb = frontmatter.schema.breadcrumb ?? [];
+---
+
+<BaseLayout {frontmatter}>
+  <section class="bg-noir-111 pb-14 pt-10 lg:pb-20 lg:pt-14" aria-labelledby="page-title">
+    <div class="yk-container">
+      {
+        breadcrumb.length > 0 && (
+          <nav aria-label="Fil d'Ariane" class="mb-6">
+            <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-white/40">
+              {breadcrumb.map((item, i) => (
+                <>
+                  {i > 0 && (
+                    <li aria-hidden="true" class="select-none">
+                      /
+                    </li>
+                  )}
+                  <li>
+                    {i === breadcrumb.length - 1 ? (
+                      <span class="text-white/60" aria-current="page">
+                        {item.name}
+                      </span>
+                    ) : (
+                      <a href={item.url} class="transition-colors hover:text-white">
+                        {item.name}
+                      </a>
+                    )}
+                  </li>
+                </>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+
+      {badge && <p class="yk-section-label mb-4">{badge}</p>}
+
+      <h1
+        id="page-title"
+        class="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-white md:text-5xl lg:text-[56px]"
+        set:html={title}
+      />
+
+      {
+        subtitle && (
+          <p
+            class="mt-5 max-w-2xl text-base leading-relaxed text-white/60 md:text-lg"
+            set:html={subtitle}
+          />
+        )
+      }
+    </div>
+  </section>
+
+  <slot />
+</BaseLayout>

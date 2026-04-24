@@ -1,0 +1,120 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Politique de cookies | YK Groupe',
+  description: 'Politique de cookies et de confidentialité du site yk-groupe.com — YK Groupe, agence digitale à Gerzat, Clermont-Ferrand.',
+  ogImage: '/og/default.jpg',
+  schema: {
+    type: 'WebPage',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Politique de cookies', url: '/politique-de-cookies/' },
+    ],
+  },
+  noindex: true,
+};
+---
+
+<PageLayout {frontmatter} title="Politique de cookies">
+  <section class="bg-noir-1a py-16 lg:py-20">
+    <div class="yk-container">
+      <article class="prose prose-invert mx-auto max-w-3xl prose-headings:font-bold prose-headings:text-white prose-p:text-white/65 prose-a:text-rouge prose-strong:text-white prose-li:text-white/65">
+
+        <h2>1. Qu'est-ce qu'un cookie ?</h2>
+        <p>
+          Un cookie est un petit fichier texte déposé sur votre navigateur lors de la visite d'un
+          site internet. Il peut servir à mémoriser des préférences, à analyser la navigation ou à
+          afficher des publicités ciblées.
+        </p>
+
+        <h2>2. Les cookies utilisés sur ce site</h2>
+
+        <h3>Cookies strictement nécessaires</h3>
+        <p>
+          Ces cookies sont indispensables au fonctionnement du site et ne peuvent pas être désactivés.
+          Ils ne collectent aucune information personnelle identifiable.
+        </p>
+        <ul>
+          <li><strong>Cloudflare (__cf_bm)</strong> — Protection anti-bot fournie par Cloudflare. Durée : session / 30 minutes.</li>
+        </ul>
+
+        <h3>Analytics (sans cookie)</h3>
+        <p>
+          Ce site utilise <strong>Cloudflare Web Analytics</strong> pour analyser l'audience.
+          Contrairement à Google Analytics, cet outil ne dépose <strong>aucun cookie</strong> sur
+          votre navigateur et ne collecte aucune donnée personnelle. L'analyse est réalisée côté
+          serveur à partir de données agrégées et anonymisées. Aucun consentement n'est requis.
+        </p>
+
+        <h3>Protection des formulaires (Cloudflare Turnstile)</h3>
+        <p>
+          Notre formulaire de contact utilise <strong>Cloudflare Turnstile</strong> comme système
+          anti-spam alternatif à Google reCAPTCHA. Turnstile est conçu pour minimiser la collecte
+          de données : il ne dépose pas de cookie tiers permanent et ne suit pas votre navigation
+          entre les sites. Pour en savoir plus :{' '}
+          <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">
+            politique de confidentialité Cloudflare
+          </a>.
+        </p>
+
+        <h2>3. Cookies tiers</h2>
+        <p>
+          Ce site n'intègre pas de contenu tiers déposant des cookies de suivi ou publicitaires
+          (pas de Google Analytics, pas de Facebook Pixel, pas de YouTube embed). Si des cookies
+          tiers étaient amenés à être ajoutés, cette politique serait mise à jour et votre
+          consentement explicite serait recueilli au préalable.
+        </p>
+
+        <h2>4. Comment gérer vos cookies</h2>
+        <p>
+          Vous pouvez configurer votre navigateur pour refuser ou supprimer les cookies à tout
+          moment. Voici comment :
+        </p>
+        <ul>
+          <li><strong>Chrome :</strong> Paramètres → Confidentialité et sécurité → Cookies</li>
+          <li><strong>Firefox :</strong> Préférences → Vie privée et sécurité</li>
+          <li><strong>Safari :</strong> Préférences → Confidentialité</li>
+          <li><strong>Edge :</strong> Paramètres → Cookies et autorisations de site</li>
+        </ul>
+        <p>
+          Veuillez noter que la désactivation des cookies strictement nécessaires peut affecter
+          le bon fonctionnement du site.
+        </p>
+
+        <h2>5. Durée de conservation</h2>
+        <ul>
+          <li><strong>Cloudflare (__cf_bm) :</strong> 30 minutes</li>
+          <li><strong>Cloudflare Turnstile :</strong> session uniquement</li>
+        </ul>
+
+        <h2>6. Vos droits RGPD</h2>
+        <p>
+          Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d'un droit
+          d'accès, de rectification et de suppression de vos données. Pour exercer ces droits,
+          contactez-nous à <a href="mailto:contact@yk-groupe.com">contact@yk-groupe.com</a>.
+        </p>
+
+        <h2>7. Contact</h2>
+        <p>
+          Pour toute question relative aux cookies et à la confidentialité :<br />
+          <strong>YK Groupe</strong> — <a href="mailto:contact@yk-groupe.com">contact@yk-groupe.com</a>
+        </p>
+
+        <p class="text-xs text-white/30 mt-10">
+          Dernière mise à jour : avril 2026
+        </p>
+      </article>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .prose :where(h2) {
+    @apply mt-10 text-xl;
+  }
+  .prose :where(h3) {
+    @apply text-base;
+  }
+</style>

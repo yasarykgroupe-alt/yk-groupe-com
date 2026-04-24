@@ -1,0 +1,210 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Création site e-commerce Clermont-Ferrand | YK Groupe',
+  description:
+    "Créez votre boutique en ligne à Clermont-Ferrand avec YK Groupe. WooCommerce expert, performant et sécurisé pour les TPE/PME d'Auvergne.",
+  keywords: [
+    'création site e-commerce Clermont-Ferrand',
+    'boutique en ligne Auvergne',
+    'WooCommerce Clermont-Ferrand',
+    'site e-commerce Puy-de-Dôme',
+    'agence e-commerce Gerzat',
+  ],
+  ogImage: '/og/default.jpg',
+  noindex: false,
+  schema: {
+    type: 'Service',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Création web', url: '/creation-de-site-internet/' },
+      { name: 'Site e-commerce', url: '/creation-de-site-internet/site-e-commerce/' },
+    ],
+    service: {
+      name: 'Création de site e-commerce',
+      description:
+        'Conception et développement de boutiques en ligne WooCommerce pour les entreprises à Clermont-Ferrand et en Auvergne.',
+      areaServed: ['Clermont-Ferrand', 'Gerzat', 'Auvergne', 'Puy-de-Dôme'],
+    },
+  },
+};
+
+const features = [
+  {
+    title: 'WooCommerce sur mesure',
+    detail: 'La plateforme e-commerce la plus utilisée au monde, configurée et personnalisée pour votre activité. Extensible, SEO-friendly, gérable sans compétences techniques.',
+  },
+  {
+    title: 'Paiements sécurisés',
+    detail: 'Intégration Stripe, PayPal, virement bancaire. Transactions sécurisées SSL, conformité PCI-DSS. Vos clients paient en toute confiance.',
+  },
+  {
+    title: 'Fiches produits optimisées SEO',
+    detail: 'Chaque fiche produit est structurée pour Google : Schema.org Product, balises optimisées, images AVIF, URLs propres. Vos produits se référencent naturellement.',
+  },
+  {
+    title: 'Gestion des stocks et commandes',
+    detail: "Interface d'administration intuitive pour gérer vos produits, stocks, commandes et clients. Notifications email automatiques pour vous et vos acheteurs.",
+  },
+  {
+    title: 'Performance e-commerce',
+    detail: "Un site e-commerce lent perd des ventes. Nos boutiques atteignent Lighthouse 90+ avec lazy loading, cache optimisé et CDN pour des pages qui chargent en moins d'une seconde.",
+  },
+  {
+    title: 'Livraison et logistique',
+    detail: 'Configuration des frais de port, zones de livraison, Colissimo, Mondial Relay, retrait en boutique à Clermont-Ferrand. Tout est paramétrable selon votre offre.',
+  },
+];
+
+const included = [
+  'Design boutique en ligne sur mesure',
+  'Catalogue produits illimité',
+  'Paiement en ligne sécurisé (Stripe + PayPal)',
+  'Gestion stocks et commandes',
+  'Fiches produits SEO optimisées',
+  'Configuration frais de port',
+  'Emails transactionnels automatiques',
+  'Tableau de bord analytics e-commerce',
+  'HTTPS / SSL inclus',
+  'Formation à la gestion de la boutique',
+  'Suivi performances SEO et conversions (3 mois)',
+];
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Création web"
+  title="Site e-commerce<br /><span class='text-rouge'>à Clermont-Ferrand</span>"
+  subtitle="Vendez vos produits en ligne 24h/24. YK Groupe crée votre boutique WooCommerce performante, sécurisée et optimisée pour convertir vos visiteurs en acheteurs en Auvergne."
+>
+  <!-- Features -->
+  <section class="bg-noir-1a py-20 lg:py-28" aria-labelledby="features-heading">
+    <div class="yk-container">
+      <div class="mb-14">
+        <p class="yk-section-label mb-4">Fonctionnalités</p>
+        <h2
+          id="features-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+        >
+          Une boutique qui vend<br />
+          <span class="text-white/60">pendant que vous dormez</span>
+        </h2>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          features.map((f) => (
+            <div class="rounded-xl border border-white/5 bg-noir-111 p-7">
+              <div class="mb-4 h-1.5 w-12 rounded-full bg-rouge" />
+              <h3 class="mb-3 text-base font-bold text-white">{f.title}</h3>
+              <p class="text-sm leading-relaxed text-white/55">{f.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Ce qui est inclus + devis -->
+  <section class="bg-noir-111 py-20 lg:py-28">
+    <div class="yk-container">
+      <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
+        <div>
+          <p class="yk-section-label mb-4">Contenu de l'offre</p>
+          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl">
+            Tout pour vendre<br />
+            <span class="text-white/60">dès le premier jour</span>
+          </h2>
+          <p class="mt-5 text-sm leading-relaxed text-white/55">
+            Que vous vendiez des vêtements à Clermont-Ferrand, des produits artisanaux d'Auvergne ou
+            des services professionnels, notre offre e-commerce comprend tout le nécessaire pour
+            démarrer vos ventes en ligne rapidement et sereinement.
+          </p>
+
+          <ul class="mt-8 space-y-3">
+            {
+              included.map((item) => (
+                <li class="flex items-start gap-3 text-sm text-white/70">
+                  <svg
+                    class="mt-0.5 h-4 w-4 flex-shrink-0 text-rouge"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
+                  </svg>
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-white/5 bg-noir-1a p-8 lg:p-10">
+          <p class="text-xs font-bold uppercase tracking-[3px] text-white/40">Délais</p>
+          <p class="mt-2 text-4xl font-black text-white">
+            4 à 6 <span class="text-rouge">semaines</span>
+          </p>
+          <p class="mt-2 text-sm text-white/50">
+            Selon la taille du catalogue et les intégrations
+          </p>
+
+          <div class="my-8 border-t border-white/5" />
+
+          <p class="text-xs font-bold uppercase tracking-[3px] text-white/40">Idéal pour</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {
+              [
+                'Commerces locaux',
+                'Artisans producteurs',
+                'Mode & textile',
+                'Beauté & bien-être',
+                'Alimentaire',
+                'Déco & maison',
+                'Sport & loisirs',
+                'B2B',
+              ].map((tag) => (
+                <span class="rounded-full border border-white/10 px-3 py-1 text-xs text-white/60">
+                  {tag}
+                </span>
+              ))
+            }
+          </div>
+
+          <div class="my-8 border-t border-white/5" />
+
+          <a
+            href="/contact/"
+            class="yk-btn-primary block w-full justify-center text-center text-sm"
+          >
+            Demander un devis gratuit
+          </a>
+          <p class="mt-3 text-center text-xs text-white/40">Réponse sous 24h, sans engagement</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lien réalisations -->
+  <section class="bg-noir-1a py-16 lg:py-20">
+    <div class="yk-container text-center">
+      <p class="text-sm text-white/50">
+        Des boutiques WooCommerce livrées à des commerces d'Auvergne.
+        <a href="/nos-realisations/" class="ml-1 font-semibold text-rouge hover:text-rouge-clair">
+          Voir nos réalisations →
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Lancez votre boutique en ligne en Auvergne&nbsp;?"
+    ctaLabel="Devis gratuit en 24h"
+    ctaHref="/contact/"
+  />
+</PageLayout>
