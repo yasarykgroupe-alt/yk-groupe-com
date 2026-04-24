@@ -73,15 +73,15 @@ const results = [
   subtitle="Positionnez votre entreprise en top 3 Google à Clermont-Ferrand et en Auvergne. YK Groupe développe une stratégie SEO locale sur mesure pour générer du trafic qualifié sans publicité payante."
 >
   <!-- Résultats -->
-  <section class="bg-noir-111 py-14">
+  <section class="bg-white py-14">
     <div class="yk-container">
       <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {
           results.map((r) => (
-            <div class="rounded-xl border border-white/5 bg-noir-1a p-5 text-center">
+            <div class="rounded-xl border border-[#E5E7EE] bg-[#F0F2F8] p-5 text-center">
               <p class="text-3xl font-black text-rouge">{r.metric}</p>
-              <p class="mt-1 text-sm font-semibold text-white">{r.label}</p>
-              <p class="mt-0.5 text-xs text-white/40">{r.timeframe}</p>
+              <p class="mt-1 text-sm font-semibold text-[#0A0E27]">{r.label}</p>
+              <p class="mt-0.5 text-xs text-[#9BA5C0]">{r.timeframe}</p>
             </div>
           ))
         }
@@ -90,28 +90,28 @@ const results = [
   </section>
 
   <!-- Les 4 piliers SEO -->
-  <section class="bg-noir-1a py-20 lg:py-28" aria-labelledby="pillars-heading">
+  <section class="bg-[#F0F2F8] py-20 lg:py-28" aria-labelledby="pillars-heading">
     <div class="yk-container">
       <div class="mb-14">
         <p class="yk-section-label mb-4">Notre approche SEO</p>
         <h2
           id="pillars-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-[#0A0E27] md:text-4xl"
         >
           Les 4 piliers du SEO local<br />
-          <span class="text-white/60">à Clermont-Ferrand</span>
+          <span class="text-[#6B7390]">à Clermont-Ferrand</span>
         </h2>
       </div>
 
       <div class="grid gap-6 md:grid-cols-2">
         {
           pillars.map((p) => (
-            <div class="rounded-xl border border-white/5 bg-noir-111 p-8">
-              <h3 class="text-lg font-bold text-white">{p.title}</h3>
-              <p class="mt-3 text-sm leading-relaxed text-white/55">{p.detail}</p>
+            <div class="rounded-xl border border-[#E5E7EE] bg-white p-8">
+              <h3 class="text-lg font-bold text-[#0A0E27]">{p.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-[#6B7390]">{p.detail}</p>
               <ul class="mt-5 space-y-2">
                 {p.items.map((item) => (
-                  <li class="flex items-center gap-2 text-sm text-white/70">
+                  <li class="flex items-center gap-2 text-sm text-[#3B4168]">
                     <svg class="h-4 w-4 flex-shrink-0 text-rouge" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
                     </svg>
@@ -127,28 +127,28 @@ const results = [
   </section>
 
   <!-- Zone géographique -->
-  <section class="bg-noir-111 py-20 lg:py-28">
+  <section class="bg-white py-20 lg:py-28">
     <div class="yk-container">
       <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
         <div>
           <p class="yk-section-label mb-4">SEO local Auvergne</p>
-          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl">
+          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-[#0A0E27] md:text-4xl">
             On connaît votre marché<br />
-            <span class="text-white/60">local par cœur</span>
+            <span class="text-[#6B7390]">local par cœur</span>
           </h2>
-          <p class="mt-5 text-sm leading-relaxed text-white/60">
+          <p class="mt-5 text-sm leading-relaxed text-[#6B7390]">
             Le SEO local à Clermont-Ferrand ne s'improvise pas. On sait quelles requêtes tapent vos
             clients potentiels à Aubière, Cournon-d'Auvergne, Chamalières, Beaumont, Riom ou
             Issoire. Et on sait comment positionner votre entreprise exactement là où ils cherchent.
           </p>
-          <p class="mt-4 text-sm leading-relaxed text-white/60">
+          <p class="mt-4 text-sm leading-relaxed text-[#6B7390]">
             Notre connaissance du Puy-de-Dôme et de l'Auvergne, combinée à nos compétences
             techniques SEO avancées, vous donne un avantage décisif sur les concurrents qui confient
             leur référencement à des agences parisiennes qui ne connaissent pas votre territoire.
           </p>
 
           <div class="mt-8">
-            <p class="text-xs font-bold uppercase tracking-[2px] text-white/40">Villes couvertes</p>
+            <p class="text-xs font-bold uppercase tracking-[2px] text-[#9BA5C0]">Villes couvertes</p>
             <div class="mt-3 flex flex-wrap gap-2">
               {
                 [
@@ -156,7 +156,7 @@ const results = [
                   'Chamalières', 'Beaumont', 'Ceyrat', 'Riom', 'Issoire',
                   'Royat', 'Pont-du-Château', 'Lempdes', 'Aulnat', 'Cébazat',
                 ].map((city) => (
-                  <span class="rounded-full border border-white/10 px-3 py-1 text-xs text-white/60">
+                  <span class="rounded-full border border-[#E5E7EE] px-3 py-1 text-xs text-[#6B7390]">
                     {city}
                   </span>
                 ))
@@ -174,13 +174,13 @@ const results = [
               { step: '03', title: 'Optimisations techniques + contenu', text: 'On implémente les corrections techniques et on produit le contenu optimisé pour vos cibles.' },
               { step: '04', title: 'Suivi mensuel & rapports', text: "Rapport de positionnement clair chaque mois avec l'évolution de vos classements et du trafic organique." },
             ].map((p) => (
-              <div class="flex gap-5 rounded-xl border border-white/5 bg-noir-1a p-5">
+              <div class="flex gap-5 rounded-xl border border-[#E5E7EE] bg-[#F0F2F8] p-5">
                 <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-rouge/10 text-xs font-bold text-rouge">
                   {p.step}
                 </span>
                 <div>
-                  <p class="text-sm font-bold text-white">{p.title}</p>
-                  <p class="mt-1 text-xs leading-relaxed text-white/55">{p.text}</p>
+                  <p class="text-sm font-bold text-[#0A0E27]">{p.title}</p>
+                  <p class="mt-1 text-xs leading-relaxed text-[#6B7390]">{p.text}</p>
                 </div>
               </div>
             ))
@@ -191,17 +191,17 @@ const results = [
   </section>
 
   <!-- Liens internes -->
-  <section class="bg-noir-1a py-12">
+  <section class="bg-[#F0F2F8] py-12">
     <div class="yk-container">
-      <p class="mb-4 text-sm font-semibold text-white/60">Complémentez votre SEO avec :</p>
+      <p class="mb-4 text-sm font-semibold text-[#6B7390]">Complémentez votre SEO avec :</p>
       <div class="flex flex-wrap gap-3">
-        <a href="/strategie-digitale/google-ads/" class="rounded-lg border border-white/10 px-4 py-2 text-sm text-white/70 transition-colors hover:border-rouge/30 hover:text-white">
+        <a href="/strategie-digitale/google-ads/" class="rounded-lg border border-[#E5E7EE] px-4 py-2 text-sm text-[#3B4168] transition-colors hover:border-rouge/30 hover:text-[#0A0E27]">
           Google Ads →
         </a>
-        <a href="/strategie-digitale/reseaux-sociaux/" class="rounded-lg border border-white/10 px-4 py-2 text-sm text-white/70 transition-colors hover:border-rouge/30 hover:text-white">
+        <a href="/strategie-digitale/reseaux-sociaux/" class="rounded-lg border border-[#E5E7EE] px-4 py-2 text-sm text-[#3B4168] transition-colors hover:border-rouge/30 hover:text-[#0A0E27]">
           Réseaux sociaux →
         </a>
-        <a href="/creation-de-site-internet/site-vitrine/" class="rounded-lg border border-white/10 px-4 py-2 text-sm text-white/70 transition-colors hover:border-rouge/30 hover:text-white">
+        <a href="/creation-de-site-internet/site-vitrine/" class="rounded-lg border border-[#E5E7EE] px-4 py-2 text-sm text-[#3B4168] transition-colors hover:border-rouge/30 hover:text-[#0A0E27]">
           Créer votre site vitrine →
         </a>
       </div>

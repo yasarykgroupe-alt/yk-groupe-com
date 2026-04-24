@@ -5,7 +5,7 @@
 @tailwind utilities;
 
 /* ──────────────────────────────────────────────────────
-   BASE — reset + design tokens
+   BASE — Direction Électrique (charte graphique YK Groupe)
    ────────────────────────────────────────────────────── */
 @layer base {
   html {
@@ -17,20 +17,20 @@
   }
 
   body {
-    @apply bg-noir-111 text-white antialiased;
+    background-color: #F6F7FB;
+    color: #0A0E27;
     min-height: 100vh;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2;
-    outline-color: theme('colors.rouge.clair');
-    outline-style: solid;
+    outline: 2px solid #0047FF;
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 
-  /* Sélection : texte sombre sur cyan électrique */
   ::selection {
-    background: #00E0FF;
-    color: #07080D;
+    background: #0047FF;
+    color: #FFFFFF;
   }
 }
 
@@ -42,27 +42,34 @@
     @apply mx-auto w-full max-w-content px-6 md:px-10;
   }
 
-  /* Bouton principal — dégradé Nuit (cyan → violet) */
+  /* Bouton principal — dégradé Électrique (bleu → violet) */
   .yk-btn-primary {
-    @apply inline-flex items-center gap-2 rounded-lg px-8 py-4 font-bold tracking-wide text-noir transition-all;
-    background: linear-gradient(135deg, #00E0FF 0%, #A78BFA 100%);
-    box-shadow: theme('boxShadow.btn-rouge');
+    @apply inline-flex items-center gap-2 rounded-xl px-8 py-4 font-bold tracking-wide text-white transition-all;
+    background: linear-gradient(135deg, #0047FF 0%, #7C3AED 100%);
+    box-shadow: 0 8px 32px rgba(0,71,255,0.28);
   }
   .yk-btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: theme('boxShadow.btn-rouge-hover');
-    filter: brightness(1.08);
+    box-shadow: 0 12px 40px rgba(0,71,255,0.42);
+    filter: brightness(1.07);
   }
 
+  /* Bouton outline — Électrique */
   .yk-btn-outline {
-    @apply inline-flex items-center gap-2 rounded-lg border border-white/20 bg-transparent px-8 py-4 font-semibold text-white transition-all;
+    @apply inline-flex items-center gap-2 rounded-xl border bg-transparent px-8 py-4 font-semibold transition-all;
+    border-color: #CBD0DC;
+    color: #0A0E27;
   }
   .yk-btn-outline:hover {
-    @apply border-rouge/50 bg-rouge/10;
+    border-color: #0047FF;
+    background: rgba(0,71,255,0.06);
+    color: #0047FF;
   }
 
+  /* Label de section — bleu électrique */
   .yk-section-label {
-    @apply text-[11px] font-bold uppercase tracking-[3px] text-rouge;
+    @apply text-[11px] font-bold uppercase tracking-[3px];
+    color: #0047FF;
   }
 }
 

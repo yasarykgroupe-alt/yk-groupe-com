@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm add *)",
+      "Read(//c/Users/kilic/.local/share/**)",
+      "Read(//c/Users/kilic/AppData/Local/**)",
+      "Bash(npx pnpm *)",
+      "Bash(npx astro *claude -c)",
+      "Bash(npx astro *)",
+      "Bash(grep -v \"^$\")",
+      "Bash(sed -n '15,19p' src/pages/nos-realisations.astro)",
+      "Bash(sed -n '15,19p' src/pages/mentions-legales.astro)",
+      "Bash(sed -n '6,12p' src/pages/strategie-digitale/reseaux-sociaux.astro)",
+      "Bash(python3 *)",
+      "Bash(node *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)",
+      "Bash(python -c ' *)",
+      "Bash(identify public/images/*.png)",
+      "Bash(pnpm astro *)"
+    ]
+  }
+}

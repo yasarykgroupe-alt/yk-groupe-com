@@ -24,14 +24,14 @@ const points = [
 ];
 ---
 
-<section class="bg-noir-16 py-24 lg:py-32" aria-labelledby="about-heading">
+<section class="bg-[#F8F9FC] py-24 lg:py-32" aria-labelledby="about-heading">
   <div class="yk-container">
     <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-24">
       <!-- Colonne gauche : carte-visuel (placeholder design) -->
       <div class="relative min-h-[380px] lg:min-h-[500px]" aria-hidden="true">
-        <!-- Card principale fond sombre -->
+        <!-- Card principale fond clair -->
         <div
-          class="absolute inset-0 flex items-center justify-center rounded-3xl border border-rouge/20 bg-gradient-to-br from-noir-1a to-noir-1f italic text-white/40"
+          class="absolute inset-0 flex items-center justify-center rounded-3xl border border-[#E5E7EE] bg-gradient-to-br from-[#F0F2F8] to-[#E9EBF4] italic text-[#9BA5C0]"
         >
           <span class="text-sm">Image équipe / bureau YK Groupe</span>
         </div>
@@ -43,10 +43,10 @@ const points = [
         </div>
         <!-- Card stat flottante bas-droite -->
         <div
-          class="absolute -right-5 bottom-10 min-w-[160px] rounded-2xl border border-white/5 bg-noir-1f p-7 shadow-card"
+          class="absolute -right-5 bottom-10 min-w-[160px] rounded-2xl border border-[#E5E7EE] bg-white p-7 shadow-card"
         >
           <div class="text-4xl font-black leading-none text-rouge">4</div>
-          <div class="mt-1 text-xs text-white/50">ans à vos côtés</div>
+          <div class="mt-1 text-xs text-[#6B7390]">ans à vos côtés</div>
         </div>
       </div>
 
@@ -55,7 +55,7 @@ const points = [
         <p class="yk-section-label mb-4">Notre approche</p>
         <h2
           id="about-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-[#0A0E27] md:text-4xl"
         >
           Ce n'est pas juste du business,<br />
           c'est <span class="text-rouge">votre projet</span> qui compte
@@ -67,12 +67,12 @@ const points = [
               <li class="flex gap-4">
                 <span
                   class="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-rouge"
-                  style="box-shadow: 0 0 12px #00E0FF;"
+                  style="box-shadow: 0 0 12px rgba(0,71,255,0.4);"
                   aria-hidden="true"
                 />
                 <div>
-                  <h3 class="mb-1 text-base font-bold text-white">{point.title}</h3>
-                  <p class="text-sm leading-relaxed text-white/50">{point.description}</p>
+                  <h3 class="mb-1 text-base font-bold text-[#0A0E27]">{point.title}</h3>
+                  <p class="text-sm leading-relaxed text-[#6B7390]">{point.description}</p>
                 </div>
               </li>
             ))

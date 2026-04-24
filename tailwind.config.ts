@@ -5,23 +5,28 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Palette YK Groupe — Direction "Nuit" (Charte Graphique 2025)
+        // Palette YK Groupe — Direction "Électrique" (Charte Graphique 2025)
         rouge: {
-          DEFAULT: '#00E0FF',  // Primaire : cyan électrique
-          sombre:  '#00B8D4',  // Primaire foncé
-          clair:   '#7FEEFF',  // Primaire clair
+          DEFAULT: '#0047FF',  // Primaire : bleu laba électrique
+          sombre:  '#0036CC',  // Primaire foncé
+          clair:   '#4D74FF',  // Primaire clair
         },
         accent: {
-          DEFAULT: '#A78BFA',  // Violet lavande
-          amber:   '#FBBF24',  // Ambre
+          DEFAULT: '#00D4FF',  // Cyan tech
+          violet:  '#7C3AED',  // Violet créatif
+        },
+        ink: {
+          DEFAULT: '#0A0E27',  // Texte principal
+          2:       '#3B4168',  // Texte secondaire
+          muted:   '#6B7390',  // Texte atténué
         },
         noir: {
-          DEFAULT: '#07080D',  // Fond quasi-noir
-          111:     '#101119',  // Surface principale
-          '1a':    '#181A26',  // Surface secondaire
-          '1f':    '#1D1F2E',
-          '0a':    '#07080D',
-          '16':    '#0D0E18',
+          DEFAULT: '#0A0E27',  // Foncé (hero, footer)
+          111:     '#FFFFFF',  // Surface principale (blanche)
+          '1a':    '#F0F2F8',  // Surface secondaire (gris-bleu clair)
+          '1f':    '#E9EBF4',  // Surface tertiaire
+          '0a':    '#F6F7FB',  // Fond global off-white
+          '16':    '#F8F9FC',  // Fond très clair
         },
       },
       fontFamily: {
@@ -44,10 +49,11 @@ export default {
         'pulse-slow': 'pulse 3s ease-in-out infinite',
       },
       boxShadow: {
-        'btn-rouge':       '0 8px 32px rgba(0,224,255,0.30)',
-        'btn-rouge-hover': '0 12px 40px rgba(0,224,255,0.45)',
-        card:              '0 20px 60px rgba(0,0,0,0.5)',
-        'card-hover':      '0 40px 80px rgba(0,0,0,0.65)',
+        'btn-rouge':       '0 8px 32px rgba(0,71,255,0.28)',
+        'btn-rouge-hover': '0 12px 40px rgba(0,71,255,0.42)',
+        card:              '0 4px 24px rgba(10,14,39,0.07)',
+        'card-hover':      '0 8px 40px rgba(10,14,39,0.13)',
+        dropdown:          '0 16px 48px rgba(10,14,39,0.12), 0 2px 8px rgba(10,14,39,0.06)',
       },
     },
   },

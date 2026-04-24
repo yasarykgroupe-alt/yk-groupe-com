@@ -14,12 +14,12 @@ const breadcrumb = frontmatter.schema.breadcrumb ?? [];
 ---
 
 <BaseLayout {frontmatter}>
-  <section class="bg-noir-111 pb-14 pt-10 lg:pb-20 lg:pt-14" aria-labelledby="page-title">
+  <section class="border-b border-[#E5E7EE] bg-white pb-14 pt-10 lg:pb-20 lg:pt-14" aria-labelledby="page-title">
     <div class="yk-container">
       {
         breadcrumb.length > 0 && (
           <nav aria-label="Fil d'Ariane" class="mb-6">
-            <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-white/40">
+            <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#9BA5C0]">
               {breadcrumb.map((item, i) => (
                 <>
                   {i > 0 && (
@@ -29,11 +29,11 @@ const breadcrumb = frontmatter.schema.breadcrumb ?? [];
                   )}
                   <li>
                     {i === breadcrumb.length - 1 ? (
-                      <span class="text-white/60" aria-current="page">
+                      <span class="text-[#6B7390]" aria-current="page">
                         {item.name}
                       </span>
                     ) : (
-                      <a href={item.url} class="transition-colors hover:text-white">
+                      <a href={item.url} class="transition-colors hover:text-[#0047FF]">
                         {item.name}
                       </a>
                     )}
@@ -49,14 +49,14 @@ const breadcrumb = frontmatter.schema.breadcrumb ?? [];
 
       <h1
         id="page-title"
-        class="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-white md:text-5xl lg:text-[56px]"
+        class="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-[#0A0E27] md:text-5xl lg:text-[56px]"
         set:html={title}
       />
 
       {
         subtitle && (
           <p
-            class="mt-5 max-w-2xl text-base leading-relaxed text-white/60 md:text-lg"
+            class="mt-5 max-w-2xl text-base leading-relaxed text-[#6B7390] md:text-lg"
             set:html={subtitle}
           />
         )

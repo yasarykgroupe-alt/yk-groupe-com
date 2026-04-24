@@ -35,7 +35,7 @@ const services = [
 ];
 ---
 
-<section class="bg-noir-111 py-24 lg:py-32" aria-labelledby="services-heading">
+<section class="bg-white py-24 lg:py-32" aria-labelledby="services-heading">
   <div class="yk-container">
     <!-- Header -->
     <div class="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
@@ -43,27 +43,27 @@ const services = [
         <p class="yk-section-label mb-4">Nos services</p>
         <h2
           id="services-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl lg:text-5xl"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-[#0A0E27] md:text-4xl lg:text-5xl"
         >
           Des solutions digitales sur mesure<br />
-          <span class="text-white/70">pour les TPE/PME d'Auvergne</span>
+          <span class="text-[#3B4168]">pour les TPE/PME d'Auvergne</span>
         </h2>
       </div>
-      <p class="text-base leading-relaxed text-white/50 lg:max-w-md">
+      <p class="text-base leading-relaxed text-[#6B7390] lg:max-w-md">
         Création web, référencement SEO et marketing digital à Clermont-Ferrand — tout ce dont
         votre entreprise a besoin pour croître en ligne en Auvergne.
       </p>
     </div>
 
     <!-- Grid cards -->
-    <div class="mt-16 grid gap-px bg-white/5 lg:grid-cols-3">
+    <div class="mt-16 grid gap-px bg-[#E5E7EE] lg:grid-cols-3">
       {
         services.map((service) => (
           <a
             href={service.href}
-            class="group relative block overflow-hidden bg-noir-1a p-10 transition-colors hover:bg-noir-1f md:p-12"
+            class="group relative block overflow-hidden bg-[#F6F7FB] p-10 transition-colors hover:bg-[#F0F2F8] md:p-12"
           >
-            {/* Barre rouge top au hover */}
+            {/* Barre bleue top au hover */}
             <span
               class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-rouge to-transparent opacity-0 transition-opacity group-hover:opacity-100"
               aria-hidden="true"
@@ -78,12 +78,12 @@ const services = [
             </div>
 
             {/* Titre */}
-            <h3 class="mb-4 text-xl font-bold leading-tight text-white md:text-2xl">
+            <h3 class="mb-4 text-xl font-bold leading-tight text-[#0A0E27] md:text-2xl">
               {service.title}
             </h3>
 
             {/* Description */}
-            <p class="mb-10 text-sm leading-relaxed text-white/50">{service.description}</p>
+            <p class="mb-10 text-sm leading-relaxed text-[#6B7390]">{service.description}</p>
 
             {/* CTA */}
             <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-rouge transition-colors group-hover:text-rouge-clair">
@@ -92,7 +92,7 @@ const services = [
 
             {/* Numéro décoratif */}
             <span
-              class="pointer-events-none absolute bottom-8 right-10 select-none text-7xl font-black leading-none text-white/[0.03]"
+              class="pointer-events-none absolute bottom-8 right-10 select-none text-7xl font-black leading-none text-[#0A0E27]/[0.04]"
               aria-hidden="true"
             >
               {service.num}

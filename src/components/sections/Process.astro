@@ -31,30 +31,30 @@ const steps = [
 ];
 ---
 
-<section class="bg-noir-111 py-24 lg:py-32" aria-labelledby="process-heading">
+<section class="bg-[#F6F7FB] py-24 lg:py-32" aria-labelledby="process-heading">
   <div class="yk-container">
     <!-- Header -->
     <div class="max-w-3xl">
       <p class="yk-section-label mb-4">Comment ça marche</p>
       <h2
         id="process-heading"
-        class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl lg:text-5xl"
+        class="text-3xl font-extrabold leading-tight tracking-tight text-[#0A0E27] md:text-4xl lg:text-5xl"
       >
         Un processus simple et efficace,<br />
-        <span class="text-white/70">de Gerzat à Clermont-Ferrand</span>
+        <span class="text-[#3B4168]">de Gerzat à Clermont-Ferrand</span>
       </h2>
-      <p class="mt-6 max-w-xl text-base leading-relaxed text-white/50">
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-[#6B7390]">
         Quatre étapes claires pour transformer votre présence en ligne — de la prise de contact
         au suivi des résultats.
       </p>
     </div>
 
     <!-- Grid 4 cards -->
-    <div class="mt-16 grid gap-px bg-white/5 md:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-16 grid gap-px bg-[#E5E7EE] md:grid-cols-2 lg:grid-cols-4">
       {
         steps.map((step, idx) => (
-          <div class="group relative bg-noir-1a p-10 transition-colors hover:bg-noir-1f md:p-12">
-            {/* Ligne verticale rouge à droite (sauf dernier item desktop) */}
+          <div class="group relative bg-white p-10 transition-colors hover:bg-[#F0F2F8] md:p-12">
+            {/* Ligne verticale bleue à droite (sauf dernier item desktop) */}
             {idx < steps.length - 1 && (
               <span
                 class="pointer-events-none absolute right-0 top-[15%] hidden h-[70%] w-0.5 bg-gradient-to-b from-transparent via-rouge/70 to-transparent lg:block"
@@ -65,8 +65,8 @@ const steps = [
             <p class="mb-6 text-[11px] font-bold uppercase tracking-[2px] text-rouge">
               {step.label}
             </p>
-            <h3 class="mb-3 text-xl font-bold leading-tight text-white">{step.title}</h3>
-            <p class="text-sm leading-relaxed text-white/50">{step.description}</p>
+            <h3 class="mb-3 text-xl font-bold leading-tight text-[#0A0E27]">{step.title}</h3>
+            <p class="text-sm leading-relaxed text-[#6B7390]">{step.description}</p>
           </div>
         ))
       }
