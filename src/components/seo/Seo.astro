@@ -1,0 +1,87 @@
+---
+/**
+ * Composant <Seo /> — inject tous les tags SEO nécessaires dans <head>.
+ * Lit le frontmatter de la page, génère title/meta/OG/Twitter/canonical/robots/hreflang.
+ *
+ * Usage :
+ *   ---
+ *   import Seo from '@components/seo/Seo.astro';
+ *   const frontmatter = { title: '…', description: '…', … };
+ *   ---
+ *   <head>
+ *     <Seo {frontmatter} />
+ *   </head>
+ */
+import type { SeoFrontmatter } from '@lib/seo';
+import {
+  resolveCanonical,
+  resolveOgImage,
+  SITE_LOCALE,
+  SITE_LANG,
+  SITE_NAME,
+} from '@lib/seo';
+
+interface Props {
+  frontmatter: SeoFrontmatter;
+}
+
+const { frontmatter } = Astro.props;
+
+const pathname = Astro.url.pathname;
+const canonical = frontmatter.canonical ?? resolveCanonical(pathname);
+const ogImage = resolveOgImage(frontmatter.ogImage);
+const robots = frontmatter.noindex
+  ? 'noindex, nofollow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+const keywords = frontmatter.keywords?.join(', ') ?? '';
+---
+
+<!-- Meta charset + viewport (en 1er dans <head> pour parse optimal) -->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- Title + Description -->
+<title>{frontmatter.title}</title>
+<meta name="description" content={frontmatter.description} />
+{keywords && <meta name="keywords" content={keywords} />}
+
+<!-- Canonical + hreflang -->
+<link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang={SITE_LANG} href={canonical} />
+<link rel="alternate" hreflang="x-default" href={canonical} />
+
+<!-- Robots -->
+<meta name="robots" content={robots} />
+<meta name="googlebot" content={robots} />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:locale" content={SITE_LOCALE} />
+<meta property="og:title" content={frontmatter.title} />
+<meta property="og:description" content={frontmatter.description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={frontmatter.title} />
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={frontmatter.title} />
+<meta name="twitter:description" content={frontmatter.description} />
+<meta name="twitter:image" content={ogImage} />
+
+<!-- Favicons (assets à fournir dans public/) -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+<!-- Theme color (Safari pinned tab + mobile browsers) -->
+<meta name="theme-color" content="#111111" />
+<meta name="msapplication-TileColor" content="#B2353B" />
+
+<!-- Auteur -->
+<meta name="author" content="YK Groupe" />
+<meta name="publisher" content="YK Groupe" />

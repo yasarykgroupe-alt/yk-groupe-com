@@ -1,0 +1,74 @@
+---
+/**
+ * Header sticky avec logo + navigation principale + CTA Contact.
+ * Responsive : desktop horizontal, mobile menu hamburger (îlot hydraté à ajouter en phase 2).
+ */
+
+const navItems = [
+  { label: 'Notre histoire', href: '/notre-histoire/' },
+  { label: 'Création web', href: '/creation-de-site-internet/' },
+  { label: 'Stratégie digitale', href: '/strategie-digitale/' },
+  { label: 'Réalisations', href: '/nos-realisations/' },
+  { label: 'FAQ', href: '/faq/' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-white/5 bg-noir-0a/80 backdrop-blur-xl backdrop-saturate-150"
+  role="banner"
+>
+  <div class="yk-container flex h-18 items-center justify-between gap-6">
+    <!-- Logo -->
+    <a
+      href="/"
+      class="flex items-center gap-2 text-xl font-extrabold tracking-tight text-white"
+      aria-label="Accueil — YK Groupe"
+    >
+      YK<span class="text-rouge">/</span>GROUPE
+    </a>
+
+    <!-- Navigation desktop -->
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Navigation principale">
+      {
+        navItems.map((item) => {
+          const isActive = currentPath === item.href || currentPath.startsWith(item.href);
+          return (
+            <a
+              href={item.href}
+              class:list={[
+                'text-sm font-medium tracking-wide transition-colors',
+                isActive ? 'text-white' : 'text-white/70 hover:text-white',
+              ]}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+      <a
+        href="/contact/"
+        class="rounded-md bg-rouge px-5 py-2.5 text-sm font-semibold tracking-wide text-white transition-colors hover:bg-rouge-sombre"
+      >
+        Contactez-nous
+      </a>
+    </nav>
+
+    <!-- Mobile menu button (îlot JS à ajouter en phase 2) -->
+    <button
+      type="button"
+      class="lg:hidden"
+      aria-label="Ouvrir le menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="4" y1="6" x2="20" y2="6" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="18" x2="20" y2="18" />
+      </svg>
+    </button>
+  </div>
+</header>

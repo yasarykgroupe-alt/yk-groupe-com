@@ -1,0 +1,74 @@
+---
+/**
+ * Composant <JsonLd /> — injecte le JSON-LD Schema.org adapté au type de page.
+ * Prend en entrée le frontmatter de la page et construit dynamiquement le @graph.
+ *
+ * Usage : <JsonLd {frontmatter} title={…} description={…} url={…} />
+ */
+import type { SeoFrontmatter } from '@lib/seo';
+import {
+  organizationSchema,
+  localBusinessSchema,
+  websiteSchema,
+  buildBreadcrumbSchema,
+  buildPageSchema,
+  buildServiceSchema,
+  buildFaqSchema,
+  buildJsonLdGraph,
+} from '@lib/schema';
+import { resolveCanonical } from '@lib/seo';
+
+interface Props {
+  frontmatter: SeoFrontmatter;
+}
+
+const { frontmatter } = Astro.props;
+const pathname = Astro.url.pathname;
+const url = frontmatter.canonical ?? resolveCanonical(pathname);
+const { schema, title, description } = frontmatter;
+
+// Construction du @graph selon le type de page
+const entities: object[] = [organizationSchema, websiteSchema];
+
+// Homepage → ajouter LocalBusiness
+if (pathname === '/' || pathname === '') {
+  entities.push(localBusinessSchema);
+}
+
+// Breadcrumb si fourni
+if (schema.breadcrumb && schema.breadcrumb.length > 0) {
+  entities.push(buildBreadcrumbSchema(schema.breadcrumb));
+}
+
+// Page principale selon type
+switch (schema.type) {
+  case 'WebPage':
+  case 'AboutPage':
+  case 'ContactPage':
+  case 'CollectionPage':
+    entities.push(buildPageSchema({ type: schema.type, title, description, url }));
+    break;
+  case 'Service':
+    if (schema.service) {
+      entities.push(
+        buildServiceSchema({
+          name: schema.service.name,
+          description: schema.service.description,
+          areaServed: schema.service.areaServed,
+        }),
+      );
+    }
+    entities.push(buildPageSchema({ type: 'WebPage', title, description, url }));
+    break;
+  case 'FAQPage':
+    if (schema.faq) {
+      entities.push(buildFaqSchema(schema.faq));
+    }
+    entities.push(buildPageSchema({ type: 'WebPage', title, description, url }));
+    break;
+}
+
+const graph = buildJsonLdGraph(entities);
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(graph)} is:inline />

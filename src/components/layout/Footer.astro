@@ -1,0 +1,91 @@
+---
+/**
+ * Footer global — 4 colonnes (brand + 3 nav) + barre copyright.
+ */
+
+const currentYear = new Date().getFullYear();
+
+const footerCols = [
+  {
+    title: 'Solutions Web',
+    links: [
+      { label: 'Site vitrine', href: '/creation-de-site-internet/site-vitrine/' },
+      { label: 'Site e-commerce', href: '/creation-de-site-internet/site-e-commerce/' },
+      { label: 'Hébergement web', href: '/creation-de-site-internet/hebergement-web/' },
+    ],
+  },
+  {
+    title: 'Stratégie digitale',
+    links: [
+      { label: 'Référencement SEO', href: '/strategie-digitale/referencement-seo/' },
+      { label: 'Google Ads', href: '/strategie-digitale/google-ads/' },
+      { label: 'Réseaux sociaux', href: '/strategie-digitale/reseaux-sociaux/' },
+    ],
+  },
+  {
+    title: 'YK Groupe',
+    links: [
+      { label: 'Notre histoire', href: '/notre-histoire/' },
+      { label: 'Nos réalisations', href: '/nos-realisations/' },
+      { label: 'FAQ', href: '/faq/' },
+      { label: 'Contact', href: '/contact/' },
+    ],
+  },
+];
+---
+
+<footer class="border-t border-white/5 bg-noir-0a pt-20 pb-10" role="contentinfo">
+  <div class="yk-container">
+    <!-- Top : Brand + 3 colonnes -->
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-8 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+      <!-- Brand -->
+      <div class="max-w-sm">
+        <a href="/" class="text-xl font-extrabold tracking-tight text-white">
+          YK<span class="text-rouge">/</span>GROUPE
+        </a>
+        <p class="mt-4 text-sm leading-relaxed text-white/50">
+          Votre agence digitale de proximité à Clermont-Ferrand. Impactez, Connectez.
+        </p>
+      </div>
+
+      <!-- Colonnes nav -->
+      {
+        footerCols.map((col) => (
+          <div>
+            <h4 class="mb-5 text-xs font-bold uppercase tracking-[2px] text-white/40">
+              {col.title}
+            </h4>
+            <ul class="space-y-2.5">
+              {col.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="text-sm text-white/60 transition-colors hover:text-white"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Bottom : copyright + légal -->
+    <div
+      class="mt-16 flex flex-col items-start justify-between gap-3 border-t border-white/5 pt-8 text-xs text-white/30 sm:flex-row sm:items-center"
+    >
+      <span>YK Groupe © {currentYear} — Gerzat, Clermont-Ferrand</span>
+      <div class="flex gap-4">
+        <a href="/mentions-legales/" class="transition-colors hover:text-white/60">
+          Mentions légales
+        </a>
+        <span class="opacity-40">·</span>
+        <a href="/politique-de-cookies/" class="transition-colors hover:text-white/60">
+          Politique de cookies
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

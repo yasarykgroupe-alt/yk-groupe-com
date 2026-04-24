@@ -1,0 +1,85 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Agence web Clermont-Ferrand | YK Groupe — Sites & SEO',
+  description:
+    "Agence web à Clermont-Ferrand, YK Groupe crée sites internet, SEO et Google Ads pour TPE/PME d'Auvergne. 150+ clients, devis gratuit sous 24h.",
+  ogImage: '/og/default.jpg',
+  keywords: [
+    'agence web Clermont-Ferrand',
+    'création site internet Auvergne',
+    'agence digitale Gerzat',
+    'SEO Clermont-Ferrand',
+    'Google Ads Auvergne',
+    'TPE PME Puy-de-Dôme',
+  ],
+  schema: {
+    type: 'WebPage',
+    breadcrumb: [{ name: 'Accueil', url: '/' }],
+  },
+  noindex: false,
+};
+---
+
+<BaseLayout {frontmatter}>
+  <!-- Hero placeholder — section finale à venir en Phase 2 -->
+  <section class="relative flex min-h-[80vh] items-center overflow-hidden bg-noir-111 py-24">
+    <div class="yk-container">
+      <div class="max-w-3xl">
+        <p class="yk-section-label mb-6">Agence web · Clermont-Ferrand</p>
+        <h1 class="text-hero-sm font-extrabold leading-tight text-white md:text-hero-md lg:text-hero-lg">
+          Votre agence web qui génère
+          <span
+            class="inline-block bg-gradient-to-br from-rouge-clair via-rouge to-rouge-sombre bg-clip-text text-transparent"
+          >
+            des résultats concrets
+          </span>
+        </h1>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed text-white/60">
+          YK Groupe accompagne les TPE/PME d'Auvergne dans leur transformation digitale — sites
+          web performants, référencement local et stratégies qui convertissent vraiment.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href="/contact/" class="yk-btn-primary">
+            Demander un devis gratuit
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="/nos-realisations/" class="yk-btn-outline">
+            <span aria-hidden="true">▶</span>
+            Voir nos réalisations
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="mt-16 grid grid-cols-3 gap-8 border-t border-white/5 pt-10">
+          <div>
+            <div class="text-4xl font-extrabold text-rouge">150+</div>
+            <div class="mt-1 text-xs uppercase tracking-wide text-white/50">
+              Clients accompagnés
+            </div>
+          </div>
+          <div>
+            <div class="text-4xl font-extrabold text-rouge">4 ans</div>
+            <div class="mt-1 text-xs uppercase tracking-wide text-white/50">D'expertise locale</div>
+          </div>
+          <div>
+            <div class="text-4xl font-extrabold text-rouge">100%</div>
+            <div class="mt-1 text-xs uppercase tracking-wide text-white/50">Satisfaction client</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Placeholder : sections à venir en Phase 2 -->
+  <section class="py-24 text-center text-white/40">
+    <div class="yk-container">
+      <p class="text-sm uppercase tracking-widest">Phase 2 — sections à venir</p>
+      <p class="mt-2 text-xs">
+        Services · À propos · Processus · Portfolio · FAQ · CTA final
+      </p>
+    </div>
+  </section>
+</BaseLayout>

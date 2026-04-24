@@ -1,0 +1,71 @@
+---
+/**
+ * Layout racine — wraps toutes les pages.
+ * Compose <head> (via <Seo /> + <JsonLd />) + <Header /> + <slot /> + <Footer />.
+ */
+import type { SeoFrontmatter } from '@lib/seo';
+import { SeoFrontmatterSchema, SITE_LANG } from '@lib/seo';
+import Seo from '@components/seo/Seo.astro';
+import JsonLd from '@components/seo/JsonLd.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+
+import '@styles/globals.css';
+
+interface Props {
+  frontmatter: SeoFrontmatter;
+}
+
+// Validation Zod du frontmatter au build : si un champ est absent/invalide,
+// le build Astro échouera avec un message clair. Garantit la qualité SEO.
+const parsed = SeoFrontmatterSchema.safeParse(Astro.props.frontmatter);
+if (!parsed.success) {
+  throw new Error(
+    `[SEO] Frontmatter invalide pour ${Astro.url.pathname} :\n${parsed.error.errors
+      .map((e) => `  - ${e.path.join('.')}: ${e.message}`)
+      .join('\n')}`,
+  );
+}
+const frontmatter = parsed.data;
+
+const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+---
+
+<!doctype html>
+<html lang={SITE_LANG}>
+  <head>
+    <Seo {frontmatter} />
+    <JsonLd {frontmatter} />
+
+    <!-- Preconnect pour fonts et assets critiques (0 externe pour l'instant) -->
+
+    <!-- Cloudflare Web Analytics (RGPD-friendly, zéro cookie) -->
+    {
+      cfAnalyticsToken && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={`{"token": "${cfAnalyticsToken}"}`}
+        />
+      )
+    }
+  </head>
+  <body>
+    <!-- Skip link pour accessibilité clavier / lecteurs d'écran -->
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-rouge focus:px-4 focus:py-2 focus:text-white"
+    >
+      Aller au contenu principal
+    </a>
+
+    <Header />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>
