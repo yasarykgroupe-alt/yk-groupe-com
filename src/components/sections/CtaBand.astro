@@ -19,12 +19,21 @@ const {
 <section class="bg-noir-111 pb-24 pt-4 lg:pb-32" aria-label="Passer à l'action">
   <div class="yk-container">
     <div
-      class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-rouge to-rouge-sombre px-8 py-14 md:px-16 md:py-20 lg:px-20"
+      class="relative overflow-hidden rounded-2xl px-8 py-14 md:px-16 md:py-20 lg:px-20"
+      style="background: linear-gradient(135deg, #07080D 0%, #101119 30%, #0D1A2E 60%, #101119 100%); border: 1px solid rgba(0,224,255,0.15);"
     >
-      <!-- Cercle décoratif -->
+      <!-- Glow cyan gauche -->
       <span
-        class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/5"
-        aria-hidden="true"></span>
+        class="pointer-events-none absolute -left-16 top-0 h-64 w-64 rounded-full opacity-40"
+        aria-hidden="true"
+        style="background: radial-gradient(circle, rgba(0,224,255,0.35) 0%, transparent 70%);"
+      ></span>
+      <!-- Glow violet droite -->
+      <span
+        class="pointer-events-none absolute -right-16 bottom-0 h-64 w-64 rounded-full opacity-30"
+        aria-hidden="true"
+        style="background: radial-gradient(circle, rgba(167,139,250,0.4) 0%, transparent 70%);"
+      ></span>
 
       <div class="relative z-10 flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
         <h2
@@ -33,7 +42,8 @@ const {
         />
         <a
           href={ctaHref}
-          class="inline-flex flex-shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-white px-9 py-4 text-sm font-bold text-rouge transition-transform hover:-translate-y-0.5"
+          class="inline-flex flex-shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-9 py-4 text-sm font-bold text-noir transition-all hover:-translate-y-0.5"
+          style="background: linear-gradient(135deg, #00E0FF 0%, #A78BFA 100%); box-shadow: 0 8px 32px rgba(0,224,255,0.3);"
         >
           {ctaLabel}
           <span aria-hidden="true">→</span>
