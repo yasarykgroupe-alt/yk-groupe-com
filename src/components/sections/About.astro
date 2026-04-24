@@ -29,11 +29,17 @@ const points = [
     <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-24">
       <!-- Colonne gauche : carte-visuel (placeholder design) -->
       <div class="relative min-h-[380px] lg:min-h-[500px]" aria-hidden="true">
-        <!-- Card principale fond clair -->
-        <div
-          class="absolute inset-0 flex items-center justify-center rounded-3xl border border-[#E5E7EE] bg-gradient-to-br from-[#F0F2F8] to-[#E9EBF4] italic text-[#9BA5C0]"
-        >
-          <span class="text-sm">Image équipe / bureau YK Groupe</span>
+        <!-- Photo équipe YK Groupe -->
+        <div class="absolute inset-0 overflow-hidden rounded-3xl">
+          <img
+            src="/images/about-team.webp"
+            alt="Équipe YK Groupe — agence digitale à Gerzat, Clermont-Ferrand"
+            width="988"
+            height="988"
+            class="h-full w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <!-- Badge flottant top-gauche -->
         <div

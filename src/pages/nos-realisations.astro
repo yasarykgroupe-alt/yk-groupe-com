@@ -32,7 +32,7 @@ const projects = [
     services: ['Site vitrine', 'SEO local'],
     location: 'Clermont-Ferrand',
     result: 'Top 3 Google "garage auto Clermont-Ferrand" en 3 mois',
-    color: 'from-blue-900/30 to-blue-950/50',
+    img: '/images/portfolio-1.webp',
   },
   {
     client: 'Pro Façade Toiture',
@@ -40,7 +40,7 @@ const projects = [
     services: ['Site vitrine', 'Google Ads'],
     location: 'Puy-de-Dôme',
     result: '+280% de demandes de devis depuis la refonte',
-    color: 'from-orange-900/30 to-orange-950/50',
+    img: '/images/portfolio-2.webp',
   },
   {
     client: 'Kiné Rehab 63',
@@ -48,7 +48,7 @@ const projects = [
     services: ['Site vitrine', 'SEO local'],
     location: 'Aubière',
     result: 'Fiche Google optimisée — 200+ avis positifs',
-    color: 'from-teal-900/30 to-teal-950/50',
+    img: '/images/portfolio-3.webp',
   },
   {
     client: 'Habitat Construction',
@@ -56,7 +56,7 @@ const projects = [
     services: ['Site vitrine', 'SEO', 'Google Ads'],
     location: 'Clermont-Ferrand',
     result: '× 4 de leads qualifiés en 6 mois',
-    color: 'from-stone-900/30 to-stone-950/50',
+    img: '/images/portfolio-4.webp',
   },
   {
     client: 'Hookah Shop',
@@ -64,7 +64,7 @@ const projects = [
     services: ['Site e-commerce', 'SEO'],
     location: 'Clermont-Ferrand',
     result: 'Boutique en ligne lancée — 50+ commandes/mois',
-    color: 'from-purple-900/30 to-purple-950/50',
+    img: '/images/portfolio-5.webp',
   },
   {
     client: 'Mike Artisan Peintre',
@@ -72,7 +72,7 @@ const projects = [
     services: ['Site vitrine', 'Réseaux sociaux'],
     location: 'Riom',
     result: 'Calendrier complet 2 mois après la mise en ligne',
-    color: 'from-yellow-900/30 to-yellow-950/50',
+    img: '/images/portfolio-6.webp',
   },
 ];
 
@@ -93,18 +93,19 @@ const projects = [
         {
           projects.map((p) => (
             <article class="group overflow-hidden rounded-2xl border border-[#E5E7EE] bg-white">
-              <!-- Visuel placeholder -->
-              <div class:list={['relative h-44 bg-gradient-to-br', p.color, 'flex items-center justify-center']}>
-                <div class="text-center">
-                  <p class="text-2xl font-black text-[#3B4168]">{p.client}</p>
-                  <p class="mt-1 text-xs text-[#9BA5C0]">{p.location}</p>
-                </div>
+              <!-- Visuel projet -->
+              <div class="relative h-52 overflow-hidden">
+                <img
+                  src={p.img}
+                  alt={`${p.client} — réalisation YK Groupe`}
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span
-                  class="absolute inset-0 flex items-center justify-center bg-white/0 text-sm font-semibold text-[#0A0E27] opacity-0 backdrop-blur-sm transition-all group-hover:bg-white/60 group-hover:opacity-100"
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100"
                   aria-hidden="true"
-                >
-                  [Photo à venir]
-                </span>
+                />
               </div>
 
               <!-- Info -->
@@ -134,11 +135,6 @@ const projects = [
         }
       </div>
 
-      <div class="mt-12 text-center">
-        <p class="text-sm text-[#9BA5C0]">
-          Ces visuels sont des placeholders — les captures d'écran clients seront ajoutées prochainement.
-        </p>
-      </div>
     </div>
   </section>
 
