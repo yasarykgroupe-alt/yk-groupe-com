@@ -15,17 +15,17 @@ import { SITE_URL, SITE_NAME } from './seo';
 // ─── Constantes YK Groupe ─────────────────────────────────────
 const YK_GERZAT_ADDRESS = {
   '@type': 'PostalAddress',
+  streetAddress: '61 Rue des Martyrs',
   addressLocality: 'Gerzat',
   postalCode: '63360',
   addressRegion: 'Auvergne-Rhône-Alpes',
   addressCountry: 'FR',
 } as const;
 
-// Coordonnées GPS approximatives Gerzat centre (À AFFINER avec adresse exacte fournie par user)
 const YK_GPS = {
   '@type': 'GeoCoordinates',
-  latitude: 45.8181,
-  longitude: 3.1419,
+  latitude: 45.8259,
+  longitude: 3.1198,
 } as const;
 
 const YK_AREA_SERVED = [
