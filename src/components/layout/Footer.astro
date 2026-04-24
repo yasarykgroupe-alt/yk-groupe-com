@@ -1,6 +1,7 @@
 ---
 /**
  * Footer global — 4 colonnes (brand + 3 nav) + barre copyright.
+ * Thème Nuit — fond quasi-noir #07080D.
  */
 
 const currentYear = new Date().getFullYear();
@@ -34,7 +35,7 @@ const footerCols = [
 ];
 ---
 
-<footer class="border-t border-white/10 bg-[#0A0E27] pt-20 pb-10" role="contentinfo">
+<footer class="border-t border-white/10 bg-[#07080D] pt-20 pb-10" role="contentinfo">
   <div class="yk-container">
     <!-- Top : Brand + 3 colonnes -->
     <div class="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-8 lg:grid-cols-[2fr_1fr_1fr_1fr]">
@@ -56,12 +57,11 @@ const footerCols = [
         </p>
       </div>
 
-      <!-- Colonnes nav — h2 au lieu de h4 pour respecter la hiérarchie sémantique,
-           visuellement stylé en petit caps -->
+      <!-- Colonnes nav -->
       {
         footerCols.map((col) => (
           <div>
-            <h2 class="mb-5 text-xs font-bold uppercase tracking-[2px] text-white/55">
+            <h2 class="mb-5 text-xs font-bold uppercase tracking-[2px] text-white/50">
               {col.title}
             </h2>
             <ul class="space-y-2.5">
@@ -69,7 +69,7 @@ const footerCols = [
                 <li>
                   <a
                     href={link.href}
-                    class="text-sm text-white/70 transition-colors hover:text-white"
+                    class="text-sm text-white/60 transition-colors hover:text-rouge"
                   >
                     {link.label}
                   </a>
@@ -81,9 +81,9 @@ const footerCols = [
       }
     </div>
 
-    <!-- Bottom : copyright + légal — contraste AA (≥ 4.5:1) -->
+    <!-- Bottom : copyright + légal -->
     <div
-      class="mt-16 flex flex-col items-start justify-between gap-3 border-t border-white/5 pt-8 text-xs text-white/55 sm:flex-row sm:items-center"
+      class="mt-16 flex flex-col items-start justify-between gap-3 border-t border-white/5 pt-8 text-xs text-white/40 sm:flex-row sm:items-center"
     >
       <span>YK Groupe © {currentYear} — Gerzat, Clermont-Ferrand</span>
       <div class="flex gap-4">

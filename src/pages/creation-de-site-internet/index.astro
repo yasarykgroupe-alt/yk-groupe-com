@@ -75,16 +75,16 @@ const whyUs = [
   subtitle="Des sites web professionnels, performants et optimisés pour le SEO local. YK Groupe crée votre présence en ligne sur mesure pour les TPE et PME d'Auvergne."
 >
   <!-- Services cards -->
-  <section class="bg-[#F0F2F8] py-20 lg:py-28" aria-labelledby="services-heading">
+  <section class="bg-[#181A26] py-20 lg:py-28" aria-labelledby="services-heading">
     <div class="yk-container">
       <div class="mb-14">
         <p class="yk-section-label mb-4">Nos offres web</p>
         <h2
           id="services-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-[#0A0E27] md:text-4xl"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
         >
           Choisissez la solution adaptée<br />
-          <span class="text-[#6B7390]">à votre activité</span>
+          <span class="text-[#8A8FAA]">à votre activité</span>
         </h2>
       </div>
 
@@ -93,18 +93,18 @@ const whyUs = [
           services.map((s) => (
             <a
               href={s.href}
-              class="group relative flex flex-col overflow-hidden rounded-2xl border border-[#E5E7EE] bg-white p-8 transition-all hover:border-rouge/30 hover:shadow-card"
+              class="group relative flex flex-col overflow-hidden rounded-2xl border border-[#22253A] bg-[#101119] p-6  transition-all hover:border-rouge/30 hover:shadow-card"
             >
-              <span class="pointer-events-none absolute right-6 top-6 select-none text-6xl font-black text-[#0A0E27]/[0.04]" aria-hidden="true">
+              <span class="pointer-events-none absolute right-6 top-6 select-none text-6xl font-black text-[#F4F5FA]/[0.04]" aria-hidden="true">
                 {s.num}
               </span>
 
-              <h3 class="text-xl font-bold text-[#0A0E27]">{s.title}</h3>
-              <p class="mt-3 text-sm leading-relaxed text-[#6B7390]">{s.description}</p>
+              <h3 class="text-xl font-bold text-[#F4F5FA]">{s.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-[#8A8FAA]">{s.description}</p>
 
               <ul class="mt-6 space-y-2">
                 {s.features.map((f) => (
-                  <li class="flex items-center gap-2 text-sm text-[#3B4168]">
+                  <li class="flex items-center gap-2 text-sm text-[#C9CCE0]">
                     <svg class="h-4 w-4 flex-shrink-0 text-rouge" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
                     </svg>
@@ -127,7 +127,7 @@ const whyUs = [
   </section>
 
   <!-- Visuel développement -->
-  <div class="bg-[#F0F2F8] px-0 py-12 lg:py-16">
+  <div class="bg-[#181A26] px-0 py-12 lg:py-16">
     <div class="yk-container">
       <div class="overflow-hidden rounded-2xl shadow-card">
         <img
@@ -144,19 +144,19 @@ const whyUs = [
   </div>
 
   <!-- Pourquoi nous -->
-  <section class="bg-white py-20 lg:py-28" aria-labelledby="why-heading">
+  <section class="bg-[#07080D] py-20 lg:py-28" aria-labelledby="why-heading">
     <div class="yk-container">
       <div class="grid gap-14 lg:grid-cols-2 lg:items-start lg:gap-20">
         <div>
           <p class="yk-section-label mb-4">Pourquoi YK Groupe</p>
           <h2
             id="why-heading"
-            class="text-3xl font-extrabold leading-tight tracking-tight text-[#0A0E27] md:text-4xl"
+            class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
           >
             Une agence web locale<br />
-            <span class="text-[#6B7390]">qui livre des résultats</span>
+            <span class="text-[#8A8FAA]">qui livre des résultats</span>
           </h2>
-          <p class="mt-5 text-sm leading-relaxed text-[#6B7390]">
+          <p class="mt-5 text-sm leading-relaxed text-[#8A8FAA]">
             À Clermont-Ferrand comme à Gerzat, Aubière, Chamalières ou Cournon-d'Auvergne, les
             entreprises ont besoin d'une agence web qui comprend leur marché local. YK Groupe
             combine expertise technique de haut niveau et connaissance du tissu économique
@@ -166,9 +166,9 @@ const whyUs = [
           <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {
               whyUs.map((item) => (
-                <div class="rounded-xl border border-[#E5E7EE] bg-[#F0F2F8] p-5">
-                  <p class="text-sm font-bold text-[#0A0E27]">{item.label}</p>
-                  <p class="mt-1 text-xs leading-relaxed text-[#6B7390]">{item.detail}</p>
+                <div class="rounded-xl border border-[#22253A] bg-[#181A26] p-5">
+                  <p class="text-sm font-bold text-[#F4F5FA]">{item.label}</p>
+                  <p class="mt-1 text-xs leading-relaxed text-[#8A8FAA]">{item.detail}</p>
                 </div>
               ))
             }
@@ -178,7 +178,7 @@ const whyUs = [
         <!-- Process -->
         <div>
           <p class="yk-section-label mb-4">Notre méthode</p>
-          <h2 class="text-2xl font-extrabold text-[#0A0E27]">Comment ça se passe ?</h2>
+          <h2 class="text-2xl font-extrabold text-[#F4F5FA]">Comment ça se passe ?</h2>
           <div class="mt-8 space-y-6">
             {
               [
@@ -192,8 +192,8 @@ const whyUs = [
                     {p.step}
                   </span>
                   <div>
-                    <p class="text-sm font-bold text-[#0A0E27]">{p.title}</p>
-                    <p class="mt-1 text-sm leading-relaxed text-[#6B7390]">{p.text}</p>
+                    <p class="text-sm font-bold text-[#F4F5FA]">{p.title}</p>
+                    <p class="mt-1 text-sm leading-relaxed text-[#8A8FAA]">{p.text}</p>
                   </div>
                 </div>
               ))

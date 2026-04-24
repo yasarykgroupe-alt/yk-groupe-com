@@ -87,16 +87,16 @@ const milestones = [
   subtitle="Fondée en 2022 à Gerzat, YK Groupe accompagne les TPE et PME d'Auvergne dans leur transformation numérique : sites web, SEO, Google Ads et réseaux sociaux."
 >
   <!-- Intro / Mission -->
-  <section class="bg-[#F0F2F8] py-20 lg:py-28">
+  <section class="bg-[#181A26] py-20 lg:py-28">
     <div class="yk-container">
       <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
         <div>
           <p class="yk-section-label mb-4">Notre mission</p>
-          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-[#0A0E27] md:text-4xl">
+          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl">
             Impactez. Connectez.<br />
-            <span class="text-[#6B7390]">Votre succès digital commence ici.</span>
+            <span class="text-[#8A8FAA]">Votre succès digital commence ici.</span>
           </h2>
-          <div class="mt-6 space-y-4 text-sm leading-relaxed text-[#6B7390]">
+          <div class="mt-6 space-y-4 text-sm leading-relaxed text-[#8A8FAA]">
             <p>
               YK Groupe est née d'une frustration : voir des entrepreneurs ambitieux de
               Clermont-Ferrand, Gerzat, Riom et de toute l'Auvergne se contenter de sites lents,
@@ -126,10 +126,10 @@ const milestones = [
               { num: '100%', label: 'Lighthouse score', sub: 'sur chaque livraison' },
               { num: "4 ans", label: "d'expertise digitale", sub: "web, SEO, Ads" },
             ].map((stat) => (
-              <div class="rounded-xl border border-[#E5E7EE] bg-white p-6">
+              <div class="rounded-xl border border-[#22253A] bg-[#101119] p-6">
                 <p class="text-3xl font-black text-rouge">{stat.num}</p>
-                <p class="mt-1 text-sm font-semibold text-[#0A0E27]">{stat.label}</p>
-                <p class="text-xs text-[#9BA5C0]">{stat.sub}</p>
+                <p class="mt-1 text-sm font-semibold text-[#F4F5FA]">{stat.label}</p>
+                <p class="text-xs text-[#5A5F7A]">{stat.sub}</p>
               </div>
             ))
           }
@@ -139,13 +139,13 @@ const milestones = [
   </section>
 
   <!-- Valeurs -->
-  <section class="bg-white py-20 lg:py-28" aria-labelledby="values-heading">
+  <section class="bg-[#07080D] py-20 lg:py-28" aria-labelledby="values-heading">
     <div class="yk-container">
       <div class="mb-14 text-center">
         <p class="yk-section-label mb-4">Ce qui nous guide</p>
         <h2
           id="values-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-[#0A0E27] md:text-4xl"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
         >
           Nos valeurs
         </h2>
@@ -154,7 +154,7 @@ const milestones = [
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {
           values.map((v) => (
-            <div class="rounded-xl border border-[#E5E7EE] bg-[#F0F2F8] p-7">
+            <div class="rounded-xl border border-[#22253A] bg-[#181A26] p-7">
               <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-rouge/20 bg-rouge/10">
                 {v.icon === 'map-pin' && (
                   <svg
@@ -246,8 +246,8 @@ const milestones = [
                   </svg>
                 )}
               </div>
-              <h3 class="mb-3 text-base font-bold text-[#0A0E27]">{v.title}</h3>
-              <p class="text-sm leading-relaxed text-[#6B7390]">{v.description}</p>
+              <h3 class="mb-3 text-base font-bold text-[#F4F5FA]">{v.title}</h3>
+              <p class="text-sm leading-relaxed text-[#8A8FAA]">{v.description}</p>
             </div>
           ))
         }
@@ -256,13 +256,13 @@ const milestones = [
   </section>
 
   <!-- Timeline -->
-  <section class="bg-[#F0F2F8] py-20 lg:py-28" aria-labelledby="timeline-heading">
+  <section class="bg-[#181A26] py-20 lg:py-28" aria-labelledby="timeline-heading">
     <div class="yk-container">
       <div class="mb-14">
         <p class="yk-section-label mb-4">Notre parcours</p>
         <h2
           id="timeline-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-[#0A0E27] md:text-4xl"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
         >
           4 ans de croissance continue
         </h2>
@@ -282,7 +282,7 @@ const milestones = [
 
               <!-- Dot -->
               <div class="relative flex-shrink-0">
-                <div class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-rouge bg-white">
+                <div class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-rouge bg-[#101119]">
                   <div class="h-2 w-2 rounded-full bg-rouge" />
                 </div>
               </div>
@@ -290,8 +290,8 @@ const milestones = [
               <!-- Content -->
               <div class="pb-2">
                 <span class="text-xs font-bold text-rouge">{m.year}</span>
-                <h3 class="mt-1 text-lg font-bold text-[#0A0E27]">{m.event}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-[#6B7390]">{m.detail}</p>
+                <h3 class="mt-1 text-lg font-bold text-[#F4F5FA]">{m.event}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-[#8A8FAA]">{m.detail}</p>
               </div>
             </div>
           ))
@@ -301,7 +301,7 @@ const milestones = [
   </section>
 
   <!-- Founder -->
-  <section class="bg-white py-20 lg:py-28">
+  <section class="bg-[#07080D] py-20 lg:py-28">
     <div class="yk-container">
       <div class="grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">
         <!-- Photo du fondateur -->
@@ -320,11 +320,11 @@ const milestones = [
         <!-- Texte -->
         <div>
           <p class="yk-section-label mb-4">Le fondateur</p>
-          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-[#0A0E27] md:text-4xl">
+          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl">
             Yasar KESKIN
           </h2>
           <p class="mt-2 text-sm text-rouge">Fondateur & Directeur — YK Groupe, Gerzat</p>
-          <div class="mt-6 space-y-4 text-sm leading-relaxed text-[#6B7390]">
+          <div class="mt-6 space-y-4 text-sm leading-relaxed text-[#8A8FAA]">
             <p>
               Passionné par le web depuis plus de 10 ans, Yasar a créé YK Groupe avec une vision
               claire : permettre aux entrepreneurs d'Auvergne de rivaliser avec n'importe quelle

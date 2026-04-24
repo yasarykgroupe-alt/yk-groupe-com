@@ -1,7 +1,7 @@
 ---
 /**
  * About — section "notre approche / projet client" avec 3 points et CTA.
- * Pattern épuré (pas de visuel lourd en placeholder) — design plus éditorial.
+ * Thème Nuit — fond sombre, accents cyan.
  */
 import Button from '@components/ui/Button.astro';
 
@@ -24,10 +24,10 @@ const points = [
 ];
 ---
 
-<section class="bg-[#F8F9FC] py-24 lg:py-32" aria-labelledby="about-heading">
+<section class="bg-[#101119] py-24 lg:py-32" aria-labelledby="about-heading">
   <div class="yk-container">
     <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-24">
-      <!-- Colonne gauche : carte-visuel (placeholder design) -->
+      <!-- Colonne gauche : carte-visuel -->
       <div class="relative min-h-[380px] lg:min-h-[500px]" aria-hidden="true">
         <!-- Photo équipe YK Groupe -->
         <div class="absolute inset-0 overflow-hidden rounded-3xl">
@@ -43,16 +43,16 @@ const points = [
         </div>
         <!-- Badge flottant top-gauche -->
         <div
-          class="absolute -left-5 top-10 inline-block rounded-xl bg-rouge px-5 py-3.5 text-sm font-bold text-white shadow-btn-rouge"
+          class="absolute -left-5 top-10 inline-block rounded-xl bg-rouge px-5 py-3.5 text-sm font-bold text-[#07080D] shadow-btn-rouge"
         >
           🏆 Top agence Auvergne
         </div>
         <!-- Card stat flottante bas-droite -->
         <div
-          class="absolute -right-5 bottom-10 min-w-[160px] rounded-2xl border border-[#E5E7EE] bg-white p-7 shadow-card"
+          class="absolute -right-5 bottom-10 min-w-[160px] rounded-2xl border border-[#22253A] bg-[#101119] p-7 shadow-card"
         >
           <div class="text-4xl font-black leading-none text-rouge">4</div>
-          <div class="mt-1 text-xs text-[#6B7390]">ans à vos côtés</div>
+          <div class="mt-1 text-xs text-[#8A8FAA]">ans à vos côtés</div>
         </div>
       </div>
 
@@ -61,7 +61,7 @@ const points = [
         <p class="yk-section-label mb-4">Notre approche</p>
         <h2
           id="about-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-[#0A0E27] md:text-4xl"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
         >
           Ce n'est pas juste du business,<br />
           c'est <span class="text-rouge">votre projet</span> qui compte
@@ -73,12 +73,12 @@ const points = [
               <li class="flex gap-4">
                 <span
                   class="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-rouge"
-                  style="box-shadow: 0 0 12px rgba(0,71,255,0.4);"
+                  style="box-shadow: 0 0 12px rgba(0,224,255,0.5);"
                   aria-hidden="true"
                 />
                 <div>
-                  <h3 class="mb-1 text-base font-bold text-[#0A0E27]">{point.title}</h3>
-                  <p class="text-sm leading-relaxed text-[#6B7390]">{point.description}</p>
+                  <h3 class="mb-1 text-base font-bold text-[#F4F5FA]">{point.title}</h3>
+                  <p class="text-sm leading-relaxed text-[#8A8FAA]">{point.description}</p>
                 </div>
               </li>
             ))

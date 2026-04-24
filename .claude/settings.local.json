@@ -18,7 +18,15 @@
       "Bash(git push *)",
       "Bash(python -c ' *)",
       "Bash(identify public/images/*.png)",
-      "Bash(pnpm astro *)"
+      "Bash(pnpm astro *)",
+      "WebFetch(domain:v2.yk-groupe.com)",
+      "WebFetch(domain:yk-groupe.com)",
+      "Bash(curl -s -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/124.0.0.0 Safari/537.36\" \"https://yk-groupe.com/\")",
+      "Bash(curl -s -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/124.0.0.0 Safari/537.36\" \"https://yk-groupe.com/\" -o /tmp/yk_home.html)",
+      "Read(//tmp/**)",
+      "Bash(curl -s -A \"Mozilla/5.0 Chrome/124\" \"https://yk-groupe.com/nos-realisations/\")",
+      "Bash(curl -s -A \"Mozilla/5.0 Chrome/124\" \"https://yk-groupe.com/notre-histoire/\")",
+      "Bash(npm run *)"
     ]
   }
 }

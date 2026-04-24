@@ -1,38 +1,37 @@
 ---
 /**
  * Hero — section d'accueil principale.
- * Fond sombre dégradé + grid pattern subtile + H1 gradient + 2 CTAs + 3 stats.
- * Design hérité du mockup WordPress mais recodé proprement.
+ * Fond sombre Nuit + grid pattern subtil + H1 gradient cyan/violet/ambre + 2 CTAs + 3 stats.
  */
 import Button from '@components/ui/Button.astro';
 ---
 
 <section
   class="relative overflow-hidden pt-32 pb-20 lg:min-h-screen lg:pt-40 lg:pb-24 flex items-center"
-  style="background: linear-gradient(135deg, #0A0E27 0%, #0D1B3E 60%, #0A0E27 100%);"
+  style="background: linear-gradient(135deg, #07080D 0%, #0D1524 60%, #07080D 100%);"
 >
-  <!-- Glow électrique (droite) + violet (gauche) -->
+  <!-- Glow cyan (droite) + violet (gauche) -->
   <div
     class="pointer-events-none absolute inset-y-0 right-0 hidden w-[65%] lg:block"
     aria-hidden="true"
-    style="background: radial-gradient(ellipse 80% 60% at 75% 45%, rgba(0,71,255,0.18) 0%, transparent 65%);"
+    style="background: radial-gradient(ellipse 80% 60% at 75% 45%, rgba(0,224,255,0.15) 0%, transparent 65%);"
   >
   </div>
   <div
     class="pointer-events-none absolute inset-y-0 left-0 hidden w-[40%] lg:block"
     aria-hidden="true"
-    style="background: radial-gradient(ellipse 70% 50% at 20% 60%, rgba(124,58,237,0.10) 0%, transparent 70%);"
+    style="background: radial-gradient(ellipse 70% 50% at 20% 60%, rgba(167,139,250,0.10) 0%, transparent 70%);"
   >
   </div>
 
-  <!-- Grid pattern subtile bleu électrique -->
+  <!-- Grid pattern subtil cyan -->
   <div
     class="pointer-events-none absolute inset-0 opacity-60"
     aria-hidden="true"
     style="
       background-image:
-        linear-gradient(rgba(0,71,255,0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,71,255,0.05) 1px, transparent 1px);
+        linear-gradient(rgba(0,224,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,224,255,0.04) 1px, transparent 1px);
       background-size: 60px 60px;
       mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
       -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
@@ -44,7 +43,7 @@ import Button from '@components/ui/Button.astro';
     <div class="max-w-3xl">
       <!-- Badge -->
       <p
-        class="mb-8 inline-flex items-center gap-2 rounded-full border border-rouge/30 bg-rouge/15 px-4 py-2 text-xs font-semibold uppercase tracking-[1px] text-rouge-clair"
+        class="mb-8 inline-flex items-center gap-2 rounded-full border border-rouge/30 bg-rouge/10 px-4 py-2 text-xs font-semibold uppercase tracking-[1px] text-rouge-clair"
       >
         <span
           class="h-1.5 w-1.5 rounded-full bg-rouge animate-pulse-slow"
@@ -52,12 +51,12 @@ import Button from '@components/ui/Button.astro';
         Agence Web · Clermont-Ferrand
       </p>
 
-      <!-- H1 avec gradient sur la fin -->
+      <!-- H1 avec gradient Nuit -->
       <h1 class="text-hero-sm font-extrabold leading-[1.05] tracking-tight text-white md:text-hero-md lg:text-hero-lg">
         Votre agence web qui génère
         <span
           class="block bg-clip-text text-transparent"
-          style="background-image: linear-gradient(135deg, #4D74FF 0%, #7C3AED 55%, #00D4FF 100%)"
+          style="background-image: linear-gradient(135deg, #00E0FF 0%, #A78BFA 50%, #FBBF24 100%)"
         >
           des résultats concrets
         </span>
@@ -83,20 +82,20 @@ import Button from '@components/ui/Button.astro';
       </div>
 
       <!-- Stats -->
-      <div class="mt-16 grid max-w-xl grid-cols-3 gap-8 border-t border-white/5 pt-10">
+      <div class="mt-16 grid max-w-xl grid-cols-3 gap-8 border-t border-white/10 pt-10">
         <div>
           <div class="text-4xl font-extrabold tracking-tight text-rouge md:text-5xl">150+</div>
           <div class="mt-1.5 text-xs uppercase tracking-wide text-white/50">
             Clients accompagnés
           </div>
         </div>
-        <div class="border-l border-white/5 pl-6 md:pl-8">
+        <div class="border-l border-white/10 pl-6 md:pl-8">
           <div class="text-4xl font-extrabold tracking-tight text-rouge md:text-5xl">4 ans</div>
           <div class="mt-1.5 text-xs uppercase tracking-wide text-white/50">
             D'expertise locale
           </div>
         </div>
-        <div class="border-l border-white/5 pl-6 md:pl-8">
+        <div class="border-l border-white/10 pl-6 md:pl-8">
           <div class="text-4xl font-extrabold tracking-tight text-rouge md:text-5xl">100%</div>
           <div class="mt-1.5 text-xs uppercase tracking-wide text-white/50">
             Satisfaction client

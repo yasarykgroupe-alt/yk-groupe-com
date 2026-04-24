@@ -5,28 +5,29 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Palette YK Groupe — Direction "Électrique" (Charte Graphique 2025)
+        // Palette YK Groupe — Direction "Nuit" (Charte Graphique 2025)
         rouge: {
-          DEFAULT: '#0047FF',  // Primaire : bleu laba électrique
-          sombre:  '#0036CC',  // Primaire foncé
-          clair:   '#4D74FF',  // Primaire clair
+          DEFAULT: '#00E0FF',  // Cyan primaire
+          sombre:  '#00B8D4',  // Cyan foncé
+          clair:   '#4DECFF',  // Cyan clair
         },
         accent: {
-          DEFAULT: '#00D4FF',  // Cyan tech
-          violet:  '#7C3AED',  // Violet créatif
+          DEFAULT: '#A78BFA',  // Violet doux
+          violet:  '#A78BFA',
+          amber:   '#FBBF24',  // Ambre
         },
         ink: {
-          DEFAULT: '#0A0E27',  // Texte principal
-          2:       '#3B4168',  // Texte secondaire
-          muted:   '#6B7390',  // Texte atténué
+          DEFAULT: '#F4F5FA',  // Texte principal (clair sur fond sombre)
+          2:       '#C9CCE0',  // Texte secondaire
+          muted:   '#8A8FAA',  // Texte atténué
         },
         noir: {
-          DEFAULT: '#0A0E27',  // Foncé (hero, footer)
-          111:     '#FFFFFF',  // Surface principale (blanche)
-          '1a':    '#F0F2F8',  // Surface secondaire (gris-bleu clair)
-          '1f':    '#E9EBF4',  // Surface tertiaire
-          '0a':    '#F6F7FB',  // Fond global off-white
-          '16':    '#F8F9FC',  // Fond très clair
+          DEFAULT: '#07080D',  // Fond principal (quasi-noir)
+          111:     '#101119',  // Surface (dark)
+          '1a':    '#181A26',  // Surface secondaire
+          '1f':    '#1F2035',  // Surface tertiaire
+          '0a':    '#0A0E1A',  // Fond foncé (footer, hero)
+          '16':    '#101119',  // Idem surface
         },
       },
       fontFamily: {
@@ -49,11 +50,11 @@ export default {
         'pulse-slow': 'pulse 3s ease-in-out infinite',
       },
       boxShadow: {
-        'btn-rouge':       '0 8px 32px rgba(0,71,255,0.28)',
-        'btn-rouge-hover': '0 12px 40px rgba(0,71,255,0.42)',
-        card:              '0 4px 24px rgba(10,14,39,0.07)',
-        'card-hover':      '0 8px 40px rgba(10,14,39,0.13)',
-        dropdown:          '0 16px 48px rgba(10,14,39,0.12), 0 2px 8px rgba(10,14,39,0.06)',
+        'btn-rouge':       '0 8px 32px rgba(0,224,255,0.28)',
+        'btn-rouge-hover': '0 12px 40px rgba(0,224,255,0.42)',
+        card:              '0 12px 32px -8px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.04)',
+        'card-hover':      '0 20px 48px -8px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08)',
+        dropdown:          '0 16px 48px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.3)',
       },
     },
   },

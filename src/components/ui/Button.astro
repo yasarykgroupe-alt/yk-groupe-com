@@ -1,7 +1,7 @@
 ---
 /**
- * Button — bouton réutilisable en 3 variants (primary rouge / outline / ghost)
- * Rendu en <a> si href fourni, sinon <button>.
+ * Button — bouton réutilisable en 3 variants.
+ * Thème Nuit : primary = dégradé cyan → violet (texte sombre), outline = bord sombre, ghost = cyan.
  */
 interface Props {
   href?: string;
@@ -30,9 +30,9 @@ const baseClasses =
 
 const variantClasses = {
   primary:
-    'text-white shadow-btn-rouge hover:shadow-btn-rouge-hover hover:-translate-y-0.5 [background:linear-gradient(135deg,#0047FF_0%,#7C3AED_100%)] hover:brightness-110',
+    'text-[#07080D] shadow-btn-rouge hover:shadow-btn-rouge-hover hover:-translate-y-0.5 [background:linear-gradient(135deg,#00E0FF_0%,#A78BFA_100%)] hover:brightness-110',
   outline:
-    'text-[#0A0E27] border border-[#CBD0DC] bg-transparent hover:border-rouge hover:bg-rouge/10 hover:text-rouge',
+    'text-[#F4F5FA] border border-[#343855] bg-transparent hover:border-rouge hover:bg-rouge/10 hover:text-rouge',
   ghost:
     'text-rouge hover:text-rouge-clair',
 };

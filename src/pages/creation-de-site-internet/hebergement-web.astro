@@ -88,26 +88,26 @@ const plans = [
   subtitle="Votre site web hébergé par des professionnels à Gerzat. Serveurs rapides, SSL inclus, sauvegardes automatiques et support technique réactif — on s'occupe de tout."
 >
   <!-- Features -->
-  <section class="bg-[#F0F2F8] py-20 lg:py-28" aria-labelledby="features-heading">
+  <section class="bg-[#181A26] py-20 lg:py-28" aria-labelledby="features-heading">
     <div class="yk-container">
       <div class="mb-14">
         <p class="yk-section-label mb-4">Inclus dans l'hébergement</p>
         <h2
           id="features-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-[#0A0E27] md:text-4xl"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
         >
           Votre site en ligne<br />
-          <span class="text-[#6B7390]">sans vous en préoccuper</span>
+          <span class="text-[#8A8FAA]">sans vous en préoccuper</span>
         </h2>
       </div>
 
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {
           features.map((f) => (
-            <div class="rounded-xl border border-[#E5E7EE] bg-white p-7">
+            <div class="rounded-xl border border-[#22253A] bg-[#101119] p-6">
               <div class="mb-4 h-1.5 w-12 rounded-full bg-rouge" />
-              <h3 class="mb-3 text-base font-bold text-[#0A0E27]">{f.title}</h3>
-              <p class="text-sm leading-relaxed text-[#6B7390]">{f.detail}</p>
+              <h3 class="mb-3 text-base font-bold text-[#F4F5FA]">{f.title}</h3>
+              <p class="text-sm leading-relaxed text-[#8A8FAA]">{f.detail}</p>
             </div>
           ))
         }
@@ -116,18 +116,18 @@ const plans = [
   </section>
 
   <!-- Plans -->
-  <section class="bg-white py-20 lg:py-28" aria-labelledby="plans-heading">
+  <section class="bg-[#07080D] py-20 lg:py-28" aria-labelledby="plans-heading">
     <div class="yk-container">
       <div class="mb-14 text-center">
         <p class="yk-section-label mb-4">Nos formules</p>
         <h2
           id="plans-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-[#0A0E27] md:text-4xl"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
         >
           Un hébergement adapté<br />
-          <span class="text-[#6B7390]">à chaque projet</span>
+          <span class="text-[#8A8FAA]">à chaque projet</span>
         </h2>
-        <p class="mx-auto mt-4 max-w-xl text-sm text-[#6B7390]">
+        <p class="mx-auto mt-4 max-w-xl text-sm text-[#8A8FAA]">
           Tous nos plans incluent un accompagnement humain. Pas de ticket automatisé — vous parlez
           directement à notre équipe à Gerzat.
         </p>
@@ -140,24 +140,24 @@ const plans = [
               class:list={[
                 'relative rounded-2xl border p-8',
                 plan.highlight
-                  ? 'border-rouge/40 bg-[#F0F2F8] shadow-btn-rouge'
-                  : 'border-[#E5E7EE] bg-[#F0F2F8]',
+                  ? 'border-rouge/40 bg-[#181A26] shadow-btn-rouge'
+                  : 'border-[#22253A] bg-[#181A26]',
               ]}
             >
               {plan.highlight && (
-                <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-rouge px-4 py-1 text-xs font-bold text-[#0A0E27]">
+                <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-rouge px-4 py-1 text-xs font-bold text-[#F4F5FA]">
                   Populaire
                 </span>
               )}
 
-              <h3 class="text-xl font-bold text-[#0A0E27]">{plan.name}</h3>
-              <p class="mt-1 text-xs text-[#9BA5C0]">{plan.ideal}</p>
+              <h3 class="text-xl font-bold text-[#F4F5FA]">{plan.name}</h3>
+              <p class="mt-1 text-xs text-[#5A5F7A]">{plan.ideal}</p>
 
-              <div class="my-6 border-t border-[#E5E7EE]" />
+              <div class="my-6 border-t border-[#22253A]" />
 
               <ul class="space-y-3">
                 {plan.features.map((f) => (
-                  <li class="flex items-center gap-2.5 text-sm text-[#3B4168]">
+                  <li class="flex items-center gap-2.5 text-sm text-[#C9CCE0]">
                     <svg
                       class="h-4 w-4 flex-shrink-0 text-rouge"
                       fill="none"
@@ -178,8 +178,8 @@ const plans = [
                 class:list={[
                   'mt-8 block rounded-lg px-6 py-3 text-center text-sm font-semibold transition-colors',
                   plan.highlight
-                    ? 'bg-rouge text-[#0A0E27] hover:bg-rouge-sombre'
-                    : 'border border-[#E5E7EE] text-[#3B4168] hover:border-rouge/40 hover:text-[#0A0E27]',
+                    ? 'bg-rouge text-[#F4F5FA] hover:bg-rouge-sombre'
+                    : 'border border-[#22253A] text-[#C9CCE0] hover:border-rouge/40 hover:text-[#F4F5FA]',
                 ]}
               >
                 Demander un devis
@@ -189,7 +189,7 @@ const plans = [
         }
       </div>
 
-      <p class="mt-8 text-center text-xs text-[#9BA5C0]">
+      <p class="mt-8 text-center text-xs text-[#5A5F7A]">
         Tarifs sur devis selon votre projet. Engagement mensuel ou annuel. Résiliation sans frais.
       </p>
     </div>
