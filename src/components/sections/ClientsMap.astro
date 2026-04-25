@@ -93,35 +93,41 @@ const locations: ClientLocation[] = [
       if (!el || !dataEl || mapLoaded) return;
       mapLoaded = true;
 
-      var locations = JSON.parse(dataEl.textContent || '[]');
-      if (placeholder) placeholder.style.display = 'none';
+      try {
+        var locations = JSON.parse(dataEl.textContent || '[]');
+        if (placeholder) placeholder.style.display = 'none';
 
-      var map = L.map(el, { center: [45.78, 3.12], zoom: 11, scrollWheelZoom: false });
+        var map = L.map(el, { center: [45.78, 3.12], zoom: 11, scrollWheelZoom: false });
 
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: 'abcd',
-        maxZoom: 19,
-      }).addTo(map);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+          attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>',
+          subdomains: 'abcd',
+          maxZoom: 19,
+        }).addTo(map);
 
-      locations.forEach(function (loc) {
-        var icon = L.divIcon({
-          html: '<div style="width:12px;height:12px;border-radius:50%;background:' + loc.color + ';border:2px solid rgba(255,255,255,0.3);box-shadow:0 0 8px ' + loc.color + '88;"></div>',
-          className: '',
-          iconSize: [12, 12],
-          iconAnchor: [6, 6],
+        locations.forEach(function (loc) {
+          var icon = L.divIcon({
+            html: '<div style="width:12px;height:12px;border-radius:50%;background:' + loc.color + ';border:2px solid rgba(255,255,255,0.3);box-shadow:0 0 8px ' + loc.color + '88;"></div>',
+            className: '',
+            iconSize: [12, 12],
+            iconAnchor: [6, 6],
+          });
+          L.marker([loc.lat, loc.lng], { icon: icon })
+            .addTo(map)
+            .bindPopup(
+              '<div style="background:#181A26;color:#F4F5FA;border:1px solid #343855;border-radius:10px;padding:10px 14px;min-width:160px;">' +
+              '<p style="font-weight:700;font-size:13px;margin:0 0 2px">' + loc.name + '</p>' +
+              '<p style="font-size:11px;color:#8A8FAA;margin:0">📍 ' + loc.city + ' · ' + loc.sector + '</p></div>',
+              { className: 'yk-popup', closeButton: false }
+            );
         });
-        L.marker([loc.lat, loc.lng], { icon: icon })
-          .addTo(map)
-          .bindPopup(
-            '<div style="background:#181A26;color:#F4F5FA;border:1px solid #343855;border-radius:10px;padding:10px 14px;min-width:160px;">' +
-            '<p style="font-weight:700;font-size:13px;margin:0 0 2px">' + loc.name + '</p>' +
-            '<p style="font-size:11px;color:#8A8FAA;margin:0">📍 ' + loc.city + ' · ' + loc.sector + '</p></div>',
-            { className: 'yk-popup', closeButton: false }
-          );
-      });
 
-      L.circle([45.7667, 3.1], { color: '#00E0FF', fillColor: '#00E0FF', fillOpacity: 0.06, weight: 1, radius: 8000 }).addTo(map);
+        L.circle([45.7667, 3.1], { color: '#00E0FF', fillColor: '#00E0FF', fillOpacity: 0.06, weight: 1, radius: 8000 }).addTo(map);
+      } catch (e) {
+        mapLoaded = false;
+        var ph = document.getElementById('map-placeholder');
+        if (ph) ph.innerHTML = '<p class="text-sm text-[#5A5F7A] text-center p-8">Carte temporairement indisponible</p>';
+      }
     }
 
     function loadLeaflet() {
@@ -129,21 +135,38 @@ const locations: ClientLocation[] = [
 
       var link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      link.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css';
       document.head.appendChild(link);
 
       var script = document.createElement('script');
-      script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      script.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js';
       script.onload = initMap;
+      script.onerror = function () {
+        var ph = document.getElementById('map-placeholder');
+        if (ph) ph.innerHTML = '<p class="text-sm text-[#5A5F7A] text-center p-8">Carte temporairement indisponible</p>';
+      };
       document.head.appendChild(script);
     }
 
     var mapEl = document.getElementById('clients-map');
-    if (mapEl && 'IntersectionObserver' in window) {
+    if (!mapEl) return;
+
+    // 1. Déclenche au scroll (500px avant l'entrée dans la vue)
+    if ('IntersectionObserver' in window) {
       var obs = new IntersectionObserver(function (entries) {
         if (entries[0].isIntersecting) { loadLeaflet(); obs.disconnect(); }
-      }, { rootMargin: '200px' });
+      }, { rootMargin: '500px' });
       obs.observe(mapEl);
+    } else {
+      // Fallback : pas d'IntersectionObserver
+      loadLeaflet();
+    }
+
+    // 2. Précharge aussi dès que le navigateur est idle (évite l'attente du scroll)
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(loadLeaflet, { timeout: 2000 });
+    } else {
+      setTimeout(loadLeaflet, 1500);
     }
   })();
 </script>
