@@ -1,17 +1,8 @@
 ---
 const mapsKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY ?? '';
 
-interface ClientLocation {
-  name: string;
-  city: string;
-  sector: string;
-  lat: number;
-  lng: number;
-  color: string;
-}
-
-const locations: ClientLocation[] = [
-  // — Clermont-Ferrand & proches —
+// Données initiales (fallback si DB non configurée)
+const fallbackLocations = [
   { name: 'Kaan Auto', city: 'Clermont-Ferrand', sector: 'Automobile', lat: 45.774, lng: 3.082, color: '#00E0FF' },
   { name: 'Pro Façade Toiture', city: 'Clermont-Ferrand', sector: 'BTP', lat: 45.779, lng: 3.091, color: '#A78BFA' },
   { name: 'Kiné Rehab 63', city: 'Aubière', sector: 'Santé', lat: 45.743, lng: 3.112, color: '#2BE090' },
@@ -29,45 +20,34 @@ const locations: ClientLocation[] = [
   { name: 'LP Borne', city: 'Clermont-Ferrand', sector: 'Commerce', lat: 45.775, lng: 3.093, color: '#F472B6' },
   { name: 'Limagne Bati', city: 'Clermont-Ferrand', sector: 'Construction', lat: 45.761, lng: 3.104, color: '#FBBF24' },
   { name: 'Otantik', city: 'Clermont-Ferrand', sector: 'Restauration', lat: 45.769, lng: 3.088, color: '#FBBF24' },
-  // — Gerzat —
   { name: 'Menuiserie Auvergne', city: 'Gerzat', sector: 'Artisan', lat: 45.828, lng: 3.117, color: '#FB923C' },
   { name: 'Restaurant Le Gerzat', city: 'Gerzat', sector: 'Restauration', lat: 45.831, lng: 3.121, color: '#FBBF24' },
   { name: 'Flash Auto', city: 'Gerzat', sector: 'Automobile', lat: 45.825, lng: 3.112, color: '#00E0FF' },
   { name: 'ACC63 Assurance', city: 'Gerzat', sector: 'Assurance', lat: 45.826, lng: 3.118, color: '#2BE090' },
   { name: 'FNAH Invest', city: 'Gerzat', sector: 'Immobilier', lat: 45.824, lng: 3.115, color: '#A78BFA' },
-  // — Aulnat —
   { name: 'Kaan Auto', city: 'Aulnat', sector: 'Automobile', lat: 45.782, lng: 3.168, color: '#00E0FF' },
   { name: 'Habitat Construction', city: 'Aulnat', sector: 'Construction', lat: 45.778, lng: 3.172, color: '#FBBF24' },
-  // — Autres communes 63 —
   { name: 'Électricien 63', city: 'Cébazat', sector: 'Artisan', lat: 45.813, lng: 3.103, color: '#FB923C' },
   { name: 'Mike Artisan Peintre', city: 'Riom', sector: 'Artisan', lat: 45.893, lng: 3.113, color: '#FB923C' },
   { name: 'Immobilier Riom', city: 'Riom', sector: 'Immobilier', lat: 45.897, lng: 3.119, color: '#A78BFA' },
   { name: 'Transport Puy-de-Dôme', city: 'Pont-du-Château', sector: 'Logistique', lat: 45.797, lng: 3.252, color: '#00E0FF' },
-  { name: 'Centre de l\'Auto', city: 'Cournon-d\'Auvergne', sector: 'Automobile', lat: 45.723, lng: 3.196, color: '#00E0FF' },
+  { name: "Centre de l'Auto", city: "Cournon-d'Auvergne", sector: 'Automobile', lat: 45.723, lng: 3.196, color: '#00E0FF' },
   { name: 'Meat Palace Steak House', city: 'Aubière', sector: 'Restauration', lat: 45.745, lng: 3.115, color: '#FBBF24' },
   { name: 'KOSE Construction', city: 'Issoire', sector: 'Construction', lat: 45.548, lng: 3.252, color: '#FBBF24' },
   { name: 'Plomberie Issoire', city: 'Issoire', sector: 'Artisan', lat: 45.544, lng: 3.249, color: '#FB923C' },
   { name: 'Création by Altuntas', city: 'Thiers', sector: 'Commerce', lat: 45.856, lng: 3.547, color: '#F472B6' },
-  // — Vichy / Cusset —
   { name: 'Altuntas Midi Primeur', city: 'Cusset', sector: 'Alimentation', lat: 46.131, lng: 3.453, color: '#FBBF24' },
   { name: 'Altuntas Midi Primeur', city: 'Vichy', sector: 'Alimentation', lat: 46.128, lng: 3.427, color: '#FBBF24' },
-  // — Creuse —
   { name: 'Pro Façade Toiture', city: 'La Souterraine', sector: 'BTP', lat: 46.236, lng: 1.489, color: '#A78BFA' },
-  // — Toulouse / Occitanie —
   { name: 'Mike Artisan Peintre', city: 'Pibrac', sector: 'Artisan', lat: 43.637, lng: 1.286, color: '#FB923C' },
-  // — Trévoux / Ain —
   { name: 'Jardinier Paysagiste D. Baptista', city: 'Trévoux', sector: 'Artisan', lat: 45.944, lng: 4.771, color: '#FB923C' },
-  // — Saint-Étienne —
   { name: 'Steel Kebab', city: 'Saint-Étienne', sector: 'Restauration', lat: 45.440, lng: 4.387, color: '#FBBF24' },
   { name: 'Artisan Bâti Loire', city: 'Saint-Étienne', sector: 'Artisan', lat: 45.446, lng: 4.393, color: '#FB923C' },
-  // — Lyon —
   { name: 'Cabinet Expert Lyon', city: 'Lyon', sector: 'Conseil', lat: 45.748, lng: 4.847, color: '#A78BFA' },
   { name: 'Transport Rhône', city: 'Lyon', sector: 'Logistique', lat: 45.762, lng: 4.831, color: '#00E0FF' },
   { name: 'Restaurant Lyon Centre', city: 'Lyon', sector: 'Restauration', lat: 45.756, lng: 4.840, color: '#FBBF24' },
-  // — Paris —
   { name: 'Startup Paris 75', city: 'Paris', sector: 'Digital', lat: 48.872, lng: 2.352, color: '#00E0FF' },
   { name: 'Cabinet Paris 8', city: 'Paris', sector: 'Conseil', lat: 48.877, lng: 2.308, color: '#A78BFA' },
-  // — Marseille —
   { name: 'Restaurant Marseille', city: 'Marseille', sector: 'Restauration', lat: 43.296, lng: 5.381, color: '#FBBF24' },
   { name: 'Commerce Marseille Sud', city: 'Marseille', sector: 'Commerce', lat: 43.302, lng: 5.374, color: '#F472B6' },
 ];
@@ -108,16 +88,14 @@ const locations: ClientLocation[] = [
 
     <!-- Carte -->
     <div class="relative overflow-hidden rounded-2xl border border-[#22253A]">
-      <!-- Map container -->
       <div
         id="yk-gmap"
         class="h-[300px] w-full sm:h-[420px] lg:h-[580px]"
         data-key={mapsKey}
-        data-locations={JSON.stringify(locations)}
-        aria-label="Carte Google Maps — clients YK Groupe en Auvergne"
+        data-fallback={JSON.stringify(fallbackLocations)}
+        aria-label="Carte Google Maps — clients YK Groupe en France"
         role="img"
       >
-        <!-- Placeholder loading -->
         <div id="yk-gmap-placeholder" class="flex h-full w-full items-center justify-center bg-[#0A0B10]">
           <div class="text-center text-[#8A8FAA]">
             <svg class="mx-auto mb-3 h-10 w-10 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -128,7 +106,7 @@ const locations: ClientLocation[] = [
         </div>
       </div>
 
-      <!-- Carte de détail client (aparaît au clic sur un marqueur) -->
+      <!-- Card détail client -->
       <div
         id="yk-map-card"
         class="pointer-events-none absolute bottom-3 left-3 right-3 z-10 translate-y-2 rounded-2xl border border-[#343855] bg-[#101119]/95 p-4 opacity-0 shadow-2xl backdrop-blur-sm transition-all duration-200 sm:right-auto sm:w-52"
@@ -152,7 +130,8 @@ const locations: ClientLocation[] = [
   if (!mapEl) return;
 
   var apiKey = mapEl.dataset.key;
-  var locations = JSON.parse(mapEl.dataset.locations || '[]');
+  var fallback = JSON.parse(mapEl.dataset.fallback || '[]');
+  var locations = fallback; // sera remplacé si l'API retourne des données
 
   if (!apiKey) {
     document.getElementById('yk-gmap-placeholder').innerHTML =
@@ -205,7 +184,7 @@ const locations: ClientLocation[] = [
     card.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
   }
 
-  window.__ykInitMap = function () {
+  function initMap(locs) {
     var placeholder = document.getElementById('yk-gmap-placeholder');
     if (placeholder) placeholder.style.display = 'none';
 
@@ -221,12 +200,11 @@ const locations: ClientLocation[] = [
 
     var bounds = new google.maps.LatLngBounds();
 
-    // Marqueur "siège YK Groupe" (Gerzat)
+    // Marqueur siège YK Groupe (Gerzat)
     var hqPos = { lat: 45.828, lng: 3.117 };
     bounds.extend(hqPos);
     new google.maps.Marker({
-      position: hqPos,
-      map: map,
+      position: hqPos, map: map,
       icon: {
         url: 'data:image/svg+xml;utf8,' + encodeURIComponent(
           '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">'
@@ -237,31 +215,33 @@ const locations: ClientLocation[] = [
         scaledSize: new google.maps.Size(28, 28),
         anchor: new google.maps.Point(14, 14),
       },
-      title: 'YK Groupe — Gerzat',
-      zIndex: 100,
+      title: 'YK Groupe — Gerzat', zIndex: 100,
     });
 
-    // Marqueurs clients
-    locations.forEach(function (loc) {
+    locs.forEach(function (loc) {
       var pos = { lat: loc.lat, lng: loc.lng };
       bounds.extend(pos);
       var marker = new google.maps.Marker({
-        position: pos,
-        map: map,
-        icon: makeSvgIcon(loc.color),
-        title: loc.name,
+        position: pos, map: map, icon: makeSvgIcon(loc.color), title: loc.name,
       });
       marker.addListener('click', function () { showCard(loc); });
     });
 
-    // Adapter le zoom pour afficher tous les marqueurs
     map.fitBounds(bounds, { top: 40, right: 40, bottom: 40, left: 40 });
-
-    // Clic sur la carte → ferme la card
     map.addListener('click', hideCard);
+  }
+
+  window.__ykInitMap = function () {
+    // Tenter de charger depuis l'API (réalisations DB)
+    fetch('/api/clients')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var apiClients = data.clients || [];
+        initMap(apiClients.length > 0 ? apiClients : fallback);
+      })
+      .catch(function () { initMap(fallback); });
   };
 
-  // Chargement lazy de l'API Google Maps
   function loadGoogleMaps() {
     if (window.google && window.google.maps) { window.__ykInitMap(); return; }
     var s = document.createElement('script');
@@ -286,7 +266,6 @@ const locations: ClientLocation[] = [
 </script>
 
 <style is:global>
-  /* Contrôles zoom Google Maps : thème sombre */
   #yk-gmap .gm-bundled-control .gmnoprint div,
   #yk-gmap button.gm-control-active {
     background-color: #101119 !important;

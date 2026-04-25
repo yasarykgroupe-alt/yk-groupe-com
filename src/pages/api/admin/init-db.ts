@@ -39,6 +39,21 @@ const SCHEMA = [
     key   TEXT PRIMARY KEY,
     value TEXT NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS realisations (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    client_name  TEXT    NOT NULL,
+    city         TEXT    NOT NULL,
+    domain       TEXT    NOT NULL DEFAULT 'Digital',
+    description  TEXT,
+    website_url  TEXT,
+    cover_image  TEXT,
+    lat          REAL,
+    lng          REAL,
+    color        TEXT    NOT NULL DEFAULT '#00E0FF',
+    show_on_map  INTEGER NOT NULL DEFAULT 1,
+    is_published INTEGER NOT NULL DEFAULT 1,
+    created_at   TEXT    NOT NULL DEFAULT (datetime('now'))
+  )`,
   `INSERT OR IGNORE INTO settings (key, value) VALUES
     ('slot_duration','30'),('advance_booking_days','60'),
     ('min_notice_hours','24'),('buffer_minutes','0')`,

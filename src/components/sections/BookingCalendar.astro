@@ -1,0 +1,312 @@
+---
+interface Props {
+  activeDays: number[];
+  advanceDays: number;
+  minNoticeHours: number;
+  services: string[];
+}
+
+const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
+---
+
+<div id="bookingWidget" class="w-full">
+
+  <!-- Étape 1 : Calendrier + créneaux -->
+  <div id="stepCalendar">
+    <div class="grid gap-6 lg:grid-cols-[1fr_300px]">
+
+      <!-- Calendrier -->
+      <div class="rounded-2xl border border-[#22253A] bg-[#101119] p-6">
+        <div class="mb-5 flex items-center justify-between">
+          <button
+            id="prevMonth"
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#22253A] bg-[#181A26] text-[#8A8FAA] transition hover:border-[#00E0FF]/50 hover:text-[#00E0FF]"
+            aria-label="Mois précédent"
+          >←</button>
+          <h3 id="monthLabel" class="text-sm font-bold text-[#F4F5FA]"></h3>
+          <button
+            id="nextMonth"
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#22253A] bg-[#181A26] text-[#8A8FAA] transition hover:border-[#00E0FF]/50 hover:text-[#00E0FF]"
+            aria-label="Mois suivant"
+          >→</button>
+        </div>
+
+        <div class="mb-2 grid grid-cols-7 text-center">
+          {['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map((d) => (
+            <div class="py-1 text-xs font-semibold text-[#8A8FAA]">{d}</div>
+          ))}
+        </div>
+
+        <div id="calGrid" class="grid grid-cols-7 gap-1"></div>
+        <p class="mt-4 text-xs text-[#8A8FAA]">✅ Disponible · Sélectionnez une date</p>
+      </div>
+
+      <!-- Panel créneaux -->
+      <div class="rounded-2xl border border-[#22253A] bg-[#101119] p-6">
+        <h3 id="slotsTitle" class="mb-4 text-sm font-bold text-[#F4F5FA]">Sélectionnez une date</h3>
+        <div id="slotsPanel">
+          <p class="text-sm text-[#8A8FAA]">Cliquez sur un jour disponible pour voir les créneaux horaires.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Étape 2 : Formulaire -->
+  <div id="stepForm" style="display:none">
+    <div class="mx-auto max-w-2xl rounded-2xl border border-[#22253A] bg-[#101119] p-6 md:p-8">
+
+      <div id="bookingSummary" class="mb-6 flex items-center gap-3 rounded-xl border border-[#00E0FF]/20 bg-[#00E0FF]/5 px-4 py-3">
+        <span class="text-xl">📅</span>
+        <div>
+          <p id="summaryText" class="text-sm font-semibold text-[#F4F5FA]"></p>
+          <button id="btnChangeCreneau" class="text-xs text-[#B2353B] hover:text-[#e06070]">
+            Modifier le créneau →
+          </button>
+        </div>
+      </div>
+
+      <h3 class="mb-6 text-lg font-bold text-[#F4F5FA]">Vos coordonnées</h3>
+
+      <form id="bookingForm" class="space-y-4">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="bk_name" class="mb-1.5 block text-xs font-semibold text-[#C9CCE0]">
+              Prénom & nom <span class="text-[#B2353B]">*</span>
+            </label>
+            <input type="text" id="bk_name" name="client_name" required autocomplete="name" placeholder="Jean Dupont"
+              class="w-full rounded-lg border border-[#22253A] bg-[#181A26] px-4 py-3 text-sm text-[#F4F5FA] placeholder-[#5A5F7A] focus:border-[#00E0FF]/50 focus:outline-none focus:ring-1 focus:ring-[#00E0FF]/30"/>
+          </div>
+          <div>
+            <label for="bk_email" class="mb-1.5 block text-xs font-semibold text-[#C9CCE0]">
+              Email <span class="text-[#B2353B]">*</span>
+            </label>
+            <input type="email" id="bk_email" name="client_email" required autocomplete="email" placeholder="jean@entreprise.fr"
+              class="w-full rounded-lg border border-[#22253A] bg-[#181A26] px-4 py-3 text-sm text-[#F4F5FA] placeholder-[#5A5F7A] focus:border-[#00E0FF]/50 focus:outline-none focus:ring-1 focus:ring-[#00E0FF]/30"/>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="bk_phone" class="mb-1.5 block text-xs font-semibold text-[#C9CCE0]">Téléphone</label>
+            <input type="tel" id="bk_phone" name="client_phone" autocomplete="tel" placeholder="+33 6 00 00 00 00"
+              class="w-full rounded-lg border border-[#22253A] bg-[#181A26] px-4 py-3 text-sm text-[#F4F5FA] placeholder-[#5A5F7A] focus:border-[#00E0FF]/50 focus:outline-none focus:ring-1 focus:ring-[#00E0FF]/30"/>
+          </div>
+          <div>
+            <label for="bk_service" class="mb-1.5 block text-xs font-semibold text-[#C9CCE0]">Service souhaité</label>
+            <select id="bk_service" name="service"
+              class="w-full rounded-lg border border-[#22253A] bg-[#181A26] px-4 py-3 text-sm text-[#F4F5FA] focus:border-[#00E0FF]/50 focus:outline-none focus:ring-1 focus:ring-[#00E0FF]/30">
+              <option value="">Sélectionner…</option>
+              {services.map((s) => <option value={s}>{s}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="bk_message" class="mb-1.5 block text-xs font-semibold text-[#C9CCE0]">Message (optionnel)</label>
+          <textarea id="bk_message" name="message" rows={3} placeholder="Parlez-nous brièvement de votre projet…"
+            class="w-full resize-none rounded-lg border border-[#22253A] bg-[#181A26] px-4 py-3 text-sm text-[#F4F5FA] placeholder-[#5A5F7A] focus:border-[#00E0FF]/50 focus:outline-none focus:ring-1 focus:ring-[#00E0FF]/30"></textarea>
+        </div>
+
+        <div id="bkFormError" class="hidden rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400"></div>
+
+        <button type="submit" id="btnSubmit"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-lg px-6 py-4 text-sm font-bold text-[#07080D] transition-all hover:-translate-y-0.5"
+          style="background:linear-gradient(135deg,#00E0FF,#A78BFA)">
+          Confirmer le rendez-vous →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Étape 3 : Succès -->
+  <div id="stepSuccess" style="display:none">
+    <div class="mx-auto max-w-lg rounded-2xl border border-[#00E0FF]/20 bg-[#101119] p-8 text-center">
+      <div class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-[#00E0FF]/10 text-4xl">✅</div>
+      <h3 class="mb-3 text-2xl font-extrabold text-[#F4F5FA]">Rendez-vous confirmé !</h3>
+      <p id="successText" class="mb-6 text-sm leading-relaxed text-[#8A8FAA]"></p>
+      <p class="text-xs text-[#8A8FAA]">
+        Un email de confirmation a été envoyé. Vérifiez vos spams si besoin.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script define:vars={{ activeDays, advanceDays, minNoticeHours }}>
+  const ACTIVE_DAYS = activeDays;
+  const ADVANCE_DAYS = advanceDays;
+  const MIN_NOTICE_H = minNoticeHours;
+
+  let curYear = new Date().getFullYear();
+  let curMonth = new Date().getMonth();
+  let selectedDate = '';
+  let selectedTime = '';
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function toISO(y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); }
+  function fmtFR(iso) {
+    return new Date(iso + 'T12:00:00Z').toLocaleDateString('fr-FR', {
+      weekday: 'long', day: 'numeric', month: 'long',
+    });
+  }
+
+  function isAvailableDay(dateStr) {
+    var d = new Date(dateStr + 'T12:00:00Z');
+    var dow = d.getDay();
+    if (!ACTIVE_DAYS.includes(dow)) return false;
+    var now = Date.now();
+    var minMs = MIN_NOTICE_H * 3600000;
+    var maxMs = ADVANCE_DAYS * 86400000;
+    var target = new Date(dateStr + 'T09:00:00').getTime();
+    return target - now >= minMs && target - now <= maxMs + 86400000;
+  }
+
+  var MONTHS_FR = ['Janvier','Février','Mars','Avril','Mai','Juin',
+                   'Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+
+  function renderCalendar() {
+    document.getElementById('monthLabel').textContent = MONTHS_FR[curMonth] + ' ' + curYear;
+    var grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+    var daysInMonth = new Date(curYear, curMonth + 1, 0).getDate();
+    var firstDow = (new Date(curYear, curMonth, 1).getDay() + 6) % 7;
+    for (var i = 0; i < firstDow; i++) grid.appendChild(document.createElement('div'));
+
+    var todayStr = toISO(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+
+    for (var day = 1; day <= daysInMonth; day++) {
+      var dateStr = toISO(curYear, curMonth, day);
+      var avail = isAvailableDay(dateStr);
+      var isPast = dateStr < todayStr;
+      var isSelected = dateStr === selectedDate;
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = day;
+      btn.className = 'relative flex h-9 w-full items-center justify-center rounded-lg text-sm font-medium transition-all';
+
+      if (isSelected) {
+        btn.style.cssText = 'background:linear-gradient(135deg,#00E0FF,#A78BFA);color:#07080D;font-weight:700';
+      } else if (!avail || isPast) {
+        btn.style.cssText = 'color:#343855;cursor:not-allowed';
+        btn.disabled = true;
+      } else {
+        btn.style.cssText = 'background:#181A26;color:#F4F5FA;cursor:pointer';
+        btn.addEventListener('click', (function(ds) { return function() { onDateSelect(ds); }; })(dateStr));
+        btn.addEventListener('mouseenter', (function(b) { return function() { b.style.background = '#22253A'; }; })(btn));
+        btn.addEventListener('mouseleave', (function(b) { return function() { b.style.background = '#181A26'; }; })(btn));
+      }
+      if (dateStr === todayStr && !isSelected) btn.style.boxShadow = '0 0 0 2px #00E0FF40';
+      grid.appendChild(btn);
+    }
+  }
+
+  async function onDateSelect(dateStr) {
+    selectedDate = dateStr;
+    selectedTime = '';
+    renderCalendar();
+    var title = document.getElementById('slotsTitle');
+    var panel = document.getElementById('slotsPanel');
+    title.textContent = fmtFR(dateStr);
+    panel.innerHTML = '<p class="text-sm text-[#8A8FAA]">Chargement…</p>';
+    try {
+      var res = await fetch('/api/slots?date=' + dateStr);
+      var data = await res.json();
+      renderSlots(data.slots || []);
+    } catch {
+      panel.innerHTML = '<p class="text-sm text-red-400">Erreur de chargement.</p>';
+    }
+  }
+
+  function renderSlots(slots) {
+    var panel = document.getElementById('slotsPanel');
+    if (!slots.length) {
+      panel.innerHTML = '<p class="text-sm text-[#8A8FAA]">Aucun créneau disponible ce jour.</p>';
+      return;
+    }
+    panel.innerHTML = '';
+    var g = document.createElement('div');
+    g.className = 'grid grid-cols-3 gap-2';
+    slots.forEach(function(slot) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = slot;
+      b.className = 'rounded-lg border border-[#22253A] bg-[#181A26] py-2 text-sm font-semibold text-[#F4F5FA] transition hover:border-[#00E0FF]/50 hover:bg-[#22253A]';
+      b.addEventListener('click', function() { onSlotSelect(slot); });
+      g.appendChild(b);
+    });
+    panel.appendChild(g);
+  }
+
+  function onSlotSelect(time) {
+    selectedTime = time;
+    document.getElementById('stepCalendar').style.display = 'none';
+    document.getElementById('stepForm').style.display = 'block';
+    document.getElementById('summaryText').textContent = fmtFR(selectedDate) + ' à ' + time;
+    var widget = document.getElementById('bookingWidget');
+    if (widget) window.scrollTo({ top: widget.offsetTop - 80, behavior: 'smooth' });
+  }
+
+  document.getElementById('btnChangeCreneau')?.addEventListener('click', function() {
+    document.getElementById('stepForm').style.display = 'none';
+    document.getElementById('stepCalendar').style.display = 'block';
+  });
+
+  document.getElementById('bookingForm')?.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    var form = e.target;
+    var btn = document.getElementById('btnSubmit');
+    var errDiv = document.getElementById('bkFormError');
+    btn.disabled = true;
+    btn.textContent = 'Confirmation…';
+    errDiv.classList.add('hidden');
+
+    try {
+      var res = await fetch('/api/book', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          date: selectedDate,
+          time: selectedTime,
+          client_name: form['client_name'].value.trim(),
+          client_email: form['client_email'].value.trim(),
+          client_phone: form['client_phone'].value.trim() || undefined,
+          service: form['service'].value || undefined,
+          message: form['message'].value.trim() || undefined,
+        }),
+      });
+      var data = await res.json();
+      if (res.ok) {
+        document.getElementById('stepForm').style.display = 'none';
+        document.getElementById('stepSuccess').style.display = 'block';
+        document.getElementById('successText').textContent =
+          'Votre rendez-vous du ' + fmtFR(selectedDate) + ' à ' + selectedTime + ' est confirmé. '
+          + 'On vous contactera à ' + form['client_email'].value.trim() + '.';
+      } else {
+        errDiv.textContent = data.error || 'Une erreur est survenue. Réessayez.';
+        errDiv.classList.remove('hidden');
+        btn.disabled = false;
+        btn.textContent = 'Confirmer le rendez-vous →';
+      }
+    } catch {
+      errDiv.textContent = 'Erreur réseau. Vérifiez votre connexion et réessayez.';
+      errDiv.classList.remove('hidden');
+      btn.disabled = false;
+      btn.textContent = 'Confirmer le rendez-vous →';
+    }
+  });
+
+  document.getElementById('prevMonth')?.addEventListener('click', function() {
+    curMonth--;
+    if (curMonth < 0) { curMonth = 11; curYear--; }
+    renderCalendar();
+  });
+
+  document.getElementById('nextMonth')?.addEventListener('click', function() {
+    curMonth++;
+    if (curMonth > 11) { curMonth = 0; curYear++; }
+    renderCalendar();
+  });
+
+  renderCalendar();
+</script>

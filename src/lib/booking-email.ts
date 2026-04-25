@@ -100,7 +100,7 @@ export async function sendBookingEmails(p: BookingEmailParams): Promise<void> {
     ${p.message ? `<tr><td style="padding:6px 0;font-weight:bold;vertical-align:top">Message :</td><td style="white-space:pre-wrap">${p.message}</td></tr>` : ''}
   </table>
   <p style="margin-top:20px">
-    <a href="${SITE_URL}/admin/" style="background:#00E0FF;color:#07080D;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700">Voir dans l'admin →</a>
+    <a href="${SITE_URL}/v9ex67b/" style="background:#00E0FF;color:#07080D;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700">Voir dans l'admin →</a>
   </p>
 </div>`,
   });

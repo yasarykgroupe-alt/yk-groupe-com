@@ -1,11 +1,10 @@
 ---
 export const prerender = false;
 
-// Rediriger si déjà connecté
 const adminToken = Astro.locals.runtime?.env?.ADMIN_TOKEN;
 const sessionCookie = Astro.cookies.get('yk_admin');
 if (adminToken && sessionCookie?.value === adminToken) {
-  return Astro.redirect('/admin/');
+  return Astro.redirect('/v9ex67b/');
 }
 ---
 
@@ -36,11 +35,7 @@ if (adminToken && sessionCookie?.value === adminToken) {
       width: 100%;
       max-width: 420px;
     }
-    .logo {
-      display: block;
-      height: 36px;
-      margin: 0 auto 32px;
-    }
+    .logo { display: block; height: 36px; margin: 0 auto 32px; }
     h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
     p.sub { color: #8A8FAA; font-size: 14px; margin-bottom: 28px; }
     label { display: block; font-size: 13px; font-weight: 600; color: #C9CCE0; margin-bottom: 6px; }
@@ -56,12 +51,7 @@ if (adminToken && sessionCookie?.value === adminToken) {
       transition: border-color .2s;
     }
     input[type="password"]:focus { border-color: #00E0FF; }
-    .error {
-      color: #FF6B6B;
-      font-size: 13px;
-      margin-top: 10px;
-      display: none;
-    }
+    .error { color: #FF6B6B; font-size: 13px; margin-top: 10px; display: none; }
     button[type="submit"] {
       width: 100%;
       margin-top: 20px;
@@ -113,7 +103,7 @@ if (adminToken && sessionCookie?.value === adminToken) {
       });
 
       if (res.ok) {
-        window.location.href = '/admin/';
+        window.location.href = '/v9ex67b/';
       } else {
         errMsg.style.display = 'block';
         btn.removeAttribute('disabled');
