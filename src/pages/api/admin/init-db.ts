@@ -57,11 +57,11 @@ const SCHEMA = [
     (3,'09:00','18:00',1),(4,'09:00','18:00',1),(5,'09:00','18:00',1),
     (6,'09:00','12:00',0)`,
   `INSERT OR IGNORE INTO realisations (id,client_name,city,domain,description,cover_image,lat,lng,color,show_on_map,is_published) VALUES
-    (1,'Kaan Auto','Clermont-Ferrand','Automobile','Top 3 Google "garage auto Clermont-Ferrand" en 3 mois','/images/portfolio-1.webp',45.774,3.082,'#00E0FF',1,1),
-    (2,'Pro Façade Toiture','Clermont-Ferrand','BTP','+280% de demandes de devis depuis la refonte','/images/portfolio-2.webp',45.779,3.091,'#A78BFA',1,1),
-    (3,'Kiné Rehab 63','Aubière','Santé','Fiche Google optimisée — 200+ avis positifs','/images/portfolio-3.webp',45.743,3.112,'#2BE090',1,1),
-    (4,'Habitat Construction','Clermont-Ferrand','Construction','× 4 de leads qualifiés en 6 mois','/images/portfolio-4.webp',45.762,3.097,'#FBBF24',1,1),
-    (5,'Hookah Shop','Clermont-Ferrand','Commerce','Boutique en ligne lancée — 50+ commandes/mois','/images/portfolio-5.webp',45.770,3.107,'#F472B6',1,1),
+    (1,'Kaan Auto','Clermont-Ferrand','Automobile','Top 3 Google "garage auto Clermont-Ferrand" en 3 mois','https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-1.webp',45.774,3.082,'#00E0FF',1,1),
+    (2,'Pro Façade Toiture','Clermont-Ferrand','BTP','+280% de demandes de devis depuis la refonte','https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-2.webp',45.779,3.091,'#A78BFA',1,1),
+    (3,'Kiné Rehab 63','Aubière','Santé','Fiche Google optimisée — 200+ avis positifs','https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-3.webp',45.743,3.112,'#2BE090',1,1),
+    (4,'Habitat Construction','Clermont-Ferrand','Construction','× 4 de leads qualifiés en 6 mois','https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-4.webp',45.762,3.097,'#FBBF24',1,1),
+    (5,'Hookah Shop','Clermont-Ferrand','Commerce','Boutique en ligne lancée — 50+ commandes/mois','https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-5.webp',45.770,3.107,'#F472B6',1,1),
     (6,'Cabinet Médical Royat','Royat','Santé',NULL,NULL,45.765,3.067,'#2BE090',1,0),
     (7,'Opticien Clermont','Chamalières','Optique',NULL,NULL,45.770,3.076,'#00E0FF',1,0),
     (8,'Pharmacie Aubière','Aubière','Santé',NULL,NULL,45.739,3.118,'#2BE090',1,0),
@@ -82,7 +82,7 @@ const SCHEMA = [
     (23,'Kaan Auto','Aulnat','Automobile',NULL,NULL,45.782,3.168,'#00E0FF',1,0),
     (24,'Habitat Construction','Aulnat','Construction',NULL,NULL,45.778,3.172,'#FBBF24',1,0),
     (25,'Électricien 63','Cébazat','Artisan',NULL,NULL,45.813,3.103,'#FB923C',1,0),
-    (26,'Mike Artisan Peintre','Riom','Artisan','Calendrier complet 2 mois après la mise en ligne','/images/portfolio-6.webp',45.893,3.113,'#FB923C',1,1),
+    (26,'Mike Artisan Peintre','Riom','Artisan','Calendrier complet 2 mois après la mise en ligne','https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-6.webp',45.893,3.113,'#FB923C',1,1),
     (27,'Immobilier Riom','Riom','Immobilier',NULL,NULL,45.897,3.119,'#A78BFA',1,0),
     (28,'Transport Puy-de-Dôme','Pont-du-Château','Logistique',NULL,NULL,45.797,3.252,'#00E0FF',1,0),
     (29,'Centre de l''Auto','Cournon-d''Auvergne','Automobile',NULL,NULL,45.723,3.196,'#00E0FF',1,0),
@@ -104,6 +104,9 @@ const SCHEMA = [
     (45,'Cabinet Paris 8','Paris','Conseil',NULL,NULL,48.877,2.308,'#A78BFA',1,0),
     (46,'Restaurant Marseille','Marseille','Restauration',NULL,NULL,43.296,5.381,'#FBBF24',1,0),
     (47,'Commerce Marseille Sud','Marseille','Commerce',NULL,NULL,43.302,5.374,'#F472B6',1,0)`,
+  `UPDATE realisations
+   SET cover_image = REPLACE(cover_image, '/images/', 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/')
+   WHERE cover_image LIKE '/images/%'`,
 ];
 
 export const POST: APIRoute = async ({ locals, cookies }) => {

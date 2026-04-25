@@ -26,7 +26,23 @@
       "Read(//tmp/**)",
       "Bash(curl -s -A \"Mozilla/5.0 Chrome/124\" \"https://yk-groupe.com/nos-realisations/\")",
       "Bash(curl -s -A \"Mozilla/5.0 Chrome/124\" \"https://yk-groupe.com/notre-histoire/\")",
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "Bash(git commit *)",
+      "Bash(curl -s -L -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/124.0.0.0 Safari/537.36\" \"https://v2.yk-groupe.com/\")",
+      "Bash(curl -s -L -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36\" \"https://v2.yk-groupe.com/\")",
+      "Bash(curl -s -L -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36\" \"https://v2.yk-groupe.com/api/reviews\")",
+      "Bash(curl -s -L -A \"Mozilla/5.0\" \"https://v2.yk-groupe.com/api/reviews\")",
+      "Bash(curl -s -L -A \"Mozilla/5.0\" \"https://v2.yk-groupe.com/\")",
+      "Bash(curl -s -I -A \"Mozilla/5.0\" \"https://v2.yk-groupe.com/\")",
+      "Bash(npm install *)",
+      "Bash(npm uninstall *)",
+      "Bash(curl -s -A \"Mozilla/5.0\" \"https://v2.yk-groupe.com/api/reviews\")",
+      "Bash(cmd /c \"npx astro check 2>&1\")",
+      "Bash(cmd *)",
+      "Bash(findstr \"\\\\\"version\\\\\"\")",
+      "Bash(git -C \"C:/Users/kilic/Documents/yk-groupe.com-fullcode\" add src/pages/api/reviews.ts astro.config.mjs src/env.d.ts)",
+      "Bash(git -C \"C:/Users/kilic/Documents/yk-groupe.com-fullcode\" diff --cached --stat)",
+      "Bash(git *)"
     ]
   }
 }
