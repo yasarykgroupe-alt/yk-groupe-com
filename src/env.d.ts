@@ -11,6 +11,9 @@ interface ImportMetaEnv {
   readonly PUBLIC_CF_ANALYTICS_TOKEN: string;
   readonly GOOGLE_PLACES_API_KEY: string;
   readonly GOOGLE_PLACE_ID: string;
+  readonly GOOGLE_OAUTH_CLIENT_ID: string;
+  readonly GOOGLE_OAUTH_CLIENT_SECRET: string;
+  readonly GOOGLE_OAUTH_REFRESH_TOKEN: string;
 }
 
 interface ImportMeta {
