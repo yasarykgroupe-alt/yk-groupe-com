@@ -59,9 +59,8 @@ const row2 = [...clients.slice(8), ...clients.slice(8)];
 
     <div class="logo-ticker-row logo-ticker-ltr flex gap-4 w-max">
       {
-        row1.map((client, i) => (
+        row1.map((client) => (
           <div
-            key={`r1-${i}`}
             class="flex flex-shrink-0 items-center gap-3 rounded-xl border border-[#22253A] bg-[#181A26] px-5 py-3"
           >
             <span class="text-xl" aria-hidden="true">{client.emoji}</span>
@@ -90,9 +89,8 @@ const row2 = [...clients.slice(8), ...clients.slice(8)];
 
     <div class="logo-ticker-row logo-ticker-rtl flex gap-4 w-max">
       {
-        row2.map((client, i) => (
+        row2.map((client) => (
           <div
-            key={`r2-${i}`}
             class="flex flex-shrink-0 items-center gap-3 rounded-xl border border-[#22253A] bg-[#181A26] px-5 py-3"
           >
             <span class="text-xl" aria-hidden="true">{client.emoji}</span>
