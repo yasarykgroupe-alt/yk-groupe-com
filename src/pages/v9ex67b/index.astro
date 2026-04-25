@@ -221,12 +221,11 @@ const statusColor = (s: string) =>
 
 <main class="adm-main">
 
-  <!-- Alert DB non configurée -->
+  <!-- Alert DB non configurée (binding D1 absent) -->
   {!dbConfigured && (
     <div class="alert alert-warn">
       <strong>⚠️ Base de données non configurée</strong><br/>
-      {dbError || 'Ajoutez le binding D1 "DB" dans Cloudflare Pages > Settings > Functions.'}<br/>
-      <button class="btn-init" id="btnInitDb">Initialiser la base de données</button>
+      {dbError || 'Ajoutez le binding D1 "DB" dans Cloudflare Pages > Settings > Functions.'}
     </div>
   )}
 
@@ -405,6 +404,23 @@ const statusColor = (s: string) =>
         <button class="btn-save-avail" id="btnSaveAvail">Enregistrer les disponibilités</button>
       )}
     </div>
+  </section>
+
+  <!-- ─── Maintenance BDD ─────────────────────────────────────────────────── -->
+  <section class="section">
+    <details>
+      <summary class="section-title" style="margin-bottom:0;cursor:pointer">
+        🔧 Maintenance base de données
+      </summary>
+      <div class="card" style="margin-top:16px;padding:20px">
+        <p style="font-size:13px;color:#8A8FAA;margin-bottom:12px">
+          Cliquez ici après chaque mise à jour du site pour créer les nouvelles tables manquantes.
+          L'opération est <strong style="color:#F4F5FA">non-destructive</strong> — les données existantes ne sont pas effacées.
+        </p>
+        <button class="btn-primary" id="btnInitDb">Appliquer les migrations</button>
+        <span id="initDbStatus" style="margin-left:12px;font-size:13px;color:#8A8FAA"></span>
+      </div>
+    </details>
   </section>
 
   <!-- ─── Historique ───────────────────────────────────────────────────────── -->
@@ -753,21 +769,25 @@ const statusColor = (s: string) =>
     alert(results.every((r) => r.ok) ? '✅ Disponibilités enregistrées.' : '❌ Erreur lors de la sauvegarde.');
   });
 
-  // ─── Initialiser la BDD ────────────────────────────────────────────────────
+  // ─── Migrations BDD ────────────────────────────────────────────────────────
   document.getElementById('btnInitDb')?.addEventListener('click', async () => {
     const btn = document.getElementById('btnInitDb') as HTMLButtonElement | null;
+    const status = document.getElementById('initDbStatus');
     if (!btn) return;
     btn.disabled = true;
-    btn.textContent = 'Initialisation…';
+    btn.textContent = 'Migrations en cours…';
+    if (status) status.textContent = '';
     const res = await fetch('/api/admin/init-db', { method: 'POST' });
     const data = await res.json() as { success?: boolean; message?: string; error?: string };
     if (res.ok) {
-      alert('✅ ' + (data.message ?? 'Base de données initialisée.'));
+      if (status) status.textContent = '✅ Tables créées / vérifiées.';
+      btn.textContent = 'Appliquer les migrations';
+      btn.disabled = false;
       window.location.reload();
     } else {
-      alert('❌ ' + (data.error ?? 'Erreur.'));
+      if (status) status.textContent = '❌ ' + (data.error ?? 'Erreur.');
       btn.disabled = false;
-      btn.textContent = 'Initialiser la base de données';
+      btn.textContent = 'Appliquer les migrations';
     }
   });
 
