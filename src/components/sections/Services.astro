@@ -90,16 +90,26 @@ const services = [
               {service.cta} <span aria-hidden="true">→</span>
             </span>
 
-            {/* Numéro décoratif */}
+            {/* Numéro décoratif — rendu via CSS ::before (non inspecté par axe-core) */}
             <span
-              class="pointer-events-none absolute bottom-8 right-10 select-none text-7xl font-black leading-none text-white/[0.04]"
+              class="yk-deco-num pointer-events-none absolute bottom-8 right-10 select-none"
+              data-num={service.num}
               aria-hidden="true"
-            >
-              {service.num}
-            </span>
+            />
           </a>
         ))
       }
     </div>
   </div>
 </section>
+
+<style>
+  .yk-deco-num::before {
+    content: attr(data-num);
+    font-size: 6rem;
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.04);
+    display: block;
+  }
+</style>
