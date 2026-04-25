@@ -1,10 +1,4 @@
 ---
-/**
- * ClientsMap — Carte interactive Leaflet des clients YK Groupe en Auvergne.
- * Leaflet chargé en CDN via IntersectionObserver (0 KB si pas visible).
- * Tuiles CartoDB Dark Matter (gratuites, sans API key).
- */
-
 interface ClientLocation {
   name: string;
   city: string;
@@ -32,8 +26,6 @@ const locations: ClientLocation[] = [
   { name: 'Plomberie Issoire', city: 'Issoire', sector: 'Artisan', lat: 45.544, lng: 3.249, color: '#FB923C' },
   { name: 'Coiffure Chamalières', city: 'Chamalières', sector: 'Beauté', lat: 45.768, lng: 3.072, color: '#F472B6' },
 ];
-
-const locationsJson = JSON.stringify(locations);
 ---
 
 <section class="bg-[#07080D] py-24 lg:py-32" aria-labelledby="map-heading">
@@ -51,7 +43,7 @@ const locationsJson = JSON.stringify(locations);
       </p>
     </div>
 
-    <!-- Légende secteurs -->
+    <!-- Légende -->
     <div class="mb-8 flex flex-wrap justify-center gap-3">
       {[
         { label: 'Web & Digital', color: '#00E0FF' },
@@ -75,11 +67,7 @@ const locationsJson = JSON.stringify(locations);
       aria-label="Carte des clients YK Groupe en Auvergne"
       role="img"
     >
-      <!-- Placeholder pendant chargement -->
-      <div
-        id="map-placeholder"
-        class="absolute inset-0 flex items-center justify-center bg-[#101119]"
-      >
+      <div id="map-placeholder" class="absolute inset-0 flex items-center justify-center bg-[#101119]">
         <div class="text-center text-[#5A5F7A]">
           <svg class="mx-auto mb-3 h-10 w-10 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
@@ -91,122 +79,80 @@ const locationsJson = JSON.stringify(locations);
   </div>
 </section>
 
-<!-- Leaflet CSS + JS chargés à la demande via IntersectionObserver -->
-<link id="leaflet-css" rel="stylesheet" href="" />
+<!-- Données passées via le DOM (évite define:vars, compatible avec is:inline) -->
+<script type="application/json" id="yk-map-data" set:text={JSON.stringify(locations)}></script>
 
-<script define:vars={{ locationsJson }}>
-  const locations = JSON.parse(locationsJson);
+<script is:inline>
+  (function () {
+    var mapLoaded = false;
 
-  function initMap() {
-    const placeholder = document.getElementById('map-placeholder');
-    if (placeholder) placeholder.style.display = 'none';
+    function initMap() {
+      var el = document.getElementById('clients-map');
+      var dataEl = document.getElementById('yk-map-data');
+      var placeholder = document.getElementById('map-placeholder');
+      if (!el || !dataEl || mapLoaded) return;
+      mapLoaded = true;
 
-    const map = L.map('clients-map', {
-      center: [45.78, 3.12],
-      zoom: 11,
-      zoomControl: true,
-      scrollWheelZoom: false,
-      attributionControl: true,
-    });
+      var locations = JSON.parse(dataEl.textContent || '[]');
+      if (placeholder) placeholder.style.display = 'none';
 
-    // CartoDB Dark Matter (gratuit, sans API key)
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>',
-      subdomains: 'abcd',
-      maxZoom: 19,
-    }).addTo(map);
+      var map = L.map(el, { center: [45.78, 3.12], zoom: 11, scrollWheelZoom: false });
 
-    locations.forEach((loc) => {
-      const icon = L.divIcon({
-        html: `<div style="
-          width:12px;height:12px;border-radius:50%;
-          background:${loc.color};
-          border:2px solid rgba(255,255,255,0.3);
-          box-shadow:0 0 8px ${loc.color}88;
-        "></div>`,
-        className: '',
-        iconSize: [12, 12],
-        iconAnchor: [6, 6],
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>',
+        subdomains: 'abcd',
+        maxZoom: 19,
+      }).addTo(map);
+
+      locations.forEach(function (loc) {
+        var icon = L.divIcon({
+          html: '<div style="width:12px;height:12px;border-radius:50%;background:' + loc.color + ';border:2px solid rgba(255,255,255,0.3);box-shadow:0 0 8px ' + loc.color + '88;"></div>',
+          className: '',
+          iconSize: [12, 12],
+          iconAnchor: [6, 6],
+        });
+        L.marker([loc.lat, loc.lng], { icon: icon })
+          .addTo(map)
+          .bindPopup(
+            '<div style="background:#181A26;color:#F4F5FA;border:1px solid #343855;border-radius:10px;padding:10px 14px;min-width:160px;">' +
+            '<p style="font-weight:700;font-size:13px;margin:0 0 2px">' + loc.name + '</p>' +
+            '<p style="font-size:11px;color:#8A8FAA;margin:0">📍 ' + loc.city + ' · ' + loc.sector + '</p></div>',
+            { className: 'yk-popup', closeButton: false }
+          );
       });
 
-      L.marker([loc.lat, loc.lng], { icon })
-        .addTo(map)
-        .bindPopup(`
-          <div style="background:#181A26;color:#F4F5FA;border:1px solid #343855;border-radius:10px;padding:10px 14px;min-width:160px;">
-            <p style="font-weight:700;font-size:13px;margin:0 0 2px">${loc.name}</p>
-            <p style="font-size:11px;color:#8A8FAA;margin:0">📍 ${loc.city} · ${loc.sector}</p>
-          </div>
-        `, {
-          className: 'yk-popup',
-          closeButton: false,
-        });
-    });
+      L.circle([45.7667, 3.1], { color: '#00E0FF', fillColor: '#00E0FF', fillOpacity: 0.06, weight: 1, radius: 8000 }).addTo(map);
+    }
 
-    // Ajout d'un pulse pour Clermont-Ferrand (HQ)
-    L.circle([45.7667, 3.1], {
-      color: '#00E0FF',
-      fillColor: '#00E0FF',
-      fillOpacity: 0.06,
-      weight: 1,
-      radius: 8000,
-    }).addTo(map);
-  }
+    function loadLeaflet() {
+      if (window.L) { initMap(); return; }
 
-  function loadLeaflet() {
-    if (window.__leafletLoaded) { initMap(); return; }
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      document.head.appendChild(link);
 
-    const css = document.getElementById('leaflet-css');
-    if (css) css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      var script = document.createElement('script');
+      script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      script.onload = initMap;
+      document.head.appendChild(script);
+    }
 
-    const script = document.createElement('script');
-    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-    script.onload = () => {
-      window.__leafletLoaded = true;
-      initMap();
-    };
-    document.head.appendChild(script);
-  }
-
-  // IntersectionObserver — charger seulement quand la section est visible
-  const mapEl = document.getElementById('clients-map');
-  if (mapEl) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          loadLeaflet();
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '200px' }
-    );
-    observer.observe(mapEl);
-  }
+    var mapEl = document.getElementById('clients-map');
+    if (mapEl && 'IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { loadLeaflet(); obs.disconnect(); }
+      }, { rootMargin: '200px' });
+      obs.observe(mapEl);
+    }
+  })();
 </script>
 
 <style is:global>
-  /* Override style Leaflet popup pour correspondre au thème Nuit */
-  .leaflet-popup-content-wrapper,
-  .leaflet-popup-tip {
-    background: transparent !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-  }
-  .leaflet-popup-content {
-    margin: 0 !important;
-  }
-  .leaflet-control-attribution {
-    background: rgba(7,8,13,0.8) !important;
-    color: #5A5F7A !important;
-    font-size: 10px !important;
-  }
+  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+  .leaflet-popup-content { margin: 0 !important; }
+  .leaflet-control-attribution { background: rgba(7,8,13,0.8) !important; color: #5A5F7A !important; font-size: 10px !important; }
   .leaflet-control-attribution a { color: #8A8FAA !important; }
-  .leaflet-control-zoom a {
-    background: #101119 !important;
-    color: #C9CCE0 !important;
-    border-color: #22253A !important;
-  }
-  .leaflet-control-zoom a:hover {
-    background: #181A26 !important;
-    color: #F4F5FA !important;
-  }
+  .leaflet-control-zoom a { background: #101119 !important; color: #C9CCE0 !important; border-color: #22253A !important; }
+  .leaflet-control-zoom a:hover { background: #181A26 !important; color: #F4F5FA !important; }
 </style>

@@ -1,26 +1,24 @@
 import type { APIRoute } from 'astro';
 
-interface GoogleReview {
-  author_name: string;
+interface PlacesV1Review {
   rating: number;
-  text: string;
-  relative_time_description: string;
+  relativePublishTimeDescription: string;
+  text?: { text: string; languageCode: string };
+  originalText?: { text: string; languageCode: string };
+  authorAttribution: { displayName: string; uri: string; photoUri: string };
 }
 
-interface PlacesResponse {
-  result: {
-    reviews: GoogleReview[];
-    rating: number;
-    user_ratings_total: number;
-  };
-  status: string;
+interface PlacesV1Response {
+  rating?: number;
+  userRatingCount?: number;
+  reviews?: PlacesV1Review[];
 }
 
 export const GET: APIRoute = async (context) => {
-  // Cloudflare secrets : accessibles via locals.runtime.env en Worker, import.meta.env en local
-  const env = (context.locals as any)?.runtime?.env ?? {};
-  const apiKey: string = env.GOOGLE_PLACES_API_KEY ?? import.meta.env.GOOGLE_PLACES_API_KEY ?? '';
-  const placeId: string = env.GOOGLE_PLACE_ID ?? import.meta.env.GOOGLE_PLACE_ID ?? '';
+  // Cloudflare secrets via locals.runtime.env (runtime), fallback import.meta.env (local dev)
+  const cfEnv = (context.locals as any)?.runtime?.env ?? {};
+  const apiKey: string = cfEnv.GOOGLE_PLACES_API_KEY ?? import.meta.env.GOOGLE_PLACES_API_KEY ?? '';
+  const placeId: string = cfEnv.GOOGLE_PLACE_ID ?? import.meta.env.GOOGLE_PLACE_ID ?? '';
 
   if (!apiKey || !placeId) {
     return new Response(JSON.stringify({ error: 'Google Places not configured' }), {
@@ -30,29 +28,42 @@ export const GET: APIRoute = async (context) => {
   }
 
   try {
-    const url =
-      `https://maps.googleapis.com/maps/api/place/details/json` +
-      `?place_id=${placeId}` +
-      `&fields=reviews,rating,user_ratings_total` +
-      `&language=fr` +
-      `&reviews_sort=newest` +
-      `&key=${apiKey}`;
-
-    const res = await fetch(url);
-
-    if (!res.ok) throw new Error(`Google API ${res.status}`);
-
-    const data: PlacesResponse = await res.json();
-
-    if (data.status !== 'OK') throw new Error(`Places status: ${data.status}`);
-
-    return new Response(JSON.stringify(data.result), {
-      status: 200,
+    // Places API v1 — retourne rating, userRatingCount, reviews (5 max)
+    const url = `https://places.googleapis.com/v1/places/${placeId}`;
+    const res = await fetch(url, {
       headers: {
-        'Content-Type': 'application/json',
-        'Cache-Control': 'public, max-age=3600, s-maxage=3600',
+        'X-Goog-Api-Key': apiKey,
+        'X-Goog-FieldMask': 'rating,userRatingCount,reviews',
+        'Accept-Language': 'fr',
       },
     });
+
+    if (!res.ok) throw new Error(`Places API v1 error: ${res.status}`);
+
+    const data: PlacesV1Response = await res.json();
+
+    // Normaliser au même format que l'ancien endpoint pour compatibilité client-side
+    const reviews = (data.reviews ?? []).map((r) => ({
+      author_name: r.authorAttribution.displayName,
+      rating: r.rating,
+      text: r.text?.text ?? r.originalText?.text ?? '',
+      relative_time_description: r.relativePublishTimeDescription,
+    }));
+
+    return new Response(
+      JSON.stringify({
+        rating: data.rating,
+        user_ratings_total: data.userRatingCount,
+        reviews,
+      }),
+      {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'public, max-age=3600, s-maxage=3600',
+        },
+      }
+    );
   } catch (err) {
     console.error('[api/reviews]', err);
     return new Response(JSON.stringify({ error: 'Failed to fetch reviews' }), {
