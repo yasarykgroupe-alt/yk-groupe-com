@@ -2,6 +2,9 @@ name = "yk-groupe-com"
 compatibility_date = "2025-01-01"
 pages_build_output_dir = "dist"
 
+[vars]
+R2_PUBLIC_URL = "https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev"
+
 [[r2_buckets]]
 binding = "IMAGES"
 bucket_name = "yk-images"
