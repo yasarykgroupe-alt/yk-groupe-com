@@ -68,6 +68,11 @@ switch (schema.type) {
     break;
 }
 
+// FAQ schema additionnel — émis pour tout type de page quand schema.faq est défini
+if (schema.type !== 'FAQPage' && schema.faq && schema.faq.length > 0) {
+  entities.push(buildFaqSchema(schema.faq));
+}
+
 const graph = buildJsonLdGraph(entities);
 ---
 

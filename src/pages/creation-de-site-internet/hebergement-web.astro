@@ -27,10 +27,46 @@ const frontmatter: SeoFrontmatter = {
       name: 'Hébergement web professionnel',
       description:
         'Hébergement et maintenance de sites web pour les entreprises en Auvergne et à Clermont-Ferrand.',
-      areaServed: ['Clermont-Ferrand', 'Gerzat', 'Auvergne', 'Puy-de-Dôme'],
+      areaServed: [
+        'Clermont-Ferrand', 'Gerzat', 'Auvergne', 'Puy-de-Dôme',
+        'Aubière', 'Riom', 'Issoire', 'Chamalières',
+      ],
     },
+    faq: [
+      {
+        question: 'Quelle est la différence entre un hébergement mutualisé et un VPS ?',
+        answer: 'Un hébergement mutualisé partage les ressources d\'un serveur entre plusieurs clients — idéal pour les sites vitrine avec un trafic modéré, économique et géré sans compétences techniques. Un VPS (serveur privé virtuel) vous réserve des ressources dédiées — recommandé pour les e-commerces actifs, les sites à fort trafic ou les applications web complexes. YK Groupe vous conseille la solution adaptée à votre projet à Clermont-Ferrand.',
+      },
+      {
+        question: 'Puis-je héberger mon site chez vous sans l\'avoir fait créer par YK Groupe ?',
+        answer: 'Oui, tout à fait. Vous pouvez nous confier l\'hébergement et la maintenance d\'un site existant, qu\'il ait été créé par une autre agence ou par vous-même. Nous réalisons d\'abord un audit technique du site pour vérifier sa compatibilité avec notre infrastructure, puis nous assurons la migration sans coupure de service.',
+      },
+      {
+        question: 'Que se passe-t-il si mon site tombe en panne ?',
+        answer: 'Nous monitorons votre site 24h/24. En cas de panne détectée, une alerte automatique est envoyée à notre équipe technique à Gerzat. Selon votre forfait, nous intervenons dans l\'heure (Pro) ou dans les 4h (Essentiel) pour rétablir le service. Votre site n\'est jamais laissé sans surveillance.',
+      },
+      {
+        question: 'Les sauvegardes sont-elles vraiment automatiques ? Comment récupérer mon site ?',
+        answer: 'Oui, entièrement automatiques. Selon votre plan, les sauvegardes sont effectuées quotidiennement ou en temps réel, et conservées 30 jours. En cas de problème (mise à jour ratée, piratage, erreur humaine), nous pouvons restaurer votre site à n\'importe quel point de sauvegarde en moins de 30 minutes, sans perte de données.',
+      },
+      {
+        question: 'Proposez-vous des adresses email professionnelles avec l\'hébergement ?',
+        answer: 'Oui. Chaque plan d\'hébergement inclut la création d\'adresses email professionnelles sur votre nom de domaine (ex. contact@votre-entreprise.fr). Configurable dans tous les clients mail (Outlook, Gmail, Apple Mail) ou utilisable en webmail. Le plan Essentiel inclut 1 adresse, le plan Pro 5 adresses, le Business en quantité illimitée.',
+      },
+      {
+        question: 'Comment se passe le transfert de mon hébergement actuel ?',
+        answer: 'La migration est gérée de A à Z par notre équipe. Nous transférons vos fichiers, votre base de données et vos emails depuis votre hébergeur actuel vers nos serveurs. Le basculement DNS est effectué à l\'heure de votre choix pour minimiser l\'impact. En pratique, pour la quasi-totalité des sites, il n\'y a aucune interruption visible. Vous n\'avez rien à faire.',
+      },
+    ],
   },
 };
+
+const stats = [
+  { metric: '99,9%', label: "Taux d'uptime garanti" },
+  { metric: '< 200ms', label: 'TTFB en France' },
+  { metric: '24h/24', label: 'Monitoring automatisé' },
+  { metric: '30 j.', label: 'Rétention des sauvegardes' },
+];
 
 const features = [
   {
@@ -87,6 +123,22 @@ const plans = [
   title="Hébergement web professionnel<br /><span class='text-rouge'>en Auvergne</span>"
   subtitle="Votre site web hébergé par des professionnels à Gerzat. Serveurs rapides, SSL inclus, sauvegardes automatiques et support technique réactif — on s'occupe de tout."
 >
+  <!-- Stats -->
+  <section class="bg-[#07080D] py-14">
+    <div class="yk-container">
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {
+          stats.map((s) => (
+            <div class="rounded-xl border border-[#22253A] bg-[#181A26] p-5 text-center">
+              <p class="text-3xl font-black text-rouge">{s.metric}</p>
+              <p class="mt-1 text-sm text-[#8A8FAA]">{s.label}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <!-- Features -->
   <section class="bg-[#181A26] py-20 lg:py-28" aria-labelledby="features-heading">
     <div class="yk-container">
@@ -99,6 +151,9 @@ const plans = [
           Votre site en ligne<br />
           <span class="text-[#8A8FAA]">sans vous en préoccuper</span>
         </h2>
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-[#8A8FAA]">
+          Un hébergement web professionnel, c'est la garantie que votre site est toujours disponible, sécurisé et rapide — que votre client vous cherche depuis Clermont-Ferrand, Riom ou Paris. Chez YK Groupe, l'hébergement est un service géré, pas juste un espace disque.
+        </p>
       </div>
 
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -192,6 +247,66 @@ const plans = [
       <p class="mt-8 text-center text-xs text-[#8A8FAA]">
         Tarifs sur devis selon votre projet. Engagement mensuel ou annuel. Résiliation sans frais.
       </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-[#181A26] py-20 lg:py-28" aria-labelledby="faq-heading">
+    <div class="yk-container">
+      <div class="mx-auto max-w-3xl">
+        <p class="yk-section-label mb-4">Questions fréquentes</p>
+        <h2
+          id="faq-heading"
+          class="mb-10 text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
+        >
+          Tout ce que vous voulez<br />
+          <span class="text-[#8A8FAA]">savoir sur l'hébergement</span>
+        </h2>
+
+        <div class="space-y-3">
+          {
+            frontmatter.schema.faq?.map((item) => (
+              <details class="group rounded-xl border border-[#22253A] bg-[#101119]">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-[#F4F5FA] marker:content-none">
+                  {item.question}
+                  <svg
+                    class="h-4 w-4 flex-shrink-0 text-rouge transition-transform group-open:rotate-45"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                </summary>
+                <p class="px-5 pb-5 text-sm leading-relaxed text-[#8A8FAA]">{item.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Liens internes -->
+  <section class="bg-[#07080D] py-12">
+    <div class="yk-container">
+      <p class="mb-4 text-sm font-semibold text-[#8A8FAA]">En complément de l'hébergement :</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/creation-de-site-internet/site-vitrine/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+          Création site vitrine →
+        </a>
+        <a href="/creation-de-site-internet/site-e-commerce/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+          Site e-commerce →
+        </a>
+        <a href="/strategie-digitale/referencement-seo/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+          Référencement SEO →
+        </a>
+        <a href="/contact/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+          Nous contacter →
+        </a>
+      </div>
     </div>
   </section>
 

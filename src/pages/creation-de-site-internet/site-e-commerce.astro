@@ -27,10 +27,46 @@ const frontmatter: SeoFrontmatter = {
       name: 'Création de site e-commerce',
       description:
         'Conception et développement de boutiques en ligne WooCommerce pour les entreprises à Clermont-Ferrand et en Auvergne.',
-      areaServed: ['Clermont-Ferrand', 'Gerzat', 'Auvergne', 'Puy-de-Dôme'],
+      areaServed: [
+        'Clermont-Ferrand', 'Gerzat', 'Auvergne', 'Puy-de-Dôme',
+        'Aubière', 'Riom', 'Issoire', 'Cournon-d\'Auvergne',
+      ],
     },
+    faq: [
+      {
+        question: 'Quelle plateforme e-commerce choisissez-vous et pourquoi WooCommerce ?',
+        answer: 'Nous utilisons principalement WooCommerce (WordPress) pour sa flexibilité, son écosystème d\'extensions riche et sa compatibilité SEO native. Pour des projets plus avancés nécessitant des performances extrêmes ou une architecture headless, nous pouvons aussi travailler avec Shopify ou une stack sur mesure. On choisit ensemble la solution la mieux adaptée à votre catalogue, votre budget et vos objectifs de vente en Auvergne.',
+      },
+      {
+        question: 'Combien coûte la création d\'une boutique en ligne à Clermont-Ferrand ?',
+        answer: 'Le coût dépend de la taille de votre catalogue, du nombre d\'intégrations (paiement, livraison, ERP) et du niveau de personnalisation graphique. Une boutique simple (< 50 produits, 1 moyen de paiement) est accessible aux TPE/PME d\'Auvergne. Une boutique avancée avec catalogue large, gestion multi-devises ou marketplace représente un investissement plus important. Demandez un devis gratuit pour un chiffrage précis sous 24h.',
+      },
+      {
+        question: 'Gérez-vous aussi l\'hébergement de la boutique en ligne ?',
+        answer: 'Oui. Nous proposons un hébergement web optimisé pour WooCommerce avec des performances adaptées aux pics de trafic, des sauvegardes quotidiennes et un support technique réactif. Votre boutique est hébergée sur des serveurs rapides en Europe, avec CDN mondial pour que vos clients en France reçoivent les pages en moins d\'une seconde.',
+      },
+      {
+        question: 'Quels moyens de paiement pouvez-vous intégrer ?',
+        answer: 'Nous intégrons tous les moyens de paiement courants : Stripe (CB, Apple Pay, Google Pay), PayPal, virement bancaire SEPA, paiement en plusieurs fois (Alma, Oney). L\'intégration est sécurisée et conforme PCI-DSS. Vos clients paient en toute confiance, et vous recevez vos fonds directement sur votre compte.',
+      },
+      {
+        question: 'Puis-je gérer ma boutique moi-même après la livraison ?',
+        answer: 'Absolument. WooCommerce est conçu pour que vous puissiez ajouter des produits, gérer les commandes, modifier les prix et les stocks sans aucune compétence technique. Nous vous formons à l\'interface d\'administration lors de la livraison, et nous restons disponibles pour répondre à vos questions. Un guide de prise en main vous est remis à chaque livraison.',
+      },
+      {
+        question: 'Combien de temps faut-il pour lancer une boutique en ligne ?',
+        answer: 'Pour une boutique standard avec moins de 50 produits, comptez 4 à 6 semaines du brief à la mise en ligne. Ce délai inclut le design, le développement, la configuration des paiements et de la logistique, l\'intégration de vos produits et les tests qualité. Un catalogue plus large (200+ références) ou des intégrations ERP/logistique complexes allongent le délai à 8-12 semaines.',
+      },
+    ],
   },
 };
+
+const stats = [
+  { metric: '4–6 sem.', label: 'Du brief à la mise en ligne' },
+  { metric: '100%', label: 'Sécurisé PCI-DSS' },
+  { metric: 'Illimité', label: 'Produits dans le catalogue' },
+  { metric: '< 1s', label: 'Temps de chargement pages' },
+];
 
 const features = [
   {
@@ -39,7 +75,7 @@ const features = [
   },
   {
     title: 'Paiements sécurisés',
-    detail: 'Intégration Stripe, PayPal, virement bancaire. Transactions sécurisées SSL, conformité PCI-DSS. Vos clients paient en toute confiance.',
+    detail: 'Intégration Stripe, PayPal, virement bancaire, paiement en plusieurs fois. Transactions sécurisées SSL, conformité PCI-DSS. Vos clients paient en toute confiance.',
   },
   {
     title: 'Fiches produits optimisées SEO',
@@ -56,6 +92,29 @@ const features = [
   {
     title: 'Livraison et logistique',
     detail: 'Configuration des frais de port, zones de livraison, Colissimo, Mondial Relay, retrait en boutique à Clermont-Ferrand. Tout est paramétrable selon votre offre.',
+  },
+];
+
+const steps = [
+  {
+    step: '01',
+    title: 'Analyse de votre projet',
+    text: 'On définit ensemble votre catalogue, vos cibles, vos concurrents en ligne et votre stratégie de vente. On choisit la plateforme la plus adaptée à votre activité en Auvergne.',
+  },
+  {
+    step: '02',
+    title: 'Design de la boutique',
+    text: "Création des maquettes de votre boutique en ligne : page d'accueil, fiches produits, panier, tunnel de commande. Vous validez le design avant le développement.",
+  },
+  {
+    step: '03',
+    title: 'Développement et intégrations',
+    text: 'Développement WooCommerce, configuration des paiements, de la livraison, des emails automatiques. Intégration de vos produits, tests de commande réels.',
+  },
+  {
+    step: '04',
+    title: 'Lancement et formation',
+    text: 'Mise en ligne, soumission Google Shopping, configuration des analytics e-commerce. Formation complète à la gestion de votre boutique et suivi des ventes pendant 3 mois.',
   },
 ];
 
@@ -80,6 +139,22 @@ const included = [
   title="Site e-commerce<br /><span class='text-rouge'>à Clermont-Ferrand</span>"
   subtitle="Vendez vos produits en ligne 24h/24. YK Groupe crée votre boutique WooCommerce performante, sécurisée et optimisée pour convertir vos visiteurs en acheteurs en Auvergne."
 >
+  <!-- Stats -->
+  <section class="bg-[#07080D] py-14">
+    <div class="yk-container">
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {
+          stats.map((s) => (
+            <div class="rounded-xl border border-[#22253A] bg-[#181A26] p-5 text-center">
+              <p class="text-3xl font-black text-rouge">{s.metric}</p>
+              <p class="mt-1 text-sm text-[#8A8FAA]">{s.label}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <!-- Features -->
   <section class="bg-[#181A26] py-20 lg:py-28" aria-labelledby="features-heading">
     <div class="yk-container">
@@ -92,6 +167,9 @@ const included = [
           Une boutique qui vend<br />
           <span class="text-[#8A8FAA]">pendant que vous dormez</span>
         </h2>
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-[#8A8FAA]">
+          Vendre en ligne à Clermont-Ferrand et en Auvergne, c'est toucher vos clients locaux — mais aussi toute la France. Nos boutiques e-commerce sont conçues pour offrir une expérience d'achat fluide, rassurante et rapide, que vos clients achètent depuis un smartphone ou un ordinateur.
+        </p>
       </div>
 
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -108,8 +186,45 @@ const included = [
     </div>
   </section>
 
+  <!-- Process -->
+  <section class="bg-[#07080D] py-20 lg:py-28" aria-labelledby="process-heading">
+    <div class="yk-container">
+      <div class="grid gap-14 lg:grid-cols-2 lg:items-start lg:gap-20">
+        <div>
+          <p class="yk-section-label mb-4">Notre méthode</p>
+          <h2
+            id="process-heading"
+            class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
+          >
+            De votre catalogue<br />
+            <span class="text-[#8A8FAA]">à vos premières ventes</span>
+          </h2>
+          <p class="mt-5 text-sm leading-relaxed text-[#8A8FAA]">
+            Lancer une boutique e-commerce, c'est plus qu'un site. C'est configurer les paiements, la logistique, les emails automatiques, le SEO produit — et former votre équipe à tout gérer. Chez YK Groupe, on gère chaque étape de A à Z pour que vous puissiez vous concentrer sur votre business à Clermont-Ferrand.
+          </p>
+        </div>
+
+        <div class="space-y-5">
+          {
+            steps.map((p) => (
+              <div class="flex gap-5 rounded-xl border border-[#22253A] bg-[#181A26] p-5">
+                <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-rouge/10 text-xs font-bold text-rouge">
+                  {p.step}
+                </span>
+                <div>
+                  <p class="text-sm font-bold text-[#F4F5FA]">{p.title}</p>
+                  <p class="mt-1 text-xs leading-relaxed text-[#8A8FAA]">{p.text}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Ce qui est inclus + devis -->
-  <section class="bg-[#07080D] py-20 lg:py-28">
+  <section class="bg-[#181A26] py-20 lg:py-28">
     <div class="yk-container">
       <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
         <div>
@@ -145,7 +260,7 @@ const included = [
           </ul>
         </div>
 
-        <div class="rounded-2xl border border-[#22253A] bg-[#181A26] p-8 lg:p-10">
+        <div class="rounded-2xl border border-[#22253A] bg-[#101119] p-8 lg:p-10">
           <p class="text-xs font-bold uppercase tracking-[3px] text-[#8A8FAA]">Délais</p>
           <p class="mt-2 text-4xl font-black text-[#F4F5FA]">
             4 à 6 <span class="text-rouge">semaines</span>
@@ -190,15 +305,63 @@ const included = [
     </div>
   </section>
 
-  <!-- Lien réalisations -->
-  <section class="bg-[#181A26] py-16 lg:py-20">
-    <div class="yk-container text-center">
-      <p class="text-sm text-[#8A8FAA]">
-        Des boutiques WooCommerce livrées à des commerces d'Auvergne.
-        <a href="/nos-realisations/" class="ml-1 font-semibold text-rouge hover:text-rouge-clair">
+  <!-- FAQ -->
+  <section class="bg-[#07080D] py-20 lg:py-28" aria-labelledby="faq-heading">
+    <div class="yk-container">
+      <div class="mx-auto max-w-3xl">
+        <p class="yk-section-label mb-4">Questions fréquentes</p>
+        <h2
+          id="faq-heading"
+          class="mb-10 text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
+        >
+          Vos questions sur<br />
+          <span class="text-[#8A8FAA]">la boutique en ligne</span>
+        </h2>
+
+        <div class="space-y-3">
+          {
+            frontmatter.schema.faq?.map((item) => (
+              <details class="group rounded-xl border border-[#22253A] bg-[#181A26]">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-[#F4F5FA] marker:content-none">
+                  {item.question}
+                  <svg
+                    class="h-4 w-4 flex-shrink-0 text-rouge transition-transform group-open:rotate-45"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                </summary>
+                <p class="px-5 pb-5 text-sm leading-relaxed text-[#8A8FAA]">{item.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Liens internes -->
+  <section class="bg-[#181A26] py-12">
+    <div class="yk-container">
+      <p class="mb-4 text-sm font-semibold text-[#8A8FAA]">À explorer également :</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/creation-de-site-internet/site-vitrine/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+          Site vitrine →
+        </a>
+        <a href="/creation-de-site-internet/hebergement-web/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+          Hébergement web →
+        </a>
+        <a href="/strategie-digitale/google-ads/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+          Google Shopping Ads →
+        </a>
+        <a href="/nos-realisations/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
           Voir nos réalisations →
         </a>
-      </p>
+      </div>
     </div>
   </section>
 
