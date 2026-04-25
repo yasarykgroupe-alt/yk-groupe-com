@@ -1,6 +1,51 @@
 /// <reference path="../.astro/types.d.ts" />
 /// <reference types="astro/client" />
 
+// ─── Cloudflare D1 (SQLite) — types minimaux sans package externe ───────────
+
+interface D1PreparedStatement {
+  bind(...values: unknown[]): D1PreparedStatement;
+  first<T = Record<string, unknown>>(colName?: string): Promise<T | null>;
+  run(): Promise<{ success: boolean; meta: Record<string, unknown> }>;
+  all<T = Record<string, unknown>>(): Promise<{ results: T[]; success: boolean }>;
+  raw<T = unknown[]>(): Promise<T[]>;
+}
+
+interface D1Database {
+  prepare(query: string): D1PreparedStatement;
+  exec(query: string): Promise<{ count: number; duration: number }>;
+  batch<T = Record<string, unknown>>(
+    statements: D1PreparedStatement[]
+  ): Promise<{ results: T[]; success: boolean }[]>;
+}
+
+// ─── Cloudflare runtime env (D1 + secrets) ───────────────────────────────────
+
+interface CloudflareRuntimeEnv {
+  DB: D1Database;
+  ADMIN_TOKEN: string;
+  RESEND_API_KEY: string;
+  CONTACT_EMAIL_FROM: string;
+  CONTACT_EMAIL_TO: string;
+  TURNSTILE_SECRET_KEY: string;
+  PUBLIC_TURNSTILE_SITE_KEY: string;
+  PUBLIC_CF_ANALYTICS_TOKEN: string;
+  PUBLIC_GOOGLE_MAPS_API_KEY: string;
+  GOOGLE_PLACES_API_KEY: string;
+  GOOGLE_PLACE_ID: string;
+  GOOGLE_OAUTH_CLIENT_ID: string;
+  GOOGLE_OAUTH_CLIENT_SECRET: string;
+  GOOGLE_OAUTH_REFRESH_TOKEN: string;
+}
+
+type Runtime = import('@astrojs/cloudflare').Runtime<CloudflareRuntimeEnv>;
+
+declare namespace App {
+  interface Locals extends Runtime {}
+}
+
+// ─── Build-time env vars (import.meta.env) ───────────────────────────────────
+
 interface ImportMetaEnv {
   readonly PUBLIC_SITE_URL: string;
   readonly PUBLIC_TURNSTILE_SITE_KEY: string;

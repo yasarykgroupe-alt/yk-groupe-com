@@ -1,0 +1,17 @@
+# wrangler.toml — Configuration locale + migrations D1
+# Utilisé par : wrangler d1 execute (migrations) et wrangler pages dev (dev local)
+
+name = "yk-groupe-com"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "dist"
+
+# ─── D1 Database — Rendez-vous ───────────────────────────────────────────────
+# ÉTAPE MANUELLE :
+#   1. Dashboard Cloudflare > Workers & Pages > D1 > Create database "yk-bookings"
+#   2. Remplacer REPLACE_WITH_YOUR_D1_DATABASE_ID par l'UUID obtenu
+#   3. Dans Cloudflare Pages > Settings > Functions > D1 database bindings :
+#      Variable name = "DB", Database = "yk-bookings"
+[[d1_databases]]
+binding = "DB"
+database_name = "yk-bookings"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

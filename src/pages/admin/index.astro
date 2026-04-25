@@ -1,0 +1,453 @@
+---
+export const prerender = false;
+import { getDb, getUpcomingBookings, getPastBookings, getAvailability } from '@lib/db';
+import type { Booking, Availability } from '@lib/db';
+
+// ─── Auth ────────────────────────────────────────────────────────────────────
+const env = Astro.locals.runtime?.env;
+const adminToken = env?.ADMIN_TOKEN;
+const sessionCookie = Astro.cookies.get('yk_admin');
+if (!adminToken || sessionCookie?.value !== adminToken) {
+  return Astro.redirect('/admin/login/');
+}
+
+// ─── Données DB ───────────────────────────────────────────────────────────────
+let upcoming: Booking[] = [];
+let past: Booking[] = [];
+let availability: Availability[] = [];
+let dbConfigured = false;
+let dbError = '';
+
+try {
+  const db = getDb(Astro.locals);
+  dbConfigured = true;
+  [upcoming, past, availability] = await Promise.all([
+    getUpcomingBookings(db),
+    getPastBookings(db),
+    getAvailability(db),
+  ]);
+} catch (e) {
+  dbError = e instanceof Error ? e.message : String(e);
+}
+
+const DAY_NAMES = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+
+function fmtDate(d: string): string {
+  return new Date(d + 'T12:00:00Z').toLocaleDateString('fr-FR', {
+    weekday: 'short', day: 'numeric', month: 'short',
+  });
+}
+
+const statusLabel = (s: string) =>
+  s === 'confirmed' ? 'Confirmé' : s === 'cancelled' ? 'Annulé' : 'Terminé';
+const statusColor = (s: string) =>
+  s === 'confirmed' ? '#10B981' : s === 'cancelled' ? '#EF4444' : '#8A8FAA';
+---
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin — YK Groupe</title>
+  <meta name="robots" content="noindex,nofollow"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #07080D; color: #F4F5FA; min-height: 100vh; }
+    /* Header */
+    .adm-header {
+      background: #101119;
+      border-bottom: 1px solid #22253A;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .adm-header img { height: 28px; }
+    .adm-header span { color: #8A8FAA; font-size: 13px; }
+    .btn-logout {
+      background: #181A26;
+      border: 1px solid #22253A;
+      color: #C9CCE0;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-logout:hover { border-color: #EF4444; color: #EF4444; }
+    /* Layout */
+    .adm-main { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+    /* Sections */
+    .section { margin-bottom: 40px; }
+    .section-title {
+      font-size: 16px; font-weight: 700; color: #F4F5FA;
+      margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+    }
+    .badge {
+      background: #00E0FF22;
+      color: #00E0FF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+    /* Cards */
+    .card { background: #101119; border: 1px solid #22253A; border-radius: 16px; overflow: hidden; }
+    /* Table */
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    thead th {
+      text-align: left;
+      padding: 12px 16px;
+      color: #8A8FAA;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      border-bottom: 1px solid #22253A;
+    }
+    tbody tr { border-bottom: 1px solid #181A26; transition: background .15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #181A26; }
+    td { padding: 14px 16px; vertical-align: middle; }
+    .status-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn-cancel {
+      background: #EF444420;
+      border: 1px solid #EF444440;
+      color: #EF4444;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .btn-cancel:hover { background: #EF444430; }
+    .btn-cancel:disabled { opacity: .4; cursor: not-allowed; }
+    .empty { padding: 40px; text-align: center; color: #8A8FAA; font-size: 14px; }
+    /* Availability */
+    .avail-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; padding: 20px; }
+    .avail-day {
+      background: #181A26;
+      border: 1px solid #22253A;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .avail-day label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; }
+    .avail-day input[type="checkbox"] { accent-color: #00E0FF; width: 16px; height: 16px; }
+    .avail-times { display: flex; gap: 8px; margin-top: 10px; }
+    .avail-times input {
+      flex: 1;
+      background: #101119;
+      border: 1px solid #22253A;
+      border-radius: 6px;
+      color: #F4F5FA;
+      font-size: 13px;
+      padding: 6px 8px;
+      outline: none;
+    }
+    .avail-times input:focus { border-color: #00E0FF; }
+    .btn-save-avail {
+      display: block;
+      margin: 0 20px 20px auto;
+      background: linear-gradient(135deg, #00E0FF, #A78BFA);
+      color: #07080D;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 24px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    /* Alerts */
+    .alert {
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .alert-warn { background: #FBBF2415; border: 1px solid #FBBF2440; color: #FBBF24; }
+    .btn-init {
+      display: inline-block;
+      margin-top: 10px;
+      background: #FBBF24;
+      color: #07080D;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    /* Details */
+    details summary { cursor: pointer; }
+    details summary::marker { color: #8A8FAA; }
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-bottom: 32px; }
+    .stat { background: #101119; border: 1px solid #22253A; border-radius: 12px; padding: 20px; text-align: center; }
+    .stat-val { font-size: 28px; font-weight: 900; color: #00E0FF; }
+    .stat-label { font-size: 12px; color: #8A8FAA; margin-top: 4px; }
+    @media (max-width: 640px) {
+      thead th:nth-child(4), td:nth-child(4) { display: none; }
+      .adm-main { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="adm-header">
+  <div style="display:flex;align-items:center;gap:12px">
+    <img src="/images/logo-yk-groupe-white.png" alt="YK Groupe"/>
+    <span>Dashboard Admin</span>
+  </div>
+  <form method="POST" action="/api/admin/logout">
+    <button type="submit" class="btn-logout">Déconnexion</button>
+  </form>
+</header>
+
+<main class="adm-main">
+
+  <!-- Alert DB non configurée -->
+  {!dbConfigured && (
+    <div class="alert alert-warn">
+      <strong>⚠️ Base de données non configurée</strong><br/>
+      {dbError || 'Ajoutez le binding D1 "DB" dans Cloudflare Pages > Settings > Functions.'}<br/>
+      <button class="btn-init" id="btnInitDb">Initialiser la base de données</button>
+    </div>
+  )}
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-val">{upcoming.filter(b => b.status === 'confirmed').length}</div>
+      <div class="stat-label">À venir</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">{upcoming.length + past.length}</div>
+      <div class="stat-label">Total RDV</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">{past.filter(b => b.status === 'confirmed' || b.status === 'done').length}</div>
+      <div class="stat-label">Réalisés</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">{[...upcoming, ...past].filter(b => b.status === 'cancelled').length}</div>
+      <div class="stat-label">Annulés</div>
+    </div>
+  </div>
+
+  <!-- Réservations à venir -->
+  <section class="section">
+    <div class="section-title">
+      📅 Réservations à venir
+      <span class="badge">{upcoming.filter(b => b.status === 'confirmed').length}</span>
+    </div>
+    <div class="card">
+      {upcoming.length === 0 ? (
+        <div class="empty">Aucune réservation à venir.</div>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th>Date & heure</th>
+              <th>Client</th>
+              <th>Service</th>
+              <th>Contact</th>
+              <th>Statut</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {upcoming.map((b) => (
+              <tr data-id={b.id}>
+                <td>
+                  <strong>{fmtDate(b.date)}</strong><br/>
+                  <span style="color:#8A8FAA;font-size:12px">{b.time}</span>
+                </td>
+                <td>
+                  {b.client_name}<br/>
+                  <a href={`mailto:${b.client_email}`} style="color:#00E0FF;font-size:12px">{b.client_email}</a>
+                </td>
+                <td style="color:#C9CCE0">{b.service ?? '—'}</td>
+                <td style="color:#8A8FAA;font-size:13px">{b.client_phone ?? '—'}</td>
+                <td>
+                  <span class="status-badge" style={`background:${statusColor(b.status)}20;color:${statusColor(b.status)}`}>
+                    {statusLabel(b.status)}
+                  </span>
+                </td>
+                <td>
+                  {b.status === 'confirmed' && (
+                    <button class="btn-cancel" data-id={b.id} onclick="cancelBooking(this)">Annuler</button>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  </section>
+
+  <!-- Disponibilités -->
+  <section class="section">
+    <div class="section-title">⚙️ Disponibilités</div>
+    <div class="card">
+      <div class="avail-grid" id="availGrid">
+        {availability.length === 0 ? (
+          <div style="padding:20px;color:#8A8FAA">Initialisez d'abord la base de données.</div>
+        ) : (
+          availability.map((a) => (
+            <div class="avail-day">
+              <label>
+                <input
+                  type="checkbox"
+                  data-day={a.day_of_week}
+                  checked={!!a.is_active}
+                  class="avail-check"
+                />
+                {DAY_NAMES[a.day_of_week]}
+              </label>
+              <div class="avail-times">
+                <input type="time" value={a.start_time} class="avail-start" data-day={a.day_of_week}/>
+                <input type="time" value={a.end_time} class="avail-end" data-day={a.day_of_week}/>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+      {availability.length > 0 && (
+        <button class="btn-save-avail" id="btnSaveAvail">Enregistrer les disponibilités</button>
+      )}
+    </div>
+  </section>
+
+  <!-- Historique -->
+  {past.length > 0 && (
+    <section class="section">
+      <details>
+        <summary class="section-title" style="margin-bottom:16px">
+          🕐 Historique ({past.length} RDV passés)
+        </summary>
+        <div class="card" style="margin-top:16px">
+          <table>
+            <thead>
+              <tr>
+                <th>Date & heure</th>
+                <th>Client</th>
+                <th>Service</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              {past.map((b) => (
+                <tr>
+                  <td><strong>{fmtDate(b.date)}</strong> {b.time}</td>
+                  <td>{b.client_name}<br/><span style="color:#8A8FAA;font-size:12px">{b.client_email}</span></td>
+                  <td style="color:#C9CCE0">{b.service ?? '—'}</td>
+                  <td>
+                    <span class="status-badge" style={`background:${statusColor(b.status)}20;color:${statusColor(b.status)}`}>
+                      {statusLabel(b.status)}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  )}
+
+</main>
+
+<script>
+  // ─── Annuler un RDV ────────────────────────────────────────────────────────
+  async function cancelBooking(btn: HTMLButtonElement) {
+    const id = Number(btn.dataset['id']);
+    if (!id || !confirm('Confirmer l\'annulation de ce rendez-vous ?')) return;
+    btn.disabled = true;
+    btn.textContent = '…';
+
+    const res = await fetch('/api/admin/cancel-booking', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id }),
+    });
+
+    if (res.ok) {
+      const row = btn.closest('tr');
+      if (row) {
+        const statusCell = row.querySelector('.status-badge');
+        if (statusCell) {
+          statusCell.textContent = 'Annulé';
+          (statusCell as HTMLElement).style.background = '#EF444420';
+          (statusCell as HTMLElement).style.color = '#EF4444';
+        }
+        btn.remove();
+      }
+    } else {
+      btn.disabled = false;
+      btn.textContent = 'Annuler';
+      alert('Erreur lors de l\'annulation.');
+    }
+  }
+
+  // ─── Enregistrer les disponibilités ────────────────────────────────────────
+  document.getElementById('btnSaveAvail')?.addEventListener('click', async () => {
+    const days = document.querySelectorAll<HTMLInputElement>('.avail-check');
+    const updates = [];
+    for (const chk of days) {
+      const day = Number(chk.dataset['day']);
+      const startEl = document.querySelector<HTMLInputElement>(`.avail-start[data-day="${day}"]`);
+      const endEl = document.querySelector<HTMLInputElement>(`.avail-end[data-day="${day}"]`);
+      updates.push({
+        day_of_week: day,
+        is_active: chk.checked,
+        start_time: startEl?.value ?? '09:00',
+        end_time: endEl?.value ?? '18:00',
+      });
+    }
+    const results = await Promise.all(
+      updates.map((u) =>
+        fetch('/api/admin/availability', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(u),
+        })
+      )
+    );
+    const allOk = results.every((r) => r.ok);
+    alert(allOk ? '✅ Disponibilités enregistrées.' : '❌ Erreur lors de la sauvegarde.');
+  });
+
+  // ─── Initialiser la BDD ────────────────────────────────────────────────────
+  document.getElementById('btnInitDb')?.addEventListener('click', async () => {
+    const btn = document.getElementById('btnInitDb') as HTMLButtonElement | null;
+    if (!btn) return;
+    btn.disabled = true;
+    btn.textContent = 'Initialisation…';
+    const res = await fetch('/api/admin/init-db', { method: 'POST' });
+    const data = await res.json() as { success?: boolean; message?: string; error?: string };
+    if (res.ok) {
+      alert('✅ ' + (data.message ?? 'Base de données initialisée.'));
+      window.location.reload();
+    } else {
+      alert('❌ ' + (data.error ?? 'Erreur.'));
+      btn.disabled = false;
+      btn.textContent = 'Initialiser la base de données';
+    }
+  });
+
+  // Exposer cancelBooking globalement (appelé depuis onclick inline)
+  (window as unknown as { cancelBooking: typeof cancelBooking }).cancelBooking = cancelBooking;
+</script>
+
+</body>
+</html>

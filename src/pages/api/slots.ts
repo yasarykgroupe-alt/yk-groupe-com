@@ -1,0 +1,36 @@
+export const prerender = false;
+
+import type { APIRoute } from 'astro';
+import { getDb, getAvailableSlots } from '@lib/db';
+
+export const GET: APIRoute = async ({ locals, url }) => {
+  const json = (data: unknown, status = 200) =>
+    new Response(JSON.stringify(data), {
+      status,
+      headers: { 'Content-Type': 'application/json' },
+    });
+
+  const date = url.searchParams.get('date');
+  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return json({ error: 'Paramètre date invalide (format YYYY-MM-DD requis)' }, 400);
+  }
+
+  // Refus des dates passées
+  const today = new Date().toISOString().split('T')[0]!;
+  if (date < today) return json({ slots: [], date });
+
+  let db: D1Database;
+  try {
+    db = getDb(locals);
+  } catch {
+    return json({ error: 'Base de données non configurée' }, 503);
+  }
+
+  try {
+    const slots = await getAvailableSlots(db, date);
+    return json({ slots, date });
+  } catch (err) {
+    console.error('[/api/slots]', err);
+    return json({ error: 'Erreur serveur' }, 500);
+  }
+};

@@ -1,0 +1,127 @@
+---
+export const prerender = false;
+
+// Rediriger si déjà connecté
+const adminToken = Astro.locals.runtime?.env?.ADMIN_TOKEN;
+const sessionCookie = Astro.cookies.get('yk_admin');
+if (adminToken && sessionCookie?.value === adminToken) {
+  return Astro.redirect('/admin/');
+}
+---
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin — YK Groupe</title>
+  <meta name="robots" content="noindex,nofollow"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #07080D;
+      color: #F4F5FA;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: #101119;
+      border: 1px solid #22253A;
+      border-radius: 20px;
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 420px;
+    }
+    .logo {
+      display: block;
+      height: 36px;
+      margin: 0 auto 32px;
+    }
+    h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    p.sub { color: #8A8FAA; font-size: 14px; margin-bottom: 28px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #C9CCE0; margin-bottom: 6px; }
+    input[type="password"] {
+      width: 100%;
+      background: #181A26;
+      border: 1px solid #22253A;
+      border-radius: 10px;
+      color: #F4F5FA;
+      font-size: 15px;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    input[type="password"]:focus { border-color: #00E0FF; }
+    .error {
+      color: #FF6B6B;
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+    }
+    button[type="submit"] {
+      width: 100%;
+      margin-top: 20px;
+      background: linear-gradient(135deg, #00E0FF, #A78BFA);
+      color: #07080D;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    button[type="submit"]:hover { opacity: .9; }
+    button[type="submit"]:disabled { opacity: .5; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="/images/logo-yk-groupe-white.png" alt="YK Groupe" class="logo"/>
+    <h1>Espace admin</h1>
+    <p class="sub">Accès réservé à l'équipe YK Groupe.</p>
+
+    <form id="loginForm">
+      <label for="pwd">Mot de passe</label>
+      <input type="password" id="pwd" name="password" autocomplete="current-password" autofocus required/>
+      <div class="error" id="errMsg">Mot de passe incorrect. Réessayez.</div>
+      <button type="submit" id="submitBtn">Se connecter</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const pwdInput = document.getElementById('pwd') as HTMLInputElement | null;
+    const errMsg = document.getElementById('errMsg');
+    const btn = document.getElementById('submitBtn');
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!pwdInput || !errMsg || !btn) return;
+      errMsg.style.display = 'none';
+      btn.setAttribute('disabled', '');
+      btn.textContent = 'Connexion…';
+
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pwdInput.value }),
+      });
+
+      if (res.ok) {
+        window.location.href = '/admin/';
+      } else {
+        errMsg.style.display = 'block';
+        btn.removeAttribute('disabled');
+        btn.textContent = 'Se connecter';
+        pwdInput.value = '';
+        pwdInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>
