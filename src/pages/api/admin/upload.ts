@@ -9,23 +9,85 @@ const json = (data: unknown, status = 200) =>
     headers: { 'Content-Type': 'application/json' },
   });
 
-const MAX_SIZE = 5 * 1024 * 1024; // 5 MB
+const MAX_SIZE = 5 * 1024 * 1024;
 const ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
-const EXT: Record<string, string> = {
-  'image/jpeg': 'jpg',
-  'image/png': 'png',
-  'image/webp': 'webp',
-  'image/avif': 'avif',
-};
+const EXT: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif' };
+
+const CF_ACCOUNT_ID = 'e13ab0bc90a8210bbed0d68e335fa449';
+const R2_BUCKET = 'yk-images';
+const R2_PUBLIC_URL = 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev';
+
+// ─── AWS Signature V4 pour l'API S3 de Cloudflare R2 ─────────────────────────
+
+const toHex = (buf: ArrayBuffer) =>
+  Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+
+async function sha256(data: ArrayBuffer | Uint8Array): Promise<ArrayBuffer> {
+  return crypto.subtle.digest('SHA-256', data);
+}
+
+async function hmacSha256(key: ArrayBuffer, msg: string): Promise<ArrayBuffer> {
+  const k = await crypto.subtle.importKey('raw', key, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return crypto.subtle.sign('HMAC', k, new TextEncoder().encode(msg));
+}
+
+async function signingKey(secret: string, date: string): Promise<ArrayBuffer> {
+  let k = await hmacSha256(new TextEncoder().encode('AWS4' + secret), date);
+  k = await hmacSha256(k, 'auto');
+  k = await hmacSha256(k, 's3');
+  k = await hmacSha256(k, 'aws4_request');
+  return k;
+}
+
+async function putR2(
+  key: string,
+  body: ArrayBuffer,
+  contentType: string,
+  accessKeyId: string,
+  secretKey: string,
+): Promise<Response> {
+  const now = new Date();
+  const amzDate = now.toISOString().replace(/[-:.]/g, '').slice(0, 15) + 'Z';
+  const dateShort = amzDate.slice(0, 8);
+  const host = `${CF_ACCOUNT_ID}.r2.cloudflarestorage.com`;
+  const payloadHash = toHex(await sha256(body));
+  const encodedKey = key.split('/').map(encodeURIComponent).join('/');
+
+  const canonicalReq = [
+    'PUT',
+    `/${R2_BUCKET}/${encodedKey}`,
+    '',
+    `content-type:${contentType}\nhost:${host}\nx-amz-content-sha256:${payloadHash}\nx-amz-date:${amzDate}\n`,
+    'content-type;host;x-amz-content-sha256;x-amz-date',
+    payloadHash,
+  ].join('\n');
+
+  const credScope = `${dateShort}/auto/s3/aws4_request`;
+  const strToSign = `AWS4-HMAC-SHA256\n${amzDate}\n${credScope}\n${toHex(await sha256(new TextEncoder().encode(canonicalReq)))}`;
+  const sig = toHex(await hmacSha256(await signingKey(secretKey, dateShort), strToSign));
+
+  return fetch(`https://${host}/${R2_BUCKET}/${encodedKey}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': contentType,
+      'x-amz-content-sha256': payloadHash,
+      'x-amz-date': amzDate,
+      'Authorization': `AWS4-HMAC-SHA256 Credential=${accessKeyId}/${credScope}, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date, Signature=${sig}`,
+    },
+    body,
+  });
+}
+
+// ─── Route POST ───────────────────────────────────────────────────────────────
 
 export const POST: APIRoute = async ({ request, locals, cookies }) => {
   if (!isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
 
-  const bucket = locals.runtime?.env?.IMAGES;
-  if (!bucket) return json({ error: 'R2 non configuré — ajoutez le binding IMAGES dans Cloudflare Pages.' }, 503);
-
-  const publicUrl = locals.runtime?.env?.R2_PUBLIC_URL;
-  if (!publicUrl) return json({ error: 'R2_PUBLIC_URL non configurée — ajoutez la variable dans Cloudflare Pages.' }, 503);
+  const accessKeyId = locals.runtime?.env?.R2_ACCESS_KEY_ID;
+  const secretKey = locals.runtime?.env?.R2_SECRET_ACCESS_KEY;
+  if (!accessKeyId || !secretKey) {
+    return json({ error: 'R2_ACCESS_KEY_ID ou R2_SECRET_ACCESS_KEY non configurés dans Cloudflare Pages.' }, 503);
+  }
 
   let formData: FormData;
   try { formData = await request.formData(); }
@@ -34,22 +96,20 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
   const file = formData.get('image');
   if (!file || !(file instanceof File)) return json({ error: 'Champ "image" manquant' }, 400);
 
-  if (!ALLOWED.includes(file.type)) {
-    return json({ error: 'Format non supporté — JPEG, PNG, WebP ou AVIF uniquement' }, 400);
-  }
-
-  if (file.size > MAX_SIZE) {
-    return json({ error: 'Fichier trop lourd — 5 MB maximum' }, 400);
-  }
+  if (!ALLOWED.includes(file.type)) return json({ error: 'Format non supporté — JPEG, PNG, WebP ou AVIF' }, 400);
+  if (file.size > MAX_SIZE) return json({ error: 'Fichier trop lourd — 5 MB maximum' }, 400);
 
   const ext = EXT[file.type] ?? 'jpg';
   const key = `realisations/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
 
   try {
     const buffer = await file.arrayBuffer();
-    await bucket.put(key, buffer, { httpMetadata: { contentType: file.type } });
-    const url = `${publicUrl.replace(/\/$/, '')}/${key}`;
-    return json({ success: true, url });
+    const res = await putR2(key, buffer, file.type, accessKeyId, secretKey);
+    if (!res.ok) {
+      const text = await res.text();
+      return json({ error: `R2 error ${res.status}: ${text}` }, 500);
+    }
+    return json({ success: true, url: `${R2_PUBLIC_URL}/${key}` });
   } catch (e) {
     return json({ error: String(e) }, 500);
   }

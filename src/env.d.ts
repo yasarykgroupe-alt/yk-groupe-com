@@ -19,29 +19,12 @@ interface D1Database {
   ): Promise<{ results: T[]; success: boolean }[]>;
 }
 
-// ─── Cloudflare R2 (stockage images) ─────────────────────────────────────────
-
-interface R2Object {
-  key: string;
-  size: number;
-  etag: string;
-}
-
-interface R2Bucket {
-  put(
-    key: string,
-    value: ArrayBuffer | ReadableStream | Blob,
-    options?: { httpMetadata?: { contentType?: string } }
-  ): Promise<R2Object>;
-  delete(key: string): Promise<void>;
-}
-
-// ─── Cloudflare runtime env (D1 + R2 + secrets) ──────────────────────────────
+// ─── Cloudflare runtime env (D1 + secrets) ───────────────────────────────────
 
 interface CloudflareRuntimeEnv {
-  IMAGES: R2Bucket;
-  R2_PUBLIC_URL: string;
   DB: D1Database;
+  R2_ACCESS_KEY_ID: string;
+  R2_SECRET_ACCESS_KEY: string;
   ADMIN_TOKEN: string;
   RESEND_API_KEY: string;
   CONTACT_EMAIL_FROM: string;
