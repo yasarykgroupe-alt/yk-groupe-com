@@ -35,14 +35,14 @@ const {
         style="background: radial-gradient(circle, rgba(167,139,250,0.30) 0%, transparent 70%);"
       ></span>
 
-      <div class="relative z-10 flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
+      <div class="relative z-10 flex flex-col items-stretch gap-6 sm:items-start sm:gap-8 md:flex-row md:items-center md:justify-between">
         <h2
-          class="max-w-xl text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl"
+          class="max-w-xl text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl md:text-4xl"
           set:html={title}
         />
         <a
           href={ctaHref}
-          class="inline-flex flex-shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-9 py-4 text-sm font-bold text-[#07080D] transition-all hover:-translate-y-0.5"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-lg px-9 py-4 text-sm font-bold text-[#07080D] transition-all hover:-translate-y-0.5 sm:w-auto sm:flex-shrink-0 sm:whitespace-nowrap"
           style="background: linear-gradient(135deg, #00E0FF 0%, #A78BFA 100%); box-shadow: 0 8px 32px rgba(0,224,255,0.30);"
         >
           {ctaLabel}

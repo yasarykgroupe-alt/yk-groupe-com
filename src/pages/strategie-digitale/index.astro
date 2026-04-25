@@ -28,6 +28,32 @@ const frontmatter: SeoFrontmatter = {
         'SEO, Google Ads et community management pour les TPE et PME à Clermont-Ferrand et en Auvergne.',
       areaServed: ['Clermont-Ferrand', 'Gerzat', 'Auvergne', 'Puy-de-Dôme'],
     },
+    faq: [
+      {
+        question: "Quelle est la différence entre le SEO et Google Ads pour une entreprise à Clermont-Ferrand ?",
+        answer: "Le SEO (référencement naturel) génère du trafic gratuit sur le long terme — les positions gagnées sont durables mais prennent 4 à 6 mois à se consolider. Google Ads donne une visibilité immédiate mais chaque clic est payant — si vous coupez le budget, la visibilité s'arrête. Pour la plupart des TPE/PME d'Auvergne, la stratégie optimale combine les deux : Ads pour l'immédiat, SEO pour la durée.",
+      },
+      {
+        question: "Par quel levier digital commencer quand on a un petit budget ?",
+        answer: "Si vous avez un site web existant et un marché local (artisan, commerce, professionnel à Clermont-Ferrand), commencez par le SEO local : optimisation Google Business Profile, corrections techniques, contenu ciblé. C'est le levier avec le meilleur ROI à long terme pour un budget modéré. Google Ads est pertinent si vous avez besoin de clients immédiatement et pouvez allouer au moins 300-500€/mois en budget pub.",
+      },
+      {
+        question: "Combien de temps faut-il pour voir des résultats en stratégie digitale ?",
+        answer: "Ça dépend du levier. Google Ads : premiers clics sous 48h, optimisation en 2-3 mois. SEO : premiers mouvements en 6-12 semaines, résultats significatifs en 4-6 mois. Réseaux sociaux : engagement visible en 1-2 mois, croissance de communauté sur 3-6 mois. On vous fixe des objectifs réalistes dès le départ pour chaque levier.",
+      },
+      {
+        question: "Proposez-vous des packages qui combinent SEO, Google Ads et réseaux sociaux ?",
+        answer: "Oui, on peut gérer l'ensemble de votre stratégie digitale de façon cohérente. Chaque levier se renforce : le contenu SEO améliore la qualité des annonces Ads, les réseaux sociaux augmentent la notoriété de marque qui booste le taux de clic sur les annonces. Un interlocuteur unique suit tous vos leviers, ce qui évite les actions contradictoires et optimise le budget global.",
+      },
+      {
+        question: "Comment mesurez-vous le retour sur investissement de la stratégie digitale ?",
+        answer: "On configure Google Analytics et Google Search Console sur votre site pour tracker les conversions (formulaires, appels, achats). Chaque mois, vous recevez un rapport clair avec le coût par acquisition, l'évolution des classements SEO, les performances des campagnes Ads et le taux d'engagement sur les réseaux sociaux. On traduit tous ces chiffres en euros pour que vous sachiez exactement ce que chaque euro investi rapporte.",
+      },
+      {
+        question: "Êtes-vous certifiés Google Ads et partenaires Google ?",
+        answer: "Notre équipe est certifiée Google Ads (Search, Display, Shopping). On suit les formations Google régulièrement pour rester à jour sur les nouvelles fonctionnalités et les meilleures pratiques d'optimisation. Cette certification garantit que vos campagnes sont gérées selon les standards Google les plus récents.",
+      },
+    ],
   },
 };
 
@@ -202,6 +228,45 @@ const kpis = [
             ))
           }
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-[#181A26] py-20 lg:py-28" aria-labelledby="faq-sd-heading">
+    <div class="yk-container">
+      <div class="mx-auto max-w-3xl">
+        <p class="yk-section-label mb-4">Questions fréquentes</p>
+        <h2
+          id="faq-sd-heading"
+          class="mb-10 text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
+        >
+          Tout ce que vous voulez<br />
+          <span class="text-[#8A8FAA]">savoir sur la stratégie digitale</span>
+        </h2>
+        <div class="space-y-3">
+          {
+            frontmatter.schema.faq?.map((item) => (
+              <details class="group rounded-xl border border-[#22253A] bg-[#101119]">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-[#F4F5FA] marker:content-none">
+                  {item.question}
+                  <svg
+                    class="h-4 w-4 flex-shrink-0 text-rouge transition-transform group-open:rotate-45"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                </summary>
+                <p class="px-5 pb-5 text-sm leading-relaxed text-[#8A8FAA]">{item.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+        <p class="mt-10 text-center text-sm text-[#8A8FAA]">
+          D'autres questions ?
+          <a href="/faq/" class="ml-1 font-semibold text-rouge hover:text-rouge-clair">Voir toute notre FAQ →</a>
+        </p>
       </div>
     </div>
   </section>
