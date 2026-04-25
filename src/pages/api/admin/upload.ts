@@ -22,7 +22,7 @@ const R2_PUBLIC_URL = 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev';
 const toHex = (buf: ArrayBuffer) =>
   Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
 
-async function sha256(data: ArrayBuffer | Uint8Array): Promise<ArrayBuffer> {
+async function sha256(data: ArrayBuffer | ArrayBufferView): Promise<ArrayBuffer> {
   return crypto.subtle.digest('SHA-256', data);
 }
 
@@ -32,7 +32,7 @@ async function hmacSha256(key: ArrayBuffer, msg: string): Promise<ArrayBuffer> {
 }
 
 async function signingKey(secret: string, date: string): Promise<ArrayBuffer> {
-  let k = await hmacSha256(new TextEncoder().encode('AWS4' + secret), date);
+  let k = await hmacSha256(new TextEncoder().encode('AWS4' + secret).buffer as ArrayBuffer, date);
   k = await hmacSha256(k, 'auto');
   k = await hmacSha256(k, 's3');
   k = await hmacSha256(k, 'aws4_request');
