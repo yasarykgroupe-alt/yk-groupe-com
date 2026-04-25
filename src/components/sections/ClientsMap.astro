@@ -1,4 +1,6 @@
 ---
+const mapsKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY ?? '';
+
 interface ClientLocation {
   name: string;
   city: string;
@@ -26,22 +28,11 @@ const locations: ClientLocation[] = [
   { name: 'Plomberie Issoire', city: 'Issoire', sector: 'Artisan', lat: 45.544, lng: 3.249, color: '#FB923C' },
   { name: 'Coiffure Chamalières', city: 'Chamalières', sector: 'Beauté', lat: 45.768, lng: 3.072, color: '#F472B6' },
 ];
-
-// Bornes géographiques de la zone affichée
-const LAT_MIN = 45.45;
-const LAT_MAX = 46.05;
-const LNG_MIN = 2.95;
-const LNG_MAX = 3.35;
-
-function pos(lat: number, lng: number) {
-  const x = ((lng - LNG_MIN) / (LNG_MAX - LNG_MIN) * 100).toFixed(2);
-  const y = ((LAT_MAX - lat) / (LAT_MAX - LAT_MIN) * 100).toFixed(2);
-  return { x, y };
-}
 ---
 
 <section class="bg-[#07080D] py-24 lg:py-32" aria-labelledby="map-heading">
   <div class="yk-container">
+
     <div class="mb-12 text-center">
       <p class="yk-section-label mb-4">Notre territoire</p>
       <h2
@@ -73,98 +64,183 @@ function pos(lat: number, lng: number) {
     </div>
 
     <!-- Carte -->
-    <div
-      class="relative h-[420px] w-full overflow-hidden rounded-2xl border border-[#22253A] bg-[#0A0B10] lg:h-[520px]"
-      aria-label="Carte des clients YK Groupe en Auvergne"
-      role="img"
-    >
-      <!-- Grille de fond -->
-      <svg class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.06]" aria-hidden="true">
-        <defs>
-          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00E0FF" stroke-width="0.5"/>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#grid)"/>
-      </svg>
-
-      <!-- Halo Clermont-Ferrand (zone principale) -->
+    <div class="relative overflow-hidden rounded-2xl border border-[#22253A]">
+      <!-- Map container -->
       <div
-        class="pointer-events-none absolute rounded-full"
-        style="left:35%;top:47%;width:280px;height:280px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(0,224,255,0.07) 0%,transparent 70%);"
-        aria-hidden="true"
-      ></div>
-
-      <!-- Labels villes -->
-      <span class="pointer-events-none absolute text-[10px] font-semibold tracking-wide text-[#3A3F55]" style="left:28%;top:42%">CLERMONT-FD</span>
-      <span class="pointer-events-none absolute text-[9px] text-[#2E3248]" style="left:40%;top:20%">RIOM</span>
-      <span class="pointer-events-none absolute text-[9px] text-[#2E3248]" style="left:68%;top:80%">ISSOIRE</span>
-      <span class="pointer-events-none absolute text-[9px] text-[#2E3248]" style="left:68%;top:38%">PONT-DU-CH.</span>
-
-      <!-- Points clients -->
-      {locations.map((loc) => {
-        const { x, y } = pos(loc.lat, loc.lng);
-        return (
-          <div
-            class="yk-dot group absolute"
-            style={`left:${x}%;top:${y}%;transform:translate(-50%,-50%)`}
-            role="button"
-            tabindex="0"
-            aria-label={`${loc.name} — ${loc.city}, ${loc.sector}`}
-          >
-            <!-- Pulse ring -->
-            <span
-              class="yk-pulse absolute inset-0 rounded-full"
-              style={`background:${loc.color}`}
-              aria-hidden="true"
-            ></span>
-            <!-- Dot -->
-            <span
-              class="relative block h-3 w-3 rounded-full transition-transform duration-150 group-hover:scale-[1.8] group-focus:scale-[1.8]"
-              style={`background:${loc.color};box-shadow:0 0 8px ${loc.color}99`}
-              aria-hidden="true"
-            ></span>
-            <!-- Tooltip -->
-            <div
-              class="yk-tooltip pointer-events-none absolute bottom-5 left-1/2 z-20 hidden w-44 -translate-x-1/2 rounded-xl border border-[#343855] bg-[#181A26] px-3 py-2.5 group-hover:block group-focus:block"
-              role="tooltip"
-            >
-              <p class="text-[13px] font-bold text-[#F4F5FA]">{loc.name}</p>
-              <p class="mt-0.5 text-[11px] text-[#8A8FAA]">📍 {loc.city} · {loc.sector}</p>
-            </div>
+        id="yk-gmap"
+        class="h-[420px] w-full lg:h-[520px]"
+        data-key={mapsKey}
+        data-locations={JSON.stringify(locations)}
+        aria-label="Carte Google Maps — clients YK Groupe en Auvergne"
+        role="img"
+      >
+        <!-- Placeholder loading -->
+        <div id="yk-gmap-placeholder" class="flex h-full w-full items-center justify-center bg-[#0A0B10]">
+          <div class="text-center text-[#5A5F7A]">
+            <svg class="mx-auto mb-3 h-10 w-10 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+            </svg>
+            <p class="text-sm">Chargement de la carte…</p>
           </div>
-        );
-      })}
+        </div>
+      </div>
 
-      <!-- Crédit -->
-      <span class="pointer-events-none absolute bottom-2 right-3 text-[9px] text-[#2A2E45]">
-        © OpenStreetMap contributors
-      </span>
+      <!-- Carte de détail client (aparaît au clic sur un marqueur) -->
+      <div
+        id="yk-map-card"
+        class="pointer-events-none absolute bottom-4 left-4 z-10 w-52 translate-y-2 rounded-2xl border border-[#343855] bg-[#101119]/95 p-4 opacity-0 shadow-2xl backdrop-blur-sm transition-all duration-200"
+        aria-live="polite"
+      >
+        <div class="mb-2 flex items-center gap-2">
+          <span id="yk-map-card-dot" class="h-3 w-3 flex-shrink-0 rounded-full"></span>
+          <p id="yk-map-card-name" class="text-sm font-bold text-[#F4F5FA]"></p>
+        </div>
+        <p id="yk-map-card-city" class="text-xs text-[#8A8FAA]"></p>
+        <p id="yk-map-card-sector" class="mt-0.5 text-xs text-[#5A5F7A]"></p>
+      </div>
     </div>
+
   </div>
 </section>
 
-<style>
-  .yk-dot { z-index: 10; cursor: pointer; }
+<script is:inline>
+(function () {
+  var mapEl = document.getElementById('yk-gmap');
+  if (!mapEl) return;
 
-  /* Pulse animé sur quelques dots */
-  .yk-dot:nth-child(odd) .yk-pulse {
-    animation: dot-pulse 2.5s ease-out infinite;
+  var apiKey = mapEl.dataset.key;
+  var locations = JSON.parse(mapEl.dataset.locations || '[]');
+
+  if (!apiKey) {
+    document.getElementById('yk-gmap-placeholder').innerHTML =
+      '<p class="text-sm text-[#5A5F7A] p-8 text-center">Clé Maps non configurée</p>';
+    return;
   }
 
-  @keyframes dot-pulse {
-    0%   { opacity: 0.6; transform: scale(1); }
-    70%  { opacity: 0;   transform: scale(2.8); }
-    100% { opacity: 0;   transform: scale(2.8); }
+  var DARK_STYLE = [
+    { elementType: 'geometry', stylers: [{ color: '#0D0E18' }] },
+    { elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
+    { elementType: 'labels.text.fill', stylers: [{ color: '#5A5F7A' }] },
+    { elementType: 'labels.text.stroke', stylers: [{ color: '#07080D' }] },
+    { featureType: 'administrative', elementType: 'geometry', stylers: [{ color: '#1C1F2E' }] },
+    { featureType: 'administrative.locality', elementType: 'labels.text.fill', stylers: [{ color: '#8A8FAA' }] },
+    { featureType: 'poi', stylers: [{ visibility: 'off' }] },
+    { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#181B28' }] },
+    { featureType: 'road', elementType: 'geometry.stroke', stylers: [{ color: '#0D0E18' }] },
+    { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#22253A' }] },
+    { featureType: 'road.highway', elementType: 'labels.text.fill', stylers: [{ color: '#3A3F55' }] },
+    { featureType: 'transit', stylers: [{ visibility: 'off' }] },
+    { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#07080D' }] },
+    { featureType: 'water', elementType: 'labels.text.fill', stylers: [{ color: '#2A2E45' }] },
+  ];
+
+  function makeSvgIcon(color) {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">'
+      + '<circle cx="11" cy="11" r="5" fill="' + color + '" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>'
+      + '<circle cx="11" cy="11" r="9" fill="' + color + '" opacity="0.18"/>'
+      + '</svg>';
+    return {
+      url: 'data:image/svg+xml;utf8,' + encodeURIComponent(svg),
+      scaledSize: new google.maps.Size(22, 22),
+      anchor: new google.maps.Point(11, 11),
+    };
   }
 
-  /* Tooltip : s'ouvre vers le bas si le dot est dans le quart supérieur */
-  .yk-dot:nth-child(-n+4) .yk-tooltip {
-    bottom: auto;
-    top: 5px;
+  function showCard(loc) {
+    var card = document.getElementById('yk-map-card');
+    document.getElementById('yk-map-card-dot').style.background = loc.color;
+    document.getElementById('yk-map-card-name').textContent = loc.name;
+    document.getElementById('yk-map-card-city').textContent = '📍 ' + loc.city;
+    document.getElementById('yk-map-card-sector').textContent = loc.sector;
+    card.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+    card.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .yk-pulse { animation: none !important; }
+  function hideCard() {
+    var card = document.getElementById('yk-map-card');
+    card.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+    card.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
   }
+
+  window.__ykInitMap = function () {
+    var placeholder = document.getElementById('yk-gmap-placeholder');
+    if (placeholder) placeholder.style.display = 'none';
+
+    var map = new google.maps.Map(mapEl, {
+      center: { lat: 45.78, lng: 3.12 },
+      zoom: 11,
+      styles: DARK_STYLE,
+      disableDefaultUI: true,
+      zoomControl: true,
+      zoomControlOptions: { position: google.maps.ControlPosition.RIGHT_BOTTOM },
+      gestureHandling: 'cooperative',
+    });
+
+    // Marqueur "siège YK Groupe" (Gerzat)
+    new google.maps.Marker({
+      position: { lat: 45.828, lng: 3.117 },
+      map: map,
+      icon: {
+        url: 'data:image/svg+xml;utf8,' + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">'
+          + '<circle cx="14" cy="14" r="7" fill="#B2353B" stroke="white" stroke-width="2"/>'
+          + '<circle cx="14" cy="14" r="12" fill="#B2353B" opacity="0.2"/>'
+          + '</svg>'
+        ),
+        scaledSize: new google.maps.Size(28, 28),
+        anchor: new google.maps.Point(14, 14),
+      },
+      title: 'YK Groupe — Gerzat',
+      zIndex: 100,
+    });
+
+    // Marqueurs clients
+    locations.forEach(function (loc) {
+      var marker = new google.maps.Marker({
+        position: { lat: loc.lat, lng: loc.lng },
+        map: map,
+        icon: makeSvgIcon(loc.color),
+        title: loc.name,
+      });
+      marker.addListener('click', function () { showCard(loc); });
+    });
+
+    // Clic sur la carte → ferme la card
+    map.addListener('click', hideCard);
+  };
+
+  // Chargement lazy de l'API Google Maps
+  function loadGoogleMaps() {
+    if (window.google && window.google.maps) { window.__ykInitMap(); return; }
+    var s = document.createElement('script');
+    s.src = 'https://maps.googleapis.com/maps/api/js?key=' + apiKey + '&callback=__ykInitMap&loading=async';
+    s.async = true;
+    s.onerror = function () {
+      document.getElementById('yk-gmap-placeholder').innerHTML =
+        '<p class="text-sm text-[#5A5F7A] p-8 text-center">Carte temporairement indisponible</p>';
+    };
+    document.head.appendChild(s);
+  }
+
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { loadGoogleMaps(); obs.disconnect(); }
+    }, { rootMargin: '400px' });
+    obs.observe(mapEl);
+  } else {
+    loadGoogleMaps();
+  }
+})();
+</script>
+
+<style is:global>
+  /* Contrôles zoom Google Maps : thème sombre */
+  #yk-gmap .gm-bundled-control .gmnoprint div,
+  #yk-gmap button.gm-control-active {
+    background-color: #101119 !important;
+    border: 1px solid #22253A !important;
+    color: #C9CCE0 !important;
+  }
+  #yk-gmap .gm-style-cc { display: none !important; }
+  #yk-gmap a[href*="maps.google"] img { display: none !important; }
 </style>
