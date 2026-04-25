@@ -1,4 +1,6 @@
 ---
+export const prerender = false;
+
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Hero from '@components/sections/Hero.astro';
 import ClientLogos from '@components/sections/ClientLogos.astro';
@@ -11,6 +13,34 @@ import ClientsMap from '@components/sections/ClientsMap.astro';
 import FaqTeaser from '@components/sections/FaqTeaser.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
+
+interface PortfolioRow {
+  client_name: string;
+  domain: string;
+  cover_image: string;
+}
+
+let portfolioProjects: { title: string; category: string; href: string; img: string }[] | undefined;
+try {
+  const db = Astro.locals.runtime?.env?.DB;
+  if (db) {
+    const rows = await db
+      .prepare(
+        `SELECT client_name, domain, cover_image FROM realisations
+         WHERE is_published = 1 AND cover_image IS NOT NULL
+         ORDER BY id DESC LIMIT 6`
+      )
+      .all<PortfolioRow>();
+    if (rows.results?.length) {
+      portfolioProjects = rows.results.map((r) => ({
+        title: r.client_name,
+        category: r.domain,
+        href: '/nos-realisations/',
+        img: r.cover_image,
+      }));
+    }
+  }
+} catch { /* DB pas configurée — PortfolioTeaser utilise son fallback */ }
 
 const frontmatter: SeoFrontmatter = {
   title: 'Agence web Clermont-Ferrand | YK Groupe — Sites & SEO',
@@ -40,7 +70,7 @@ const frontmatter: SeoFrontmatter = {
   <About />
   <Process />
   <TestimonialsGrid />
-  <PortfolioTeaser />
+  <PortfolioTeaser projects={portfolioProjects} />
   <ClientsMap />
   <FaqTeaser />
   <CtaBand

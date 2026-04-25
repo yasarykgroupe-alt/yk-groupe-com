@@ -1,47 +1,27 @@
 ---
-/**
- * PortfolioTeaser — aperçu de 6 projets clients sur l'accueil avec CTA vers /nos-realisations/.
- * Thème Nuit — fond sombre, overlay gradient sur photos.
- */
+interface ProjectItem {
+  title: string;
+  category: string;
+  href: string;
+  img: string;
+}
 
-const projects = [
-  {
-    title: 'Kaan Auto',
-    category: 'Automobile · Site vitrine',
-    href: '/nos-realisations/',
-    img: '/images/portfolio-1.webp',
-  },
-  {
-    title: 'Pro Façade Toiture',
-    category: 'Artisan BTP · Site vitrine + SEO',
-    href: '/nos-realisations/',
-    img: '/images/portfolio-2.webp',
-  },
-  {
-    title: 'Kine Rehab 63',
-    category: 'Santé · Site vitrine',
-    href: '/nos-realisations/',
-    img: '/images/portfolio-3.webp',
-  },
-  {
-    title: 'Habitat Construction',
-    category: 'BTP · Site vitrine',
-    href: '/nos-realisations/',
-    img: '/images/portfolio-4.webp',
-  },
-  {
-    title: 'Hookah Shop',
-    category: 'E-commerce · WooCommerce + SEO',
-    href: '/nos-realisations/',
-    img: '/images/portfolio-5.webp',
-  },
-  {
-    title: 'Mike Artisan Peintre',
-    category: 'Artisan · Site vitrine + Google Ads',
-    href: '/nos-realisations/',
-    img: '/images/portfolio-6.webp',
-  },
+interface Props {
+  projects?: ProjectItem[];
+}
+
+const { projects: propProjects } = Astro.props;
+
+const fallbackProjects: ProjectItem[] = [
+  { title: 'Kaan Auto', category: 'Automobile · Site vitrine', href: '/nos-realisations/', img: '/images/portfolio-1.webp' },
+  { title: 'Pro Façade Toiture', category: 'Artisan BTP · Site vitrine + SEO', href: '/nos-realisations/', img: '/images/portfolio-2.webp' },
+  { title: 'Kine Rehab 63', category: 'Santé · Site vitrine', href: '/nos-realisations/', img: '/images/portfolio-3.webp' },
+  { title: 'Habitat Construction', category: 'BTP · Site vitrine', href: '/nos-realisations/', img: '/images/portfolio-4.webp' },
+  { title: 'Hookah Shop', category: 'E-commerce · WooCommerce + SEO', href: '/nos-realisations/', img: '/images/portfolio-5.webp' },
+  { title: 'Mike Artisan Peintre', category: 'Artisan · Site vitrine + Google Ads', href: '/nos-realisations/', img: '/images/portfolio-6.webp' },
 ];
+
+const projects = propProjects ?? fallbackProjects;
 ---
 
 <section class="bg-[#07080D] py-24 lg:py-32" aria-labelledby="portfolio-heading">
