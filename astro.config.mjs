@@ -6,7 +6,19 @@ import cloudflare from '@astrojs/cloudflare';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://v2.yk-groupe.com',
-  adapter: cloudflare(),
+  adapter: cloudflare({
+    routes: {
+      extend: {
+        exclude: [
+          { pattern: '/sitemap-index.xml' },
+          { pattern: '/sitemap-0.xml' },
+          { pattern: '/sitemap*.xml' },
+          { pattern: '/og/*' },
+          { pattern: '/fonts/*' },
+        ],
+      },
+    },
+  }),
   trailingSlash: 'always',
   build: {
     format: 'directory',

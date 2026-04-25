@@ -1,0 +1,9 @@
+# Redirects Cloudflare Pages
+# Syntaxe : <source> <destination> <code>
+
+# OG image par défaut — remplacer par une vraie image 1200×630 dans public/og/default.jpg
+/og/default.jpg /images/objectif.webp 301
+/og/* /images/objectif.webp 301
+
+# Redirect www → apex (à activer une fois le domaine principal basculé)
+# https://www.yk-groupe.com/* https://yk-groupe.com/:splat 301
