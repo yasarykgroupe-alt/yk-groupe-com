@@ -1,12 +1,7 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
-
-function isAdmin(cookies: Parameters<APIRoute>[0]['cookies'], env: CloudflareRuntimeEnv | undefined): boolean {
-  const token = env?.ADMIN_TOKEN;
-  if (!token) return false;
-  return cookies.get('yk_admin')?.value === token;
-}
+import { isAdmin } from '@lib/admin-auth';
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {

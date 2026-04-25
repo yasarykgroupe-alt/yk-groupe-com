@@ -132,7 +132,7 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
 
 </div>
 
-<script define:vars={{ activeDays, advanceDays, minNoticeHours }}>
+<script is:inline define:vars={{ activeDays, advanceDays, minNoticeHours }}>
   const ACTIVE_DAYS = activeDays;
   const ADVANCE_DAYS = advanceDays;
   const MIN_NOTICE_H = minNoticeHours;

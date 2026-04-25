@@ -84,11 +84,4 @@ const keywords = frontmatter.keywords?.join(', ') ?? '';
 <meta name="author" content="YK Groupe" />
 <meta name="publisher" content="YK Groupe" />
 
-<!-- Preload font critique (Montserrat 600 Latin) pour éliminer render-blocking -->
-<link
-  rel="preload"
-  as="font"
-  type="font/woff2"
-  href="/_astro/montserrat-latin-wght-normal.l_AIctKy.woff2"
-  crossorigin
-/>
+<!-- Font preload géré par le CSS inliné de fontsource-variable (hash change à chaque build) -->

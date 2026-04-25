@@ -2,12 +2,7 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { getDb, getAvailability } from '@lib/db';
-
-function isAdmin(cookies: Parameters<APIRoute>[0]['cookies'], env: CloudflareRuntimeEnv | undefined): boolean {
-  const token = env?.ADMIN_TOKEN;
-  if (!token) return false;
-  return cookies.get('yk_admin')?.value === token;
-}
+import { isAdmin } from '@lib/admin-auth';
 
 export const GET: APIRoute = async ({ locals, cookies }) => {
   const json = (data: unknown, status = 200) =>

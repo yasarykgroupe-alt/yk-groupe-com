@@ -69,25 +69,29 @@ const SERVICES = [
     <div class="yk-container">
 
       <!-- ─── Onglets ─────────────────────────────────────────────────────── -->
-      <div class="mb-10 flex gap-2 rounded-2xl border border-[#22253A] bg-[#101119] p-1.5 max-w-md mx-auto">
+      <div role="tablist" aria-label="Mode de contact" class="mb-10 flex gap-2 rounded-2xl border border-[#22253A] bg-[#101119] p-1.5 max-w-md mx-auto">
         <button
           id="tab-message"
+          role="tab"
           class="tab-btn flex-1 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all"
           aria-selected="true"
+          aria-controls="panel-message"
         >
           ✉️ Envoyer un message
         </button>
         <button
           id="tab-rdv"
+          role="tab"
           class="tab-btn flex-1 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all"
           aria-selected="false"
+          aria-controls="panel-rdv"
         >
           📅 Prendre un RDV
         </button>
       </div>
 
       <!-- ─── Panneau Message ──────────────────────────────────────────────── -->
-      <div id="panel-message">
+      <div id="panel-message" role="tabpanel" aria-labelledby="tab-message">
         <div class="grid gap-14 lg:grid-cols-[1fr_380px] lg:items-start lg:gap-20">
           <!-- Formulaire -->
           <div>
@@ -245,7 +249,7 @@ const SERVICES = [
       </div>
 
       <!-- ─── Panneau RDV ───────────────────────────────────────────────────── -->
-      <div id="panel-rdv" style="display:none">
+      <div id="panel-rdv" role="tabpanel" aria-labelledby="tab-rdv" style="display:none">
         <BookingCalendar
           activeDays={activeDays}
           advanceDays={advanceDays}

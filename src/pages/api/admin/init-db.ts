@@ -1,12 +1,7 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
-
-function isAdmin(cookies: Parameters<APIRoute>[0]['cookies'], env: CloudflareRuntimeEnv | undefined): boolean {
-  const token = env?.ADMIN_TOKEN;
-  if (!token) return false;
-  return cookies.get('yk_admin')?.value === token;
-}
+import { isAdmin } from '@lib/admin-auth';
 
 // SQL inliné (impossible de lire des fichiers à runtime dans un Worker Cloudflare)
 const SCHEMA = [
