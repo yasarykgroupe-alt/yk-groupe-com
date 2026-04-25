@@ -22,13 +22,13 @@ const R2_PUBLIC_URL = 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev';
 const toHex = (buf: ArrayBuffer) =>
   Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
 
-async function sha256(data: ArrayBuffer | ArrayBufferView): Promise<ArrayBuffer> {
+async function sha256(data: ArrayBuffer): Promise<ArrayBuffer> {
   return crypto.subtle.digest('SHA-256', data);
 }
 
 async function hmacSha256(key: ArrayBuffer, msg: string): Promise<ArrayBuffer> {
   const k = await crypto.subtle.importKey('raw', key, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  return crypto.subtle.sign('HMAC', k, new TextEncoder().encode(msg));
+  return crypto.subtle.sign('HMAC', k, new TextEncoder().encode(msg).buffer as ArrayBuffer);
 }
 
 async function signingKey(secret: string, date: string): Promise<ArrayBuffer> {
@@ -63,7 +63,7 @@ async function putR2(
   ].join('\n');
 
   const credScope = `${dateShort}/auto/s3/aws4_request`;
-  const strToSign = `AWS4-HMAC-SHA256\n${amzDate}\n${credScope}\n${toHex(await sha256(new TextEncoder().encode(canonicalReq)))}`;
+  const strToSign = `AWS4-HMAC-SHA256\n${amzDate}\n${credScope}\n${toHex(await sha256(new TextEncoder().encode(canonicalReq).buffer as ArrayBuffer))}`;
   const sig = toHex(await hmacSha256(await signingKey(secretKey, dateShort), strToSign));
 
   return fetch(`https://${host}/${R2_BUCKET}/${encodedKey}`, {
