@@ -29,7 +29,7 @@ export const GET: APIRoute = async ({ locals }) => {
       .prepare(
         `SELECT client_name, city, domain, lat, lng, color
          FROM realisations
-         WHERE is_published = 1 AND show_on_map = 1
+         WHERE show_on_map = 1
            AND lat IS NOT NULL AND lng IS NOT NULL
          ORDER BY created_at DESC`
       )

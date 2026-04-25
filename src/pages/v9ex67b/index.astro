@@ -252,7 +252,7 @@ const statusColor = (s: string) =>
       <div class="stat-label">Réalisations</div>
     </div>
     <div class="stat">
-      <div class="stat-val">{realisations.filter(r => r.show_on_map && r.is_published).length}</div>
+      <div class="stat-val">{realisations.filter(r => r.show_on_map && r.lat).length}</div>
       <div class="stat-label">Sur la carte</div>
     </div>
   </div>
