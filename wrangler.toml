@@ -6,12 +6,15 @@ compatibility_date = "2025-01-01"
 pages_build_output_dir = "dist"
 
 # ─── D1 Database — Rendez-vous ───────────────────────────────────────────────
-# ÉTAPE MANUELLE :
-#   1. Dashboard Cloudflare > Workers & Pages > D1 > Create database "yk-bookings"
-#   2. Remplacer REPLACE_WITH_YOUR_D1_DATABASE_ID par l'UUID obtenu
-#   3. Dans Cloudflare Pages > Settings > Functions > D1 database bindings :
-#      Variable name = "DB", Database = "yk-bookings"
-[[d1_databases]]
-binding = "DB"
-database_name = "yk-bookings"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+# Pour la PRODUCTION : configurer le binding dans le dashboard Cloudflare Pages
+#   → Settings > Functions > D1 database bindings
+#   → Variable name = "DB", Database = "yk-bookings"
+#
+# Pour le DEV LOCAL uniquement : décommenter + remplacer l'UUID ci-dessous
+#   wrangler d1 create yk-bookings   (récupère le database_id)
+#   wrangler pages dev dist --d1=DB
+#
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "yk-bookings"
+# database_id = "REMPLACER_PAR_L_UUID_D1"
