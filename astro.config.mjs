@@ -6,6 +6,7 @@ import cloudflare from '@astrojs/cloudflare';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://v2.yk-groupe.com',
+  output: 'hybrid',
   adapter: cloudflare(),
   trailingSlash: 'always',
   build: {

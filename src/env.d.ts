@@ -9,6 +9,8 @@ interface ImportMetaEnv {
   readonly CONTACT_EMAIL_FROM: string;
   readonly CONTACT_EMAIL_TO: string;
   readonly PUBLIC_CF_ANALYTICS_TOKEN: string;
+  readonly GOOGLE_PLACES_API_KEY: string;
+  readonly GOOGLE_PLACE_ID: string;
 }
 
 interface ImportMeta {
