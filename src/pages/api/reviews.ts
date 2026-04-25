@@ -5,7 +5,6 @@ interface GoogleReview {
   rating: number;
   text: string;
   relative_time_description: string;
-  profile_photo_url: string;
 }
 
 interface PlacesResponse {
@@ -17,9 +16,11 @@ interface PlacesResponse {
   status: string;
 }
 
-export const GET: APIRoute = async ({ request: _req }) => {
-  const apiKey = import.meta.env.GOOGLE_PLACES_API_KEY;
-  const placeId = import.meta.env.GOOGLE_PLACE_ID;
+export const GET: APIRoute = async (context) => {
+  // Cloudflare secrets : accessibles via locals.runtime.env en Worker, import.meta.env en local
+  const env = (context.locals as any)?.runtime?.env ?? {};
+  const apiKey: string = env.GOOGLE_PLACES_API_KEY ?? import.meta.env.GOOGLE_PLACES_API_KEY ?? '';
+  const placeId: string = env.GOOGLE_PLACE_ID ?? import.meta.env.GOOGLE_PLACE_ID ?? '';
 
   if (!apiKey || !placeId) {
     return new Response(JSON.stringify({ error: 'Google Places not configured' }), {
@@ -29,18 +30,21 @@ export const GET: APIRoute = async ({ request: _req }) => {
   }
 
   try {
-    const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${placeId}&fields=reviews,rating,user_ratings_total&language=fr&key=${apiKey}`;
+    const url =
+      `https://maps.googleapis.com/maps/api/place/details/json` +
+      `?place_id=${placeId}` +
+      `&fields=reviews,rating,user_ratings_total` +
+      `&language=fr` +
+      `&reviews_sort=newest` +
+      `&key=${apiKey}`;
+
     const res = await fetch(url);
 
-    if (!res.ok) {
-      throw new Error(`Google API error: ${res.status}`);
-    }
+    if (!res.ok) throw new Error(`Google API ${res.status}`);
 
     const data: PlacesResponse = await res.json();
 
-    if (data.status !== 'OK') {
-      throw new Error(`Places status: ${data.status}`);
-    }
+    if (data.status !== 'OK') throw new Error(`Places status: ${data.status}`);
 
     return new Response(JSON.stringify(data.result), {
       status: 200,
