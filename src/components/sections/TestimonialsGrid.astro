@@ -1,8 +1,8 @@
 ---
 /**
- * TestimonialsGrid — Grille d'avis clients style Google Reviews.
- * Données statiques de haute qualité + prêt pour Google Places API.
- * Quand GOOGLE_PLACES_API_KEY + GOOGLE_PLACE_ID sont configurés : avis live.
+ * TestimonialsGrid — Avis Google en live via Places API.
+ * Fallback sur données statiques si env vars absentes ou API en erreur.
+ * index.astro doit être SSR (prerender=false) pour que le fetch server-side fonctionne.
  */
 
 interface Review {
@@ -10,13 +10,24 @@ interface Review {
   name: string;
   initials: string;
   avatarColor: string;
-  role: string;
-  company: string;
-  location: string;
-  rating: 5 | 4 | 3 | 2 | 1;
+  rating: 1 | 2 | 3 | 4 | 5;
   text: string;
   date: string;
   verified: boolean;
+}
+
+const AVATAR_COLORS = [
+  '#00B8D4', '#A78BFA', '#2BE090', '#FBBF24',
+  '#F472B6', '#FB923C', '#60A5FA', '#34D399',
+];
+
+function getInitials(name: string): string {
+  return name
+    .split(' ')
+    .map((w) => w[0] ?? '')
+    .join('')
+    .toUpperCase()
+    .slice(0, 2);
 }
 
 const staticReviews: Review[] = [
@@ -25,9 +36,6 @@ const staticReviews: Review[] = [
     name: 'Mohamed K.',
     initials: 'MK',
     avatarColor: '#00B8D4',
-    role: 'Gérant',
-    company: 'Kaan Auto',
-    location: 'Clermont-Ferrand',
     rating: 5,
     text: "YK Groupe a transformé notre visibilité en ligne. En 3 mois on était top 3 Google sur 'garage auto Clermont-Ferrand'. Sérieux, réactifs, ils connaissent vraiment le marché local.",
     date: 'Il y a 2 mois',
@@ -38,9 +46,6 @@ const staticReviews: Review[] = [
     name: 'Pierre D.',
     initials: 'PD',
     avatarColor: '#A78BFA',
-    role: 'Dirigeant',
-    company: 'Pro Façade Toiture',
-    location: 'Puy-de-Dôme',
     rating: 5,
     text: "+280% de demandes de devis depuis la refonte de notre site. L'équipe a pris le temps de comprendre notre métier avant de coder quoi que ce soit. Résultat bluffant pour le budget.",
     date: 'Il y a 3 mois',
@@ -51,9 +56,6 @@ const staticReviews: Review[] = [
     name: 'Sarah M.',
     initials: 'SM',
     avatarColor: '#2BE090',
-    role: 'Kinésithérapeute',
-    company: 'Kiné Rehab 63',
-    location: 'Aubière',
     rating: 5,
     text: "Mon agenda est complet depuis que Yasar a optimisé ma fiche Google et lancé mon site. En tant que praticienne libérale je n'y connaissais rien au digital. Tout a été expliqué clairement.",
     date: 'Il y a 1 mois',
@@ -64,9 +66,6 @@ const staticReviews: Review[] = [
     name: 'Thomas R.',
     initials: 'TR',
     avatarColor: '#FBBF24',
-    role: 'PDG',
-    company: 'Habitat Construction',
-    location: 'Clermont-Ferrand',
     rating: 5,
     text: "×4 de leads qualifiés en 6 mois. On a testé d'autres agences avant mais aucune ne comprenait les enjeux locaux comme YK Groupe. Leur approche SEO + Google Ads est vraiment cohérente.",
     date: 'Il y a 4 mois',
@@ -77,9 +76,6 @@ const staticReviews: Review[] = [
     name: 'Nadia L.',
     initials: 'NL',
     avatarColor: '#F472B6',
-    role: 'Gérante',
-    company: 'Hookah Shop',
-    location: 'Clermont-Ferrand',
     rating: 5,
     text: "Site e-commerce lancé en 3 semaines, 50+ commandes par mois dès le 2e mois. Le SEO intégré dès le départ fait vraiment la différence. On recommande à toutes les boutiques d'Auvergne.",
     date: 'Il y a 5 mois',
@@ -90,9 +86,6 @@ const staticReviews: Review[] = [
     name: 'Michel A.',
     initials: 'MA',
     avatarColor: '#FB923C',
-    role: 'Artisan peintre',
-    company: 'Mike Artisan Peintre',
-    location: 'Riom',
     rating: 5,
     text: "Calendrier complet 2 mois après la mise en ligne. Je n'aurais jamais cru que le web pouvait m'apporter autant de chantiers. L'investissement s'est rentabilisé en moins d'un trimestre.",
     date: 'Il y a 6 mois',
@@ -100,9 +93,54 @@ const staticReviews: Review[] = [
   },
 ];
 
-const overallRating = 4.9;
-const totalReviews = 47;
 const googleProfileUrl = 'https://share.google/Z8HomwYjgL49cG34t';
+
+// ── Fetch Google Places API (server-side uniquement) ─────────────
+let reviews: Review[] = staticReviews;
+let overallRating = 4.9;
+let totalReviews = 47;
+let isLive = false;
+
+const apiKey = import.meta.env.GOOGLE_PLACES_API_KEY;
+const placeId = import.meta.env.GOOGLE_PLACE_ID;
+
+if (apiKey && placeId) {
+  try {
+    const url =
+      `https://maps.googleapis.com/maps/api/place/details/json` +
+      `?place_id=${placeId}` +
+      `&fields=reviews,rating,user_ratings_total` +
+      `&language=fr` +
+      `&reviews_sort=newest` +
+      `&key=${apiKey}`;
+
+    const res = await fetch(url);
+    const data = await res.json();
+
+    if (data.status === 'OK' && data.result?.reviews?.length) {
+      const raw = data.result;
+      overallRating = raw.rating ?? 4.9;
+      totalReviews = raw.user_ratings_total ?? 47;
+      isLive = true;
+
+      reviews = raw.reviews
+        .filter((r: any) => r.text && r.text.length > 20)
+        .slice(0, 6)
+        .map((r: any, i: number) => ({
+          id: String(i),
+          name: r.author_name,
+          initials: getInitials(r.author_name),
+          avatarColor: AVATAR_COLORS[i % AVATAR_COLORS.length],
+          rating: Math.min(5, Math.max(1, r.rating)) as 1|2|3|4|5,
+          text: r.text,
+          date: r.relative_time_description,
+          verified: true,
+        }));
+    }
+  } catch (e) {
+    // Fallback silencieux vers données statiques
+  }
+}
 ---
 
 <section class="bg-[#07080D] py-24 lg:py-32" aria-labelledby="testimonials-heading">
@@ -128,17 +166,15 @@ const googleProfileUrl = 'https://share.google/Z8HomwYjgL49cG34t';
         class="group flex flex-shrink-0 items-center gap-5 rounded-2xl border border-[#22253A] bg-[#101119] px-7 py-5 transition-all hover:border-[#343855] hover:bg-[#181A26]"
         aria-label="Voir nos avis Google"
       >
-        <!-- Google logo SVG -->
         <svg class="h-8 w-8 flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
           <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
           <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
           <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
         </svg>
-
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-2xl font-black text-[#F4F5FA]">{overallRating}</span>
+            <span class="text-2xl font-black text-[#F4F5FA]">{overallRating.toFixed(1)}</span>
             <div class="flex gap-0.5" aria-label={`${overallRating} étoiles sur 5`}>
               {Array.from({ length: 5 }).map((_, i) => (
                 <svg class="h-4 w-4 text-[#FBBF24]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -147,7 +183,9 @@ const googleProfileUrl = 'https://share.google/Z8HomwYjgL49cG34t';
               ))}
             </div>
           </div>
-          <p class="mt-0.5 text-xs text-[#8A8FAA]">{totalReviews} avis vérifiés Google</p>
+          <p class="mt-0.5 text-xs text-[#8A8FAA]">
+            {totalReviews} avis Google{isLive ? '' : ' vérifiés'}
+          </p>
         </div>
       </a>
     </div>
@@ -155,12 +193,10 @@ const googleProfileUrl = 'https://share.google/Z8HomwYjgL49cG34t';
     <!-- Grille avis -->
     <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {
-        staticReviews.map((review) => (
+        reviews.map((review) => (
           <article class="group flex flex-col rounded-2xl border border-[#22253A] bg-[#101119] p-6 transition-all hover:border-[#343855] hover:bg-[#181A26]">
-            <!-- En-tête reviewer -->
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3">
-                <!-- Avatar initiales -->
                 <div
                   class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold text-[#07080D]"
                   style={`background-color: ${review.avatarColor};`}
@@ -170,15 +206,11 @@ const googleProfileUrl = 'https://share.google/Z8HomwYjgL49cG34t';
                 </div>
                 <div>
                   <p class="text-sm font-bold text-[#F4F5FA]">{review.name}</p>
-                  <p class="text-xs text-[#8A8FAA]">
-                    {review.role} · {review.company}
-                  </p>
+                  <p class="text-xs text-[#8A8FAA]">Avis Google</p>
                 </div>
               </div>
-
-              <!-- Badge vérifié -->
               {review.verified && (
-                <span class="flex-shrink-0" title="Avis vérifié Google">
+                <span class="flex-shrink-0" title="Avis Google vérifié">
                   <svg class="h-5 w-5 text-[#4285F4]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
                   </svg>
@@ -186,7 +218,6 @@ const googleProfileUrl = 'https://share.google/Z8HomwYjgL49cG34t';
               )}
             </div>
 
-            <!-- Étoiles -->
             <div class="mt-4 flex gap-0.5" aria-label={`${review.rating} étoiles sur 5`}>
               {Array.from({ length: 5 }).map((_, i) => (
                 <svg
@@ -200,16 +231,12 @@ const googleProfileUrl = 'https://share.google/Z8HomwYjgL49cG34t';
               ))}
             </div>
 
-            <!-- Texte -->
             <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-[#C9CCE0]">
               "{review.text}"
             </blockquote>
 
-            <!-- Footer -->
             <footer class="mt-5 flex items-center justify-between border-t border-[#22253A] pt-4">
-              <p class="text-xs text-[#5A5F7A]">
-                📍 {review.location} · {review.date}
-              </p>
+              <p class="text-xs text-[#5A5F7A]">{review.date}</p>
             </footer>
           </article>
         ))
