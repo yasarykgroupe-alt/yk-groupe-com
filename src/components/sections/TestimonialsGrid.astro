@@ -250,8 +250,8 @@ const colorsJson = JSON.stringify(AVATAR_COLORS);
       const data = await res.json();
       if (!data.reviews?.length) return;
 
-      const filtered = data.reviews.filter(r => r.text && r.text.length > 20).slice(0, 6);
-      if (filtered.length < 3) return;
+      const filtered = data.reviews.filter(r => r.text && r.text.trim().length > 5).slice(0, 6);
+      if (filtered.length < 2) return;
 
       const grid = document.getElementById('reviews-grid');
       if (grid) grid.innerHTML = filtered.map(renderCard).join('');
