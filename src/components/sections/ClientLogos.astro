@@ -117,9 +117,11 @@ const row2 = [...clients.slice(8), ...clients.slice(8)];
 
   .logo-ticker-ltr {
     animation: ticker-ltr 28s linear infinite;
+    will-change: transform;
   }
   .logo-ticker-rtl {
     animation: ticker-rtl 24s linear infinite;
+    will-change: transform;
   }
 
   @media (prefers-reduced-motion: reduce) {

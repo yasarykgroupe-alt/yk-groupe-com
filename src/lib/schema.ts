@@ -74,7 +74,9 @@ export const organizationSchema = {
   address: YK_GERZAT_ADDRESS,
   areaServed: YK_AREA_SERVED,
   sameAs: [
-    // À compléter : profils LinkedIn, Facebook, Instagram de YK Groupe
+    'https://www.facebook.com/ykgroupe',
+    'https://www.instagram.com/yk_groupe',
+    'https://www.linkedin.com/company/yk-groupe',
   ],
 } as const;
 
