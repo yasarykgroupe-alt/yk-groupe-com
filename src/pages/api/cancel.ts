@@ -2,6 +2,7 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { getDb } from '@lib/db';
+import { checkOrigin } from '@lib/security';
 
 const html = (body: string, status = 200) =>
   new Response(body, { status, headers: { 'Content-Type': 'text/html;charset=UTF-8' } });
@@ -99,7 +100,11 @@ export const GET: APIRoute = async ({ url, locals }) => {
 };
 
 // POST — effectue l'annulation réelle après confirmation
-export const POST: APIRoute = async ({ url, locals }) => {
+export const POST: APIRoute = async ({ request, url, locals }) => {
+  if (!checkOrigin(request)) {
+    return html(page('❌', 'Requête non autorisée', 'Origine non autorisée.', '#8A8FAA'), 403);
+  }
+
   const token = url.searchParams.get('token');
 
   if (!token) {

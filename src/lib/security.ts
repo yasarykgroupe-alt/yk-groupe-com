@@ -5,7 +5,6 @@
 // ─── CSRF : vérification de l'origine ────────────────────────────────────────
 
 const ALLOWED_ORIGINS = [
-  'https://v2.yk-groupe.com',
   'https://yk-groupe.com',
   'https://www.yk-groupe.com',
 ];

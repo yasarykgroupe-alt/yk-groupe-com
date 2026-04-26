@@ -57,7 +57,7 @@ export const SeoFrontmatterSchema = z.object({
 export type SeoFrontmatter = z.infer<typeof SeoFrontmatterSchema>;
 
 // ─── Constantes site ───
-export const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://v2.yk-groupe.com';
+export const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://yk-groupe.com';
 export const SITE_NAME = 'YK Groupe';
 export const SITE_LOCALE = 'fr_FR';
 export const SITE_LANG = 'fr-FR';
@@ -65,7 +65,7 @@ export const DEFAULT_OG_IMAGE = '/og/default.jpg';
 
 /**
  * Résout une URL canonique absolue à partir d'un chemin.
- * Ex: resolveCanonical('/notre-histoire/') → 'https://v2.yk-groupe.com/notre-histoire/'
+ * Ex: resolveCanonical('/notre-histoire/') → 'https://yk-groupe.com/notre-histoire/'
  */
 export function resolveCanonical(pathname: string): string {
   const base = SITE_URL.replace(/\/$/, '');
