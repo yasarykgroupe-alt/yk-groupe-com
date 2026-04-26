@@ -181,7 +181,7 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.textContent = day;
-      btn.className = 'relative flex h-9 w-full items-center justify-center rounded-lg text-sm font-medium transition-all';
+      btn.className = 'relative flex h-11 w-full items-center justify-center rounded-lg text-sm font-medium transition-all';
 
       if (isSelected) {
         btn.style.cssText = 'background:linear-gradient(135deg,#0047FF,#0036CC);color:#FFFFFF;font-weight:700;box-shadow:0 4px 16px rgba(0,71,255,0.30)';
@@ -229,7 +229,7 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
       var b = document.createElement('button');
       b.type = 'button';
       b.textContent = slot;
-      b.className = 'rounded-lg border border-yk-border bg-yk-surface-2 py-2 text-sm font-semibold text-yk-text transition hover:border-yk-accent/50 hover:bg-yk-border';
+      b.className = 'rounded-lg border border-yk-border bg-yk-surface-2 py-3 text-sm font-semibold text-yk-text transition hover:border-yk-accent/50 hover:bg-yk-border';
       b.addEventListener('click', function() { onSlotSelect(slot); });
       g.appendChild(b);
     });
