@@ -73,7 +73,7 @@ const currentPath = Astro.url.pathname;
                   class:list={[
                     'flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-150',
                     isActive
-                      ? 'bg-[#00E0FF]/10 text-yk-accent'
+                      ? 'bg-yk-accent/10 text-yk-accent'
                       : 'text-yk-text-2 hover:bg-yk-surface-2 hover:text-yk-text',
                   ]}
                   aria-haspopup="menu"
@@ -107,7 +107,7 @@ const currentPath = Astro.url.pathname;
                         class:list={[
                           'flex flex-col gap-0.5 rounded-xl px-4 py-3 transition-colors',
                           childActive
-                            ? 'bg-[#00E0FF]/10'
+                            ? 'bg-yk-accent/10'
                             : 'hover:bg-yk-surface-2',
                         ]}
                         role="menuitem"
@@ -123,7 +123,7 @@ const currentPath = Astro.url.pathname;
                   <div class="mt-1 border-t border-yk-border pt-1">
                     <a
                       href={item.href}
-                      class="flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold text-yk-accent transition-colors hover:bg-[#00E0FF]/10"
+                      class="flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold text-yk-accent transition-colors hover:bg-yk-accent/10"
                     >
                       Voir tout — {item.label}
                       <svg
@@ -153,7 +153,7 @@ const currentPath = Astro.url.pathname;
               class:list={[
                 'rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-150',
                 isActive
-                  ? 'bg-[#00E0FF]/10 text-yk-accent'
+                  ? 'bg-yk-accent/10 text-yk-accent'
                   : 'text-yk-text-2 hover:bg-yk-surface-2 hover:text-yk-text',
               ]}
               aria-current={isActive ? 'page' : undefined}
@@ -240,7 +240,7 @@ const currentPath = Astro.url.pathname;
                     class:list={[
                       'mobile-submenu-toggle flex w-full items-center justify-between rounded-xl px-3 py-3 text-sm font-medium transition-colors',
                       isActive
-                        ? 'bg-[#00E0FF]/10 text-yk-accent'
+                        ? 'bg-yk-accent/10 text-yk-accent'
                         : 'text-yk-text-2 hover:bg-yk-surface-2 hover:text-yk-text',
                     ]}
                     aria-expanded="false"
@@ -272,7 +272,7 @@ const currentPath = Astro.url.pathname;
                     <li>
                       <a
                         href={item.href}
-                        class="block rounded-lg px-3 py-2.5 text-xs font-semibold text-yk-accent transition-colors hover:bg-[#00E0FF]/10"
+                        class="block rounded-lg px-3 py-2.5 text-xs font-semibold text-yk-accent transition-colors hover:bg-yk-accent/10"
                       >
                         Voir tout →
                       </a>
@@ -289,7 +289,7 @@ const currentPath = Astro.url.pathname;
                   class:list={[
                     'block rounded-xl px-3 py-3 text-sm font-medium transition-colors',
                     isActive
-                      ? 'bg-[#00E0FF]/10 text-yk-accent'
+                      ? 'bg-yk-accent/10 text-yk-accent'
                       : 'text-yk-text-2 hover:bg-yk-surface-2 hover:text-yk-text',
                   ]}
                   aria-current={isActive ? 'page' : undefined}
