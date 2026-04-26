@@ -27,9 +27,8 @@ const ACCESS_KEY_ID = process.env.R2_ACCESS_KEY_ID;
 const SECRET_KEY    = process.env.R2_SECRET_ACCESS_KEY;
 
 if (!ACCESS_KEY_ID || !SECRET_KEY) {
-  console.error('\n❌  Variables manquantes — R2_ACCESS_KEY_ID et R2_SECRET_ACCESS_KEY requis');
-  console.error('    Usage : R2_ACCESS_KEY_ID=xxx R2_SECRET_ACCESS_KEY=yyy node scripts/upload-to-r2.mjs\n');
-  process.exit(1);
+  console.log('\n⏭️   R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY absents — upload ignoré (build local)\n');
+  process.exit(0);
 }
 
 // ─── Types MIME ───────────────────────────────────────────────────────────────
