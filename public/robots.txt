@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /v9ex67b/
-Disallow: /api/
-
-Sitemap: https://yk-groupe.com/sitemap-index.xml
