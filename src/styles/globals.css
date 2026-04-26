@@ -4,40 +4,40 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ──────────────────────────────────────────────────────
-   THÈME — CSS custom properties (Light par défaut)
-   ────────────────────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════════
+   THÈME — Électrique (light par défaut) · Nuit (dark)
+   Charte YK Groupe 2025 — tokens exacts
+   ══════════════════════════════════════════════════════════ */
 
 :root {
-  /* Fonds */
-  --yk-bg:        #FFFFFF;
-  --yk-surface:   #F4F5FA;
-  --yk-surface-2: #EAECF4;
-  --yk-surface-3: #F0F1F8;
+  /* Fonds — Électrique */
+  --yk-bg:        #F6F7FB;
+  --yk-surface:   #FFFFFF;
+  --yk-surface-2: #F0F2F8;
+  --yk-surface-3: #F6F7FB;
 
   /* Bordures */
-  --yk-border:    #D4D7E8;
-  --yk-border-2:  #BCC0D6;
+  --yk-border:    #E5E7EE;
+  --yk-border-2:  #CBD0DC;
 
   /* Textes */
-  --yk-text:      #0F1020;
-  --yk-text-2:    #3A3F5C;
-  --yk-text-muted:#6B7099;
-  --yk-text-dim:  #8A8FAA;
+  --yk-text:      #0A0E27;
+  --yk-text-2:    #3B4168;
+  --yk-text-muted:#6B7390;
+  --yk-text-dim:  #9AA1B5;
 
-  /* Accent (cyan adapté pour contraste sur fond clair) */
-  --yk-accent:    #0891B2;
+  /* Primary — bleu électrique Électrique */
+  --yk-accent:    #0047FF;
 
   /* Gradients de section */
-  --yk-gradient-page: linear-gradient(135deg, #FFFFFF 0%, #EEF1FB 60%, #FFFFFF 100%);
-  --yk-gradient-alt:  linear-gradient(135deg, #FFFFFF 0%, #F5F7FA 40%, #EEF1FB 70%, #FFFFFF 100%);
+  --yk-gradient-page: linear-gradient(180deg, #EEF2FF 0%, #F6F7FB 100%);
+  --yk-gradient-alt:  linear-gradient(135deg, #F6F7FB 0%, #EEF2FF 50%, #F6F7FB 100%);
 
-  /* Overlay radial decoratif */
   --yk-orb-opacity: 0.07;
 }
 
 [data-theme="dark"] {
-  /* Fonds */
+  /* Fonds — Nuit */
   --yk-bg:        #07080D;
   --yk-surface:   #101119;
   --yk-surface-2: #181A26;
@@ -53,7 +53,7 @@
   --yk-text-muted:#8A8FAA;
   --yk-text-dim:  #5A5F7A;
 
-  /* Accent */
+  /* Primary — cyan Nuit */
   --yk-accent:    #00E0FF;
 
   /* Gradients */
@@ -63,9 +63,9 @@
   --yk-orb-opacity: 0.15;
 }
 
-/* ──────────────────────────────────────────────────────
+/* ══════════════════════════════════════════════════════════
    TRANSITION douce au changement de thème
-   ────────────────────────────────────────────────────── */
+   ══════════════════════════════════════════════════════════ */
 html.theme-transitioning,
 html.theme-transitioning *,
 html.theme-transitioning *::before,
@@ -78,9 +78,9 @@ html.theme-transitioning *::after {
   transition-delay: 0ms !important;
 }
 
-/* ──────────────────────────────────────────────────────
+/* ══════════════════════════════════════════════════════════
    BASE
-   ────────────────────────────────────────────────────── */
+   ══════════════════════════════════════════════════════════ */
 @layer base {
   html {
     font-family: 'Montserrat Variable', system-ui, sans-serif;
@@ -103,65 +103,78 @@ html.theme-transitioning *::after {
   }
 
   ::selection {
-    background: var(--yk-accent);
+    background: #0047FF;
     color: #FFFFFF;
+  }
+  [data-theme="dark"] ::selection {
+    background: #00E0FF;
+    color: #07080D;
   }
 }
 
-/* ──────────────────────────────────────────────────────
+/* ══════════════════════════════════════════════════════════
    COMPONENTS — patterns réutilisables
-   ────────────────────────────────────────────────────── */
+   ══════════════════════════════════════════════════════════ */
 @layer components {
   .yk-container {
     @apply mx-auto w-full max-w-content px-6 md:px-10;
   }
 
-  /* Bouton principal — rouge marque */
+  /* ── Bouton principal ── */
+  /* Électrique (light) : bleu #0047FF — Nuit (dark) : cyan #00E0FF */
   .yk-btn-primary {
-    @apply inline-flex items-center gap-2 rounded-xl px-8 py-4 font-bold tracking-wide transition-all;
-    background: linear-gradient(135deg, #B2353B 0%, #8B1A1E 100%);
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-8 py-4 font-bold tracking-wide transition-all focus-visible:outline-2 focus-visible:outline-offset-2;
+    background: linear-gradient(135deg, #0047FF 0%, #0036CC 100%);
     color: #FFFFFF;
-    box-shadow: 0 8px 32px rgba(178,53,59,0.30);
+    box-shadow: 0 8px 32px rgba(0,71,255,0.28);
   }
   .yk-btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 40px rgba(178,53,59,0.45);
-    filter: brightness(1.1);
+    box-shadow: 0 12px 40px rgba(0,71,255,0.42);
+    filter: brightness(1.08);
+  }
+  /* Surcharge Nuit — tout élément parent avec data-theme="dark" */
+  [data-theme="dark"] .yk-btn-primary {
+    background: linear-gradient(135deg, #00E0FF 0%, #00B8D4 100%);
+    color: #07080D;
+    box-shadow: 0 8px 32px rgba(0,224,255,0.28);
+  }
+  [data-theme="dark"] .yk-btn-primary:hover {
+    box-shadow: 0 12px 40px rgba(0,224,255,0.42);
+    filter: brightness(1.06);
   }
 
-  /* Bouton outline — adaptatif au thème */
+  /* ── Bouton outline — adaptatif au thème ── */
   .yk-btn-outline {
-    @apply inline-flex items-center gap-2 rounded-xl border bg-transparent px-8 py-4 font-semibold transition-all;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border bg-transparent px-8 py-4 font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2;
     border-color: var(--yk-border-2);
     color: var(--yk-text);
   }
   .yk-btn-outline:hover {
-    border-color: #B2353B;
-    background: rgba(178,53,59,0.08);
-    color: #B2353B;
+    border-color: var(--yk-accent);
+    background: color-mix(in srgb, var(--yk-accent) 8%, transparent);
+    color: var(--yk-accent);
   }
 
-  /* Label de section */
+  /* ── Label de section ── */
   .yk-section-label {
     @apply text-[11px] font-bold uppercase tracking-[3px];
     color: var(--yk-accent);
   }
 }
 
-/* ──────────────────────────────────────────────────────
+/* ══════════════════════════════════════════════════════════
    LOGO ADAPTATIF — blanc inversé en mode light
-   ────────────────────────────────────────────────────── */
+   ══════════════════════════════════════════════════════════ */
 html:not([data-theme="dark"]) .yk-logo-white {
   filter: invert(1);
 }
 
-/* ──────────────────────────────────────────────────────
+/* ══════════════════════════════════════════════════════════
    ACCESSIBILITÉ — prefers-reduced-motion
-   ────────────────────────────────────────────────────── */
+   ══════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

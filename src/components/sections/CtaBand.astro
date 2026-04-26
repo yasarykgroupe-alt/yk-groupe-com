@@ -14,21 +14,23 @@ const {
 
 <section class="bg-yk-bg pb-24 pt-4 lg:pb-32" aria-label="Passer à l'action">
   <div class="yk-container">
+    <!-- Carte toujours en Nuit → data-theme="dark" pour cyan CTA -->
     <div
+      data-theme="dark"
       class="relative overflow-hidden rounded-2xl px-8 py-14 md:px-16 md:py-20 lg:px-20"
-      style="background: linear-gradient(135deg, #0D0608 0%, #1A0509 40%, #0F0408 70%, #07080D 100%); border: 1px solid rgba(178,53,59,0.20);"
+      style="background: linear-gradient(135deg, #07080D 0%, #0D1019 40%, #0A0F1E 70%, #07080D 100%); border: 1px solid #22253A;"
     >
-      <!-- Glow rouge gauche -->
+      <!-- Glow cyan gauche -->
       <span
-        class="pointer-events-none absolute -left-20 top-1/2 -translate-y-1/2 h-72 w-72 rounded-full opacity-35"
+        class="pointer-events-none absolute -left-20 top-1/2 -translate-y-1/2 h-72 w-72 rounded-full"
         aria-hidden="true"
-        style="background: radial-gradient(circle, rgba(178,53,59,0.50) 0%, transparent 70%);"
+        style="background: radial-gradient(circle, rgba(0,224,255,0.20) 0%, transparent 70%);"
       ></span>
-      <!-- Glow rouge atténué droite -->
+      <!-- Glow violet droite -->
       <span
-        class="pointer-events-none absolute -right-20 top-1/2 -translate-y-1/2 h-72 w-72 rounded-full opacity-20"
+        class="pointer-events-none absolute -right-20 top-1/2 -translate-y-1/2 h-72 w-72 rounded-full"
         aria-hidden="true"
-        style="background: radial-gradient(circle, rgba(178,53,59,0.35) 0%, transparent 70%);"
+        style="background: radial-gradient(circle, rgba(167,139,250,0.15) 0%, transparent 70%);"
       ></span>
 
       <div class="relative z-10 flex flex-col items-stretch gap-8 sm:items-start md:flex-row md:items-center md:justify-between">
@@ -36,11 +38,7 @@ const {
           class="max-w-xl text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl md:text-4xl"
           set:html={title}
         />
-        <a
-          href={ctaHref}
-          class="inline-flex w-full items-center justify-center gap-2 rounded-xl px-9 py-4 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:brightness-110 sm:w-auto sm:flex-shrink-0 sm:whitespace-nowrap"
-          style="background: linear-gradient(135deg, #B2353B 0%, #8B1A1E 100%); box-shadow: 0 8px 32px rgba(178,53,59,0.40);"
-        >
+        <a href={ctaHref} class="yk-btn-primary sm:flex-shrink-0 sm:whitespace-nowrap">
           {ctaLabel}
           <span aria-hidden="true">→</span>
         </a>

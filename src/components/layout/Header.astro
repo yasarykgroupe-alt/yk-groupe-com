@@ -38,7 +38,7 @@ const currentPath = Astro.url.pathname;
 ---
 
 <header
-  class="sticky top-0 z-50 border-b border-yk-border bg-yk-bg/95 backdrop-blur-xl backdrop-saturate-150"
+  class="sticky top-0 z-50 border-b border-yk-border bg-yk-bg"
   role="banner"
 >
   <div class="yk-container flex h-20 items-center justify-between gap-4">
@@ -302,11 +302,7 @@ const currentPath = Astro.url.pathname;
           })
         }
         <li class="mt-2 pt-2 border-t border-yk-border">
-          <a
-            href="/contact/"
-            class="block rounded-xl px-3 py-3 text-center text-sm font-semibold text-white transition-all hover:brightness-110"
-            style="background: linear-gradient(135deg, #B2353B 0%, #8B1A1E 100%); box-shadow: 0 4px 16px rgba(178,53,59,0.25);"
-          >
+          <a href="/contact/" class="yk-btn-primary block !rounded-xl !px-3 !py-3 !text-sm text-center">
             Contactez-nous — Devis gratuit
           </a>
         </li>

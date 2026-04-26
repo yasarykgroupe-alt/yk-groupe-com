@@ -109,9 +109,7 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
 
         <div id="bkFormError" class="hidden rounded-lg border border-rouge/30 bg-rouge/10 px-4 py-3 text-sm text-rouge"></div>
 
-        <button type="submit" id="btnSubmit"
-          class="inline-flex w-full items-center justify-center gap-2 rounded-lg px-6 py-4 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:brightness-110"
-          style="background:linear-gradient(135deg,#B2353B,#8B1A1E);box-shadow:0 6px 24px rgba(178,53,59,0.30)">
+        <button type="submit" id="btnSubmit" class="yk-btn-primary w-full !justify-center !text-sm">
           Confirmer le rendez-vous →
         </button>
       </form>
@@ -186,7 +184,7 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
       btn.className = 'relative flex h-9 w-full items-center justify-center rounded-lg text-sm font-medium transition-all';
 
       if (isSelected) {
-        btn.style.cssText = 'background:linear-gradient(135deg,#B2353B,#8B1A1E);color:#FFFFFF;font-weight:700;box-shadow:0 4px 16px rgba(178,53,59,0.35)';
+        btn.style.cssText = 'background:linear-gradient(135deg,#0047FF,#0036CC);color:#FFFFFF;font-weight:700;box-shadow:0 4px 16px rgba(0,71,255,0.30)';
       } else if (!avail || isPast) {
         btn.style.cssText = 'color:var(--yk-border-2);cursor:not-allowed';
         btn.disabled = true;

@@ -63,16 +63,18 @@ const services = [
             href={service.href}
             class="group relative block overflow-hidden bg-yk-surface p-6 transition-colors hover:bg-yk-surface-2 md:p-10 lg:p-12"
           >
-            {/* Barre cyan top au hover */}
+            {/* Barre accent top au hover */}
             <span
-              class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-rouge to-transparent opacity-0 transition-opacity group-hover:opacity-100"
+              class="absolute inset-x-0 top-0 h-0.5 opacity-0 transition-opacity group-hover:opacity-100"
               aria-hidden="true"
+              style="background: linear-gradient(90deg, transparent, var(--yk-accent), transparent);"
             />
 
             {/* Icône */}
             <div
-              class="mb-8 inline-flex h-14 w-14 items-center justify-center rounded-xl border border-rouge/20 bg-rouge/10 text-2xl"
+              class="mb-8 inline-flex h-14 w-14 items-center justify-center rounded-xl text-2xl"
               aria-hidden="true"
+              style="background: color-mix(in srgb, var(--yk-accent) 10%, transparent); border: 1px solid color-mix(in srgb, var(--yk-accent) 20%, transparent);"
             >
               {service.icon}
             </div>
@@ -86,7 +88,7 @@ const services = [
             <p class="mb-10 text-sm leading-relaxed text-yk-text-muted">{service.description}</p>
 
             {/* CTA */}
-            <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-rouge transition-colors group-hover:text-rouge-clair">
+            <span class="inline-flex items-center gap-1.5 text-sm font-semibold transition-colors" style="color: var(--yk-accent);">
               {service.cta} <span aria-hidden="true">→</span>
             </span>
 

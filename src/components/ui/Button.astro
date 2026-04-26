@@ -1,8 +1,4 @@
 ---
-/**
- * Button — bouton réutilisable en 3 variants.
- * Thème Nuit : primary = dégradé cyan → violet (texte sombre), outline = bord sombre, ghost = cyan.
- */
 interface Props {
   href?: string;
   variant?: 'primary' | 'outline' | 'ghost';
@@ -25,25 +21,25 @@ const {
   ariaLabel,
 } = Astro.props;
 
-const baseClasses =
-  'inline-flex items-center justify-center gap-2 font-bold tracking-wide transition-all rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2';
+const ghostBase =
+  'inline-flex items-center justify-center gap-2 font-semibold tracking-wide transition-all focus-visible:outline-2 focus-visible:outline-offset-2 rounded-xl';
 
 const variantClasses = {
-  primary:
-    'text-white shadow-btn-rouge hover:shadow-btn-rouge-hover hover:-translate-y-0.5 [background:linear-gradient(135deg,#B2353B_0%,#8B1A1E_100%)] hover:brightness-110',
-  outline:
-    'text-yk-text border border-yk-border-2 bg-transparent hover:border-rouge hover:bg-rouge/10 hover:text-rouge',
-  ghost:
-    'text-rouge hover:text-rouge-clair',
+  primary: 'yk-btn-primary',
+  outline: 'yk-btn-outline',
+  ghost: `${ghostBase} text-yk-text-muted hover:text-yk-text`,
 };
 
+/* Tailles pour primary/outline : !important pour surcharger la CSS du composant */
 const sizeClasses = {
-  sm: 'px-5 py-2.5 text-sm',
-  md: 'px-8 py-4 text-sm',
-  lg: 'px-10 py-5 text-base',
+  sm: '!px-5 !py-2.5 !text-sm !rounded-lg',
+  md: '',    /* géré par la CSS de .yk-btn-primary / .yk-btn-outline */
+  lg: '!px-10 !py-5 !text-base',
 };
 
-const classes = [baseClasses, variantClasses[variant], sizeClasses[size], className].join(' ');
+const classes = [variantClasses[variant], sizeClasses[size], className]
+  .filter(Boolean)
+  .join(' ');
 
 const isExternal = target === '_blank';
 const autoRel = isExternal ? 'noopener noreferrer' : undefined;

@@ -45,13 +45,13 @@ const faqs = [
       <div class="mt-14 space-y-3">
         {
           faqs.map((faq) => (
-            <details class="group rounded-xl border border-yk-border bg-yk-surface-2 transition-colors open:border-rouge/40 hover:border-yk-border-2">
+            <details class="yk-faq-item group rounded-xl border border-yk-border bg-yk-surface-2 transition-colors hover:border-yk-border-2">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-6 p-6 md:p-8">
                 <span class="text-base font-semibold leading-snug text-yk-text md:text-lg">
                   {faq.question}
                 </span>
                 <span
-                  class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-yk-border-2 text-yk-text-muted transition-all group-open:rotate-45 group-open:border-rouge/50 group-open:text-rouge"
+                  class="yk-faq-icon flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-yk-border-2 text-yk-text-muted transition-all group-open:rotate-45"
                   aria-hidden="true"
                 >
                   <svg
@@ -79,7 +79,7 @@ const faqs = [
       <div class="mt-12 text-center">
         <a
           href="/faq/"
-          class="inline-flex items-center gap-2 text-sm font-semibold text-yk-text-muted transition-colors hover:text-rouge"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-yk-text-muted transition-colors hover:text-yk-text"
         >
           Voir toutes les questions <span aria-hidden="true">→</span>
         </a>
@@ -87,3 +87,13 @@ const faqs = [
     </div>
   </div>
 </section>
+
+<style>
+  .yk-faq-item[open] {
+    border-color: color-mix(in srgb, var(--yk-accent) 40%, transparent);
+  }
+  .yk-faq-item[open] .yk-faq-icon {
+    border-color: color-mix(in srgb, var(--yk-accent) 50%, transparent);
+    color: var(--yk-accent);
+  }
+</style>

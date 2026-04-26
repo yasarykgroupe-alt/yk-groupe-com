@@ -67,11 +67,16 @@ export default {
         'pulse-slow': 'pulse 3s ease-in-out infinite',
       },
       boxShadow: {
+        /* Rouge — utilisé sur badges/éléments d'emphase marque (#B2353B) */
         'btn-rouge':       '0 8px 32px rgba(178,53,59,0.30)',
         'btn-rouge-hover': '0 12px 40px rgba(178,53,59,0.45)',
-        card:              '0 12px 32px -8px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.04)',
-        'card-hover':      '0 20px 48px -8px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08)',
-        dropdown:          '0 16px 48px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.3)',
+        /* Cartes et dropdowns */
+        card:              '0 4px 16px -2px rgba(10,14,39,0.08), 0 2px 4px rgba(10,14,39,0.04)',
+        'card-hover':      '0 12px 32px -4px rgba(10,14,39,0.14), 0 4px 8px rgba(10,14,39,0.06)',
+        dropdown:          '0 16px 48px rgba(10,14,39,0.18), 0 2px 8px rgba(10,14,39,0.08)',
+        /* Dark mode overrides */
+        'card-dark':       '0 12px 32px -8px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.04)',
+        'dropdown-dark':   '0 16px 48px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.3)',
       },
     },
   },
