@@ -28,7 +28,7 @@ const points = [
   <div class="yk-container">
     <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-24">
       <!-- Colonne gauche : carte-visuel -->
-      <div class="relative min-h-[380px] lg:min-h-[500px]" aria-hidden="true">
+      <div class="relative min-h-[300px] sm:min-h-[420px] lg:min-h-[500px]" aria-hidden="true">
         <!-- Photo équipe YK Groupe -->
         <div class="absolute inset-0 overflow-hidden rounded-3xl">
           <img
@@ -41,18 +41,18 @@ const points = [
             decoding="async"
           />
         </div>
-        <!-- Badge flottant top-gauche -->
+        <!-- Badge flottant top-gauche — ancré dans l'image, jamais en overflow -->
         <div
-          class="absolute left-3 top-6 inline-block rounded-xl px-4 py-3 text-sm font-bold text-white sm:-left-5 sm:top-10 sm:px-5 sm:py-3.5"
+          class="absolute left-3 top-4 inline-block rounded-xl px-3 py-2.5 text-xs font-bold text-white sm:left-4 sm:top-6 sm:px-5 sm:py-3 sm:text-sm"
           style="background: linear-gradient(135deg, #0047FF, #0036CC); box-shadow: 0 8px 24px rgba(0,71,255,0.32);"
         >
           <span aria-hidden="true">🏆</span> Top agence Auvergne
         </div>
-        <!-- Card stat flottante bas-droite -->
+        <!-- Card stat flottante bas-droite — toujours dans l'image -->
         <div
-          class="absolute bottom-6 right-3 min-w-[140px] rounded-2xl border border-yk-border bg-yk-surface p-5 shadow-card sm:-right-5 sm:bottom-10 sm:min-w-[160px] sm:p-7"
+          class="absolute bottom-4 right-3 min-w-[120px] rounded-2xl border border-yk-border bg-yk-surface p-4 shadow-card sm:bottom-8 sm:right-4 sm:min-w-[150px] sm:p-6"
         >
-          <div class="text-4xl font-black leading-none text-yk-accent">4</div>
+          <div class="text-3xl font-black leading-none text-yk-accent sm:text-4xl">4</div>
           <div class="mt-1 text-xs text-yk-text-muted">ans à vos côtés</div>
         </div>
       </div>

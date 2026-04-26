@@ -38,9 +38,9 @@ const footerCols = [
 <footer class="border-t border-white/10 bg-yk-bg pt-20 pb-10" role="contentinfo" data-theme="dark">
   <div class="yk-container">
     <!-- Top : Brand + 3 colonnes -->
-    <div class="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-8 lg:grid-cols-[2fr_1fr_1fr_1fr]">
-      <!-- Brand -->
-      <div class="max-w-sm">
+    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+      <!-- Brand — pleine largeur sur mobile, puis colonne sur sm+ -->
+      <div class="max-w-sm sm:col-span-2 lg:col-span-1">
         <a href="/" aria-label="Accueil — YK Groupe">
           <img
             src="https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/logo-yk-groupe-white.svg"

@@ -55,17 +55,34 @@ const steps = [
       {
         steps.map((step, idx) => (
           <div class="group relative bg-yk-surface p-6 transition-colors hover:bg-yk-surface-2 md:p-10">
-            {/* Ligne verticale cyan à droite (sauf dernier item desktop) */}
+            {/* Ligne verticale cyan à droite sur desktop (sauf dernier) */}
             {idx < steps.length - 1 && (
               <span
                 class="yk-connector pointer-events-none absolute right-0 top-[15%] hidden h-[70%] w-0.5 lg:block"
                 aria-hidden="true"
               />
             )}
+            {/* Ligne horizontale en bas sur mobile (sauf dernier) */}
+            {idx < steps.length - 1 && (
+              <span
+                class="yk-connector-h pointer-events-none absolute bottom-0 left-[10%] hidden h-0.5 w-[80%] sm:block lg:hidden"
+                aria-hidden="true"
+              />
+            )}
 
-            <p class="mb-6 text-[11px] font-bold uppercase tracking-[2px] text-yk-accent">
-              {step.label}
-            </p>
+            {/* Numéro d'étape avec indicateur visuel circulaire */}
+            <div class="mb-5 flex items-center gap-3">
+              <span
+                class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-xs font-black text-white"
+                style="background: linear-gradient(135deg, var(--yk-accent), color-mix(in srgb, var(--yk-accent) 70%, #A78BFA));"
+                aria-hidden="true"
+              >
+                {idx + 1}
+              </span>
+              <p class="text-[11px] font-bold uppercase tracking-[2px] text-yk-accent">
+                {step.label}
+              </p>
+            </div>
             <h3 class="mb-3 text-xl font-bold leading-tight text-yk-text">{step.title}</h3>
             <p class="text-sm leading-relaxed text-yk-text-muted">{step.description}</p>
           </div>

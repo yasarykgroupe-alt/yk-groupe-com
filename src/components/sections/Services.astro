@@ -55,8 +55,8 @@ const services = [
       </p>
     </div>
 
-    <!-- Grid cards -->
-    <div class="mt-16 grid gap-px bg-yk-border md:grid-cols-2 lg:grid-cols-3">
+    <!-- Grid cards — 1 col mobile, 3 cols lg (évite la carte orpheline sur tablette) -->
+    <div class="mt-16 grid gap-px bg-yk-border lg:grid-cols-3">
       {
         services.map((service) => (
           <a
@@ -72,7 +72,7 @@ const services = [
 
             {/* Icône */}
             <div
-              class="mb-8 inline-flex h-14 w-14 items-center justify-center rounded-xl text-2xl"
+              class="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl text-2xl md:mb-8 md:h-14 md:w-14"
               aria-hidden="true"
               style="background: color-mix(in srgb, var(--yk-accent) 10%, transparent); border: 1px solid color-mix(in srgb, var(--yk-accent) 20%, transparent);"
             >
@@ -80,21 +80,21 @@ const services = [
             </div>
 
             {/* Titre */}
-            <h3 class="mb-4 text-xl font-bold leading-tight text-yk-text md:text-2xl">
+            <h3 class="mb-3 text-lg font-bold leading-tight text-yk-text md:mb-4 md:text-2xl">
               {service.title}
             </h3>
 
             {/* Description */}
-            <p class="mb-10 text-sm leading-relaxed text-yk-text-muted">{service.description}</p>
+            <p class="mb-6 text-sm leading-relaxed text-yk-text-muted md:mb-10">{service.description}</p>
 
             {/* CTA */}
             <span class="inline-flex items-center gap-1.5 text-sm font-semibold transition-colors" style="color: var(--yk-accent);">
               {service.cta} <span aria-hidden="true">→</span>
             </span>
 
-            {/* Numéro décoratif — rendu via CSS ::before (non inspecté par axe-core) */}
+            {/* Numéro décoratif — masqué sur mobile, visible desktop uniquement */}
             <span
-              class="yk-deco-num pointer-events-none absolute bottom-8 right-10 select-none"
+              class="yk-deco-num pointer-events-none absolute bottom-8 right-10 hidden select-none md:block"
               data-num={service.num}
               aria-hidden="true"
             />
