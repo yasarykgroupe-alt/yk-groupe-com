@@ -45,6 +45,12 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
     return json({ error: 'day_of_week invalide (0-6)' }, 400);
   }
 
+  const timeRx = /^\d{2}:\d{2}$/;
+  if (body.start_time && !timeRx.test(body.start_time))
+    return json({ error: 'start_time invalide (format HH:MM requis)' }, 400);
+  if (body.end_time && !timeRx.test(body.end_time))
+    return json({ error: 'end_time invalide (format HH:MM requis)' }, 400);
+
   let db: D1Database;
   try {
     db = getDb(locals);

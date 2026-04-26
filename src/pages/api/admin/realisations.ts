@@ -9,6 +9,12 @@ const json = (data: unknown, status = 200) =>
     headers: { 'Content-Type': 'application/json' },
   });
 
+function isSafeUrl(url: unknown): boolean {
+  if (!url) return true;
+  const s = String(url);
+  return s.startsWith('https://') || s.startsWith('http://');
+}
+
 interface RealisationRow {
   id: number;
   client_name: string;
@@ -56,6 +62,11 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
   if (!client_name || !city || !domain) {
     return json({ error: 'Champs obligatoires : client_name, city, domain' }, 400);
   }
+
+  if (!isSafeUrl(website_url))
+    return json({ error: 'website_url doit commencer par http:// ou https://' }, 400);
+  if (!isSafeUrl(cover_image))
+    return json({ error: 'cover_image doit commencer par http:// ou https://' }, 400);
 
   if (lat != null) {
     const latN = Number(lat);
@@ -107,6 +118,11 @@ export const PUT: APIRoute = async ({ request, locals, cookies }) => {
   const { id, client_name, city, domain, description, website_url, cover_image, lat, lng, color, show_on_map, is_published } = body;
 
   if (!id) return json({ error: 'id manquant' }, 400);
+
+  if (!isSafeUrl(website_url))
+    return json({ error: 'website_url doit commencer par http:// ou https://' }, 400);
+  if (!isSafeUrl(cover_image))
+    return json({ error: 'cover_image doit commencer par http:// ou https://' }, 400);
 
   if (lat != null) {
     const latN = Number(lat);

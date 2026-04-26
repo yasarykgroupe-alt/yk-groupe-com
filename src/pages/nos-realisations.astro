@@ -65,7 +65,7 @@ try {
         location: r.city,
         result: r.description ?? `Projet ${r.domain} à ${r.city}`,
         img: r.cover_image ?? 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-1.webp',
-        website_url: r.website_url,
+        website_url: r.website_url?.startsWith('http') ? r.website_url : null,
       }));
     }
   }
