@@ -52,7 +52,7 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
   </div>
 
   <!-- Étape 2 : Formulaire -->
-  <div id="stepForm" style="display:none">
+  <div id="stepForm" role="region" aria-labelledby="stepFormTitle" style="display:none">
     <div class="mx-auto max-w-2xl rounded-2xl border border-yk-border bg-yk-surface p-6 md:p-8">
 
       <div id="bookingSummary" class="mb-6 flex items-center gap-3 rounded-xl border border-yk-accent/20 bg-yk-accent/5 px-4 py-3">
@@ -65,7 +65,7 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
         </div>
       </div>
 
-      <h3 class="mb-6 text-lg font-bold text-yk-text">Vos coordonnées</h3>
+      <h3 id="stepFormTitle" tabindex="-1" class="mb-6 text-lg font-bold text-yk-text outline-none">Vos coordonnées</h3>
 
       <form id="bookingForm" class="space-y-4">
         <div class="grid gap-4 sm:grid-cols-2">
@@ -239,15 +239,25 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
   function onSlotSelect(time) {
     selectedTime = time;
     document.getElementById('stepCalendar').style.display = 'none';
-    document.getElementById('stepForm').style.display = 'block';
+    var stepForm = document.getElementById('stepForm');
+    stepForm.style.display = 'block';
     document.getElementById('summaryText').textContent = fmtFR(selectedDate) + ' à ' + time;
     var widget = document.getElementById('bookingWidget');
     if (widget) window.scrollTo({ top: widget.offsetTop - 80, behavior: 'smooth' });
+    // Déplace le focus sur le titre de l'étape (accessibilité)
+    setTimeout(function() {
+      document.getElementById('stepFormTitle')?.focus();
+    }, 100);
   }
 
   document.getElementById('btnChangeCreneau')?.addEventListener('click', function() {
+    var form = document.getElementById('bookingForm');
+    var hasData = Array.from(form?.querySelectorAll('input, textarea, select') || [])
+      .some(function(el) { return el.value && el.value.trim() !== ''; });
+    if (hasData && !window.confirm('Modifier le créneau effacera vos informations saisies. Continuer ?')) return;
     document.getElementById('stepForm').style.display = 'none';
     document.getElementById('stepCalendar').style.display = 'block';
+    document.getElementById('bookingWidget')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   document.getElementById('bookingForm')?.addEventListener('submit', async function(e) {

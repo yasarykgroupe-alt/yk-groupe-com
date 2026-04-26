@@ -45,10 +45,9 @@ const keywords = frontmatter.keywords?.join(', ') ?? '';
 <meta name="description" content={frontmatter.description} />
 {keywords && <meta name="keywords" content={keywords} />}
 
-<!-- Canonical + hreflang -->
+<!-- Canonical + hreflang (pas de x-default : site monolingue FR uniquement) -->
 <link rel="canonical" href={canonical} />
 <link rel="alternate" hreflang={SITE_LANG} href={canonical} />
-<link rel="alternate" hreflang="x-default" href={canonical} />
 
 <!-- Robots -->
 <meta name="robots" content={robots} />

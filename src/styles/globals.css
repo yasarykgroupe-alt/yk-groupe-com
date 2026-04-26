@@ -68,15 +68,21 @@
 /* ══════════════════════════════════════════════════════════
    TRANSITION douce au changement de thème
    ══════════════════════════════════════════════════════════ */
-html.theme-transitioning,
-html.theme-transitioning *,
-html.theme-transitioning *::before,
-html.theme-transitioning *::after {
+/* Cibler uniquement les éléments portant des tokens de couleur — évite le repaint global */
+html.theme-transitioning body,
+html.theme-transitioning header,
+html.theme-transitioning footer,
+html.theme-transitioning main,
+html.theme-transitioning nav,
+html.theme-transitioning section,
+html.theme-transitioning aside,
+html.theme-transitioning [class*="bg-yk-"],
+html.theme-transitioning [class*="text-yk-"],
+html.theme-transitioning [class*="border-yk-"] {
   transition:
-    background-color 0.25s ease,
-    border-color     0.25s ease,
-    color            0.25s ease,
-    fill             0.25s ease !important;
+    background-color 0.2s ease,
+    border-color     0.2s ease,
+    color            0.2s ease !important;
   transition-delay: 0ms !important;
 }
 

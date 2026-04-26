@@ -402,8 +402,20 @@ const currentPath = Astro.url.pathname;
       if (e.key === 'Escape') { closePanel(); trigger.focus(); }
     });
 
+    // Focus trap dans le panel ouvert (Tab / Shift+Tab)
     panel.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closePanel(); trigger.focus(); }
+      if (e.key === 'Escape') { closePanel(); trigger.focus(); return; }
+      if (e.key === 'Tab') {
+        const items = Array.from(panel.querySelectorAll<HTMLElement>('[role="menuitem"]'));
+        if (!items.length) return;
+        const first = items[0]!;
+        const last  = items[items.length - 1]!;
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault(); closePanel(); trigger.focus();
+        }
+      }
     });
   });
 
