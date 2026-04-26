@@ -29,14 +29,14 @@ const faqs = [
 ];
 ---
 
-<section class="bg-[#101119] py-24 lg:py-32" aria-labelledby="faq-heading">
+<section class="bg-yk-surface py-24 lg:py-32" aria-labelledby="faq-heading">
   <div class="yk-container">
     <div class="mx-auto max-w-3xl">
       <div class="text-center">
         <p class="yk-section-label mb-4">Questions fréquentes</p>
         <h2
           id="faq-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
           Vous vous demandez…
         </h2>
@@ -45,13 +45,13 @@ const faqs = [
       <div class="mt-14 space-y-3">
         {
           faqs.map((faq) => (
-            <details class="group rounded-xl border border-[#22253A] bg-[#181A26] transition-colors open:border-rouge/40 hover:border-[#343855]">
+            <details class="group rounded-xl border border-yk-border bg-yk-surface-2 transition-colors open:border-rouge/40 hover:border-yk-border-2">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-6 p-6 md:p-8">
-                <span class="text-base font-semibold leading-snug text-[#F4F5FA] md:text-lg">
+                <span class="text-base font-semibold leading-snug text-yk-text md:text-lg">
                   {faq.question}
                 </span>
                 <span
-                  class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-[#343855] text-[#8A8FAA] transition-all group-open:rotate-45 group-open:border-rouge/50 group-open:text-rouge"
+                  class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-yk-border-2 text-yk-text-muted transition-all group-open:rotate-45 group-open:border-rouge/50 group-open:text-rouge"
                   aria-hidden="true"
                 >
                   <svg
@@ -69,7 +69,7 @@ const faqs = [
                 </span>
               </summary>
               <div class="px-6 pb-6 md:px-8 md:pb-8">
-                <p class="text-sm leading-relaxed text-[#8A8FAA] md:text-base">{faq.answer}</p>
+                <p class="text-sm leading-relaxed text-yk-text-muted md:text-base">{faq.answer}</p>
               </div>
             </details>
           ))
@@ -79,7 +79,7 @@ const faqs = [
       <div class="mt-12 text-center">
         <a
           href="/faq/"
-          class="inline-flex items-center gap-2 text-sm font-semibold text-[#8A8FAA] transition-colors hover:text-rouge"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-yk-text-muted transition-colors hover:text-rouge"
         >
           Voir toutes les questions <span aria-hidden="true">→</span>
         </a>

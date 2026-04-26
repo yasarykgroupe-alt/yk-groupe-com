@@ -124,14 +124,14 @@ const plans = [
   subtitle="Votre site web hébergé par des professionnels à Gerzat. Serveurs rapides, SSL inclus, sauvegardes automatiques et support technique réactif — on s'occupe de tout."
 >
   <!-- Stats -->
-  <section class="bg-[#07080D] py-14">
+  <section class="bg-yk-bg py-14">
     <div class="yk-container">
       <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {
           stats.map((s) => (
-            <div class="rounded-xl border border-[#22253A] bg-[#181A26] p-5 text-center">
+            <div class="rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center">
               <p class="text-3xl font-black text-rouge">{s.metric}</p>
-              <p class="mt-1 text-sm text-[#8A8FAA]">{s.label}</p>
+              <p class="mt-1 text-sm text-yk-text-muted">{s.label}</p>
             </div>
           ))
         }
@@ -140,18 +140,18 @@ const plans = [
   </section>
 
   <!-- Features -->
-  <section class="bg-[#181A26] py-20 lg:py-28" aria-labelledby="features-heading">
+  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="features-heading">
     <div class="yk-container">
       <div class="mb-14">
         <p class="yk-section-label mb-4">Inclus dans l'hébergement</p>
         <h2
           id="features-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
           Votre site en ligne<br />
-          <span class="text-[#8A8FAA]">sans vous en préoccuper</span>
+          <span class="text-yk-text-muted">sans vous en préoccuper</span>
         </h2>
-        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-[#8A8FAA]">
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
           Un hébergement web professionnel, c'est la garantie que votre site est toujours disponible, sécurisé et rapide — que votre client vous cherche depuis Clermont-Ferrand, Riom ou Paris. Chez YK Groupe, l'hébergement est un service géré, pas juste un espace disque.
         </p>
       </div>
@@ -159,10 +159,10 @@ const plans = [
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {
           features.map((f) => (
-            <div class="rounded-xl border border-[#22253A] bg-[#101119] p-6">
+            <div class="rounded-xl border border-yk-border bg-yk-surface p-6">
               <div class="mb-4 h-1.5 w-12 rounded-full bg-rouge" />
-              <h3 class="mb-3 text-base font-bold text-[#F4F5FA]">{f.title}</h3>
-              <p class="text-sm leading-relaxed text-[#8A8FAA]">{f.detail}</p>
+              <h3 class="mb-3 text-base font-bold text-yk-text">{f.title}</h3>
+              <p class="text-sm leading-relaxed text-yk-text-muted">{f.detail}</p>
             </div>
           ))
         }
@@ -171,18 +171,18 @@ const plans = [
   </section>
 
   <!-- Plans -->
-  <section class="bg-[#07080D] py-20 lg:py-28" aria-labelledby="plans-heading">
+  <section class="bg-yk-bg py-20 lg:py-28" aria-labelledby="plans-heading">
     <div class="yk-container">
       <div class="mb-14 text-center">
         <p class="yk-section-label mb-4">Nos formules</p>
         <h2
           id="plans-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
           Un hébergement adapté<br />
-          <span class="text-[#8A8FAA]">à chaque projet</span>
+          <span class="text-yk-text-muted">à chaque projet</span>
         </h2>
-        <p class="mx-auto mt-4 max-w-xl text-sm text-[#8A8FAA]">
+        <p class="mx-auto mt-4 max-w-xl text-sm text-yk-text-muted">
           Tous nos plans incluent un accompagnement humain. Pas de ticket automatisé — vous parlez
           directement à notre équipe à Gerzat.
         </p>
@@ -195,24 +195,24 @@ const plans = [
               class:list={[
                 'relative rounded-2xl border p-8',
                 plan.highlight
-                  ? 'border-rouge/40 bg-[#181A26] shadow-btn-rouge'
-                  : 'border-[#22253A] bg-[#181A26]',
+                  ? 'border-rouge/40 bg-yk-surface-2 shadow-btn-rouge'
+                  : 'border-yk-border bg-yk-surface-2',
               ]}
             >
               {plan.highlight && (
-                <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-rouge px-4 py-1 text-xs font-bold text-[#F4F5FA]">
+                <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-rouge px-4 py-1 text-xs font-bold text-yk-text">
                   Populaire
                 </span>
               )}
 
-              <h3 class="text-xl font-bold text-[#F4F5FA]">{plan.name}</h3>
-              <p class="mt-1 text-xs text-[#8A8FAA]">{plan.ideal}</p>
+              <h3 class="text-xl font-bold text-yk-text">{plan.name}</h3>
+              <p class="mt-1 text-xs text-yk-text-muted">{plan.ideal}</p>
 
-              <div class="my-6 border-t border-[#22253A]" />
+              <div class="my-6 border-t border-yk-border" />
 
               <ul class="space-y-3">
                 {plan.features.map((f) => (
-                  <li class="flex items-center gap-2.5 text-sm text-[#C9CCE0]">
+                  <li class="flex items-center gap-2.5 text-sm text-yk-text-2">
                     <svg
                       class="h-4 w-4 flex-shrink-0 text-rouge"
                       fill="none"
@@ -233,8 +233,8 @@ const plans = [
                 class:list={[
                   'mt-8 block rounded-lg px-6 py-3 text-center text-sm font-semibold transition-colors',
                   plan.highlight
-                    ? 'bg-rouge text-[#F4F5FA] hover:bg-rouge-sombre'
-                    : 'border border-[#22253A] text-[#C9CCE0] hover:border-rouge/40 hover:text-[#F4F5FA]',
+                    ? 'bg-rouge text-yk-text hover:bg-rouge-sombre'
+                    : 'border border-yk-border text-yk-text-2 hover:border-rouge/40 hover:text-yk-text',
                 ]}
               >
                 Demander un devis
@@ -244,30 +244,30 @@ const plans = [
         }
       </div>
 
-      <p class="mt-8 text-center text-xs text-[#8A8FAA]">
+      <p class="mt-8 text-center text-xs text-yk-text-muted">
         Tarifs sur devis selon votre projet. Engagement mensuel ou annuel. Résiliation sans frais.
       </p>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="bg-[#181A26] py-20 lg:py-28" aria-labelledby="faq-heading">
+  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="faq-heading">
     <div class="yk-container">
       <div class="mx-auto max-w-3xl">
         <p class="yk-section-label mb-4">Questions fréquentes</p>
         <h2
           id="faq-heading"
-          class="mb-10 text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
+          class="mb-10 text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
           Tout ce que vous voulez<br />
-          <span class="text-[#8A8FAA]">savoir sur l'hébergement</span>
+          <span class="text-yk-text-muted">savoir sur l'hébergement</span>
         </h2>
 
         <div class="space-y-3">
           {
             frontmatter.schema.faq?.map((item) => (
-              <details class="group rounded-xl border border-[#22253A] bg-[#101119]">
-                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-[#F4F5FA] marker:content-none">
+              <details class="group rounded-xl border border-yk-border bg-yk-surface">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-yk-text marker:content-none">
                   {item.question}
                   <svg
                     class="h-4 w-4 flex-shrink-0 text-rouge transition-transform group-open:rotate-45"
@@ -280,7 +280,7 @@ const plans = [
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                   </svg>
                 </summary>
-                <p class="px-5 pb-5 text-sm leading-relaxed text-[#8A8FAA]">{item.answer}</p>
+                <p class="px-5 pb-5 text-sm leading-relaxed text-yk-text-muted">{item.answer}</p>
               </details>
             ))
           }
@@ -290,20 +290,20 @@ const plans = [
   </section>
 
   <!-- Liens internes -->
-  <section class="bg-[#07080D] py-12">
+  <section class="bg-yk-bg py-12">
     <div class="yk-container">
-      <p class="mb-4 text-sm font-semibold text-[#8A8FAA]">En complément de l'hébergement :</p>
+      <p class="mb-4 text-sm font-semibold text-yk-text-muted">En complément de l'hébergement :</p>
       <div class="flex flex-wrap gap-3">
-        <a href="/creation-de-site-internet/site-vitrine/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+        <a href="/creation-de-site-internet/site-vitrine/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
           Création site vitrine →
         </a>
-        <a href="/creation-de-site-internet/site-e-commerce/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+        <a href="/creation-de-site-internet/site-e-commerce/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
           Site e-commerce →
         </a>
-        <a href="/strategie-digitale/referencement-seo/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+        <a href="/strategie-digitale/referencement-seo/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
           Référencement SEO →
         </a>
-        <a href="/contact/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+        <a href="/contact/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
           Nous contacter →
         </a>
       </div>

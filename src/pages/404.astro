@@ -15,10 +15,10 @@ const frontmatter: SeoFrontmatter = {
   <section class="flex min-h-[70vh] flex-col items-center justify-center px-6 py-24 text-center">
     <p class="yk-section-label mb-6">Erreur 404</p>
     <h1 class="text-6xl font-black text-rouge md:text-8xl">404</h1>
-    <p class="mt-4 text-xl font-bold text-[#F4F5FA] md:text-2xl">
+    <p class="mt-4 text-xl font-bold text-yk-text md:text-2xl">
       Page introuvable
     </p>
-    <p class="mt-3 max-w-md text-sm leading-relaxed text-[#8A8FAA]">
+    <p class="mt-3 max-w-md text-sm leading-relaxed text-yk-text-muted">
       La page que vous recherchez n'existe pas, a été déplacée ou l'URL est incorrecte.
     </p>
 
@@ -35,8 +35,8 @@ const frontmatter: SeoFrontmatter = {
     </div>
 
     <!-- Liens utiles -->
-    <div class="mt-16 border-t border-[#22253A] pt-10">
-      <p class="mb-5 text-xs font-bold uppercase tracking-[2px] text-[#8A8FAA]">
+    <div class="mt-16 border-t border-yk-border pt-10">
+      <p class="mb-5 text-xs font-bold uppercase tracking-[2px] text-yk-text-muted">
         Pages utiles
       </p>
       <div class="flex flex-wrap justify-center gap-3">
@@ -50,7 +50,7 @@ const frontmatter: SeoFrontmatter = {
           ].map((link) => (
             <a
               href={link.href}
-              class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#8A8FAA] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]"
+              class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-muted transition-colors hover:border-rouge/30 hover:text-yk-text"
             >
               {link.label}
             </a>

@@ -35,7 +35,7 @@ const services = [
 ];
 ---
 
-<section class="bg-[#07080D] py-24 lg:py-32" aria-labelledby="services-heading">
+<section class="bg-yk-bg py-24 lg:py-32" aria-labelledby="services-heading">
   <div class="yk-container">
     <!-- Header -->
     <div class="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
@@ -43,25 +43,25 @@ const services = [
         <p class="yk-section-label mb-4">Nos services</p>
         <h2
           id="services-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl lg:text-5xl"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl lg:text-5xl"
         >
           Des solutions digitales sur mesure<br />
-          <span class="text-[#C9CCE0]">pour les TPE/PME d'Auvergne</span>
+          <span class="text-yk-text-2">pour les TPE/PME d'Auvergne</span>
         </h2>
       </div>
-      <p class="text-base leading-relaxed text-[#8A8FAA] lg:max-w-md">
+      <p class="text-base leading-relaxed text-yk-text-muted lg:max-w-md">
         Création web, référencement SEO et marketing digital à Clermont-Ferrand — tout ce dont
         votre entreprise a besoin pour croître en ligne en Auvergne.
       </p>
     </div>
 
     <!-- Grid cards -->
-    <div class="mt-16 grid gap-px bg-[#22253A] lg:grid-cols-3">
+    <div class="mt-16 grid gap-px bg-yk-border lg:grid-cols-3">
       {
         services.map((service) => (
           <a
             href={service.href}
-            class="group relative block overflow-hidden bg-[#101119] p-6 transition-colors hover:bg-[#181A26] md:p-10 lg:p-12"
+            class="group relative block overflow-hidden bg-yk-surface p-6 transition-colors hover:bg-yk-surface-2 md:p-10 lg:p-12"
           >
             {/* Barre cyan top au hover */}
             <span
@@ -78,12 +78,12 @@ const services = [
             </div>
 
             {/* Titre */}
-            <h3 class="mb-4 text-xl font-bold leading-tight text-[#F4F5FA] md:text-2xl">
+            <h3 class="mb-4 text-xl font-bold leading-tight text-yk-text md:text-2xl">
               {service.title}
             </h3>
 
             {/* Description */}
-            <p class="mb-10 text-sm leading-relaxed text-[#8A8FAA]">{service.description}</p>
+            <p class="mb-10 text-sm leading-relaxed text-yk-text-muted">{service.description}</p>
 
             {/* CTA */}
             <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-rouge transition-colors group-hover:text-rouge-clair">

@@ -5,29 +5,46 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Palette YK Groupe — Direction "Nuit" (Charte Graphique 2025)
+        // ── Tokens sémantiques adaptatifs (Light / Dark via CSS variables) ──
+        'yk-bg':        'var(--yk-bg)',
+        'yk-surface':   'var(--yk-surface)',
+        'yk-surface-2': 'var(--yk-surface-2)',
+        'yk-surface-3': 'var(--yk-surface-3)',
+        'yk-border':    'var(--yk-border)',
+        'yk-border-2':  'var(--yk-border-2)',
+        'yk-text':      'var(--yk-text)',
+        'yk-text-2':    'var(--yk-text-2)',
+        'yk-text-muted':'var(--yk-text-muted)',
+        'yk-text-dim':  'var(--yk-text-dim)',
+        'yk-accent':    'var(--yk-accent)',
+
+        // ── Couleurs fixes (ne changent pas selon le thème) ──
         rouge: {
-          DEFAULT: '#00E0FF',  // Cyan primaire
-          sombre:  '#00B8D4',  // Cyan foncé
-          clair:   '#4DECFF',  // Cyan clair
+          DEFAULT: '#B2353B',
+          sombre:  '#8B1A1E',
+          clair:   '#E06070',
+        },
+        cyan: {
+          DEFAULT: '#00E0FF',
+          sombre:  '#00B8D4',
+          clair:   '#4DECFF',
         },
         accent: {
-          DEFAULT: '#A78BFA',  // Violet doux
+          DEFAULT: '#A78BFA',
           violet:  '#A78BFA',
-          amber:   '#FBBF24',  // Ambre
+          amber:   '#FBBF24',
         },
+
+        // ── Alias legacy (compatibilité) ──
         ink: {
-          DEFAULT: '#F4F5FA',  // Texte principal (clair sur fond sombre)
-          2:       '#C9CCE0',  // Texte secondaire
-          muted:   '#8A8FAA',  // Texte atténué
+          DEFAULT: 'var(--yk-text)',
+          2:       'var(--yk-text-2)',
+          muted:   'var(--yk-text-muted)',
         },
         noir: {
-          DEFAULT: '#07080D',  // Fond principal (quasi-noir)
-          111:     '#101119',  // Surface (dark)
-          '1a':    '#181A26',  // Surface secondaire
-          '1f':    '#1F2035',  // Surface tertiaire
-          '0a':    '#0A0E1A',  // Fond foncé (footer, hero)
-          '16':    '#101119',  // Idem surface
+          DEFAULT: 'var(--yk-bg)',
+          111:     'var(--yk-surface)',
+          '1a':    'var(--yk-surface-2)',
         },
       },
       fontFamily: {

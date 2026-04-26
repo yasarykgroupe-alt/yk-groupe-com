@@ -85,7 +85,7 @@ const frontmatter: SeoFrontmatter = {
   subtitle="Toutes les réponses à vos questions sur la création de site internet, le SEO et Google Ads à Clermont-Ferrand. Si vous ne trouvez pas votre réponse, contactez-nous."
 >
   <!-- FAQ Accordion -->
-  <section class="bg-[#181A26] py-20 lg:py-28" aria-labelledby="faq-heading">
+  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="faq-heading">
     <div class="yk-container">
       <h2 id="faq-heading" class="sr-only">Questions fréquentes</h2>
 
@@ -93,15 +93,15 @@ const frontmatter: SeoFrontmatter = {
         {
           faqs.map((faq) => (
             <details
-              class="group rounded-xl border border-[#22253A] bg-[#101119] open:border-rouge/20"
+              class="group rounded-xl border border-yk-border bg-yk-surface open:border-rouge/20"
               name="faq"
             >
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5">
-                <span class="text-sm font-semibold text-[#F4F5FA] md:text-base">
+                <span class="text-sm font-semibold text-yk-text md:text-base">
                   {faq.question}
                 </span>
                 <span
-                  class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-[#22253A] text-[#8A8FAA] transition-all group-open:border-rouge/30 group-open:bg-rouge/10 group-open:text-rouge"
+                  class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-yk-border text-yk-text-muted transition-all group-open:border-rouge/30 group-open:bg-rouge/10 group-open:text-rouge"
                   aria-hidden="true"
                 >
                   <svg
@@ -116,7 +116,7 @@ const frontmatter: SeoFrontmatter = {
                 </span>
               </summary>
               <div class="px-6 pb-5">
-                <p class="text-sm leading-relaxed text-[#8A8FAA]">{faq.answer}</p>
+                <p class="text-sm leading-relaxed text-yk-text-muted">{faq.answer}</p>
               </div>
             </details>
           ))
@@ -124,7 +124,7 @@ const frontmatter: SeoFrontmatter = {
       </div>
 
       <div class="mt-14 text-center">
-        <p class="text-sm text-[#8A8FAA]">Votre question n'est pas dans la liste ?</p>
+        <p class="text-sm text-yk-text-muted">Votre question n'est pas dans la liste ?</p>
         <a
           href="/contact/"
           class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-rouge hover:text-rouge-clair"
@@ -146,7 +146,7 @@ const frontmatter: SeoFrontmatter = {
   </section>
 
   <!-- Liens internes -->
-  <section class="bg-[#07080D] py-16 lg:py-20">
+  <section class="bg-yk-bg py-16 lg:py-20">
     <div class="yk-container">
       <p class="yk-section-label mb-8">Nos services à Clermont-Ferrand</p>
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -161,11 +161,11 @@ const frontmatter: SeoFrontmatter = {
           ].map((link) => (
             <a
               href={link.href}
-              class="flex items-center justify-between rounded-xl border border-[#22253A] bg-[#181A26] p-5 transition-all hover:border-rouge/20"
+              class="flex items-center justify-between rounded-xl border border-yk-border bg-yk-surface-2 p-5 transition-all hover:border-rouge/20"
             >
               <div>
-                <p class="text-sm font-semibold text-[#F4F5FA]">{link.label}</p>
-                <p class="text-xs text-[#8A8FAA]">{link.desc}</p>
+                <p class="text-sm font-semibold text-yk-text">{link.label}</p>
+                <p class="text-xs text-yk-text-muted">{link.desc}</p>
               </div>
               <svg
                 class="h-4 w-4 text-rouge/70"

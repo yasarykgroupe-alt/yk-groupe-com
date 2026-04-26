@@ -56,18 +56,18 @@ const fallbackLocations = [
 ];
 ---
 
-<section class="bg-[#07080D] py-24 lg:py-32" aria-labelledby="map-heading">
+<section class="bg-yk-bg py-24 lg:py-32" aria-labelledby="map-heading">
   <div class="yk-container">
 
     <div class="mb-12 text-center">
       <p class="yk-section-label mb-4">Notre territoire</p>
       <h2
         id="map-heading"
-        class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
+        class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
       >
         150+ clients partout en France
       </h2>
-      <p class="mt-4 text-[#8A8FAA]">
+      <p class="mt-4 text-yk-text-muted">
         De Clermont-Ferrand à Paris, Lyon et Marseille, nous accompagnons les entrepreneurs partout
       </p>
     </div>
@@ -82,7 +82,7 @@ const fallbackLocations = [
         { label: 'Immobilier', color: '#A78BFA' },
         { label: 'Restauration', color: '#FBBF24' },
       ].map(({ label, color }) => (
-        <span class="flex items-center gap-1.5 rounded-full border border-[#22253A] bg-[#101119] px-3 py-1.5 text-xs text-[#C9CCE0]">
+        <span class="flex items-center gap-1.5 rounded-full border border-yk-border bg-yk-surface px-3 py-1.5 text-xs text-yk-text-2">
           <span class="h-2 w-2 flex-shrink-0 rounded-full" style={`background:${color}`} aria-hidden="true"></span>
           {label}
         </span>
@@ -90,7 +90,7 @@ const fallbackLocations = [
     </div>
 
     <!-- Carte -->
-    <div class="relative overflow-hidden rounded-2xl border border-[#22253A]">
+    <div class="relative overflow-hidden rounded-2xl border border-yk-border">
       <div
         id="yk-gmap"
         class="h-[300px] w-full sm:h-[420px] lg:h-[580px]"
@@ -99,8 +99,8 @@ const fallbackLocations = [
         aria-label="Carte Google Maps — clients YK Groupe en France"
         role="img"
       >
-        <div id="yk-gmap-placeholder" class="flex h-full w-full items-center justify-center bg-[#0A0B10]">
-          <div class="text-center text-[#8A8FAA]">
+        <div id="yk-gmap-placeholder" class="flex h-full w-full items-center justify-center bg-yk-surface-3">
+          <div class="text-center text-yk-text-muted">
             <svg class="mx-auto mb-3 h-10 w-10 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
             </svg>
@@ -112,15 +112,15 @@ const fallbackLocations = [
       <!-- Card détail client -->
       <div
         id="yk-map-card"
-        class="pointer-events-none absolute bottom-3 left-3 right-3 z-10 translate-y-2 rounded-2xl border border-[#343855] bg-[#101119]/95 p-4 opacity-0 shadow-2xl backdrop-blur-sm transition-all duration-200 sm:right-auto sm:w-52"
+        class="pointer-events-none absolute bottom-3 left-3 right-3 z-10 translate-y-2 rounded-2xl border border-yk-border-2 bg-yk-surface/95 p-4 opacity-0 shadow-2xl backdrop-blur-sm transition-all duration-200 sm:right-auto sm:w-52"
         aria-live="polite"
       >
         <div class="mb-2 flex items-center gap-2">
           <span id="yk-map-card-dot" class="h-3 w-3 flex-shrink-0 rounded-full"></span>
-          <p id="yk-map-card-name" class="text-sm font-bold text-[#F4F5FA]"></p>
+          <p id="yk-map-card-name" class="text-sm font-bold text-yk-text"></p>
         </div>
-        <p id="yk-map-card-city" class="text-xs text-[#8A8FAA]"></p>
-        <p id="yk-map-card-sector" class="mt-0.5 text-xs text-[#8A8FAA]"></p>
+        <p id="yk-map-card-city" class="text-xs text-yk-text-muted"></p>
+        <p id="yk-map-card-sector" class="mt-0.5 text-xs text-yk-text-muted"></p>
       </div>
     </div>
 
@@ -138,7 +138,7 @@ const fallbackLocations = [
 
   if (!apiKey) {
     document.getElementById('yk-gmap-placeholder').innerHTML =
-      '<p class="text-sm text-[#8A8FAA] p-8 text-center">Clé Maps non configurée</p>';
+      '<p class="text-sm text-yk-text-muted p-8 text-center">Clé Maps non configurée</p>';
     return;
   }
 
@@ -191,10 +191,12 @@ const fallbackLocations = [
     var placeholder = document.getElementById('yk-gmap-placeholder');
     if (placeholder) placeholder.style.display = 'none';
 
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
     var map = new google.maps.Map(mapEl, {
       center: { lat: 46.5, lng: 3.5 },
       zoom: 6,
-      styles: DARK_STYLE,
+      styles: isDark ? DARK_STYLE : [],
       disableDefaultUI: true,
       zoomControl: true,
       zoomControlOptions: { position: google.maps.ControlPosition.RIGHT_BOTTOM },
@@ -252,7 +254,7 @@ const fallbackLocations = [
     s.async = true;
     s.onerror = function () {
       document.getElementById('yk-gmap-placeholder').innerHTML =
-        '<p class="text-sm text-[#8A8FAA] p-8 text-center">Carte temporairement indisponible</p>';
+        '<p class="text-sm text-yk-text-muted p-8 text-center">Carte temporairement indisponible</p>';
     };
     document.head.appendChild(s);
   }
@@ -271,9 +273,9 @@ const fallbackLocations = [
 <style is:global>
   #yk-gmap .gm-bundled-control .gmnoprint div,
   #yk-gmap button.gm-control-active {
-    background-color: #101119 !important;
-    border: 1px solid #22253A !important;
-    color: #C9CCE0 !important;
+    background-color: var(--yk-surface) !important;
+    border: 1px solid var(--yk-border) !important;
+    color: var(--yk-text-2) !important;
   }
   #yk-gmap .gm-style-cc { display: none !important; }
   #yk-gmap a[href*="maps.google"] img { display: none !important; }

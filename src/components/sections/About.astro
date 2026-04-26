@@ -24,7 +24,7 @@ const points = [
 ];
 ---
 
-<section class="bg-[#101119] py-24 lg:py-32" aria-labelledby="about-heading">
+<section class="bg-yk-surface py-24 lg:py-32" aria-labelledby="about-heading">
   <div class="yk-container">
     <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-24">
       <!-- Colonne gauche : carte-visuel -->
@@ -49,10 +49,10 @@ const points = [
         </div>
         <!-- Card stat flottante bas-droite -->
         <div
-          class="absolute bottom-6 right-3 min-w-[140px] rounded-2xl border border-[#22253A] bg-[#101119] p-5 shadow-card sm:-right-5 sm:bottom-10 sm:min-w-[160px] sm:p-7"
+          class="absolute bottom-6 right-3 min-w-[140px] rounded-2xl border border-yk-border bg-yk-surface p-5 shadow-card sm:-right-5 sm:bottom-10 sm:min-w-[160px] sm:p-7"
         >
           <div class="text-4xl font-black leading-none text-rouge">4</div>
-          <div class="mt-1 text-xs text-[#8A8FAA]">ans à vos côtés</div>
+          <div class="mt-1 text-xs text-yk-text-muted">ans à vos côtés</div>
         </div>
       </div>
 
@@ -61,7 +61,7 @@ const points = [
         <p class="yk-section-label mb-4">Notre approche</p>
         <h2
           id="about-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
           Ce n'est pas juste du business,<br />
           c'est <span class="text-rouge">votre projet</span> qui compte
@@ -77,8 +77,8 @@ const points = [
                   aria-hidden="true"
                 />
                 <div>
-                  <h3 class="mb-1 text-base font-bold text-[#F4F5FA]">{point.title}</h3>
-                  <p class="text-sm leading-relaxed text-[#8A8FAA]">{point.description}</p>
+                  <h3 class="mb-1 text-base font-bold text-yk-text">{point.title}</h3>
+                  <p class="text-sm leading-relaxed text-yk-text-muted">{point.description}</p>
                 </div>
               </li>
             ))

@@ -103,14 +103,14 @@ const services = [
   subtitle="Instagram, Facebook, LinkedIn — YK Groupe gère votre présence sociale pour fidéliser votre communauté en Auvergne et attirer de nouveaux clients à Clermont-Ferrand."
 >
   <!-- Stats -->
-  <section class="bg-[#07080D] py-14">
+  <section class="bg-yk-bg py-14">
     <div class="yk-container">
       <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {
           stats.map((s) => (
-            <div class="rounded-xl border border-[#22253A] bg-[#181A26] p-5 text-center">
+            <div class="rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center">
               <p class="text-3xl font-black text-rouge">{s.metric}</p>
-              <p class="mt-1 text-sm text-[#8A8FAA]">{s.label}</p>
+              <p class="mt-1 text-sm text-yk-text-muted">{s.label}</p>
             </div>
           ))
         }
@@ -119,18 +119,18 @@ const services = [
   </section>
 
   <!-- Plateformes -->
-  <section class="bg-[#181A26] py-20 lg:py-28" aria-labelledby="platforms-heading">
+  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="platforms-heading">
     <div class="yk-container">
       <div class="mb-14">
         <p class="yk-section-label mb-4">Plateformes gérées</p>
         <h2
           id="platforms-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
           Les bons réseaux<br />
-          <span class="text-[#8A8FAA]">pour votre activité</span>
+          <span class="text-yk-text-muted">pour votre activité</span>
         </h2>
-        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-[#8A8FAA]">
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
           Chaque réseau social a sa logique, son audience et ses formats. On ne crée pas le même contenu pour Instagram et LinkedIn. Notre première étape est toujours d'identifier les plateformes où vos clients en Auvergne sont réellement présents — et de concentrer nos efforts là où ça compte.
         </p>
       </div>
@@ -138,9 +138,9 @@ const services = [
       <div class="grid gap-6 lg:grid-cols-3">
         {
           platforms.map((p) => (
-            <div class="rounded-xl border border-[#22253A] bg-[#101119] p-6">
-              <h3 class="text-xl font-bold text-[#F4F5FA]">{p.name}</h3>
-              <p class="mt-3 text-sm leading-relaxed text-[#8A8FAA]">{p.desc}</p>
+            <div class="rounded-xl border border-yk-border bg-yk-surface p-6">
+              <h3 class="text-xl font-bold text-yk-text">{p.name}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-yk-text-muted">{p.desc}</p>
               <p class="mt-5 rounded-lg bg-rouge/10 px-3 py-2 text-xs font-medium text-rouge/90">
                 {p.best}
               </p>
@@ -152,25 +152,25 @@ const services = [
   </section>
 
   <!-- Services inclus -->
-  <section class="bg-[#07080D] py-20 lg:py-28" aria-labelledby="services-heading">
+  <section class="bg-yk-bg py-20 lg:py-28" aria-labelledby="services-heading">
     <div class="yk-container">
       <div class="grid gap-14 lg:grid-cols-2 lg:items-start lg:gap-20">
         <div>
           <p class="yk-section-label mb-4">Ce qu'on fait pour vous</p>
           <h2
             id="services-heading"
-            class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
+            class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
           >
             Une présence sociale<br />
-            <span class="text-[#8A8FAA]">professionnelle et cohérente</span>
+            <span class="text-yk-text-muted">professionnelle et cohérente</span>
           </h2>
-          <p class="mt-5 text-sm leading-relaxed text-[#8A8FAA]">
+          <p class="mt-5 text-sm leading-relaxed text-yk-text-muted">
             Gérer ses réseaux sociaux prend du temps, de la créativité et une connaissance fine des
             algorithmes. En confiant votre community management à YK Groupe, vous vous concentrez
             sur votre cœur de métier pendant que votre audience à Clermont-Ferrand et en Auvergne
             grandit chaque semaine.
           </p>
-          <p class="mt-4 text-sm leading-relaxed text-[#8A8FAA]">
+          <p class="mt-4 text-sm leading-relaxed text-yk-text-muted">
             Chaque publication est pensée pour votre audience locale, optimisée pour les algorithmes du moment et cohérente avec votre identité de marque. Pas de contenu générique copié-collé — du contenu qui parle à vos clients en Puy-de-Dôme.
           </p>
         </div>
@@ -178,9 +178,9 @@ const services = [
         <div class="grid gap-4 sm:grid-cols-2">
           {
             services.map((s) => (
-              <div class="rounded-xl border border-[#22253A] bg-[#181A26] p-5">
-                <p class="text-sm font-bold text-[#F4F5FA]">{s.title}</p>
-                <p class="mt-2 text-xs leading-relaxed text-[#8A8FAA]">{s.detail}</p>
+              <div class="rounded-xl border border-yk-border bg-yk-surface-2 p-5">
+                <p class="text-sm font-bold text-yk-text">{s.title}</p>
+                <p class="mt-2 text-xs leading-relaxed text-yk-text-muted">{s.detail}</p>
               </div>
             ))
           }
@@ -190,23 +190,23 @@ const services = [
   </section>
 
   <!-- FAQ -->
-  <section class="bg-[#181A26] py-20 lg:py-28" aria-labelledby="faq-heading">
+  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="faq-heading">
     <div class="yk-container">
       <div class="mx-auto max-w-3xl">
         <p class="yk-section-label mb-4">Questions fréquentes</p>
         <h2
           id="faq-heading"
-          class="mb-10 text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
+          class="mb-10 text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
           Tout ce que vous voulez<br />
-          <span class="text-[#8A8FAA]">savoir sur le social media</span>
+          <span class="text-yk-text-muted">savoir sur le social media</span>
         </h2>
 
         <div class="space-y-3">
           {
             frontmatter.schema.faq?.map((item) => (
-              <details class="group rounded-xl border border-[#22253A] bg-[#101119]">
-                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-[#F4F5FA] marker:content-none">
+              <details class="group rounded-xl border border-yk-border bg-yk-surface">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-yk-text marker:content-none">
                   {item.question}
                   <svg
                     class="h-4 w-4 flex-shrink-0 text-rouge transition-transform group-open:rotate-45"
@@ -219,7 +219,7 @@ const services = [
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                   </svg>
                 </summary>
-                <p class="px-5 pb-5 text-sm leading-relaxed text-[#8A8FAA]">{item.answer}</p>
+                <p class="px-5 pb-5 text-sm leading-relaxed text-yk-text-muted">{item.answer}</p>
               </details>
             ))
           }
@@ -229,20 +229,20 @@ const services = [
   </section>
 
   <!-- Liens internes -->
-  <section class="bg-[#07080D] py-12">
+  <section class="bg-yk-bg py-12">
     <div class="yk-container">
-      <p class="mb-4 text-sm font-semibold text-[#8A8FAA]">Complétez votre stratégie digitale :</p>
+      <p class="mb-4 text-sm font-semibold text-yk-text-muted">Complétez votre stratégie digitale :</p>
       <div class="flex flex-wrap gap-3">
-        <a href="/strategie-digitale/referencement-seo/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+        <a href="/strategie-digitale/referencement-seo/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
           Référencement SEO →
         </a>
-        <a href="/strategie-digitale/google-ads/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+        <a href="/strategie-digitale/google-ads/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
           Google Ads →
         </a>
-        <a href="/creation-de-site-internet/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+        <a href="/creation-de-site-internet/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
           Création de site →
         </a>
-        <a href="/nos-realisations/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+        <a href="/nos-realisations/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
           Nos réalisations →
         </a>
       </div>

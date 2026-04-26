@@ -99,15 +99,15 @@ const kpis = [
   subtitle="SEO, Google Ads, réseaux sociaux — YK Groupe pilote votre stratégie digitale pour générer plus de trafic qualifié et plus de clients pour votre entreprise en Auvergne."
 >
   <!-- KPIs -->
-  <section class="bg-[#07080D] py-14 lg:py-16">
+  <section class="bg-yk-bg py-14 lg:py-16">
     <div class="yk-container">
       <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {
           kpis.map((k) => (
-            <div class="rounded-xl border border-[#22253A] bg-[#181A26] p-5 text-center">
+            <div class="rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center">
               <p class="text-3xl font-black text-rouge">{k.value}</p>
-              <p class="mt-1 text-sm font-semibold text-[#F4F5FA]">{k.label}</p>
-              <p class="mt-0.5 text-xs text-[#8A8FAA]">{k.detail}</p>
+              <p class="mt-1 text-sm font-semibold text-yk-text">{k.label}</p>
+              <p class="mt-0.5 text-xs text-yk-text-muted">{k.detail}</p>
             </div>
           ))
         }
@@ -116,16 +116,16 @@ const kpis = [
   </section>
 
   <!-- Services cards -->
-  <section class="bg-[#181A26] py-20 lg:py-28" aria-labelledby="services-heading">
+  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="services-heading">
     <div class="yk-container">
       <div class="mb-14">
         <p class="yk-section-label mb-4">Nos leviers digitaux</p>
         <h2
           id="services-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
           Tous les leviers pour<br />
-          <span class="text-[#8A8FAA]">dominer votre marché local</span>
+          <span class="text-yk-text-muted">dominer votre marché local</span>
         </h2>
       </div>
 
@@ -134,18 +134,18 @@ const kpis = [
           services.map((s) => (
             <a
               href={s.href}
-              class="group relative flex flex-col overflow-hidden rounded-2xl border border-[#22253A] bg-[#101119] p-6  transition-all hover:border-rouge/30 hover:shadow-card"
+              class="group relative flex flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface p-6  transition-all hover:border-rouge/30 hover:shadow-card"
             >
-              <span class="pointer-events-none absolute right-6 top-6 select-none text-6xl font-black text-[#F4F5FA]/[0.04]" aria-hidden="true">
+              <span class="pointer-events-none absolute right-6 top-6 select-none text-6xl font-black text-yk-text/[0.04]" aria-hidden="true">
                 {s.num}
               </span>
 
-              <h3 class="text-xl font-bold text-[#F4F5FA]">{s.title}</h3>
-              <p class="mt-3 text-sm leading-relaxed text-[#8A8FAA]">{s.description}</p>
+              <h3 class="text-xl font-bold text-yk-text">{s.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-yk-text-muted">{s.description}</p>
 
               <ul class="mt-6 space-y-2">
                 {s.features.map((f) => (
-                  <li class="flex items-center gap-2 text-sm text-[#C9CCE0]">
+                  <li class="flex items-center gap-2 text-sm text-yk-text-2">
                     <svg class="h-4 w-4 flex-shrink-0 text-rouge" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
                     </svg>
@@ -168,7 +168,7 @@ const kpis = [
   </section>
 
   <!-- Visuel objectif -->
-  <div class="bg-[#181A26] py-12 lg:py-16">
+  <div class="bg-yk-surface-2 py-12 lg:py-16">
     <div class="yk-container">
       <div class="overflow-hidden rounded-2xl shadow-card">
         <img
@@ -185,16 +185,16 @@ const kpis = [
   </div>
 
   <!-- Approche -->
-  <section class="bg-[#07080D] py-20 lg:py-28">
+  <section class="bg-yk-bg py-20 lg:py-28">
     <div class="yk-container">
       <div class="grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">
         <div>
           <p class="yk-section-label mb-4">Notre approche</p>
-          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl">
+          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
             Une stratégie sur mesure,<br />
-            <span class="text-[#8A8FAA]">pas un forfait générique</span>
+            <span class="text-yk-text-muted">pas un forfait générique</span>
           </h2>
-          <div class="mt-6 space-y-4 text-sm leading-relaxed text-[#8A8FAA]">
+          <div class="mt-6 space-y-4 text-sm leading-relaxed text-yk-text-muted">
             <p>
               À Clermont-Ferrand comme à Riom, Issoire ou Pont-du-Château, chaque marché local est
               différent. Avant de toucher à votre SEO ou de créer votre première annonce Google Ads,
@@ -216,13 +216,13 @@ const kpis = [
               { step: '03', title: 'Exécution & optimisation', text: 'On met en œuvre la stratégie et on ajuste en continu selon les données réelles de vos performances.' },
               { step: '04', title: 'Rapports et transparence', text: 'Rapport mensuel clair et lisible, appel de suivi pour faire le point et ajuster le cap si nécessaire.' },
             ].map((p) => (
-              <div class="flex gap-5 rounded-xl border border-[#22253A] bg-[#181A26] p-5">
+              <div class="flex gap-5 rounded-xl border border-yk-border bg-yk-surface-2 p-5">
                 <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-rouge/10 text-xs font-bold text-rouge">
                   {p.step}
                 </span>
                 <div>
-                  <p class="text-sm font-bold text-[#F4F5FA]">{p.title}</p>
-                  <p class="mt-1 text-xs leading-relaxed text-[#8A8FAA]">{p.text}</p>
+                  <p class="text-sm font-bold text-yk-text">{p.title}</p>
+                  <p class="mt-1 text-xs leading-relaxed text-yk-text-muted">{p.text}</p>
                 </div>
               </div>
             ))
@@ -233,22 +233,22 @@ const kpis = [
   </section>
 
   <!-- FAQ -->
-  <section class="bg-[#181A26] py-20 lg:py-28" aria-labelledby="faq-sd-heading">
+  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="faq-sd-heading">
     <div class="yk-container">
       <div class="mx-auto max-w-3xl">
         <p class="yk-section-label mb-4">Questions fréquentes</p>
         <h2
           id="faq-sd-heading"
-          class="mb-10 text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
+          class="mb-10 text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
           Tout ce que vous voulez<br />
-          <span class="text-[#8A8FAA]">savoir sur la stratégie digitale</span>
+          <span class="text-yk-text-muted">savoir sur la stratégie digitale</span>
         </h2>
         <div class="space-y-3">
           {
             frontmatter.schema.faq?.map((item) => (
-              <details class="group rounded-xl border border-[#22253A] bg-[#101119]">
-                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-[#F4F5FA] marker:content-none">
+              <details class="group rounded-xl border border-yk-border bg-yk-surface">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-yk-text marker:content-none">
                   {item.question}
                   <svg
                     class="h-4 w-4 flex-shrink-0 text-rouge transition-transform group-open:rotate-45"
@@ -258,12 +258,12 @@ const kpis = [
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                   </svg>
                 </summary>
-                <p class="px-5 pb-5 text-sm leading-relaxed text-[#8A8FAA]">{item.answer}</p>
+                <p class="px-5 pb-5 text-sm leading-relaxed text-yk-text-muted">{item.answer}</p>
               </details>
             ))
           }
         </div>
-        <p class="mt-10 text-center text-sm text-[#8A8FAA]">
+        <p class="mt-10 text-center text-sm text-yk-text-muted">
           D'autres questions ?
           <a href="/faq/" class="ml-1 font-semibold text-rouge hover:text-rouge-clair">Voir toute notre FAQ →</a>
         </p>

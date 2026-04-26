@@ -139,14 +139,14 @@ const included = [
   subtitle="Un site vitrine rapide, beau et optimisé pour Google. YK Groupe crée votre site vitrine sur mesure pour convertir vos visiteurs en clients en Auvergne."
 >
   <!-- Stats -->
-  <section class="bg-[#07080D] py-14">
+  <section class="bg-yk-bg py-14">
     <div class="yk-container">
       <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {
           stats.map((s) => (
-            <div class="rounded-xl border border-[#22253A] bg-[#181A26] p-5 text-center">
+            <div class="rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center">
               <p class="text-3xl font-black text-rouge">{s.metric}</p>
-              <p class="mt-1 text-sm text-[#8A8FAA]">{s.label}</p>
+              <p class="mt-1 text-sm text-yk-text-muted">{s.label}</p>
             </div>
           ))
         }
@@ -155,18 +155,18 @@ const included = [
   </section>
 
   <!-- Features -->
-  <section class="bg-[#181A26] py-20 lg:py-28" aria-labelledby="features-heading">
+  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="features-heading">
     <div class="yk-container">
       <div class="mb-14">
         <p class="yk-section-label mb-4">Ce qu'on livre</p>
         <h2
           id="features-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
           Un site vitrine qui<br />
-          <span class="text-[#8A8FAA]">travaille pour vous 24h/24</span>
+          <span class="text-yk-text-muted">travaille pour vous 24h/24</span>
         </h2>
-        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-[#8A8FAA]">
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
           Un site vitrine professionnel à Clermont-Ferrand, c'est votre meilleur commercial : disponible à toute heure, visible sur Google, et conçu pour transformer un visiteur inconnu en contact qualifié. Voici ce que chaque site YK Groupe embarque par défaut.
         </p>
       </div>
@@ -174,10 +174,10 @@ const included = [
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {
           features.map((f) => (
-            <div class="rounded-xl border border-[#22253A] bg-[#101119] p-6">
+            <div class="rounded-xl border border-yk-border bg-yk-surface p-6">
               <div class="mb-4 h-1.5 w-12 rounded-full bg-rouge" />
-              <h3 class="mb-3 text-base font-bold text-[#F4F5FA]">{f.title}</h3>
-              <p class="text-sm leading-relaxed text-[#8A8FAA]">{f.detail}</p>
+              <h3 class="mb-3 text-base font-bold text-yk-text">{f.title}</h3>
+              <p class="text-sm leading-relaxed text-yk-text-muted">{f.detail}</p>
             </div>
           ))
         }
@@ -186,19 +186,19 @@ const included = [
   </section>
 
   <!-- Process -->
-  <section class="bg-[#07080D] py-20 lg:py-28" aria-labelledby="process-heading">
+  <section class="bg-yk-bg py-20 lg:py-28" aria-labelledby="process-heading">
     <div class="yk-container">
       <div class="grid gap-14 lg:grid-cols-2 lg:items-start lg:gap-20">
         <div>
           <p class="yk-section-label mb-4">Notre méthode</p>
           <h2
             id="process-heading"
-            class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
+            class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
           >
             De zéro à en ligne<br />
-            <span class="text-[#8A8FAA]">en 4 étapes claires</span>
+            <span class="text-yk-text-muted">en 4 étapes claires</span>
           </h2>
-          <p class="mt-5 text-sm leading-relaxed text-[#8A8FAA]">
+          <p class="mt-5 text-sm leading-relaxed text-yk-text-muted">
             Créer un site vitrine ne doit pas être stressant. Chez YK Groupe, chaque projet suit un processus éprouvé avec des jalons clairs. Vous savez toujours où on en est, et vous validez chaque étape avant qu'on avance. De Gerzat à Issoire, on a livré plus de 150 sites avec cette méthode.
           </p>
         </div>
@@ -206,13 +206,13 @@ const included = [
         <div class="space-y-5">
           {
             steps.map((p) => (
-              <div class="flex gap-5 rounded-xl border border-[#22253A] bg-[#181A26] p-5">
+              <div class="flex gap-5 rounded-xl border border-yk-border bg-yk-surface-2 p-5">
                 <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-rouge/10 text-xs font-bold text-rouge">
                   {p.step}
                 </span>
                 <div>
-                  <p class="text-sm font-bold text-[#F4F5FA]">{p.title}</p>
-                  <p class="mt-1 text-xs leading-relaxed text-[#8A8FAA]">{p.text}</p>
+                  <p class="text-sm font-bold text-yk-text">{p.title}</p>
+                  <p class="mt-1 text-xs leading-relaxed text-yk-text-muted">{p.text}</p>
                 </div>
               </div>
             ))
@@ -223,16 +223,16 @@ const included = [
   </section>
 
   <!-- Ce qui est inclus -->
-  <section class="bg-[#181A26] py-20 lg:py-28">
+  <section class="bg-yk-surface-2 py-20 lg:py-28">
     <div class="yk-container">
       <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
         <div>
           <p class="yk-section-label mb-4">Contenu de l'offre</p>
-          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl">
+          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
             Tout est inclus.<br />
-            <span class="text-[#8A8FAA]">Pas de surprise.</span>
+            <span class="text-yk-text-muted">Pas de surprise.</span>
           </h2>
-          <p class="mt-5 text-sm leading-relaxed text-[#8A8FAA]">
+          <p class="mt-5 text-sm leading-relaxed text-yk-text-muted">
             Artisans, professions libérales, commerces, PME de Gerzat à Issoire — notre offre site
             vitrine comprend tout ce dont vous avez besoin pour être visible sur Google et convertir
             vos visiteurs en clients à Clermont-Ferrand et en Auvergne.
@@ -241,7 +241,7 @@ const included = [
           <ul class="mt-8 space-y-3">
             {
               included.map((item) => (
-                <li class="flex items-start gap-3 text-sm text-[#C9CCE0]">
+                <li class="flex items-start gap-3 text-sm text-yk-text-2">
                   <svg
                     class="mt-0.5 h-4 w-4 flex-shrink-0 text-rouge"
                     fill="none"
@@ -259,16 +259,16 @@ const included = [
           </ul>
         </div>
 
-        <div class="rounded-2xl border border-[#22253A] bg-[#101119] p-8 lg:p-10">
-          <p class="text-xs font-bold uppercase tracking-[3px] text-[#8A8FAA]">Délais</p>
-          <p class="mt-2 text-4xl font-black text-[#F4F5FA]">
+        <div class="rounded-2xl border border-yk-border bg-yk-surface p-8 lg:p-10">
+          <p class="text-xs font-bold uppercase tracking-[3px] text-yk-text-muted">Délais</p>
+          <p class="mt-2 text-4xl font-black text-yk-text">
             3 à 4 <span class="text-rouge">semaines</span>
           </p>
-          <p class="mt-2 text-sm text-[#8A8FAA]">Du brief à la mise en ligne</p>
+          <p class="mt-2 text-sm text-yk-text-muted">Du brief à la mise en ligne</p>
 
-          <div class="my-8 border-t border-[#22253A]" />
+          <div class="my-8 border-t border-yk-border" />
 
-          <p class="text-xs font-bold uppercase tracking-[3px] text-[#8A8FAA]">
+          <p class="text-xs font-bold uppercase tracking-[3px] text-yk-text-muted">
             Pour qui c'est fait
           </p>
           <div class="mt-4 flex flex-wrap gap-2">
@@ -283,14 +283,14 @@ const included = [
                 'Consultants',
                 'Prestataires de service',
               ].map((tag) => (
-                <span class="rounded-full border border-[#22253A] px-3 py-1 text-xs text-[#8A8FAA]">
+                <span class="rounded-full border border-yk-border px-3 py-1 text-xs text-yk-text-muted">
                   {tag}
                 </span>
               ))
             }
           </div>
 
-          <div class="my-8 border-t border-[#22253A]" />
+          <div class="my-8 border-t border-yk-border" />
 
           <a
             href="/contact/"
@@ -298,30 +298,30 @@ const included = [
           >
             Demander un devis gratuit
           </a>
-          <p class="mt-3 text-center text-xs text-[#8A8FAA]">Réponse sous 24h, sans engagement</p>
+          <p class="mt-3 text-center text-xs text-yk-text-muted">Réponse sous 24h, sans engagement</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="bg-[#07080D] py-20 lg:py-28" aria-labelledby="faq-heading">
+  <section class="bg-yk-bg py-20 lg:py-28" aria-labelledby="faq-heading">
     <div class="yk-container">
       <div class="mx-auto max-w-3xl">
         <p class="yk-section-label mb-4">Questions fréquentes</p>
         <h2
           id="faq-heading"
-          class="mb-10 text-3xl font-extrabold leading-tight tracking-tight text-[#F4F5FA] md:text-4xl"
+          class="mb-10 text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
           Tout ce que vous voulez<br />
-          <span class="text-[#8A8FAA]">savoir sur votre site vitrine</span>
+          <span class="text-yk-text-muted">savoir sur votre site vitrine</span>
         </h2>
 
         <div class="space-y-3">
           {
             frontmatter.schema.faq?.map((item) => (
-              <details class="group rounded-xl border border-[#22253A] bg-[#181A26]">
-                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-[#F4F5FA] marker:content-none">
+              <details class="group rounded-xl border border-yk-border bg-yk-surface-2">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-yk-text marker:content-none">
                   {item.question}
                   <svg
                     class="h-4 w-4 flex-shrink-0 text-rouge transition-transform group-open:rotate-45"
@@ -334,7 +334,7 @@ const included = [
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                   </svg>
                 </summary>
-                <p class="px-5 pb-5 text-sm leading-relaxed text-[#8A8FAA]">{item.answer}</p>
+                <p class="px-5 pb-5 text-sm leading-relaxed text-yk-text-muted">{item.answer}</p>
               </details>
             ))
           }
@@ -344,20 +344,20 @@ const included = [
   </section>
 
   <!-- Liens internes -->
-  <section class="bg-[#181A26] py-12">
+  <section class="bg-yk-surface-2 py-12">
     <div class="yk-container">
-      <p class="mb-4 text-sm font-semibold text-[#8A8FAA]">Complétez votre présence en ligne :</p>
+      <p class="mb-4 text-sm font-semibold text-yk-text-muted">Complétez votre présence en ligne :</p>
       <div class="flex flex-wrap gap-3">
-        <a href="/creation-de-site-internet/site-e-commerce/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+        <a href="/creation-de-site-internet/site-e-commerce/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
           Site e-commerce →
         </a>
-        <a href="/creation-de-site-internet/hebergement-web/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+        <a href="/creation-de-site-internet/hebergement-web/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
           Hébergement web →
         </a>
-        <a href="/strategie-digitale/referencement-seo/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+        <a href="/strategie-digitale/referencement-seo/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
           Référencement SEO →
         </a>
-        <a href="/nos-realisations/" class="rounded-lg border border-[#22253A] px-4 py-2 text-sm text-[#C9CCE0] transition-colors hover:border-rouge/30 hover:text-[#F4F5FA]">
+        <a href="/nos-realisations/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
           Voir nos réalisations →
         </a>
       </div>

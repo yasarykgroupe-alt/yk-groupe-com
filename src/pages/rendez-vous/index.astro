@@ -62,7 +62,7 @@ const SERVICES = [
   subtitle="Choisissez une date et une heure qui vous convient. On vous rappelle ou on se retrouve en visioconférence — 30 minutes chrono pour parler de votre projet."
 >
 
-  <section class="bg-[#07080D] py-16 lg:py-24">
+  <section class="bg-yk-bg py-16 lg:py-24">
     <div class="yk-container">
       <div class="mx-auto max-w-5xl">
         <BookingCalendar
@@ -75,7 +75,7 @@ const SERVICES = [
     </div>
   </section>
 
-  <section class="bg-[#181A26] py-16">
+  <section class="bg-yk-surface-2 py-16">
     <div class="yk-container">
       <div class="grid gap-6 sm:grid-cols-3">
         {[
@@ -83,10 +83,10 @@ const SERVICES = [
           { icon: '💸', title: '100% gratuit', text: 'Aucun engagement, aucun frais. On analyse votre situation et on vous propose un plan adapté.' },
           { icon: '🚀', title: 'Réponse sous 24h', text: 'Devis détaillé envoyé dans les 24h suivant le rendez-vous.' },
         ].map((i) => (
-          <div class="rounded-xl border border-[#22253A] bg-[#101119] p-6 text-center">
+          <div class="rounded-xl border border-yk-border bg-yk-surface p-6 text-center">
             <div class="mb-3 text-3xl">{i.icon}</div>
-            <p class="mb-2 text-sm font-bold text-[#F4F5FA]">{i.title}</p>
-            <p class="text-xs leading-relaxed text-[#8A8FAA]">{i.text}</p>
+            <p class="mb-2 text-sm font-bold text-yk-text">{i.title}</p>
+            <p class="text-xs leading-relaxed text-yk-text-muted">{i.text}</p>
           </div>
         ))}
       </div>
