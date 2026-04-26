@@ -143,6 +143,8 @@ type ServiceSchemaOptions = {
   name: string;
   description: string;
   areaServed?: string[];
+  priceRange?: string;
+  url?: string;
 };
 
 export function buildServiceSchema(options: ServiceSchemaOptions) {
@@ -152,6 +154,14 @@ export function buildServiceSchema(options: ServiceSchemaOptions) {
     description: options.description,
     provider: { '@id': `${SITE_URL}/#organization` },
     areaServed: options.areaServed ?? YK_AREA_SERVED,
+    ...(options.url ? { url: options.url } : {}),
+    offers: {
+      '@type': 'Offer',
+      priceRange: options.priceRange ?? '€€',
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+      areaServed: options.areaServed ?? YK_AREA_SERVED,
+    },
   };
 }
 

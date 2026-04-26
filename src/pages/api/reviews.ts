@@ -50,8 +50,8 @@ interface GBPReviewsResponse {
   nextPageToken?: string;
 }
 
-export const GET: APIRoute = async (context) => {
-  const cfEnv = (context.locals as any)?.runtime?.env ?? {};
+export const GET: APIRoute = async ({ locals }) => {
+  const cfEnv: CloudflareRuntimeEnv | Record<string, never> = locals.runtime?.env ?? {};
 
   const clientId: string = cfEnv.GOOGLE_OAUTH_CLIENT_ID ?? import.meta.env.GOOGLE_OAUTH_CLIENT_ID ?? '';
   const clientSecret: string = cfEnv.GOOGLE_OAUTH_CLIENT_SECRET ?? import.meta.env.GOOGLE_OAUTH_CLIENT_SECRET ?? '';
