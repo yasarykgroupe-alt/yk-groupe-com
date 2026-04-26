@@ -42,9 +42,5 @@ export default defineConfig({
       },
     }),
   ],
-  prefetch: {
-    prefetchAll: false,
-    defaultStrategy: 'hover',
-  },
   compressHTML: true,
 });

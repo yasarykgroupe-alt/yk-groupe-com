@@ -13,12 +13,12 @@ interface Props {
 const { projects: propProjects } = Astro.props;
 
 const fallbackProjects: ProjectItem[] = [
-  { title: 'Kaan Auto', category: 'Automobile · Site vitrine', href: '/nos-realisations/', img: 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-1.webp' },
-  { title: 'Pro Façade Toiture', category: 'Artisan BTP · Site vitrine + SEO', href: '/nos-realisations/', img: 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-2.webp' },
-  { title: 'Kine Rehab 63', category: 'Santé · Site vitrine', href: '/nos-realisations/', img: 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-3.webp' },
-  { title: 'Habitat Construction', category: 'BTP · Site vitrine', href: '/nos-realisations/', img: 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-4.webp' },
-  { title: 'Hookah Shop', category: 'E-commerce · WooCommerce + SEO', href: '/nos-realisations/', img: 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-5.webp' },
-  { title: 'Mike Artisan Peintre', category: 'Artisan · Site vitrine + Google Ads', href: '/nos-realisations/', img: 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-6.webp' },
+  { title: 'Kaan Auto', category: 'Automobile · Site vitrine', href: '/nos-realisations/', img: '/images/portfolio-1.webp' },
+  { title: 'Pro Façade Toiture', category: 'Artisan BTP · Site vitrine + SEO', href: '/nos-realisations/', img: '/images/portfolio-2.webp' },
+  { title: 'Kine Rehab 63', category: 'Santé · Site vitrine', href: '/nos-realisations/', img: '/images/portfolio-3.webp' },
+  { title: 'Habitat Construction', category: 'BTP · Site vitrine', href: '/nos-realisations/', img: '/images/portfolio-4.webp' },
+  { title: 'Hookah Shop', category: 'E-commerce · WooCommerce + SEO', href: '/nos-realisations/', img: '/images/portfolio-5.webp' },
+  { title: 'Mike Artisan Peintre', category: 'Artisan · Site vitrine + Google Ads', href: '/nos-realisations/', img: '/images/portfolio-6.webp' },
 ];
 
 const projects = propProjects ?? fallbackProjects;

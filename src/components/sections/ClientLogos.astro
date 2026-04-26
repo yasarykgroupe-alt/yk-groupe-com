@@ -30,9 +30,9 @@ const clients: Client[] = [
   { name: 'Coiffure Chamalières', sector: 'Beauté', emoji: '✂️' },
 ];
 
-// Dupliquer pour le ticker infini
-const row1 = [...clients.slice(0, 8), ...clients.slice(0, 8)];
-const row2 = [...clients.slice(8), ...clients.slice(8)];
+// Dupliquer pour le ticker infini — 6 par rangée = couverture écran + boucle fluide
+const row1 = [...clients.slice(0, 6), ...clients.slice(0, 6)];
+const row2 = [...clients.slice(6, 12), ...clients.slice(6, 12)];
 ---
 
 <section class="bg-yk-surface py-16 lg:py-20" aria-label="Nos clients en Auvergne">

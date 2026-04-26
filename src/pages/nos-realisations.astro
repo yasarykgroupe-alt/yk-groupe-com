@@ -38,12 +38,12 @@ interface ProjectItem {
 
 // Données de démonstration (affichées si DB vide ou non configurée)
 const FALLBACK_PROJECTS: ProjectItem[] = [
-  { client: 'Kaan Auto', sector: 'Automobile', services: ['Site vitrine', 'SEO local'], location: 'Clermont-Ferrand', result: 'Top 3 Google "garage auto Clermont-Ferrand" en 3 mois', img: 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-1.webp' },
-  { client: 'Pro Façade Toiture', sector: 'Artisan BTP', services: ['Site vitrine', 'Google Ads'], location: 'Puy-de-Dôme', result: '+280% de demandes de devis depuis la refonte', img: 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-2.webp' },
-  { client: 'Kiné Rehab 63', sector: 'Santé', services: ['Site vitrine', 'SEO local'], location: 'Aubière', result: 'Fiche Google optimisée — 200+ avis positifs', img: 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-3.webp' },
-  { client: 'Habitat Construction', sector: 'Construction', services: ['Site vitrine', 'SEO', 'Google Ads'], location: 'Clermont-Ferrand', result: '× 4 de leads qualifiés en 6 mois', img: 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-4.webp' },
-  { client: 'Hookah Shop', sector: 'Commerce', services: ['Site e-commerce', 'SEO'], location: 'Clermont-Ferrand', result: 'Boutique en ligne lancée — 50+ commandes/mois', img: 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-5.webp' },
-  { client: 'Mike Artisan Peintre', sector: 'Artisan', services: ['Site vitrine', 'Réseaux sociaux'], location: 'Riom', result: 'Calendrier complet 2 mois après la mise en ligne', img: 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-6.webp' },
+  { client: 'Kaan Auto', sector: 'Automobile', services: ['Site vitrine', 'SEO local'], location: 'Clermont-Ferrand', result: 'Top 3 Google "garage auto Clermont-Ferrand" en 3 mois', img: '/images/portfolio-1.webp' },
+  { client: 'Pro Façade Toiture', sector: 'Artisan BTP', services: ['Site vitrine', 'Google Ads'], location: 'Puy-de-Dôme', result: '+280% de demandes de devis depuis la refonte', img: '/images/portfolio-2.webp' },
+  { client: 'Kiné Rehab 63', sector: 'Santé', services: ['Site vitrine', 'SEO local'], location: 'Aubière', result: 'Fiche Google optimisée — 200+ avis positifs', img: '/images/portfolio-3.webp' },
+  { client: 'Habitat Construction', sector: 'Construction', services: ['Site vitrine', 'SEO', 'Google Ads'], location: 'Clermont-Ferrand', result: '× 4 de leads qualifiés en 6 mois', img: '/images/portfolio-4.webp' },
+  { client: 'Hookah Shop', sector: 'Commerce', services: ['Site e-commerce', 'SEO'], location: 'Clermont-Ferrand', result: 'Boutique en ligne lancée — 50+ commandes/mois', img: '/images/portfolio-5.webp' },
+  { client: 'Mike Artisan Peintre', sector: 'Artisan', services: ['Site vitrine', 'Réseaux sociaux'], location: 'Riom', result: 'Calendrier complet 2 mois après la mise en ligne', img: '/images/portfolio-6.webp' },
 ];
 
 // Charger les réalisations depuis D1 si disponible
@@ -64,7 +64,7 @@ try {
         services: [r.domain],
         location: r.city,
         result: r.description ?? `Projet ${r.domain} à ${r.city}`,
-        img: r.cover_image ?? 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/portfolio-1.webp',
+        img: r.cover_image ?? '/images/portfolio-1.webp',
         website_url: r.website_url?.startsWith('http') ? r.website_url : null,
       }));
     }
