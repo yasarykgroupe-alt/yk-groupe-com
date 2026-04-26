@@ -271,11 +271,11 @@ const milestones = [
       <div class="relative space-y-0">
         {
           milestones.map((m, i) => (
-            <div class="relative flex gap-8 pb-12 last:pb-0">
+            <div class="relative flex gap-5 pb-12 last:pb-0 sm:gap-8">
               <!-- Ligne verticale -->
               {i < milestones.length - 1 && (
                 <span
-                  class="yk-connector absolute left-[19px] top-10 h-full w-0.5"
+                  class="yk-connector absolute left-5 top-10 h-full w-0.5"
                   aria-hidden="true"
                 />
               )}
