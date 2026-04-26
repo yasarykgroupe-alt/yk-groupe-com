@@ -372,43 +372,52 @@ const currentPath = Astro.url.pathname;
     });
   })();
 
-  /* ── Fermer les dropdowns desktop au clic extérieur ── */
+  /* ── Dropdowns desktop : hover + clavier + aria-expanded ── */
+  document.querySelectorAll<HTMLElement>('[data-dropdown]').forEach((dd) => {
+    const trigger = dd.querySelector<HTMLButtonElement>('[aria-haspopup]');
+    const panel   = dd.querySelector<HTMLElement>('[role="menu"]');
+    if (!trigger || !panel) return;
+
+    function openPanel() {
+      panel!.classList.remove('invisible', 'opacity-0');
+      panel!.classList.add('visible', 'opacity-100');
+      trigger!.setAttribute('aria-expanded', 'true');
+    }
+    function closePanel() {
+      panel!.classList.add('invisible', 'opacity-0');
+      panel!.classList.remove('visible', 'opacity-100');
+      trigger!.setAttribute('aria-expanded', 'false');
+    }
+
+    dd.addEventListener('mouseenter', openPanel);
+    dd.addEventListener('mouseleave', closePanel);
+
+    trigger.addEventListener('keydown', (e) => {
+      const isOpen = panel.classList.contains('opacity-100');
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        isOpen ? closePanel() : openPanel();
+        if (!isOpen) (panel.querySelector<HTMLElement>('[role="menuitem"]'))?.focus();
+      }
+      if (e.key === 'Escape') { closePanel(); trigger.focus(); }
+    });
+
+    panel.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closePanel(); trigger.focus(); }
+    });
+  });
+
+  /* ── Fermer au clic extérieur ── */
   document.addEventListener('click', (e) => {
     document.querySelectorAll<HTMLElement>('[data-dropdown]').forEach((dd) => {
       if (!dd.contains(e.target as Node)) {
         const panel = dd.querySelector<HTMLElement>('[role="menu"]');
+        const trigger = dd.querySelector<HTMLButtonElement>('[aria-haspopup]');
         if (panel) {
           panel.classList.add('invisible', 'opacity-0');
           panel.classList.remove('visible', 'opacity-100');
+          trigger?.setAttribute('aria-expanded', 'false');
         }
-      }
-    });
-  });
-
-  /* ── Support clavier pour les dropdowns desktop ── */
-  document.querySelectorAll<HTMLButtonElement>('[aria-haspopup]').forEach((trigger) => {
-    trigger.addEventListener('keydown', (e) => {
-      const dropdown = trigger.parentElement;
-      const panel    = dropdown?.querySelector<HTMLElement>('[role="menu"]');
-      if (!panel) return;
-
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        const isOpen = panel.classList.contains('opacity-100');
-        panel.classList.toggle('invisible', isOpen);
-        panel.classList.toggle('opacity-0',  isOpen);
-        panel.classList.toggle('visible',    !isOpen);
-        panel.classList.toggle('opacity-100',!isOpen);
-        trigger.setAttribute('aria-expanded', String(!isOpen));
-        if (!isOpen) {
-          (panel.querySelector<HTMLElement>('[role="menuitem"]'))?.focus();
-        }
-      }
-      if (e.key === 'Escape') {
-        panel.classList.add('invisible', 'opacity-0');
-        panel.classList.remove('visible', 'opacity-100');
-        trigger.setAttribute('aria-expanded', 'false');
-        trigger.focus();
       }
     });
   });

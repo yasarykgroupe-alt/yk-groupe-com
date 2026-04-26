@@ -4,6 +4,15 @@ import type { APIRoute } from 'astro';
 import { z } from 'zod';
 import { Resend } from 'resend';
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#x27;');
+}
+
 const ContactSchema = z.object({
   name: z.string().min(2).max(100),
   email: z.string().email(),
@@ -80,16 +89,16 @@ export const POST: APIRoute = async ({ request }) => {
       subject: subjectLine,
       html: `
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto">
-          <h2 style="color:#00E0FF">Nouveau message de contact</h2>
+          <h2 style="color:#0047FF">Nouveau message de contact</h2>
           <table style="width:100%;border-collapse:collapse">
-            <tr><td style="padding:8px 0;font-weight:bold;width:120px">Nom :</td><td>${name}</td></tr>
-            <tr><td style="padding:8px 0;font-weight:bold">Email :</td><td><a href="mailto:${email}">${email}</a></td></tr>
-            ${phone ? `<tr><td style="padding:8px 0;font-weight:bold">Téléphone :</td><td>${phone}</td></tr>` : ''}
-            ${subject ? `<tr><td style="padding:8px 0;font-weight:bold">Sujet :</td><td>${subject}</td></tr>` : ''}
+            <tr><td style="padding:8px 0;font-weight:bold;width:120px">Nom :</td><td>${escapeHtml(name)}</td></tr>
+            <tr><td style="padding:8px 0;font-weight:bold">Email :</td><td><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
+            ${phone ? `<tr><td style="padding:8px 0;font-weight:bold">Téléphone :</td><td>${escapeHtml(phone)}</td></tr>` : ''}
+            ${subject ? `<tr><td style="padding:8px 0;font-weight:bold">Sujet :</td><td>${escapeHtml(subject)}</td></tr>` : ''}
           </table>
           <hr style="margin:16px 0;border-color:#eee"/>
           <h3>Message :</h3>
-          <p style="white-space:pre-wrap;color:#333">${message}</p>
+          <p style="white-space:pre-wrap;color:#333">${escapeHtml(message)}</p>
           <hr style="margin:16px 0;border-color:#eee"/>
           <p style="font-size:12px;color:#999">Message reçu depuis yk-groupe.com/contact/</p>
         </div>

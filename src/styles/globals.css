@@ -146,16 +146,17 @@ html.theme-transitioning *::after {
     filter: brightness(1.06);
   }
 
-  /* ── Bouton outline — adaptatif au thème ── */
+  /* ── Bouton outline — bord accent visible, adaptatif au thème ── */
   .yk-btn-outline {
     @apply inline-flex items-center justify-center gap-2 rounded-xl border bg-transparent px-8 py-4 font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2;
-    border-color: var(--yk-border-2);
-    color: var(--yk-text);
+    border-color: color-mix(in srgb, var(--yk-accent) 60%, var(--yk-border-2));
+    color: var(--yk-accent);
   }
   .yk-btn-outline:hover {
     border-color: var(--yk-accent);
-    background: color-mix(in srgb, var(--yk-accent) 8%, transparent);
+    background: color-mix(in srgb, var(--yk-accent) 10%, transparent);
     color: var(--yk-accent);
+    transform: translateY(-1px);
   }
 
   /* ── Label de section ── */
