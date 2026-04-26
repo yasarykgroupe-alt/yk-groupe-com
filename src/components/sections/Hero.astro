@@ -82,40 +82,42 @@ import Button from '@components/ui/Button.astro';
       </div>
 
       <!-- Stats avec animation de comptage -->
-      <div class="mt-14 grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-8 md:gap-8 md:pt-10" id="hero-stats">
-        <div>
-          <div
-            class="text-3xl font-extrabold tracking-tight tabular-nums text-rouge md:text-4xl lg:text-5xl min-h-[2.25rem] md:min-h-[2.5rem] lg:min-h-[3rem]"
-            data-counter="150"
-            data-suffix="+"
-            aria-label="150+ clients accompagnés"
-          >150+</div>
-          <div class="mt-1.5 text-[10px] uppercase tracking-wide text-white/50 md:text-xs">
-            Clients accompagnés
+      <div class="mt-14 border-t border-white/10 pt-8 md:pt-10" id="hero-stats">
+        <dl class="grid grid-cols-3 gap-0">
+          <div class="pr-4 sm:pr-6 md:pr-8">
+            <dd
+              class="text-3xl font-extrabold tracking-tight tabular-nums text-rouge sm:text-4xl lg:text-5xl min-h-[2rem] sm:min-h-[2.5rem] lg:min-h-[3rem]"
+              data-counter="150"
+              data-suffix="+"
+              aria-label="150+ clients accompagnés"
+            >150+</dd>
+            <dt class="mt-1.5 text-[10px] uppercase tracking-wide text-white/50 sm:text-[11px]">
+              Clients accompagnés
+            </dt>
           </div>
-        </div>
-        <div class="border-l border-white/10 pl-3 md:pl-6 lg:pl-8">
-          <div
-            class="text-3xl font-extrabold tracking-tight tabular-nums text-rouge md:text-4xl lg:text-5xl min-h-[2.25rem] md:min-h-[2.5rem] lg:min-h-[3rem]"
-            data-counter="4"
-            data-suffix=" ans"
-            aria-label="4 ans d'expertise locale"
-          >4 ans</div>
-          <div class="mt-1.5 text-[10px] uppercase tracking-wide text-white/50 md:text-xs">
-            D'expertise locale
+          <div class="border-l border-white/10 px-4 sm:px-6 md:px-8">
+            <dd
+              class="text-3xl font-extrabold tracking-tight tabular-nums text-rouge sm:text-4xl lg:text-5xl min-h-[2rem] sm:min-h-[2.5rem] lg:min-h-[3rem]"
+              data-counter="4"
+              data-suffix=" ans"
+              aria-label="4 ans d'expertise locale"
+            >4 ans</dd>
+            <dt class="mt-1.5 text-[10px] uppercase tracking-wide text-white/50 sm:text-[11px]">
+              D'expertise locale
+            </dt>
           </div>
-        </div>
-        <div class="border-l border-white/10 pl-3 md:pl-6 lg:pl-8">
-          <div
-            class="text-3xl font-extrabold tracking-tight tabular-nums text-rouge md:text-4xl lg:text-5xl min-h-[2.25rem] md:min-h-[2.5rem] lg:min-h-[3rem]"
-            data-counter="100"
-            data-suffix="%"
-            aria-label="100% satisfaction client"
-          >100%</div>
-          <div class="mt-1.5 text-[10px] uppercase tracking-wide text-white/50 md:text-xs">
-            Satisfaction client
+          <div class="border-l border-white/10 pl-4 sm:pl-6 md:pl-8">
+            <dd
+              class="text-3xl font-extrabold tracking-tight tabular-nums text-rouge sm:text-4xl lg:text-5xl min-h-[2rem] sm:min-h-[2.5rem] lg:min-h-[3rem]"
+              data-counter="100"
+              data-suffix="%"
+              aria-label="100% satisfaction client"
+            >100%</dd>
+            <dt class="mt-1.5 text-[10px] uppercase tracking-wide text-white/50 sm:text-[11px]">
+              Satisfaction client
+            </dt>
           </div>
-        </div>
+        </dl>
       </div>
     </div>
   </div>
