@@ -1,9 +1,11 @@
 ---
 export const prerender = false;
+import { hashToken } from '@lib/security';
 
 const adminToken = Astro.locals.runtime?.env?.ADMIN_TOKEN;
 const sessionCookie = Astro.cookies.get('yk_admin');
-if (adminToken && sessionCookie?.value === adminToken) {
+const expectedHash = adminToken ? await hashToken(adminToken) : '';
+if (adminToken && sessionCookie?.value === expectedHash) {
   return Astro.redirect('/v9ex67b/');
 }
 ---

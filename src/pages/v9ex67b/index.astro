@@ -1,13 +1,15 @@
 ---
 export const prerender = false;
 import { getDb, getUpcomingBookings, getPastBookings, getAvailability } from '@lib/db';
+import { hashToken } from '@lib/security';
 import type { Booking, Availability } from '@lib/db';
 
 // ─── Auth ────────────────────────────────────────────────────────────────────
 const env = Astro.locals.runtime?.env;
 const adminToken = env?.ADMIN_TOKEN;
 const sessionCookie = Astro.cookies.get('yk_admin');
-if (!adminToken || sessionCookie?.value !== adminToken) {
+const expectedHash = adminToken ? await hashToken(adminToken) : '';
+if (!adminToken || sessionCookie?.value !== expectedHash) {
   return Astro.redirect('/v9ex67b/login/');
 }
 

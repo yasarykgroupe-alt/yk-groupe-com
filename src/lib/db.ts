@@ -113,11 +113,10 @@ export async function getAvailableSlots(db: D1Database, date: string): Promise<s
   const dayAvail = avail.find((a) => a.day_of_week === dayOfWeek);
   if (!dayAvail || !dayAvail.is_active) return [];
 
-  // Vérifier que la date n'est pas trop loin dans le futur
-  const today = new Date();
-  const targetDate = new Date(date + 'T12:00:00Z');
-  const diffDays = (targetDate.getTime() - today.getTime()) / 86400000;
-  if (diffDays > settings.advance_booking_days) return [];
+  // Vérifier que la date n'est pas trop loin dans le futur (comparaison ISO, timezone-safe)
+  const maxDate = new Date(Date.now() + settings.advance_booking_days * 86400000)
+    .toISOString().split('T')[0]!;
+  if (date > maxDate) return [];
 
   // Générer tous les créneaux possibles
   const allSlots = generateAllSlots(
@@ -161,26 +160,28 @@ export interface NewBookingData {
 export async function createBooking(
   db: D1Database,
   data: NewBookingData
-): Promise<{ id: number; token: string }> {
+): Promise<{ id: number; token: string } | null> {
   const token = crypto.randomUUID();
-  await db
+
+  // INSERT conditionnel atomique — protège contre la double-réservation simultanée
+  const result = await db
     .prepare(
       `INSERT INTO bookings
          (date, time, duration, client_name, client_email, client_phone, service, message, token)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+       SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?
+       WHERE NOT EXISTS (
+         SELECT 1 FROM bookings WHERE date = ? AND time = ? AND status != 'cancelled'
+       )`
     )
     .bind(
-      data.date,
-      data.time,
-      data.duration,
-      data.client_name,
-      data.client_email,
-      data.client_phone ?? null,
-      data.service ?? null,
-      data.message ?? null,
-      token
+      data.date, data.time, data.duration,
+      data.client_name, data.client_email,
+      data.client_phone ?? null, data.service ?? null, data.message ?? null, token,
+      data.date, data.time
     )
     .run();
+
+  if (result.meta.changes === 0) return null;
 
   const row = await db
     .prepare('SELECT id FROM bookings WHERE token = ?')

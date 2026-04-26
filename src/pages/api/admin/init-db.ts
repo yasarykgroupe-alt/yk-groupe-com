@@ -116,7 +116,7 @@ export const POST: APIRoute = async ({ locals, cookies }) => {
       headers: { 'Content-Type': 'application/json' },
     });
 
-  if (!isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
+  if (!await isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
 
   const db = locals.runtime?.env?.DB;
   if (!db) return json({ error: 'D1 non configuré — ajoutez le binding DB dans Cloudflare Pages.' }, 503);

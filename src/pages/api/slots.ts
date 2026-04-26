@@ -28,7 +28,13 @@ export const GET: APIRoute = async ({ locals, url }) => {
 
   try {
     const slots = await getAvailableSlots(db, date);
-    return json({ slots, date });
+    return new Response(JSON.stringify({ slots, date }), {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'public, max-age=60, s-maxage=120',
+      },
+    });
   } catch (err) {
     console.error('[/api/slots]', err);
     return json({ error: 'Erreur serveur' }, 500);

@@ -3,20 +3,12 @@ export const prerender = false;
 import type { APIRoute } from 'astro';
 import { z } from 'zod';
 import { Resend } from 'resend';
-
-function escapeHtml(str: string): string {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#x27;');
-}
+import { checkOrigin, checkRateLimit, escapeHtml } from '@lib/security';
 
 const ContactSchema = z.object({
   name: z.string().min(2).max(100),
   email: z.string().email(),
-  phone: z.string().max(30).optional(),
+  phone: z.string().regex(/^[+\d\s\-().]{0,20}$/).optional(),
   subject: z.string().max(100).optional(),
   message: z.string().min(20).max(3000),
   turnstile: z.string().optional(),
@@ -36,12 +28,30 @@ async function verifyTurnstile(token: string, secret: string): Promise<boolean> 
   }
 }
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, locals }) => {
   const json = (data: unknown, status = 200) =>
     new Response(JSON.stringify(data), {
       status,
       headers: { 'Content-Type': 'application/json' },
     });
+
+  // CSRF : vérification de l'origine
+  if (!checkOrigin(request)) {
+    return json({ error: 'Origine non autorisée' }, 403);
+  }
+
+  // Rate limiting : 5 messages / heure / IP
+  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  const allowed = await checkRateLimit({
+    kv: locals.runtime?.env?.RATE_LIMIT,
+    ip,
+    key: 'contact',
+    limit: 5,
+    windowSeconds: 3600,
+  });
+  if (!allowed) {
+    return json({ error: 'Trop de messages envoyés. Veuillez réessayer dans une heure.' }, 429);
+  }
 
   const contentType = request.headers.get('content-type') ?? '';
   if (!contentType.includes('application/json')) {
@@ -62,8 +72,9 @@ export const POST: APIRoute = async ({ request }) => {
 
   const { name, email, phone, subject, message, turnstile } = parsed.data;
 
-  // Vérification Turnstile (uniquement si configuré)
-  const turnstileSecret = import.meta.env.TURNSTILE_SECRET_KEY;
+  // Vérification Turnstile
+  const turnstileSecret =
+    locals.runtime?.env?.TURNSTILE_SECRET_KEY ?? import.meta.env.TURNSTILE_SECRET_KEY;
   if (turnstileSecret && turnstile) {
     const valid = await verifyTurnstile(turnstile, turnstileSecret);
     if (!valid) {
@@ -72,9 +83,16 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   // Envoi email via Resend
-  const resendKey = import.meta.env.RESEND_API_KEY;
-  const emailFrom = import.meta.env.CONTACT_EMAIL_FROM || 'no-reply@yk-groupe.com';
-  const emailTo = import.meta.env.CONTACT_EMAIL_TO || 'contact@yk-groupe.com';
+  const resendKey =
+    locals.runtime?.env?.RESEND_API_KEY ?? import.meta.env.RESEND_API_KEY;
+  const emailFrom =
+    locals.runtime?.env?.CONTACT_EMAIL_FROM ??
+    import.meta.env.CONTACT_EMAIL_FROM ??
+    'no-reply@yk-groupe.com';
+  const emailTo =
+    locals.runtime?.env?.CONTACT_EMAIL_TO ??
+    import.meta.env.CONTACT_EMAIL_TO ??
+    'contact@yk-groupe.com';
 
   if (resendKey) {
     const resend = new Resend(resendKey);
@@ -106,12 +124,11 @@ export const POST: APIRoute = async ({ request }) => {
     });
 
     if (error) {
-      console.error('[contact API] Resend error:', error);
+      console.error('[contact API] Resend error:', JSON.stringify(error));
       return json({ error: "Erreur d'envoi. Veuillez réessayer ou nous contacter par téléphone." }, 500);
     }
   } else {
-    // En développement sans clé Resend, on log simplement
-    console.log('[contact API] Message reçu (Resend non configuré):', { name, email, subject, message });
+    console.log('[contact API] Message reçu (Resend non configuré):', { name, email, subject });
   }
 
   return json({ success: true, message: 'Message envoyé. On vous répondra sous 24h.' });

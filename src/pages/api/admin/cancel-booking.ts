@@ -11,7 +11,7 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
       headers: { 'Content-Type': 'application/json' },
     });
 
-  if (!isAdmin(cookies, locals.runtime?.env)) {
+  if (!await isAdmin(cookies, locals.runtime?.env)) {
     return json({ error: 'Non autorisé' }, 401);
   }
 

@@ -26,7 +26,7 @@ interface RealisationRow {
 }
 
 export const GET: APIRoute = async ({ locals, cookies }) => {
-  if (!isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
+  if (!await isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
 
   const db = locals.runtime?.env?.DB;
   if (!db) return json({ error: 'DB non configurée' }, 503);
@@ -42,7 +42,7 @@ export const GET: APIRoute = async ({ locals, cookies }) => {
 };
 
 export const POST: APIRoute = async ({ request, locals, cookies }) => {
-  if (!isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
+  if (!await isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
 
   const db = locals.runtime?.env?.DB;
   if (!db) return json({ error: 'DB non configurée' }, 503);
@@ -55,6 +55,17 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
 
   if (!client_name || !city || !domain) {
     return json({ error: 'Champs obligatoires : client_name, city, domain' }, 400);
+  }
+
+  if (lat != null) {
+    const latN = Number(lat);
+    if (isNaN(latN) || latN < -90 || latN > 90)
+      return json({ error: 'lat invalide (doit être entre -90 et 90)' }, 400);
+  }
+  if (lng != null) {
+    const lngN = Number(lng);
+    if (isNaN(lngN) || lngN < -180 || lngN > 180)
+      return json({ error: 'lng invalide (doit être entre -180 et 180)' }, 400);
   }
 
   try {
@@ -84,7 +95,7 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
 };
 
 export const PUT: APIRoute = async ({ request, locals, cookies }) => {
-  if (!isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
+  if (!await isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
 
   const db = locals.runtime?.env?.DB;
   if (!db) return json({ error: 'DB non configurée' }, 503);
@@ -128,7 +139,7 @@ export const PUT: APIRoute = async ({ request, locals, cookies }) => {
 };
 
 export const DELETE: APIRoute = async ({ request, locals, cookies }) => {
-  if (!isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
+  if (!await isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
 
   const db = locals.runtime?.env?.DB;
   if (!db) return json({ error: 'DB non configurée' }, 503);

@@ -4,13 +4,14 @@ import type { APIRoute } from 'astro';
 import { z } from 'zod';
 import { getDb, getAvailableSlots, createBooking, getSettings } from '@lib/db';
 import { sendBookingEmails } from '@lib/booking-email';
+import { checkOrigin, checkRateLimit } from '@lib/security';
 
 const BookingSchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date invalide'),
   time: z.string().regex(/^\d{2}:\d{2}$/, 'Heure invalide'),
   client_name: z.string().min(2).max(100),
   client_email: z.string().email('Email invalide'),
-  client_phone: z.string().max(30).optional(),
+  client_phone: z.string().regex(/^[+\d\s\-().]{0,20}$/).optional(),
   service: z.string().max(100).optional(),
   message: z.string().max(1000).optional(),
 });
@@ -21,6 +22,24 @@ export const POST: APIRoute = async ({ request, locals }) => {
       status,
       headers: { 'Content-Type': 'application/json' },
     });
+
+  // CSRF : vérification de l'origine
+  if (!checkOrigin(request)) {
+    return json({ error: 'Origine non autorisée' }, 403);
+  }
+
+  // Rate limiting : 10 tentatives / heure / IP
+  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  const allowed = await checkRateLimit({
+    kv: locals.runtime?.env?.RATE_LIMIT,
+    ip,
+    key: 'book',
+    limit: 10,
+    windowSeconds: 3600,
+  });
+  if (!allowed) {
+    return json({ error: 'Trop de tentatives. Veuillez réessayer dans une heure.' }, 429);
+  }
 
   let body: unknown;
   try {
@@ -43,7 +62,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
   const { date, time, client_name, client_email, client_phone, service, message } = parsed.data;
 
-  // Vérifier que le créneau est toujours disponible (double-check)
+  // Vérifier que le créneau est toujours disponible (pre-check rapide)
   const available = await getAvailableSlots(db, date);
   if (!available.includes(time)) {
     return json(
@@ -53,7 +72,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 
   const settings = await getSettings(db);
-  const { token } = await createBooking(db, {
+
+  // INSERT atomique — protège contre la double-réservation simultanée
+  const booking = await createBooking(db, {
     date,
     time,
     duration: settings.slot_duration,
@@ -64,7 +85,16 @@ export const POST: APIRoute = async ({ request, locals }) => {
     message,
   });
 
-  // Envoi emails (non-bloquant en cas d'erreur)
+  if (!booking) {
+    return json(
+      { error: "Ce créneau vient d'être réservé simultanément. Veuillez en choisir un autre." },
+      409
+    );
+  }
+
+  const { token } = booking;
+
+  // Envoi emails (non-bloquant)
   const resendKey = locals.runtime?.env?.RESEND_API_KEY ?? import.meta.env.RESEND_API_KEY;
   const emailFrom =
     locals.runtime?.env?.CONTACT_EMAIL_FROM ??

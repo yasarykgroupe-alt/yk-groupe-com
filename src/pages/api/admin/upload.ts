@@ -81,7 +81,7 @@ async function putR2(
 // ─── Route POST ───────────────────────────────────────────────────────────────
 
 export const POST: APIRoute = async ({ request, locals, cookies }) => {
-  if (!isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
+  if (!await isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
 
   const accessKeyId = locals.runtime?.env?.R2_ACCESS_KEY_ID;
   const secretKey = locals.runtime?.env?.R2_SECRET_ACCESS_KEY;

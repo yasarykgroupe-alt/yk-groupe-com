@@ -6,9 +6,17 @@
 interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
   first<T = Record<string, unknown>>(colName?: string): Promise<T | null>;
-  run(): Promise<{ success: boolean; meta: Record<string, unknown> }>;
+  run(): Promise<{ success: boolean; meta: { changes: number; last_row_id: number; [key: string]: unknown } }>;
   all<T = Record<string, unknown>>(): Promise<{ results: T[]; success: boolean }>;
   raw<T = unknown[]>(): Promise<T[]>;
+}
+
+// ─── Cloudflare KV Namespace ─────────────────────────────────────────────────
+
+interface KVNamespace {
+  get(key: string): Promise<string | null>;
+  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
+  delete(key: string): Promise<void>;
 }
 
 interface D1Database {
@@ -23,6 +31,7 @@ interface D1Database {
 
 interface CloudflareRuntimeEnv {
   DB: D1Database;
+  RATE_LIMIT?: KVNamespace;
   R2_ACCESS_KEY_ID: string;
   R2_SECRET_ACCESS_KEY: string;
   ADMIN_TOKEN: string;

@@ -11,7 +11,7 @@ export const GET: APIRoute = async ({ locals, cookies }) => {
       headers: { 'Content-Type': 'application/json' },
     });
 
-  if (!isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
+  if (!await isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
 
   let db: D1Database;
   try {
@@ -32,7 +32,7 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
       headers: { 'Content-Type': 'application/json' },
     });
 
-  if (!isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
+  if (!await isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
 
   let body: { day_of_week?: number; start_time?: string; end_time?: string; is_active?: boolean };
   try {

@@ -2,6 +2,7 @@
  * Templates emails de confirmation de rendez-vous (Resend).
  */
 import { Resend } from 'resend';
+import { escapeHtml } from '@lib/security';
 
 const SITE_URL = import.meta.env.SITE ?? 'https://v2.yk-groupe.com';
 
@@ -46,7 +47,7 @@ export async function sendBookingEmails(p: BookingEmailParams): Promise<void> {
 
   <h2 style="color:#00E0FF;font-size:22px;margin:0 0 8px">Rendez-vous confirmé ✅</h2>
   <p style="color:#C9CCE0;font-size:14px;margin:0 0 28px">
-    Bonjour ${p.clientName},<br/>
+    Bonjour ${escapeHtml(p.clientName)},<br/>
     Votre rendez-vous avec YK Groupe est bien enregistré. On vous attend !
   </p>
 
@@ -58,9 +59,9 @@ export async function sendBookingEmails(p: BookingEmailParams): Promise<void> {
       </tr>
       <tr>
         <td style="padding:8px 0;color:#8A8FAA;font-size:13px">🕐 Heure</td>
-        <td style="padding:8px 0;color:#F4F5FA;font-weight:600;font-size:14px">${p.time}</td>
+        <td style="padding:8px 0;color:#F4F5FA;font-weight:600;font-size:14px">${escapeHtml(p.time)}</td>
       </tr>
-      ${p.service ? `<tr><td style="padding:8px 0;color:#8A8FAA;font-size:13px">💼 Service</td><td style="padding:8px 0;color:#C9CCE0;font-size:14px">${p.service}</td></tr>` : ''}
+      ${p.service ? `<tr><td style="padding:8px 0;color:#8A8FAA;font-size:13px">💼 Service</td><td style="padding:8px 0;color:#C9CCE0;font-size:14px">${escapeHtml(p.service)}</td></tr>` : ''}
       <tr>
         <td style="padding:8px 0;color:#8A8FAA;font-size:13px">📍 Format</td>
         <td style="padding:8px 0;color:#C9CCE0;font-size:14px">Appel ou visioconférence (lien envoyé la veille)</td>
@@ -92,12 +93,12 @@ export async function sendBookingEmails(p: BookingEmailParams): Promise<void> {
 <div style="font-family:sans-serif;max-width:600px;margin:0 auto">
   <h2 style="color:#00E0FF">Nouveau rendez-vous 📅</h2>
   <table style="width:100%;border-collapse:collapse;font-size:14px">
-    <tr><td style="padding:6px 0;font-weight:bold;width:120px">Client :</td><td>${p.clientName}</td></tr>
-    <tr><td style="padding:6px 0;font-weight:bold">Email :</td><td><a href="mailto:${p.clientEmail}">${p.clientEmail}</a></td></tr>
-    ${p.clientPhone ? `<tr><td style="padding:6px 0;font-weight:bold">Tél :</td><td>${p.clientPhone}</td></tr>` : ''}
-    <tr><td style="padding:6px 0;font-weight:bold">Date :</td><td><strong>${formattedDate} à ${p.time}</strong></td></tr>
-    ${p.service ? `<tr><td style="padding:6px 0;font-weight:bold">Service :</td><td>${p.service}</td></tr>` : ''}
-    ${p.message ? `<tr><td style="padding:6px 0;font-weight:bold;vertical-align:top">Message :</td><td style="white-space:pre-wrap">${p.message}</td></tr>` : ''}
+    <tr><td style="padding:6px 0;font-weight:bold;width:120px">Client :</td><td>${escapeHtml(p.clientName)}</td></tr>
+    <tr><td style="padding:6px 0;font-weight:bold">Email :</td><td><a href="mailto:${escapeHtml(p.clientEmail)}">${escapeHtml(p.clientEmail)}</a></td></tr>
+    ${p.clientPhone ? `<tr><td style="padding:6px 0;font-weight:bold">Tél :</td><td>${escapeHtml(p.clientPhone)}</td></tr>` : ''}
+    <tr><td style="padding:6px 0;font-weight:bold">Date :</td><td><strong>${formattedDate} à ${escapeHtml(p.time)}</strong></td></tr>
+    ${p.service ? `<tr><td style="padding:6px 0;font-weight:bold">Service :</td><td>${escapeHtml(p.service)}</td></tr>` : ''}
+    ${p.message ? `<tr><td style="padding:6px 0;font-weight:bold;vertical-align:top">Message :</td><td style="white-space:pre-wrap">${escapeHtml(p.message)}</td></tr>` : ''}
   </table>
   <p style="margin-top:20px">
     <a href="${SITE_URL}/v9ex67b/" style="background:#00E0FF;color:#07080D;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700">Voir dans l'admin →</a>
