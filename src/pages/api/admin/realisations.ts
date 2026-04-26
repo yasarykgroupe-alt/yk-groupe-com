@@ -108,6 +108,17 @@ export const PUT: APIRoute = async ({ request, locals, cookies }) => {
 
   if (!id) return json({ error: 'id manquant' }, 400);
 
+  if (lat != null) {
+    const latN = Number(lat);
+    if (isNaN(latN) || latN < -90 || latN > 90)
+      return json({ error: 'lat invalide (doit être entre -90 et 90)' }, 400);
+  }
+  if (lng != null) {
+    const lngN = Number(lng);
+    if (isNaN(lngN) || lngN < -180 || lngN > 180)
+      return json({ error: 'lng invalide (doit être entre -180 et 180)' }, 400);
+  }
+
   try {
     await db
       .prepare(

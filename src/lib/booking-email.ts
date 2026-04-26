@@ -4,7 +4,7 @@
 import { Resend } from 'resend';
 import { escapeHtml } from '@lib/security';
 
-const SITE_URL = import.meta.env.SITE ?? 'https://v2.yk-groupe.com';
+const SITE_URL = import.meta.env.PUBLIC_SITE_URL ?? 'https://yk-groupe.com';
 
 function fmtDate(date: string): string {
   return new Date(date + 'T12:00:00Z').toLocaleDateString('fr-FR', {
