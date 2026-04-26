@@ -69,8 +69,10 @@ export async function getAvailability(db: D1Database): Promise<Availability[]> {
 // ─── Génération de créneaux ───────────────────────────────────────────────────
 
 function timeToMinutes(time: string): number {
-  const [h, m] = time.split(':').map(Number);
-  return (h ?? 0) * 60 + (m ?? 0);
+  const parts = time.split(':');
+  const h = parseInt(parts[0] ?? '0', 10);
+  const m = parseInt(parts[1] ?? '0', 10);
+  return (isNaN(h) ? 0 : h) * 60 + (isNaN(m) ? 0 : m);
 }
 
 function minutesToTime(minutes: number): string {

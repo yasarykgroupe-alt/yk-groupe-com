@@ -84,7 +84,7 @@ const SERVICES = [
           { icon: '🚀', title: 'Réponse sous 24h', text: 'Devis détaillé envoyé dans les 24h suivant le rendez-vous.' },
         ].map((i) => (
           <div class="rounded-xl border border-yk-border bg-yk-surface p-6 text-center">
-            <div class="mb-3 text-3xl">{i.icon}</div>
+            <div class="mb-3 text-3xl" aria-hidden="true">{i.icon}</div>
             <p class="mb-2 text-sm font-bold text-yk-text">{i.title}</p>
             <p class="text-xs leading-relaxed text-yk-text-muted">{i.text}</p>
           </div>

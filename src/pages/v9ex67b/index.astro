@@ -221,7 +221,7 @@ const statusColor = (s: string) =>
 <!-- Header -->
 <header class="adm-header">
   <div style="display:flex;align-items:center;gap:12px">
-    <img src="https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/logo-yk-groupe-white.png" alt="YK Groupe"/>
+    <img src="https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/logo-yk-groupe-white.png" alt="YK Groupe" width="120" height="38" style="height:38px;width:auto"/>
     <span>Dashboard Admin</span>
   </div>
   <form method="POST" action="/api/admin/logout">
@@ -519,7 +519,7 @@ const statusColor = (s: string) =>
         <div class="field full">
           <label>Image de couverture</label>
           <div class="upload-zone">
-            <img id="imgPreview" src="" alt="Aperçu de l'image"/>
+            <img id="imgPreview" alt="Aperçu de l'image" aria-hidden="true"/>
             <div id="uploadPlaceholder" class="upload-placeholder">📷 Aucune image sélectionnée</div>
             <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/avif" style="display:none"/>
             <button type="button" id="btnPickFile" class="btn-upload">📂 Choisir un fichier (JPEG, PNG, WebP — max 5 MB)</button>
@@ -638,6 +638,32 @@ const statusColor = (s: string) =>
     if (!file) return;
 
     const status = document.getElementById('uploadStatus');
+
+    // Validation côté client avant envoi
+    const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
+    if (!ALLOWED_TYPES.includes(file.type)) {
+      if (status) {
+        status.textContent = '❌ Format non supporté — JPEG, PNG, WebP ou AVIF uniquement';
+        status.style.display = 'block';
+        status.style.background = '#EF444415';
+        status.style.color = '#EF4444';
+        setTimeout(() => { status.style.display = 'none'; }, 4000);
+      }
+      (e.target as HTMLInputElement).value = '';
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      if (status) {
+        status.textContent = '❌ Fichier trop lourd — 5 MB maximum';
+        status.style.display = 'block';
+        status.style.background = '#EF444415';
+        status.style.color = '#EF4444';
+        setTimeout(() => { status.style.display = 'none'; }, 4000);
+      }
+      (e.target as HTMLInputElement).value = '';
+      return;
+    }
+
     if (status) {
       status.textContent = '⏳ Envoi en cours…';
       status.style.display = 'block';

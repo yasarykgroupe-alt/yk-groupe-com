@@ -111,12 +111,8 @@ html.theme-transitioning [class*="border-yk-"] {
   }
 
   ::selection {
-    background: #0047FF;
-    color: #FFFFFF;
-  }
-  [data-theme="dark"] ::selection {
-    background: #00E0FF;
-    color: #07080D;
+    background: color-mix(in srgb, var(--yk-accent) 30%, transparent);
+    color: var(--yk-text);
   }
 }
 
