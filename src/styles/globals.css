@@ -32,7 +32,7 @@
   /* Textes */
   --yk-text:      #0A0E27;
   --yk-text-2:    #3B4168;
-  --yk-text-muted:#6B7390;
+  --yk-text-muted:#5E6480; /* ≥4.5:1 WCAG AA sur tous les fonds clairs du site */
   --yk-text-dim:  #9AA1B5;
 
   /* Primary — bleu électrique Électrique */
