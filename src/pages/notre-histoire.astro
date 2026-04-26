@@ -83,7 +83,7 @@ const milestones = [
 <PageLayout
   {frontmatter}
   badge="Notre histoire"
-  title="L'agence digitale de proximité<br /><span class='text-rouge'>pour l'Auvergne</span>"
+  title="L'agence digitale de proximité<br /><span class='text-yk-accent'>pour l'Auvergne</span>"
   subtitle="Fondée en 2022 à Gerzat, YK Groupe accompagne les TPE et PME d'Auvergne dans leur transformation numérique : sites web, SEO, Google Ads et réseaux sociaux."
 >
   <!-- Intro / Mission -->
@@ -127,7 +127,7 @@ const milestones = [
               { num: "4 ans", label: "d'expertise digitale", sub: "web, SEO, Ads" },
             ].map((stat) => (
               <div class="rounded-xl border border-yk-border bg-yk-surface p-6">
-                <p class="text-3xl font-black text-rouge">{stat.num}</p>
+                <p class="text-3xl font-black text-yk-accent">{stat.num}</p>
                 <p class="mt-1 text-sm font-semibold text-yk-text">{stat.label}</p>
                 <p class="text-xs text-yk-text-muted">{stat.sub}</p>
               </div>
@@ -155,10 +155,10 @@ const milestones = [
         {
           values.map((v) => (
             <div class="rounded-xl border border-yk-border bg-yk-surface-2 p-7">
-              <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-rouge/20 bg-rouge/10">
+              <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl" style="border: 1px solid color-mix(in srgb, var(--yk-accent) 20%, transparent); background: color-mix(in srgb, var(--yk-accent) 10%, transparent);">
                 {v.icon === 'map-pin' && (
                   <svg
-                    class="h-5 w-5 text-rouge"
+                    class="h-5 w-5 text-yk-accent"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -179,7 +179,7 @@ const milestones = [
                 )}
                 {v.icon === 'zap' && (
                   <svg
-                    class="h-5 w-5 text-rouge"
+                    class="h-5 w-5 text-yk-accent"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -195,7 +195,7 @@ const milestones = [
                 )}
                 {v.icon === 'eye' && (
                   <svg
-                    class="h-5 w-5 text-rouge"
+                    class="h-5 w-5 text-yk-accent"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -212,7 +212,7 @@ const milestones = [
                 )}
                 {v.icon === 'chart' && (
                   <svg
-                    class="h-5 w-5 text-rouge"
+                    class="h-5 w-5 text-yk-accent"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -275,21 +275,21 @@ const milestones = [
               <!-- Ligne verticale -->
               {i < milestones.length - 1 && (
                 <span
-                  class="absolute left-[19px] top-10 h-full w-0.5 bg-gradient-to-b from-rouge/40 to-transparent"
+                  class="yk-connector absolute left-[19px] top-10 h-full w-0.5"
                   aria-hidden="true"
                 />
               )}
 
               <!-- Dot -->
               <div class="relative flex-shrink-0">
-                <div class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-rouge bg-yk-surface">
-                  <div class="h-2 w-2 rounded-full bg-rouge" />
+                <div class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-yk-accent bg-yk-surface">
+                  <div class="h-2 w-2 rounded-full bg-yk-accent" />
                 </div>
               </div>
 
               <!-- Content -->
               <div class="pb-2">
-                <span class="text-xs font-bold text-rouge">{m.year}</span>
+                <span class="text-xs font-bold text-yk-accent">{m.year}</span>
                 <h3 class="mt-1 text-lg font-bold text-yk-text">{m.event}</h3>
                 <p class="mt-2 text-sm leading-relaxed text-yk-text-muted">{m.detail}</p>
               </div>
@@ -323,7 +323,7 @@ const milestones = [
           <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
             Yasar KESKIN
           </h2>
-          <p class="mt-2 text-sm text-rouge">Fondateur & Directeur — YK Groupe, Gerzat</p>
+          <p class="mt-2 text-sm text-yk-text-muted">Fondateur & Directeur — YK Groupe, Gerzat</p>
           <div class="mt-6 space-y-4 text-sm leading-relaxed text-yk-text-muted">
             <p>
               Passionné par le web depuis plus de 10 ans, Yasar a créé YK Groupe avec une vision

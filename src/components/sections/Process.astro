@@ -58,12 +58,12 @@ const steps = [
             {/* Ligne verticale cyan à droite (sauf dernier item desktop) */}
             {idx < steps.length - 1 && (
               <span
-                class="pointer-events-none absolute right-0 top-[15%] hidden h-[70%] w-0.5 bg-gradient-to-b from-transparent via-rouge/50 to-transparent lg:block"
+                class="yk-connector pointer-events-none absolute right-0 top-[15%] hidden h-[70%] w-0.5 lg:block"
                 aria-hidden="true"
               />
             )}
 
-            <p class="mb-6 text-[11px] font-bold uppercase tracking-[2px] text-rouge">
+            <p class="mb-6 text-[11px] font-bold uppercase tracking-[2px] text-yk-accent">
               {step.label}
             </p>
             <h3 class="mb-3 text-xl font-bold leading-tight text-yk-text">{step.title}</h3>

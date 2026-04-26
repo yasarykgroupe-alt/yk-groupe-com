@@ -102,7 +102,7 @@ const process = [
 <PageLayout
   {frontmatter}
   badge="Stratégie digitale"
-  title="Agence SEO<br /><span class='text-rouge'>Clermont-Ferrand</span>"
+  title="Agence SEO<br /><span class='text-yk-accent'>Clermont-Ferrand</span>"
   subtitle="Positionnez votre entreprise en top 3 Google à Clermont-Ferrand et en Auvergne. YK Groupe développe une stratégie SEO locale sur mesure pour générer du trafic qualifié sans publicité payante."
 >
   <!-- Résultats -->
@@ -112,7 +112,7 @@ const process = [
         {
           stats.map((r) => (
             <div class="rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center">
-              <p class="text-3xl font-black text-rouge">{r.metric}</p>
+              <p class="text-3xl font-black text-yk-accent">{r.metric}</p>
               <p class="mt-1 text-sm font-semibold text-yk-text">{r.label}</p>
               <p class="mt-0.5 text-xs text-yk-text-muted">{r.timeframe}</p>
             </div>
@@ -148,7 +148,7 @@ const process = [
               <ul class="mt-5 space-y-2">
                 {p.items.map((item) => (
                   <li class="flex items-center gap-2 text-sm text-yk-text-2">
-                    <svg class="h-4 w-4 flex-shrink-0 text-rouge" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <svg class="h-4 w-4 flex-shrink-0 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
                     </svg>
                     {item}
@@ -206,7 +206,7 @@ const process = [
           {
             process.map((p) => (
               <div class="flex gap-5 rounded-xl border border-yk-border bg-yk-surface-2 p-5">
-                <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-rouge/10 text-xs font-bold text-rouge">
+                <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-yk-accent/10 text-xs font-bold text-yk-accent">
                   {p.step}
                 </span>
                 <div>
@@ -241,7 +241,7 @@ const process = [
                 <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-yk-text marker:content-none">
                   {item.question}
                   <svg
-                    class="h-4 w-4 flex-shrink-0 text-rouge transition-transform group-open:rotate-45"
+                    class="h-4 w-4 flex-shrink-0 text-yk-accent transition-transform group-open:rotate-45"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -265,16 +265,16 @@ const process = [
     <div class="yk-container">
       <p class="mb-4 text-sm font-semibold text-yk-text-muted">Complémentez votre SEO avec :</p>
       <div class="flex flex-wrap gap-3">
-        <a href="/strategie-digitale/google-ads/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
+        <a href="/strategie-digitale/google-ads/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
           Google Ads →
         </a>
-        <a href="/strategie-digitale/reseaux-sociaux/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
+        <a href="/strategie-digitale/reseaux-sociaux/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
           Réseaux sociaux →
         </a>
-        <a href="/creation-de-site-internet/site-vitrine/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
+        <a href="/creation-de-site-internet/site-vitrine/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
           Créer votre site vitrine →
         </a>
-        <a href="/faq/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
+        <a href="/faq/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
           FAQ SEO →
         </a>
       </div>

@@ -81,7 +81,7 @@ const frontmatter: SeoFrontmatter = {
 <PageLayout
   {frontmatter}
   badge="FAQ"
-  title="Questions fréquentes<br /><span class='text-rouge'>sur nos services</span>"
+  title="Questions fréquentes<br /><span class='text-yk-accent'>sur nos services</span>"
   subtitle="Toutes les réponses à vos questions sur la création de site internet, le SEO et Google Ads à Clermont-Ferrand. Si vous ne trouvez pas votre réponse, contactez-nous."
 >
   <!-- FAQ Accordion -->
@@ -93,7 +93,7 @@ const frontmatter: SeoFrontmatter = {
         {
           faqs.map((faq) => (
             <details
-              class="group rounded-xl border border-yk-border bg-yk-surface open:border-rouge/20"
+              class="faq-item group rounded-xl border border-yk-border bg-yk-surface"
               name="faq"
             >
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5">
@@ -101,7 +101,7 @@ const frontmatter: SeoFrontmatter = {
                   {faq.question}
                 </span>
                 <span
-                  class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-yk-border text-yk-text-muted transition-all group-open:border-rouge/30 group-open:bg-rouge/10 group-open:text-rouge"
+                  class="faq-icon flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-yk-border text-yk-text-muted transition-all"
                   aria-hidden="true"
                 >
                   <svg
@@ -127,7 +127,7 @@ const frontmatter: SeoFrontmatter = {
         <p class="text-sm text-yk-text-muted">Votre question n'est pas dans la liste ?</p>
         <a
           href="/contact/"
-          class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-rouge hover:text-rouge-clair"
+          class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-yk-accent hover:text-yk-text"
         >
           Posez-la nous directement
           <svg
@@ -161,14 +161,14 @@ const frontmatter: SeoFrontmatter = {
           ].map((link) => (
             <a
               href={link.href}
-              class="flex items-center justify-between rounded-xl border border-yk-border bg-yk-surface-2 p-5 transition-all hover:border-rouge/20"
+              class="faq-link flex items-center justify-between rounded-xl border border-yk-border bg-yk-surface-2 p-5 transition-all"
             >
               <div>
                 <p class="text-sm font-semibold text-yk-text">{link.label}</p>
                 <p class="text-xs text-yk-text-muted">{link.desc}</p>
               </div>
               <svg
-                class="h-4 w-4 text-rouge/70"
+                class="h-4 w-4 text-yk-text-muted"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -190,3 +190,17 @@ const frontmatter: SeoFrontmatter = {
     ctaHref="/contact/"
   />
 </PageLayout>
+
+<style>
+  .faq-item[open] {
+    border-color: color-mix(in srgb, var(--yk-accent) 30%, transparent);
+  }
+  .faq-item[open] .faq-icon {
+    border-color: color-mix(in srgb, var(--yk-accent) 40%, transparent);
+    background: color-mix(in srgb, var(--yk-accent) 10%, transparent);
+    color: var(--yk-accent);
+  }
+  .faq-link:hover {
+    border-color: color-mix(in srgb, var(--yk-accent) 30%, transparent);
+  }
+</style>

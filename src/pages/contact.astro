@@ -62,7 +62,7 @@ const SERVICES = [
 <PageLayout
   {frontmatter}
   badge="Contact"
-  title="Parlons de votre projet<br /><span class='text-rouge'>à Clermont-Ferrand</span>"
+  title="Parlons de votre projet<br /><span class='text-yk-accent'>à Clermont-Ferrand</span>"
   subtitle="Devis gratuit sous 24h ou prenez rendez-vous directement. On s'adapte à votre rythme."
 >
   <section class="bg-yk-surface-2 py-20 lg:py-28">
@@ -99,22 +99,22 @@ const SERVICES = [
               <div class="grid gap-6 sm:grid-cols-2">
                 <div>
                   <label for="name" class="mb-2 block text-sm font-semibold text-yk-text">
-                    Votre nom <span class="text-rouge" aria-hidden="true">*</span>
+                    Votre nom <span class="text-red-500" aria-hidden="true">*</span>
                   </label>
                   <input type="text" id="name" name="name" required minlength="2" autocomplete="name"
-                    class="w-full rounded-lg border border-yk-border bg-yk-surface-2 px-4 py-3 text-sm text-yk-text placeholder-yk-text-dim transition-colors focus:border-rouge/50 focus:outline-none focus:ring-1 focus:ring-rouge/50"
+                    class="yk-form-input"
                     placeholder="Jean Dupont" aria-required="true"/>
-                  <p id="name-error" class="mt-1.5 hidden text-xs text-rouge" role="alert"></p>
+                  <p id="name-error" class="mt-1.5 hidden text-xs text-red-500" role="alert"></p>
                 </div>
 
                 <div>
                   <label for="email" class="mb-2 block text-sm font-semibold text-yk-text">
-                    Votre email <span class="text-rouge" aria-hidden="true">*</span>
+                    Votre email <span class="text-red-500" aria-hidden="true">*</span>
                   </label>
                   <input type="email" id="email" name="email" required autocomplete="email"
-                    class="w-full rounded-lg border border-yk-border bg-yk-surface-2 px-4 py-3 text-sm text-yk-text placeholder-yk-text-dim transition-colors focus:border-rouge/50 focus:outline-none focus:ring-1 focus:ring-rouge/50"
+                    class="yk-form-input"
                     placeholder="jean@exemple.fr" aria-required="true"/>
-                  <p id="email-error" class="mt-1.5 hidden text-xs text-rouge" role="alert"></p>
+                  <p id="email-error" class="mt-1.5 hidden text-xs text-red-500" role="alert"></p>
                 </div>
               </div>
 
@@ -123,16 +123,16 @@ const SERVICES = [
                   Téléphone <span class="text-yk-text-muted font-normal">(optionnel)</span>
                 </label>
                 <input type="tel" id="phone" name="phone" autocomplete="tel"
-                  class="w-full rounded-lg border border-yk-border bg-yk-surface-2 px-4 py-3 text-sm text-yk-text placeholder-yk-text-dim transition-colors focus:border-rouge/50 focus:outline-none focus:ring-1 focus:ring-rouge/50"
+                  class="yk-form-input"
                   placeholder="+33 6 00 00 00 00"/>
               </div>
 
               <div>
                 <label for="subject" class="mb-2 block text-sm font-semibold text-yk-text">
-                  Votre besoin <span class="text-rouge" aria-hidden="true">*</span>
+                  Votre besoin <span class="text-red-500" aria-hidden="true">*</span>
                 </label>
                 <select id="subject" name="subject" required
-                  class="w-full rounded-lg border border-yk-border bg-yk-surface-2 px-4 py-3 text-sm text-yk-text transition-colors focus:border-rouge/50 focus:outline-none focus:ring-1 focus:ring-rouge/50"
+                  class="yk-form-select"
                   aria-required="true">
                   <option value="" disabled selected class="text-yk-text-muted">Sélectionnez une option</option>
                   <option value="site-vitrine">Création site vitrine</option>
@@ -147,13 +147,13 @@ const SERVICES = [
 
               <div>
                 <label for="message" class="mb-2 block text-sm font-semibold text-yk-text">
-                  Décrivez votre projet <span class="text-rouge" aria-hidden="true">*</span>
+                  Décrivez votre projet <span class="text-red-500" aria-hidden="true">*</span>
                 </label>
                 <textarea id="message" name="message" required minlength="20" rows="5"
-                  class="w-full resize-none rounded-lg border border-yk-border bg-yk-surface-2 px-4 py-3 text-sm text-yk-text placeholder-yk-text-dim transition-colors focus:border-rouge/50 focus:outline-none focus:ring-1 focus:ring-rouge/50"
+                  class="yk-form-input resize-none"
                   placeholder="Présentez votre activité, vos objectifs, votre budget approximatif..."
                   aria-required="true"></textarea>
-                <p id="message-error" class="mt-1.5 hidden text-xs text-rouge" role="alert"></p>
+                <p id="message-error" class="mt-1.5 hidden text-xs text-red-500" role="alert"></p>
               </div>
 
               {turnstileSiteKey && (
@@ -164,7 +164,7 @@ const SERVICES = [
                 <strong class="block font-bold">Message envoyé !</strong>
                 On vous répondra sous 24h. Merci de votre confiance.
               </div>
-              <div id="form-error" class="hidden rounded-xl border border-rouge/30 bg-rouge/10 px-5 py-4 text-sm text-rouge" role="alert" aria-live="polite">
+              <div id="form-error" class="hidden rounded-xl border border-red-400/30 bg-red-500/10 px-5 py-4 text-sm text-red-500" role="alert" aria-live="polite">
                 Une erreur s'est produite. Veuillez réessayer ou nous écrire directement par email.
               </div>
 
@@ -188,7 +188,7 @@ const SERVICES = [
                 <p class="yk-section-label mb-3">Où nous trouver</p>
                 <address class="not-italic space-y-3">
                   <div class="flex items-start gap-3">
-                    <svg class="mt-0.5 h-5 w-5 flex-shrink-0 text-rouge" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <svg class="mt-0.5 h-5 w-5 flex-shrink-0 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                       <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
@@ -199,14 +199,14 @@ const SERVICES = [
                   </div>
 
                   <div class="flex items-center gap-3">
-                    <svg class="h-5 w-5 flex-shrink-0 text-rouge" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <svg class="h-5 w-5 flex-shrink-0 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
                     <a href="tel:+33635061066" class="text-sm text-yk-text-2 hover:text-yk-text transition-colors">06 35 06 10 66</a>
                   </div>
 
                   <div class="flex items-center gap-3">
-                    <svg class="h-5 w-5 flex-shrink-0 text-rouge" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <svg class="h-5 w-5 flex-shrink-0 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
                     <a href="mailto:contact&#64;yk-groupe.com" class="text-sm text-yk-text-2 hover:text-yk-text transition-colors">contact&#64;yk-groupe.com</a>
@@ -234,8 +234,8 @@ const SERVICES = [
 
               <div class="border-t border-yk-border pt-5">
                 <p class="text-xs font-bold uppercase tracking-[2px] text-yk-text-muted mb-3">Réponse garantie</p>
-                <div class="flex items-center gap-2.5 rounded-lg bg-rouge/10 px-4 py-3">
-                  <svg class="h-5 w-5 text-rouge flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <div class="flex items-center gap-2.5 rounded-lg px-4 py-3" style="background: color-mix(in srgb, var(--yk-accent) 10%, transparent);">
+                  <svg class="h-5 w-5 text-yk-accent flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                   <p class="text-sm text-yk-text-2">

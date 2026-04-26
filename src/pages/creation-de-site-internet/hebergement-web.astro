@@ -120,7 +120,7 @@ const plans = [
 <PageLayout
   {frontmatter}
   badge="Création web"
-  title="Hébergement web professionnel<br /><span class='text-rouge'>en Auvergne</span>"
+  title="Hébergement web professionnel<br /><span class='text-yk-accent'>en Auvergne</span>"
   subtitle="Votre site web hébergé par des professionnels à Gerzat. Serveurs rapides, SSL inclus, sauvegardes automatiques et support technique réactif — on s'occupe de tout."
 >
   <!-- Stats -->
@@ -130,7 +130,7 @@ const plans = [
         {
           stats.map((s) => (
             <div class="rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center">
-              <p class="text-3xl font-black text-rouge">{s.metric}</p>
+              <p class="text-3xl font-black text-yk-accent">{s.metric}</p>
               <p class="mt-1 text-sm text-yk-text-muted">{s.label}</p>
             </div>
           ))
@@ -160,7 +160,7 @@ const plans = [
         {
           features.map((f) => (
             <div class="rounded-xl border border-yk-border bg-yk-surface p-6">
-              <div class="mb-4 h-1.5 w-12 rounded-full bg-rouge" />
+              <div class="mb-4 h-1.5 w-12 rounded-full bg-yk-accent" />
               <h3 class="mb-3 text-base font-bold text-yk-text">{f.title}</h3>
               <p class="text-sm leading-relaxed text-yk-text-muted">{f.detail}</p>
             </div>
@@ -195,12 +195,12 @@ const plans = [
               class:list={[
                 'relative rounded-2xl border p-8',
                 plan.highlight
-                  ? 'border-rouge/40 bg-yk-surface-2 shadow-btn-rouge'
+                  ? 'border-yk-accent/40 bg-yk-surface-2 shadow-btn-blue'
                   : 'border-yk-border bg-yk-surface-2',
               ]}
             >
               {plan.highlight && (
-                <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-rouge px-4 py-1 text-xs font-bold text-yk-text">
+                <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-yk-accent px-4 py-1 text-xs font-bold text-white">
                   Populaire
                 </span>
               )}
@@ -214,7 +214,7 @@ const plans = [
                 {plan.features.map((f) => (
                   <li class="flex items-center gap-2.5 text-sm text-yk-text-2">
                     <svg
-                      class="h-4 w-4 flex-shrink-0 text-rouge"
+                      class="h-4 w-4 flex-shrink-0 text-yk-accent"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -233,8 +233,8 @@ const plans = [
                 class:list={[
                   'mt-8 block rounded-lg px-6 py-3 text-center text-sm font-semibold transition-colors',
                   plan.highlight
-                    ? 'bg-rouge text-yk-text hover:bg-rouge-sombre'
-                    : 'border border-yk-border text-yk-text-2 hover:border-rouge/40 hover:text-yk-text',
+                    ? 'bg-yk-accent text-yk-text hover:bg-yk-accent-sombre'
+                    : 'border border-yk-border text-yk-text-2 hover:border-yk-accent/40 hover:text-yk-text',
                 ]}
               >
                 Demander un devis
@@ -270,7 +270,7 @@ const plans = [
                 <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-yk-text marker:content-none">
                   {item.question}
                   <svg
-                    class="h-4 w-4 flex-shrink-0 text-rouge transition-transform group-open:rotate-45"
+                    class="h-4 w-4 flex-shrink-0 text-yk-accent transition-transform group-open:rotate-45"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -294,16 +294,16 @@ const plans = [
     <div class="yk-container">
       <p class="mb-4 text-sm font-semibold text-yk-text-muted">En complément de l'hébergement :</p>
       <div class="flex flex-wrap gap-3">
-        <a href="/creation-de-site-internet/site-vitrine/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
+        <a href="/creation-de-site-internet/site-vitrine/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
           Création site vitrine →
         </a>
-        <a href="/creation-de-site-internet/site-e-commerce/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
+        <a href="/creation-de-site-internet/site-e-commerce/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
           Site e-commerce →
         </a>
-        <a href="/strategie-digitale/referencement-seo/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
+        <a href="/strategie-digitale/referencement-seo/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
           Référencement SEO →
         </a>
-        <a href="/contact/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-rouge/30 hover:text-yk-text">
+        <a href="/contact/" class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
           Nous contacter →
         </a>
       </div>

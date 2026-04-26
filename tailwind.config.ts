@@ -16,7 +16,7 @@ export default {
         'yk-text-2':    'var(--yk-text-2)',
         'yk-text-muted':'var(--yk-text-muted)',
         'yk-text-dim':  'var(--yk-text-dim)',
-        'yk-accent':    'var(--yk-accent)',
+        'yk-accent':    'rgb(var(--yk-accent-rgb) / <alpha-value>)',
 
         // ── Couleurs fixes (ne changent pas selon le thème) ──
         rouge: {
@@ -67,9 +67,12 @@ export default {
         'pulse-slow': 'pulse 3s ease-in-out infinite',
       },
       boxShadow: {
-        /* Rouge — utilisé sur badges/éléments d'emphase marque (#B2353B) */
-        'btn-rouge':       '0 8px 32px rgba(178,53,59,0.30)',
-        'btn-rouge-hover': '0 12px 40px rgba(178,53,59,0.45)',
+        /* Bleu Électrique — CTA et badges en mode light */
+        'btn-blue':        '0 8px 32px rgba(0,71,255,0.28)',
+        'btn-blue-hover':  '0 12px 40px rgba(0,71,255,0.42)',
+        /* Cyan Nuit — CTA et badges en mode dark */
+        'btn-cyan':        '0 8px 32px rgba(0,224,255,0.28)',
+        'btn-cyan-hover':  '0 12px 40px rgba(0,224,255,0.42)',
         /* Cartes et dropdowns */
         card:              '0 4px 16px -2px rgba(10,14,39,0.08), 0 2px 4px rgba(10,14,39,0.04)',
         'card-hover':      '0 12px 32px -4px rgba(10,14,39,0.14), 0 4px 8px rgba(10,14,39,0.06)',

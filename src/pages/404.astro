@@ -14,7 +14,7 @@ const frontmatter: SeoFrontmatter = {
 <BaseLayout {frontmatter}>
   <section class="flex min-h-[70vh] flex-col items-center justify-center px-6 py-24 text-center">
     <p class="yk-section-label mb-6">Erreur 404</p>
-    <h1 class="text-6xl font-black text-rouge md:text-8xl">404</h1>
+    <h1 class="text-6xl font-black text-yk-accent md:text-8xl">404</h1>
     <p class="mt-4 text-xl font-bold text-yk-text md:text-2xl">
       Page introuvable
     </p>
@@ -50,7 +50,7 @@ const frontmatter: SeoFrontmatter = {
           ].map((link) => (
             <a
               href={link.href}
-              class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-muted transition-colors hover:border-rouge/30 hover:text-yk-text"
+              class="rounded-lg border border-yk-border px-4 py-2 text-sm text-yk-text-muted transition-colors hover:border-yk-border-2 hover:text-yk-text"
             >
               {link.label}
             </a>
