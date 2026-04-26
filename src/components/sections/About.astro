@@ -3,8 +3,6 @@
  * About — section "notre approche / projet client" avec 3 points et CTA.
  * Thème Nuit — fond sombre, accents cyan.
  */
-import { Image } from 'astro:assets';
-import aboutTeam from '../../assets/about-team.webp';
 import Button from '@components/ui/Button.astro';
 
 const points = [
@@ -33,16 +31,16 @@ const points = [
       <div class="relative min-h-[300px] sm:min-h-[420px] lg:min-h-[500px]" aria-hidden="true">
         <!-- Photo équipe YK Groupe -->
         <div class="absolute inset-0 overflow-hidden rounded-3xl">
-          <Image
-            src={aboutTeam}
+          <img
+            src="/images/about-team@400.webp"
+            srcset="/images/about-team@400.webp 400w, /images/about-team@800.webp 800w"
+            sizes="(max-width: 1023px) calc(100vw - 3rem), 640px"
             alt="Équipe YK Groupe — agence digitale à Gerzat, Clermont-Ferrand"
-            width={700}
-            height={700}
+            width="800"
+            height="800"
             class="h-full w-full object-cover"
             loading="lazy"
             decoding="async"
-            format="webp"
-            quality={80}
           />
         </div>
         <!-- Badge flottant top-gauche — ancré dans l'image, jamais en overflow -->
