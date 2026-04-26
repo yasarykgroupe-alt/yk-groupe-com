@@ -100,11 +100,11 @@ const row2 = [...clients.slice(6, 12), ...clients.slice(6, 12)];
     </div>
   </div>
 
-  <!-- Grille statique fallback — visible uniquement si prefers-reduced-motion -->
+  <!-- Grille statique fallback — visible uniquement si prefers-reduced-motion (8 items max) -->
   <div class="logo-static-grid yk-container hidden">
     <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
       {
-        clients.map((client) => (
+        clients.slice(0, 8).map((client) => (
           <div class="flex items-center gap-2 rounded-xl border border-yk-border bg-yk-surface-2 px-4 py-3">
             <span class="text-lg" aria-hidden="true">{client.emoji}</span>
             <div>

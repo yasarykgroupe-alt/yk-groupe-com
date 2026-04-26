@@ -7,6 +7,7 @@ import cloudflare from '@astrojs/cloudflare';
 export default defineConfig({
   site: 'https://yk-groupe.com',
   adapter: cloudflare({
+    imageService: 'compile',
     routes: {
       extend: {
         exclude: [
