@@ -115,7 +115,30 @@ const plans = [
     features: ["50 Go d'espace disque", 'SSL premium EV', 'Sauvegardes temps réel', 'Support téléphonique', 'Emails illimités', 'CDN global', 'Rapports mensuels'],
   },
 ];
+const offerCatalogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Hébergement web professionnel en Auvergne',
+  provider: { '@type': 'Organization', name: 'YK Groupe', url: 'https://yk-groupe.com' },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: "Plans d'hébergement web",
+    itemListElement: plans.map((plan, i) => ({
+      '@type': 'Offer',
+      position: i + 1,
+      name: `Plan ${plan.name}`,
+      description: plan.ideal,
+      itemOffered: {
+        '@type': 'Service',
+        name: `Hébergement web ${plan.name}`,
+        description: plan.features.join(', '),
+      },
+    })),
+  },
+};
 ---
+
+<script type="application/ld+json" set:html={JSON.stringify(offerCatalogSchema)} is:inline />
 
 <PageLayout
   {frontmatter}
