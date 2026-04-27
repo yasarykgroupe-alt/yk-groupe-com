@@ -52,19 +52,34 @@ const faqs = [
     question: "Quelle est votre zone d'intervention géographique ?",
     answer: "On accompagne des entreprises dans tout le Puy-de-Dôme et l'Auvergne : Clermont-Ferrand, Gerzat, Aubière, Cournon-d'Auvergne, Chamalières, Beaumont, Ceyrat, Riom, Issoire, Royat, Pont-du-Château, Lempdes, Aulnat, Cébazat, Mozac et bien d'autres. Pour les projets 100% digitaux (SEO, Google Ads), on travaille également avec des entreprises partout en France.",
   },
+  {
+    question: "Quelle est la différence entre votre agence et une agence web parisienne ?",
+    answer: "La différence principale est la connaissance de votre marché local. On connaît le tissu économique d'Auvergne, les habitudes de recherche des consommateurs à Clermont-Ferrand, les concurrents locaux et les opportunités SEO spécifiques au Puy-de-Dôme. En plus, on est disponibles pour se déplacer chez vous, on répond en heures et non en jours, et nos tarifs s'adaptent aux budgets des TPE/PME locales — sans frais de déplacement ou de coordination à longue distance.",
+  },
+  {
+    question: "Travaillez-vous avec des artisans, des professions libérales et des restaurants ?",
+    answer: "Oui, c'est notre coeur de cible. Nos 150+ clients incluent des plombiers, électriciens, menuisiers, peintres, maçons, médecins, kinésithérapeutes, avocats, comptables, restaurants, hôtels, commerces et PME à Clermont-Ferrand et en Auvergne. On comprend les contraintes et les objectifs de chaque secteur pour créer un site et une stratégie digitale réellement adaptés à votre activité.",
+  },
+  {
+    question: "Est-ce que vous proposez des devis gratuits sans engagement ?",
+    answer: "Oui, tous nos devis sont gratuits et sans engagement. Contactez-nous, décrivez votre projet et vous recevrez une proposition chiffrée détaillée sous 24h. On commence toujours par un appel découverte gratuit de 30 minutes pour comprendre vos besoins avant de chiffrer quoi que ce soit. Aucune obligation de suite.",
+  },
 ];
 
 const frontmatter: SeoFrontmatter = {
-  title: 'FAQ agence web Clermont-Ferrand | YK Groupe',
+  title: 'FAQ agence web Clermont-Ferrand — Tarifs & SEO | YK',
   description:
-    'Questions fréquentes sur nos services web à Clermont-Ferrand : tarifs, délais, SEO, e-commerce. YK Groupe répond à toutes vos questions.',
+    'FAQ YK Groupe : tarifs site internet, SEO local, Google Ads à Clermont-Ferrand. Réponses pour les TPE/PME d\'Auvergne. Devis gratuit sous 24h.',
   ogImage: '/og/default.jpg',
   keywords: [
     'FAQ agence web Clermont-Ferrand',
-    'questions création site internet',
+    'questions création site internet Clermont-Ferrand',
     'tarifs agence web Auvergne',
-    'délais création site Puy-de-Dôme',
+    'prix création site internet Puy-de-Dôme',
     'foire aux questions YK Groupe',
+    'combien coûte un site internet Clermont-Ferrand',
+    'délai création site internet Auvergne',
+    'questions SEO Clermont-Ferrand',
   ],
   schema: {
     type: 'FAQPage',
@@ -128,7 +143,7 @@ const frontmatter: SeoFrontmatter = {
         <p class="text-sm text-yk-text-muted">Votre question n'est pas dans la liste ?</p>
         <a
           href="/contact/"
-          class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-yk-accent hover:text-yk-text"
+          class="mt-4 inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-yk-accent transition-colors hover:bg-yk-accent/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
         >
           Posez-la nous directement
           <svg
@@ -162,7 +177,7 @@ const frontmatter: SeoFrontmatter = {
           ].map((link) => (
             <a
               href={link.href}
-              class="faq-link flex items-center justify-between rounded-xl border border-yk-border bg-yk-surface-2 p-5 transition-all"
+              class="faq-link flex items-center justify-between rounded-xl border border-yk-border bg-yk-surface-2 p-5 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
             >
               <div>
                 <p class="text-sm font-semibold text-yk-text">{link.label}</p>

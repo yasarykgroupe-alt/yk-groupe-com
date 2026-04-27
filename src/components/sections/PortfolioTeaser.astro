@@ -47,7 +47,7 @@ const projects = propProjects ?? fallbackProjects;
         projects.map((project) => (
           <a
             href={project.href}
-            class="group relative flex h-[320px] flex-col justify-end overflow-hidden rounded-xl p-6 transition-transform hover:-translate-y-1"
+            class="group relative flex h-[320px] flex-col justify-end overflow-hidden rounded-xl p-6 transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
           >
             {/* Image réelle du projet */}
             <img

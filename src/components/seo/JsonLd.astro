@@ -10,6 +10,7 @@ import {
   organizationSchema,
   localBusinessSchema,
   websiteSchema,
+  aggregateRatingSchema,
   buildBreadcrumbSchema,
   buildPageSchema,
   buildServiceSchema,
@@ -30,8 +31,15 @@ const { schema, title, description } = frontmatter;
 // Construction du @graph selon le type de page
 const entities: object[] = [organizationSchema, websiteSchema];
 
-// Homepage → ajouter LocalBusiness
+// Homepage → ajouter LocalBusiness + AggregateRating
 if (pathname === '/' || pathname === '') {
+  entities.push({
+    ...localBusinessSchema,
+    aggregateRating: aggregateRatingSchema,
+  });
+}
+// Page contact → ajouter LocalBusiness sans AggregateRating
+if (pathname === '/contact/' || pathname === '/contact') {
   entities.push(localBusinessSchema);
 }
 

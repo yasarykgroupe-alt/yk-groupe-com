@@ -5,15 +5,17 @@ import BookingCalendar from '@components/sections/BookingCalendar.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
 const frontmatter: SeoFrontmatter = {
-  title: 'Contactez YK Groupe — Agence web Clermont-Ferrand',
+  title: 'Devis gratuit site internet Clermont-Ferrand | YK Groupe',
   description:
-    'Contactez YK Groupe, agence web à Clermont-Ferrand. Devis gratuit en 24h ou prenez rendez-vous en ligne pour votre site internet, SEO ou Google Ads en Auvergne.',
+    'Contactez YK Groupe à Gerzat — devis gratuit sous 24h pour site internet, SEO ou Google Ads à Clermont-Ferrand et en Auvergne. Réponse garantie en 24h ouvrés.',
   keywords: [
+    'devis site internet Clermont-Ferrand',
     'contact agence web Clermont-Ferrand',
-    'devis site internet Gerzat',
     'devis SEO Auvergne',
-    'rendez-vous agence digitale',
-    'contact YK Groupe',
+    'devis gratuit agence web Gerzat',
+    'contact agence digitale Clermont-Ferrand',
+    'devis création site internet Puy-de-Dôme',
+    'agence web contact Auvergne',
   ],
   ogImage: '/og/default.jpg',
   schema: {
@@ -73,7 +75,7 @@ const SERVICES = [
         <button
           id="tab-message"
           role="tab"
-          class="tab-btn flex-1 rounded-xl px-4 py-3 text-sm font-semibold transition-all"
+          class="tab-btn flex-1 rounded-xl px-4 py-3 text-sm font-semibold transition-all min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
           aria-selected="true"
           aria-controls="panel-message"
         >
@@ -82,7 +84,7 @@ const SERVICES = [
         <button
           id="tab-rdv"
           role="tab"
-          class="tab-btn flex-1 rounded-xl px-4 py-3 text-sm font-semibold transition-all"
+          class="tab-btn flex-1 rounded-xl px-4 py-3 text-sm font-semibold transition-all min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
           aria-selected="false"
           aria-controls="panel-rdv"
         >
@@ -91,7 +93,7 @@ const SERVICES = [
       </div>
 
       <!-- ─── Panneau Message ──────────────────────────────────────────────── -->
-      <div id="panel-message" role="tabpanel" aria-labelledby="tab-message">
+      <div id="panel-message" role="tabpanel" aria-labelledby="tab-message" tabindex="0">
         <div class="grid gap-14 lg:grid-cols-[1fr_380px] lg:items-start lg:gap-20">
           <!-- Formulaire -->
           <div>
@@ -168,7 +170,7 @@ const SERVICES = [
                 Une erreur s'est produite. Veuillez réessayer ou nous écrire directement par email.
               </div>
 
-              <button type="submit" id="submit-btn" class="yk-btn-primary w-full justify-center sm:w-auto" aria-label="Envoyer le message">
+              <button type="submit" id="submit-btn" class="yk-btn-primary w-full justify-center sm:w-auto min-h-[52px]" aria-label="Envoyer le message">
                 <span id="btn-label">Envoyer le message</span>
                 <svg id="btn-arrow" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
@@ -249,7 +251,7 @@ const SERVICES = [
       </div>
 
       <!-- ─── Panneau RDV ───────────────────────────────────────────────────── -->
-      <div id="panel-rdv" role="tabpanel" aria-labelledby="tab-rdv" style="display:none">
+      <div id="panel-rdv" role="tabpanel" aria-labelledby="tab-rdv" tabindex="0" style="display:none">
         <BookingCalendar
           activeDays={activeDays}
           advanceDays={advanceDays}
@@ -275,8 +277,12 @@ const SERVICES = [
   .tab-btn[aria-selected="false"] {
     color: var(--yk-text-muted);
     border: 1px solid transparent;
+    transition: color 0.15s ease, background-color 0.15s ease;
   }
-  .tab-btn[aria-selected="false"]:hover { color: var(--yk-text-2); }
+  .tab-btn[aria-selected="false"]:hover {
+    color: var(--yk-text-2);
+    background: color-mix(in srgb, var(--yk-accent) 6%, transparent);
+  }
 </style>
 
 <script>

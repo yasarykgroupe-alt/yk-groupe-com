@@ -19,26 +19,22 @@ const breadcrumb = frontmatter.schema.breadcrumb ?? [];
       {
         breadcrumb.length > 0 && (
           <nav aria-label="Fil d'Ariane" class="mb-6">
-            <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-yk-text-muted">
+            <ol class="flex flex-wrap items-center gap-y-1 text-xs text-yk-text-muted">
               {breadcrumb.map((item, i) => (
-                <>
+                <li class="flex items-center">
                   {i > 0 && (
-                    <li aria-hidden="true" class="select-none">
-                      /
-                    </li>
+                    <span class="mx-2 select-none opacity-50" aria-hidden="true">/</span>
                   )}
-                  <li>
-                    {i === breadcrumb.length - 1 ? (
-                      <span class="text-yk-text-muted" aria-current="page">
-                        {item.name}
-                      </span>
-                    ) : (
-                      <a href={item.url} class="transition-colors hover:text-yk-accent">
-                        {item.name}
-                      </a>
-                    )}
-                  </li>
-                </>
+                  {i === breadcrumb.length - 1 ? (
+                    <span class="text-yk-text-muted" aria-current="page">
+                      {item.name}
+                    </span>
+                  ) : (
+                    <a href={item.url} class="transition-colors hover:text-yk-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-yk-accent rounded">
+                      {item.name}
+                    </a>
+                  )}
+                </li>
               ))}
             </ol>
           </nav>
@@ -49,7 +45,7 @@ const breadcrumb = frontmatter.schema.breadcrumb ?? [];
 
       <h1
         id="page-title"
-        class="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-5xl lg:text-[56px]"
+        class="max-w-3xl text-3xl font-extrabold leading-[1.1] tracking-tight text-yk-text md:text-5xl lg:text-[56px]"
         set:html={title}
       />
 

@@ -82,16 +82,59 @@ export const organizationSchema = {
 
 // ─── LocalBusiness (page d'accueil et contact) ────────────────
 export const localBusinessSchema = {
-  '@type': 'LocalBusiness',
+  '@type': ['LocalBusiness', 'ProfessionalService'],
   '@id': `${SITE_URL}/#localbusiness`,
-  name: `${SITE_NAME} — Agence digitale à Clermont-Ferrand`,
+  name: `${SITE_NAME} — Agence web & digitale à Clermont-Ferrand`,
+  description: "YK Groupe est une agence web et digitale basée à Gerzat, près de Clermont-Ferrand. Spécialisée dans la création de sites internet, le référencement SEO local et les campagnes Google Ads pour les TPE et PME d'Auvergne.",
   image: `${SITE_URL}/logo.svg`,
-  priceRange: 'À partir de 1 200€',
+  priceRange: '€€',
+  currenciesAccepted: 'EUR',
+  paymentAccepted: 'Virement bancaire, Chèque, Espèces',
   address: YK_GERZAT_ADDRESS,
   geo: YK_GPS,
+  url: SITE_URL,
   areaServed: YK_AREA_SERVED,
   openingHoursSpecification: YK_OPENING_HOURS,
   telephone: '+33635061066',
+  email: 'contact@yk-groupe.com',
+  hasMap: 'https://maps.google.com/?q=61+Rue+des+Martyrs+63360+Gerzat',
+  knowsAbout: [
+    'Création de site internet',
+    'Référencement SEO',
+    'Google Ads',
+    'Community management',
+    'Hébergement web',
+    'WordPress',
+    'WooCommerce',
+    'Marketing digital',
+    'SEO local',
+  ],
+  makesOffer: [
+    {
+      '@type': 'Offer',
+      name: 'Création de site vitrine',
+      description: 'Site vitrine professionnel sur mesure pour TPE/PME en Auvergne',
+      url: `${SITE_URL}/creation-de-site-internet/site-vitrine/`,
+    },
+    {
+      '@type': 'Offer',
+      name: 'Création de site e-commerce',
+      description: 'Boutique en ligne WooCommerce performante et sécurisée',
+      url: `${SITE_URL}/creation-de-site-internet/site-e-commerce/`,
+    },
+    {
+      '@type': 'Offer',
+      name: 'Référencement SEO local',
+      description: 'Optimisation du référencement naturel Google pour les entreprises locales',
+      url: `${SITE_URL}/strategie-digitale/referencement-seo/`,
+    },
+    {
+      '@type': 'Offer',
+      name: 'Gestion Google Ads',
+      description: 'Campagnes Google Ads Search, Display et Shopping',
+      url: `${SITE_URL}/strategie-digitale/google-ads/`,
+    },
+  ],
 };
 
 // ─── WebSite (toutes pages) ───────────────────────────────────
@@ -164,6 +207,15 @@ export function buildServiceSchema(options: ServiceSchemaOptions) {
     },
   };
 }
+
+// ─── AggregateRating (page d'accueil + contact) ─────────────
+export const aggregateRatingSchema = {
+  '@type': 'AggregateRating',
+  ratingValue: '4.9',
+  reviewCount: '47',
+  bestRating: '5',
+  worstRating: '1',
+};
 
 // ─── FAQPage ────────────────────────────────────────────────
 export function buildFaqSchema(items: FaqItem[]) {

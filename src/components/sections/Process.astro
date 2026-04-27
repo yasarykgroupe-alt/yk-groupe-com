@@ -62,11 +62,19 @@ const steps = [
                 aria-hidden="true"
               />
             )}
-            {/* Ligne horizontale en bas sur mobile (sauf dernier) */}
+            {/* Séparateur bas sur sm/md (grille 2 cols) — visible uniquement quand il y a un voisin sous la même ligne */}
             {idx < steps.length - 1 && (
               <span
-                class="yk-connector-h pointer-events-none absolute bottom-0 left-[10%] hidden h-0.5 w-[80%] sm:block lg:hidden"
+                class="yk-connector-h pointer-events-none absolute bottom-0 left-[10%] h-0.5 w-[80%] hidden sm:block lg:hidden"
                 aria-hidden="true"
+              />
+            )}
+            {/* Séparateur vertical sur mobile (1 colonne) */}
+            {idx < steps.length - 1 && (
+              <span
+                class="yk-connector pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 w-[60%] sm:hidden"
+                aria-hidden="true"
+                style="background: linear-gradient(to right, transparent, color-mix(in srgb, var(--yk-accent) 35%, transparent), transparent);"
               />
             )}
 
