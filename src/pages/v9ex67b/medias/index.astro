@@ -55,7 +55,7 @@ function fmtSize(bytes: number): string {
   {!r2Configured && (
     <div class="alert alert-info">
       <strong>R2 non configuré</strong><br/>
-      Le binding <code style="background:#1A1C2E;padding:1px 5px;border-radius:4px">ASSETS_BUCKET</code> n'est pas disponible dans cet environnement.
+      Le binding <code class="inline-code">ASSETS_BUCKET</code> n'est pas disponible dans cet environnement.
       Les médias peuvent tout de même être uploadés via le formulaire des réalisations.
       Pour activer la galerie, ajoutez le binding R2 dans Cloudflare Pages &gt; Settings &gt; Functions.
       {r2Error && <span><br/>Détail: {r2Error}</span>}
@@ -64,27 +64,27 @@ function fmtSize(bytes: number): string {
 
   <!-- Upload zone -->
   <section class="section">
-    <div class="section-header" style="margin-bottom:16px">
+    <div class="section-header">
       <h2 class="section-title">Uploader une image</h2>
     </div>
     <div class="card card-pad">
-      <div style="display:flex;flex-direction:column;gap:12px;max-width:560px">
+      <div class="upload-wrap">
         <div class="upload-zone" id="uploadZone">
-          <img id="uploadPreview" alt="Aperçu de l'image uploadée" style="width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:10px;display:none"/>
+          <img id="uploadPreview" alt="Aperçu de l'image uploadée" class="img-preview-big"/>
           <div id="uploadPlaceholder" class="upload-placeholder">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
             </svg>
-            <span>Glissez une image ici ou cliquez pour sélectionner</span>
-            <span style="font-size:12px;color:#9CA2BE">JPEG, PNG, WebP, AVIF — max 5 MB</span>
+            <span><strong>Glissez une image ici</strong> ou cliquez pour sélectionner</span>
+            <span class="upload-hint">JPEG, PNG, WebP, AVIF — max 5 MB</span>
           </div>
-          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/avif" style="display:none" aria-label="Sélectionner un fichier image"/>
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/avif" hidden aria-label="Sélectionner un fichier image"/>
           <button type="button" id="btnPickFile" class="btn-upload">Choisir un fichier</button>
-          <div id="uploadStatus" style="display:none;font-size:12px;padding:6px 10px;border-radius:6px;margin-top:4px" role="status" aria-live="polite"></div>
+          <div id="uploadStatus" class="upload-status" role="status" aria-live="polite"></div>
         </div>
         {!r2Configured && (
-          <p style="font-size:12px;color:#8A8FAA">
+          <p class="upload-note">
             L'upload est fonctionnel si R2 est configuré dans l'environnement de déploiement.
           </p>
         )}
@@ -94,13 +94,18 @@ function fmtSize(bytes: number): string {
 
   <!-- Galerie -->
   <section class="section">
-    <div class="section-header" style="margin-bottom:16px">
+    <div class="section-header">
       <h2 class="section-title">
         Galerie
         {r2Configured && <span class="badge">{mediaItems.length}</span>}
       </h2>
       {r2Configured && (
-        <button class="btn-secondary" onclick="location.reload()">Actualiser</button>
+        <button class="btn-secondary" onclick="location.reload()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+          </svg>
+          Actualiser
+        </button>
       )}
     </div>
 
@@ -129,22 +134,22 @@ function fmtSize(bytes: number): string {
               />
               <div class="media-item-info">
                 <div class="media-item-url" title={item.url}>{item.key.split('/').pop()}</div>
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
-                  <span style="font-size:12px;color:#9CA2BE">{fmtSize(item.size)}</span>
-                  <div style="display:flex;gap:4px">
+                <div class="media-actions">
+                  <span class="media-size">{fmtSize(item.size)}</span>
+                  <div class="media-btns">
                     <button class="btn-copy" data-url={item.url}>
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline;vertical-align:middle;margin-right:3px">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                      </svg>Copier
+                      </svg>
+                      Copier
                     </button>
                     <button
                       class="btn-copy btn-delete-media"
                       data-key={item.key}
-                      style="border-color:#EF444440;color:#EF4444"
                       aria-label={`Supprimer ${item.key.split('/').pop()}`}
                       title="Supprimer"
                     >
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
                         <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
                       </svg>
@@ -161,7 +166,7 @@ function fmtSize(bytes: number): string {
     {!r2Configured && (
       <div class="card">
         <div class="empty">
-          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="2"/>
             <circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
           </svg>
@@ -170,6 +175,81 @@ function fmtSize(bytes: number): string {
       </div>
     )}
   </section>
+
+  <style>
+    .inline-code {
+      background: rgba(255,255,255,.06);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--yk-text);
+      border: 1px solid var(--yk-border);
+    }
+    .upload-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 600px;
+    }
+    .img-preview-big {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .upload-hint {
+      font-size: 12px;
+      color: var(--yk-text-muted);
+      letter-spacing: .03em;
+    }
+    .upload-status {
+      display: none;
+      font-size: 12.5px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+    .upload-note {
+      font-size: 12.5px;
+      color: var(--yk-text-muted);
+      line-height: 1.5;
+    }
+    /* Media item refinements */
+    .media-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .media-size {
+      font-size: 11.5px;
+      color: var(--yk-text-muted);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .media-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .btn-delete-media {
+      border-color: rgba(239,68,68,.30) !important;
+      color: #FCA5A5 !important;
+      background: rgba(239,68,68,.08) !important;
+    }
+    .btn-delete-media:hover {
+      border-color: rgba(239,68,68,.55) !important;
+      color: #FCA5A5 !important;
+      background: rgba(239,68,68,.16) !important;
+      box-shadow: 0 0 16px -4px rgba(239,68,68,.3);
+    }
+  </style>
 
 </AdminLayout>
 
@@ -254,14 +334,14 @@ function fmtSize(bytes: number): string {
           urlDiv.title = data.url;
           urlDiv.textContent = data.url.split('/').pop() ?? '';
           const actions = document.createElement('div');
-          actions.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap';
+          actions.className = 'media-actions';
           const sizeSpan = document.createElement('span');
-          sizeSpan.style.cssText = 'font-size:12px;color:#9CA2BE';
+          sizeSpan.className = 'media-size';
           sizeSpan.textContent = '—';
           sizeSpan.setAttribute('aria-label', 'Taille en cours de calcul');
 
           const btnGroup = document.createElement('div');
-          btnGroup.style.cssText = 'display:flex;gap:4px';
+          btnGroup.className = 'media-btns';
           const copyBtn = document.createElement('button');
           copyBtn.className = 'btn-copy';
           copyBtn.dataset['url'] = data.url;
@@ -276,7 +356,6 @@ function fmtSize(bytes: number): string {
           deleteBtn.dataset['key'] = key;
           deleteBtn.setAttribute('aria-label', `Supprimer ${key.split('/').pop() ?? ''}`);
           deleteBtn.setAttribute('title', 'Supprimer');
-          deleteBtn.style.cssText = 'border-color:#EF444440;color:#EF4444';
           deleteBtn.textContent = 'Suppr.';
           btnGroup.appendChild(copyBtn);
           btnGroup.appendChild(deleteBtn);

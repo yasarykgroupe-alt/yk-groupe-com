@@ -57,12 +57,17 @@ const DOMAINS = [
     </div>
   )}
 
-  <div class="section-header" style="margin-bottom:20px">
+  <div class="section-header">
     <h2 class="section-title">
       Portfolio clients
       <span class="badge">{realisations.length}</span>
     </h2>
-    <button class="btn-primary" id="btnAddRealisation">+ Ajouter</button>
+    <button class="btn-primary" id="btnAddRealisation">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+      Ajouter
+    </button>
   </div>
 
   <div class="card" role="region" aria-label="Liste des réalisations" tabindex="0">
@@ -90,22 +95,22 @@ const DOMAINS = [
           {realisations.map((r) => (
             <tr data-id={r.id}>
               <td>
-                <div style="display:flex;align-items:center;gap:8px">
+                <div class="client-cell">
                   <span class="color-dot" style={`background:${r.color}`}></span>
-                  <strong>{r.client_name}</strong>
+                  <span class="cell-primary">{r.client_name}</span>
                 </div>
               </td>
               <td>
-                <span style="color:#C9CCE0">{r.city}</span><br/>
-                <span style="font-size:12px;color:#8A8FAA">{r.domain}</span>
+                <div class="cell-soft">{r.city}</div>
+                <div class="cell-meta">{r.domain}</div>
               </td>
               <td>
                 {r.website_url ? (
-                  <a href={r.website_url} target="_blank" rel="noopener noreferrer" style="color:#00E0FF;font-size:12px">
-                    Voir →
+                  <a href={r.website_url} target="_blank" rel="noopener noreferrer" class="cell-link">
+                    Voir <span aria-hidden="true">→</span>
                   </a>
                 ) : (
-                  <span style="color:#9CA2BE;font-size:12px" aria-label="Aucun site web renseigné">—</span>
+                  <span class="cell-meta" aria-label="Aucun site web renseigné">—</span>
                 )}
               </td>
               <td>
@@ -118,7 +123,7 @@ const DOMAINS = [
                   {r.is_published ? 'Oui' : 'Non'}
                 </span>
               </td>
-              <td style="display:flex;gap:6px;align-items:center">
+              <td class="actions-cell">
                 <button
                   class="btn-sm btn-edit"
                   data-action="edit"
@@ -205,11 +210,11 @@ const DOMAINS = [
           <div class="field full">
             <label>Image de couverture</label>
             <div class="upload-zone">
-              <img id="imgPreview" alt="Aperçu de l'image" aria-hidden="true" style="width:100%;height:120px;object-fit:cover;border-radius:6px;margin-bottom:8px;display:none"/>
+              <img id="imgPreview" alt="Aperçu de l'image" aria-hidden="true" class="img-preview-small"/>
               <div id="uploadPlaceholder" class="upload-placeholder">Aucune image sélectionnée</div>
-              <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/avif" style="display:none"/>
+              <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/avif" hidden/>
               <button type="button" id="btnPickFile" class="btn-upload">Choisir un fichier (JPEG, PNG, WebP — max 5 MB)</button>
-              <div id="uploadStatus" style="display:none;font-size:12px;margin-bottom:8px;padding:6px 10px;border-radius:6px"></div>
+              <div id="uploadStatus" class="upload-status" hidden></div>
               <div class="upload-divider">ou coller une URL directement</div>
               <input type="url" id="f_cover_image" name="cover_image" placeholder="https://.../image.jpg"/>
             </div>
@@ -224,12 +229,12 @@ const DOMAINS = [
           <!-- Couleur -->
           <div class="field">
             <label for="f_color">Couleur sur la carte</label>
-            <input type="color" id="f_color" name="color" value="#00E0FF" style="height:42px;padding:4px 8px"/>
+            <input type="color" id="f_color" name="color" value="#00E0FF" class="color-input"/>
           </div>
 
           <!-- Toggles -->
-          <div class="field" style="display:flex;flex-direction:column;justify-content:flex-end">
-            <label style="margin-bottom:8px;font-size:12px;color:#8A8FAA;font-weight:600">Options</label>
+          <div class="field options-field">
+            <label>Options</label>
             <div class="toggle-row">
               <label><input type="checkbox" id="f_show_on_map" name="show_on_map" checked/> Afficher sur la carte</label>
               <label><input type="checkbox" id="f_is_published" name="is_published" checked/> Publié</label>
@@ -237,9 +242,9 @@ const DOMAINS = [
           </div>
         </div>
 
-        <p id="modalError" style="color:#EF4444;font-size:13px;margin-top:12px;display:none"></p>
+        <p id="modalError" class="modal-error" hidden></p>
 
-        <div class="modal-actions" style="justify-content:space-between">
+        <div class="modal-actions modal-actions-split">
           <button type="button" class="btn-cancel-modal" id="btnCloseModal">Annuler</button>
           <button type="submit" class="btn-primary" id="btnModalSubmit">Enregistrer</button>
         </div>
@@ -247,6 +252,53 @@ const DOMAINS = [
     </div>
   </div>
 
+  <style>
+    .client-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .actions-cell {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .img-preview-small {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .upload-status {
+      display: none;
+      font-size: 12.5px;
+      margin: 0 0 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      line-height: 1.5;
+    }
+    .upload-status[hidden] { display: none; }
+    .color-input {
+      height: 46px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+    .options-field { display: flex; flex-direction: column; justify-content: flex-end; }
+    .modal-error {
+      color: var(--yk-error);
+      font-size: 13px;
+      margin-top: 18px;
+      padding: 12px 16px;
+      background: rgba(239,68,68,.08);
+      border: 1px solid rgba(239,68,68,.25);
+      border-radius: 10px;
+      line-height: 1.5;
+    }
+    .modal-error[hidden] { display: none; }
+    .modal-actions-split { justify-content: space-between !important; }
+  </style>
 </AdminLayout>
 
 <script>

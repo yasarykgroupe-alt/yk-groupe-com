@@ -70,7 +70,7 @@ const recentFive = realisations.slice(0, 5);
       <strong>Base de données non configurée</strong><br/>
       {dbError || 'Ajoutez le binding D1 "DB" dans Cloudflare Pages > Settings > Functions.'}
       <br/>
-      <a href="/v9ex67b/parametres/" style="color:#FBBF24;font-weight:700;font-size:13px;margin-top:8px;display:inline-block">
+      <a href="/v9ex67b/parametres/" style="color:#FBBF24;font-weight:700;font-size:13px;margin-top:12px;display:inline-block">
         Aller aux paramètres →
       </a>
     </div>
@@ -103,8 +103,8 @@ const recentFive = realisations.slice(0, 5);
         Prochains RDV
         <span class="badge">{upcomingConfirmed.length}</span>
       </h2>
-      <a href="/v9ex67b/reservations/" style="font-size:13px;color:#00E0FF;text-decoration:none">
-        Voir tous →
+      <a href="/v9ex67b/reservations/" class="section-link">
+        Voir tous <span aria-hidden="true">→</span>
       </a>
     </div>
     <div class="card">
@@ -131,15 +131,15 @@ const recentFive = realisations.slice(0, 5);
             {nextFive.map((b) => (
               <tr>
                 <td>
-                  <strong>{fmtDate(b.date)}</strong><br/>
-                  <span style="color:#8A8FAA;font-size:12px">{b.time}</span>
+                  <div class="cell-primary">{fmtDate(b.date)}</div>
+                  <div class="cell-meta">{b.time}</div>
                 </td>
                 <td>
-                  {b.client_name}<br/>
-                  <a href={`mailto:${b.client_email}`} style="color:#00E0FF;font-size:12px">{b.client_email}</a>
+                  <div class="cell-primary">{b.client_name}</div>
+                  <a href={`mailto:${b.client_email}`} class="cell-link">{b.client_email}</a>
                 </td>
-                <td style="color:#C9CCE0">{b.service ?? '—'}</td>
-                <td style="color:#8A8FAA;font-size:13px">{b.client_phone ?? '—'}</td>
+                <td class="cell-soft">{b.service ?? '—'}</td>
+                <td class="cell-meta">{b.client_phone ?? '—'}</td>
                 <td>
                   <span class="status-badge" style={`background:${statusColor(b.status)}20;color:${statusColor(b.status)}`}>
                     {statusLabel(b.status)}
@@ -160,8 +160,8 @@ const recentFive = realisations.slice(0, 5);
         Réalisations récentes
         <span class="badge">{realisations.length}</span>
       </h2>
-      <a href="/v9ex67b/realisations/" style="font-size:13px;color:#00E0FF;text-decoration:none">
-        Gérer →
+      <a href="/v9ex67b/realisations/" class="section-link">
+        Gérer <span aria-hidden="true">→</span>
       </a>
     </div>
     <div class="card">
@@ -186,15 +186,15 @@ const recentFive = realisations.slice(0, 5);
           <tbody>
             {recentFive.map((r) => (
               <tr>
-                <td><strong>{r.client_name}</strong></td>
-                <td style="color:#C9CCE0">{r.city}</td>
+                <td><div class="cell-primary">{r.client_name}</div></td>
+                <td class="cell-soft">{r.city}</td>
                 <td>
                   {r.website_url ? (
-                    <a href={r.website_url} target="_blank" rel="noopener noreferrer" style="color:#00E0FF;font-size:12px">
-                      Voir →
+                    <a href={r.website_url} target="_blank" rel="noopener noreferrer" class="cell-link">
+                      Voir <span aria-hidden="true">→</span>
                     </a>
                   ) : (
-                    <span style="color:#9CA2BE;font-size:12px" aria-label="Aucun site web renseigné">—</span>
+                    <span class="cell-meta" aria-label="Aucun site web renseigné">—</span>
                   )}
                 </td>
                 <td>
@@ -213,13 +213,13 @@ const recentFive = realisations.slice(0, 5);
   <!-- Activité récente (passé) -->
   {past.length > 0 && (
     <section class="section">
-      <details>
-        <summary style="cursor:pointer;margin-bottom:0;list-style:revert">
-          <h2 class="section-title" style="display:inline-flex">
+      <details class="history-details">
+        <summary>
+          <span class="section-title">
             Historique des RDV ({past.length} passés)
-          </h2>
+          </span>
         </summary>
-        <div class="card" style="margin-top:14px">
+        <div class="card history-card">
           <table>
             <thead>
               <tr><th>Date &amp; heure</th><th>Client</th><th>Service</th><th>Statut</th></tr>
@@ -227,9 +227,12 @@ const recentFive = realisations.slice(0, 5);
             <tbody>
               {past.slice(0, 10).map((b) => (
                 <tr>
-                  <td><strong>{fmtDate(b.date)}</strong> {b.time}</td>
-                  <td>{b.client_name}<br/><span style="color:#8A8FAA;font-size:12px">{b.client_email}</span></td>
-                  <td style="color:#C9CCE0">{b.service ?? '—'}</td>
+                  <td><div class="cell-primary">{fmtDate(b.date)} {b.time}</div></td>
+                  <td>
+                    <div class="cell-primary">{b.client_name}</div>
+                    <div class="cell-meta">{b.client_email}</div>
+                  </td>
+                  <td class="cell-soft">{b.service ?? '—'}</td>
                   <td>
                     <span class="status-badge" style={`background:${statusColor(b.status)}20;color:${statusColor(b.status)}`}>
                       {statusLabel(b.status)}
@@ -240,13 +243,46 @@ const recentFive = realisations.slice(0, 5);
             </tbody>
           </table>
           {past.length > 10 && (
-            <div style="padding:12px 16px;font-size:13px;color:#8A8FAA;border-top:1px solid #22253A">
-              Et {past.length - 10} RDV supplémentaires — <a href="/v9ex67b/reservations/" style="color:#00E0FF">voir tous</a>
+            <div class="history-more">
+              Et {past.length - 10} RDV supplémentaires — <a href="/v9ex67b/reservations/" class="cell-link">voir tous</a>
             </div>
           )}
         </div>
       </details>
     </section>
   )}
+
+  <style>
+    /* History details — local */
+    .history-details summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 14px 18px;
+      background: rgba(255,255,255,.02);
+      border: 1px solid var(--yk-border);
+      border-radius: 14px;
+      transition: background .24s var(--yk-ease-out), border-color .24s var(--yk-ease-out);
+    }
+    .history-details summary:hover {
+      background: rgba(255,255,255,.04);
+      border-color: var(--yk-border-strong);
+    }
+    .history-details summary::-webkit-details-marker { display: none; }
+    .history-details summary::before {
+      content: '▸';
+      color: var(--yk-text-muted);
+      margin-right: 12px;
+      display: inline-block;
+      transition: transform .28s var(--yk-ease-out);
+    }
+    .history-details[open] summary::before { transform: rotate(90deg); }
+    .history-card { margin-top: 20px; }
+    .history-more {
+      padding: 18px 24px;
+      font-size: 13px;
+      color: var(--yk-text-muted);
+      border-top: 1px solid var(--yk-border);
+    }
+  </style>
 
 </AdminLayout>

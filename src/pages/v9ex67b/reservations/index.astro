@@ -60,11 +60,11 @@ const statusColor = (s: string): string =>
   <div class="tabs" id="reservationTabs">
     <button class="tab active" data-panel="upcoming">
       À venir
-      <span class="badge" style="margin-left:6px">{upcoming.filter((b) => b.status === 'confirmed').length}</span>
+      <span class="badge">{upcoming.filter((b) => b.status === 'confirmed').length}</span>
     </button>
     <button class="tab" data-panel="past">
       Historique
-      <span class="badge" style="margin-left:6px">{past.length}</span>
+      <span class="badge">{past.length}</span>
     </button>
     <button class="tab" data-panel="availability">Disponibilités</button>
   </div>
@@ -97,15 +97,15 @@ const statusColor = (s: string): string =>
             {upcoming.map((b) => (
               <tr data-id={b.id}>
                 <td>
-                  <strong>{fmtDate(b.date)}</strong><br/>
-                  <span style="color:#8A8FAA;font-size:12px">{b.time}</span>
+                  <div class="cell-primary">{fmtDate(b.date)}</div>
+                  <div class="cell-meta">{b.time}</div>
                 </td>
                 <td>
-                  {b.client_name}<br/>
-                  <a href={`mailto:${b.client_email}`} style="color:#00E0FF;font-size:12px">{b.client_email}</a>
+                  <div class="cell-primary">{b.client_name}</div>
+                  <a href={`mailto:${b.client_email}`} class="cell-link">{b.client_email}</a>
                 </td>
-                <td style="color:#C9CCE0">{b.service ?? '—'}</td>
-                <td style="color:#8A8FAA;font-size:13px">{b.client_phone ?? '—'}</td>
+                <td class="cell-soft">{b.service ?? '—'}</td>
+                <td class="cell-meta">{b.client_phone ?? '—'}</td>
                 <td>
                   <span class="status-badge" style={`background:${statusColor(b.status)}20;color:${statusColor(b.status)}`}>
                     {statusLabel(b.status)}
@@ -147,12 +147,12 @@ const statusColor = (s: string): string =>
           <tbody>
             {past.map((b) => (
               <tr>
-                <td><strong>{fmtDate(b.date)}</strong> {b.time}</td>
+                <td><div class="cell-primary">{fmtDate(b.date)} {b.time}</div></td>
                 <td>
-                  {b.client_name}<br/>
-                  <span style="color:#8A8FAA;font-size:12px">{b.client_email}</span>
+                  <div class="cell-primary">{b.client_name}</div>
+                  <div class="cell-meta">{b.client_email}</div>
                 </td>
-                <td style="color:#C9CCE0">{b.service ?? '—'}</td>
+                <td class="cell-soft">{b.service ?? '—'}</td>
                 <td>
                   <span class="status-badge" style={`background:${statusColor(b.status)}20;color:${statusColor(b.status)}`}>
                     {statusLabel(b.status)}
@@ -169,9 +169,13 @@ const statusColor = (s: string): string =>
   <!-- Panel : Disponibilités -->
   <div class="tab-panel" id="panel-availability">
     <div class="card">
+      <div class="avail-intro">
+        <h3>Configuration des plages horaires</h3>
+        <p>Ces créneaux déterminent les horaires disponibles à la réservation sur le site public.</p>
+      </div>
       <div class="avail-grid" id="availGrid">
         {availability.length === 0 ? (
-          <div style="padding:20px;color:#8A8FAA">
+          <div class="avail-empty">
             {dbConfigured ? 'Aucune disponibilité configurée. Appliquez les migrations en premier.' : 'Initialisez d\'abord la base de données.'}
           </div>
         ) : (
@@ -190,12 +194,44 @@ const statusColor = (s: string): string =>
         )}
       </div>
       {availability.length > 0 && (
-        <div style="padding:0 20px 20px;display:flex;justify-content:flex-end">
+        <div class="avail-actions">
           <button class="btn-primary" id="btnSaveAvail">Enregistrer les disponibilités</button>
         </div>
       )}
     </div>
   </div>
+
+  <style>
+    .avail-intro {
+      padding: 32px 32px 0;
+    }
+    .avail-intro h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--yk-text);
+      letter-spacing: -.01em;
+      margin-bottom: 8px;
+    }
+    .avail-intro p {
+      font-size: 13.5px;
+      color: var(--yk-text-muted);
+      line-height: 1.55;
+    }
+    .avail-empty {
+      grid-column: 1 / -1;
+      padding: 32px;
+      color: var(--yk-text-muted);
+      font-size: 14px;
+      text-align: center;
+    }
+    .avail-actions {
+      padding: 0 32px 32px;
+      display: flex;
+      justify-content: flex-end;
+      border-top: 1px solid var(--yk-border);
+      padding-top: 24px;
+    }
+  </style>
 
 </AdminLayout>
 

@@ -28,14 +28,13 @@ if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
   <section
     id="admin-reviews-stats"
     class="stats"
-    style="margin-bottom:24px"
     aria-label="Indicateurs avis Google"
     aria-busy="true"
   >
     <div class="stat stat-amber">
       <div class="stat-val" id="kpi-avg">—</div>
       <div class="stat-label">Note moyenne</div>
-      <div class="stars sk-line sk-w-60" aria-hidden="true" id="kpi-avg-stars" style="margin-top:8px;height:14px"></div>
+      <div class="stars sk-line sk-w-60 kpi-stars-sk" aria-hidden="true" id="kpi-avg-stars"></div>
     </div>
     <div class="stat stat-cyan">
       <div class="stat-val" id="kpi-total">—</div>
@@ -80,12 +79,14 @@ if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
   </section>
 
   <!-- ── Lien vers Google Business Profile ──────────────────────────────────── -->
-  <div style="margin-top:16px;font-size:13px;color:var(--yk-text-muted)">
-    Les avis sont mis en cache 1h par Cloudflare. Pour répondre aux avis,
-    rendez-vous directement sur
-    <a href="https://business.google.com" target="_blank" rel="noopener noreferrer" style="color:var(--yk-accent)">
-      Google Business Profile →
-    </a>
+  <div class="reviews-footer">
+    <p>
+      Les avis sont mis en cache <strong>1 heure</strong> par Cloudflare. Pour répondre aux avis,
+      rendez-vous directement sur
+      <a href="https://business.google.com" target="_blank" rel="noopener noreferrer">
+        Google Business Profile <span aria-hidden="true">→</span>
+      </a>
+    </p>
   </div>
 
   <!-- ── Skeleton CSS — pulse subtil cohérent avec les tokens dashboard ─────── -->
@@ -114,6 +115,71 @@ if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
     @media (prefers-reduced-motion: reduce) {
       .sk-line { animation: none; }
     }
+    .kpi-stars-sk {
+      margin-top: 12px;
+      height: 14px;
+    }
+    .kpi-stars-loaded {
+      margin-top: 12px;
+      font-size: 17px;
+      color: #FBBF24;
+      letter-spacing: 3px;
+      filter: drop-shadow(0 0 8px rgba(251,191,36,.3));
+    }
+    /* Footer reviews — bloc séparé visuellement, pas un fragment perdu */
+    .reviews-footer {
+      margin-top: 32px;
+      padding: 20px 24px;
+      background: rgba(255,255,255,.02);
+      border: 1px solid var(--yk-border);
+      border-radius: 14px;
+    }
+    .reviews-footer p {
+      font-size: 13.5px;
+      color: var(--yk-text-muted);
+      line-height: 1.65;
+      margin: 0;
+    }
+    .reviews-footer strong {
+      color: var(--yk-text);
+      font-weight: 600;
+    }
+    .reviews-footer a {
+      color: var(--yk-accent);
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity .24s var(--yk-ease-out);
+    }
+    .reviews-footer a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .reviews-footer span {
+      display: inline-block;
+      transition: transform .28s var(--yk-ease-out);
+    }
+    .reviews-footer a:hover span { transform: translateX(3px); }
+
+    /* Review table cells */
+    .review-text {
+      font-size: 13.5px;
+      color: var(--yk-text-soft);
+      line-height: 1.55;
+    }
+    .review-empty {
+      color: var(--yk-text-muted);
+      font-size: 12.5px;
+      font-style: italic;
+    }
+    .review-stars { font-size: 14px; }
+    .review-rating {
+      font-size: 12px;
+      color: var(--yk-text-muted);
+      margin-left: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .review-cell { max-width: 420px; }
+    .review-date { white-space: nowrap; font-size: 12.5px; }
   </style>
 
 </AdminLayout>
@@ -239,20 +305,20 @@ if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
     const rows = reviews.map((r) => {
       const rating = Math.max(1, Math.min(5, r.rating));
       const text = r.text
-        ? `<span style="font-size:13px;color:var(--yk-text-soft);line-height:1.5">${escapeHtml(r.text)}</span>`
-        : `<span style="color:var(--yk-text-muted);font-size:12px;font-style:italic">Aucun commentaire</span>`;
+        ? `<span class="review-text">${escapeHtml(r.text)}</span>`
+        : `<span class="review-empty">Aucun commentaire</span>`;
       return `
         <tr>
-          <td><strong style="font-size:14px">${escapeHtml(r.author_name)}</strong></td>
+          <td><strong class="cell-primary">${escapeHtml(r.author_name)}</strong></td>
           <td>
-            <span class="stars" style="font-size:14px" aria-hidden="true">${renderStars(rating)}</span>
-            <span style="font-size:12px;color:var(--yk-text-muted);margin-left:4px">
+            <span class="stars review-stars" aria-hidden="true">${renderStars(rating)}</span>
+            <span class="review-rating">
               <span class="sr-only">${escapeHtml(ratingLabel(rating))}</span>
               <span aria-hidden="true">${rating}/5</span>
             </span>
           </td>
-          <td style="max-width:400px">${text}</td>
-          <td style="color:var(--yk-text-muted);font-size:12px;white-space:nowrap">${escapeHtml(r.relative_time_description ?? '')}</td>
+          <td class="review-cell">${text}</td>
+          <td class="cell-meta review-date">${escapeHtml(r.relative_time_description ?? '')}</td>
         </tr>
       `;
     }).join('');
@@ -319,9 +385,8 @@ if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
       const kpiAvgStars = document.getElementById('kpi-avg-stars');
       if (kpiAvgStars) {
         if (avg > 0) {
-          kpiAvgStars.classList.remove('sk-line', 'sk-w-60');
-          kpiAvgStars.removeAttribute('style');
-          kpiAvgStars.setAttribute('style', 'margin-top:6px;font-size:15px');
+          kpiAvgStars.classList.remove('sk-line', 'sk-w-60', 'kpi-stars-sk');
+          kpiAvgStars.classList.add('kpi-stars-loaded');
           kpiAvgStars.textContent = renderStars(avg);
           // Ajout du sr-only juste après pour décrire la note
           const srSpan = document.createElement('span');
