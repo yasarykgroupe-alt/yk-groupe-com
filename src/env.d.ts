@@ -29,9 +29,23 @@ interface D1Database {
 
 // ─── Cloudflare runtime env (D1 + secrets) ───────────────────────────────────
 
+// Cloudflare R2 Bucket (binding natif Workers) — minimal type
+interface R2Bucket {
+  list(opts?: { prefix?: string; limit?: number; cursor?: string }): Promise<{
+    objects: Array<{ key: string; size: number; etag: string; uploaded: Date }>;
+    truncated: boolean;
+    cursor?: string;
+    delimitedPrefixes: string[];
+  }>;
+  get(key: string): Promise<{ body: ReadableStream; key: string; size: number } | null>;
+  put(key: string, value: ReadableStream | ArrayBuffer | string, opts?: { httpMetadata?: { contentType?: string } }): Promise<void>;
+  delete(key: string): Promise<void>;
+}
+
 interface CloudflareRuntimeEnv {
   DB: D1Database;
   RATE_LIMIT?: KVNamespace;
+  ASSETS_BUCKET?: R2Bucket;
   CF_ACCOUNT_ID: string;
   R2_ACCESS_KEY_ID: string;
   R2_SECRET_ACCESS_KEY: string;

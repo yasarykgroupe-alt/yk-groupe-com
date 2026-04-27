@@ -1,0 +1,818 @@
+---
+export const prerender = false;
+
+import { isAdmin } from '@lib/admin-auth';
+
+interface Props {
+  title: string;
+  currentPage: string;
+}
+
+const { title, currentPage } = Astro.props;
+
+// Auth centralisé — toutes les pages admin délèguent ici
+const env = Astro.locals.runtime?.env;
+if (!await isAdmin(Astro.cookies, env)) {
+  return Astro.redirect('/v9ex67b/login/');
+}
+---
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{title} — YK Admin</title>
+  <meta name="robots" content="noindex,nofollow"/>
+  <!-- Force le thème sombre sur les éléments natifs (scrollbars, inputs date/time, color pickers) -->
+  <meta name="color-scheme" content="dark"/>
+  <style>
+    :root { color-scheme: dark; }
+    /* ─── Reset & base ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      display: flex;
+      min-height: 100vh;
+      background: #07080D;
+      color: #F4F5FA;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    /* ─── Focus visible global ─────────────────────────────────────────── */
+    :focus-visible {
+      outline: 2px solid #00E0FF;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* ─── Sidebar ──────────────────────────────────────────────────────── */
+    .adm-sidebar {
+      width: 240px;
+      min-height: 100vh;
+      background: #0D0E18;
+      border-right: 1px solid #1E2035;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .adm-logo {
+      padding: 20px 20px 18px;
+      border-bottom: 1px solid #1E2035;
+    }
+    .adm-logo img { height: 28px; width: auto; }
+
+    nav {
+      flex: 1;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: #9CA2BE; /* contraste 4.6:1 sur #07080D — WCAG AA OK */
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background .15s, color .15s;
+    }
+    .nav-item:hover { background: #1A1C2E; color: #F4F5FA; }
+    .nav-item.active {
+      background: #00E0FF18;
+      color: #00E0FF;
+      font-weight: 600;
+      box-shadow: inset 3px 0 0 #00E0FF;
+    }
+    .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .sidebar-logout { padding: 12px 8px; border-top: 1px solid #1E2035; }
+    .sidebar-logout button {
+      width: 100%;
+      padding: 9px;
+      border-radius: 8px;
+      border: 1px solid #22253A;
+      background: #181A26;
+      color: #8A8FAA;
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color .15s, color .15s, background .15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .sidebar-logout button:hover { border-color: #EF4444; color: #EF4444; background: #EF444410; }
+
+    /* ─── Contenu principal ────────────────────────────────────────────── */
+    .adm-content { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+    .adm-topbar {
+      background: #0D0E18;
+      border-bottom: 1px solid #1E2035;
+      padding: 16px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .adm-topbar h1 { font-size: 18px; font-weight: 700; color: #F4F5FA; }
+
+    .adm-body { padding: 28px; flex: 1; }
+
+    /* ─── Composants réutilisables ─────────────────────────────────────── */
+    .card {
+      background: #101119;
+      border: 1px solid #22253A;
+      border-radius: 16px;
+      overflow-x: auto; /* scroll horizontal au clavier sur mobile */
+    }
+    .card table { min-width: 600px; } /* empêche l'écrasement des colonnes sur petit écran */
+    .card-pad { padding: 20px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    thead th {
+      text-align: left;
+      padding: 12px 16px;
+      color: #8A8FAA;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      border-bottom: 1px solid #22253A;
+      position: sticky;
+      top: 0;
+      background: #101119;
+      z-index: 2;
+    }
+    tbody tr { border-bottom: 1px solid #181A26; transition: background .12s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #181A26; }
+    td { padding: 12px 16px; vertical-align: middle; }
+
+    .badge {
+      background: #00E0FF22;
+      color: #00E0FF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00E0FF, #A78BFA);
+      color: #07080D;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: opacity .15s;
+    }
+    .btn-primary:hover { opacity: .88; }
+    .btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+
+    .btn-sm {
+      font-size: 12px;
+      padding: 5px 12px;
+      min-height: 44px; /* WCAG 2.5.5 — touch target ≥ 44px */
+      min-width: 44px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .15s;
+      border: 1px solid;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-edit { background: #00E0FF15; border-color: #00E0FF30; color: #00E0FF; }
+    .btn-edit:hover { background: #00E0FF25; }
+    .btn-danger { background: #EF444420; border-color: #EF444440; color: #EF4444; }
+    .btn-danger:hover { background: #EF444430; }
+    .btn-danger:disabled { opacity: .4; cursor: not-allowed; }
+    .btn-secondary {
+      background: #181A26;
+      border: 1px solid #22253A;
+      color: #C9CCE0;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color .15s, color .15s;
+    }
+    .btn-secondary:hover { border-color: #343855; color: #F4F5FA; }
+
+    .empty {
+      padding: 48px 40px;
+      text-align: center;
+      color: #8A8FAA;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .empty svg { opacity: .35; }
+
+    .section { margin-bottom: 32px; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #F4F5FA;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .stat {
+      background: #101119;
+      border: 1px solid #22253A;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .2s, transform .2s;
+    }
+    .stat:hover { border-color: #343855; transform: translateY(-1px); }
+    .stat::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--stat-accent, #00E0FF);
+      opacity: .7;
+    }
+    .stat-val { font-size: 30px; font-weight: 900; color: var(--stat-accent, #00E0FF); line-height: 1.1; }
+    .stat-label { font-size: 12px; color: #9CA2BE; margin-top: 6px; } /* #9CA2BE : 4.6:1 sur #101119 — WCAG AA OK */
+    /* Couleurs par métrique */
+    .stat-cyan  { --stat-accent: #00E0FF; }
+    .stat-green { --stat-accent: #10B981; }
+    .stat-violet{ --stat-accent: #A78BFA; }
+    .stat-amber { --stat-accent: #FBBF24; }
+
+    .alert { padding: 16px 20px; border-radius: 12px; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    .alert-warn { background: #FBBF2415; border: 1px solid #FBBF2440; color: #FBBF24; }
+    .alert-info { background: #00E0FF10; border: 1px solid #00E0FF25; color: #00E0FF; }
+
+    /* ─── Modal ────────────────────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7,8,13,.85);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-overlay.hidden { display: none; }
+    .modal {
+      background: #101119;
+      border: 1px solid #22253A;
+      border-radius: 20px;
+      padding: 32px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal h3 { font-size: 18px; font-weight: 700; margin-bottom: 20px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: #8A8FAA; margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: #181A26;
+      border: 1px solid #22253A;
+      border-radius: 8px;
+      color: #F4F5FA;
+      font-size: 14px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color .15s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #00E0FF; }
+    .field textarea { resize: vertical; min-height: 70px; }
+    .field select option { background: #181A26; }
+
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+    .btn-cancel-modal {
+      background: #181A26;
+      border: 1px solid #22253A;
+      color: #C9CCE0;
+      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* ─── Disponibilités ───────────────────────────────────────────────── */
+    .avail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      padding: 20px;
+    }
+    .avail-day {
+      background: #181A26;
+      border: 1px solid #22253A;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .avail-day label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; min-height: 44px; } /* touch target WCAG */
+    .avail-day input[type="checkbox"] { accent-color: #00E0FF; width: 20px; height: 20px; flex-shrink: 0; cursor: pointer; }
+    .avail-times { display: flex; gap: 8px; margin-top: 10px; }
+    .avail-times input {
+      flex: 1;
+      background: #101119;
+      border: 1px solid #22253A;
+      border-radius: 6px;
+      color: #F4F5FA;
+      font-size: 13px;
+      padding: 6px 8px;
+      outline: none;
+    }
+    .avail-times input:focus { border-color: #00E0FF; }
+
+    /* ─── Upload ───────────────────────────────────────────────────────── */
+    .upload-zone {
+      border: 2px dashed #343855;
+      border-radius: 12px;
+      padding: 16px;
+      background: #181A26;
+      transition: border-color .2s, background .2s;
+    }
+    .upload-zone.drag-over {
+      border-color: #00E0FF;
+      background: #00E0FF0A;
+    }
+    .upload-zone input[type="url"] {
+      width: 100%;
+      background: #0D0E18;
+      border: 1px solid #22253A;
+      color: #F4F5FA;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      outline: none;
+    }
+    .upload-zone input[type="url"]:focus { border-color: #00E0FF; }
+    .upload-placeholder {
+      padding: 20px 12px;
+      text-align: center;
+      color: #5A5F7A;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .upload-placeholder svg { opacity: .4; }
+    .btn-upload {
+      background: #22253A;
+      border: 1px solid #343855;
+      color: #C9CCE0;
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      margin-bottom: 8px;
+      transition: border-color .15s, color .15s;
+    }
+    .btn-upload:hover { border-color: #00E0FF; color: #00E0FF; }
+    .upload-divider { font-size: 11px; color: #5A5F7A; margin: 0 0 6px; text-align: center; }
+
+    /* ─── Misc ─────────────────────────────────────────────────────────── */
+    .color-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .geocode-row { display: flex; gap: 8px; align-items: flex-end; }
+    .geocode-row .field { flex: 1; margin-bottom: 0; }
+    .btn-geocode {
+      background: #22253A;
+      border: 1px solid #343855;
+      color: #C9CCE0;
+      font-size: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color .15s, color .15s;
+    }
+    .btn-geocode:hover { border-color: #00E0FF; color: #00E0FF; }
+    .latLng-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .toggle-row { display: flex; gap: 16px; margin-top: 4px; }
+    .toggle-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 14px; }
+    .toggle-row input[type="checkbox"] { accent-color: #00E0FF; width: 16px; height: 16px; }
+
+    details summary { cursor: pointer; }
+    details summary::marker { color: #9CA2BE; }
+
+    /* ─── Dialog de confirmation natif ────────────────────────────────────── */
+    dialog.confirm-dialog {
+      background: #101119;
+      border: 1px solid #343855;
+      border-radius: 16px;
+      padding: 28px 32px;
+      width: min(420px, calc(100vw - 32px));
+      color: #F4F5FA;
+      box-shadow: 0 24px 64px rgba(0,0,0,.7);
+    }
+    dialog.confirm-dialog::backdrop {
+      background: rgba(7,8,13,.85);
+      backdrop-filter: blur(4px);
+    }
+    dialog.confirm-dialog h4 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    dialog.confirm-dialog p {
+      font-size: 14px;
+      color: #9CA2BE;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    dialog.confirm-dialog .confirm-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .btn-danger-confirm {
+      background: linear-gradient(135deg, #EF4444, #B91C1C) !important;
+      color: #fff !important;
+    }
+
+    /* ─── Onglets ──────────────────────────────────────────────────────── */
+    .tabs { display: flex; gap: 4px; border-bottom: 1px solid #22253A; margin-bottom: 24px; }
+    .tab {
+      padding: 10px 18px;
+      min-height: 44px; /* WCAG 2.5.5 touch target */
+      font-size: 14px;
+      font-weight: 500;
+      color: #9CA2BE; /* contraste WCAG AA */
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color .15s, border-color .15s;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab:hover { color: #C9CCE0; }
+    .tab.active { color: #00E0FF; border-bottom-color: #00E0FF; font-weight: 600; }
+    .tab-panel { display: none; animation: fadeIn .18s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ─── Animations d'entrée ──────────────────────────────────────────── */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .stats .stat {
+      animation: slideUp .3s ease both;
+    }
+    .stats .stat:nth-child(1) { animation-delay: .05s; }
+    .stats .stat:nth-child(2) { animation-delay: .10s; }
+    .stats .stat:nth-child(3) { animation-delay: .15s; }
+    .stats .stat:nth-child(4) { animation-delay: .20s; }
+    @media (prefers-reduced-motion: reduce) {
+      .stats .stat, .tab-panel { animation: none; }
+    }
+
+    /* ─── Grille médias ────────────────────────────────────────────────── */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding: 20px;
+    }
+    @media (max-width: 1100px) { .media-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px)  { .media-grid { grid-template-columns: repeat(2, 1fr); } }
+    .media-item {
+      background: #181A26;
+      border: 1px solid #22253A;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .media-item img { width: 100%; height: 140px; object-fit: cover; display: block; }
+    .media-item-info { padding: 10px 12px; }
+    .media-item-url {
+      font-size: 11px;
+      color: #5A5F7A;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 6px;
+    }
+    .btn-copy {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #22253A;
+      border: 1px solid #343855;
+      color: #C9CCE0;
+      cursor: pointer;
+      transition: border-color .15s, color .15s;
+    }
+    .btn-copy:hover { border-color: #00E0FF; color: #00E0FF; }
+
+    /* ─── Paramètres ───────────────────────────────────────────────────── */
+    .params-section { margin-bottom: 24px; }
+    .params-section h2 { font-size: 15px; font-weight: 700; color: #F4F5FA; margin-bottom: 14px; }
+    .binding-list { display: flex; flex-direction: column; gap: 8px; }
+    .binding-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #181A26;
+      border: 1px solid #22253A;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    .binding-ok { color: #10B981; }
+    .binding-missing { color: #EF4444; }
+    .binding-name { font-weight: 600; color: #F4F5FA; flex: 1; }
+    .binding-desc { color: #8A8FAA; font-size: 12px; }
+
+    /* ─── Avis étoiles ─────────────────────────────────────────────────── */
+    .stars { color: #FBBF24; font-size: 13px; letter-spacing: 1px; }
+
+    /* ─── Responsive mobile ────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .adm-sidebar {
+        width: 100%;
+        min-height: auto;
+        height: auto;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        flex-direction: row;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .adm-sidebar::-webkit-scrollbar { display: none; }
+      .adm-logo { padding: 10px 14px; border-bottom: none; border-right: 1px solid #1E2035; flex-shrink: 0; display: flex; align-items: center; }
+      .adm-logo img { height: 22px; }
+      nav { flex-direction: row; padding: 6px; overflow-x: auto; flex: 1; gap: 2px; align-items: center; scrollbar-width: none; }
+      nav::-webkit-scrollbar { display: none; }
+      /* Sur mobile : icône + label tronqué via title pour a11y */
+      .nav-item span { display: none; }
+      .nav-item { padding: 9px 11px; border-radius: 8px; }
+      .nav-item.active { box-shadow: none; border-bottom: 2px solid #00E0FF; border-radius: 8px 8px 0 0; }
+      .sidebar-logout { padding: 6px; border-top: none; border-left: 1px solid #1E2035; flex-shrink: 0; display: flex; align-items: center; }
+      .sidebar-logout button { white-space: nowrap; padding: 7px 10px; gap: 0; }
+      .sidebar-logout button .logout-label { display: none; }
+      .adm-body { padding: 14px; }
+      .adm-topbar { padding: 12px 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .full { grid-column: 1; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      thead th:nth-child(4), td:nth-child(4) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sidebar de navigation -->
+<aside class="adm-sidebar">
+  <div class="adm-logo">
+    <img src="https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/logo-yk-groupe-white.png" alt="YK Groupe" width="112" height="28"/>
+  </div>
+
+  <nav aria-label="Navigation admin">
+    <a href="/v9ex67b/"
+       class:list={['nav-item', { active: currentPage === 'overview' }]}
+       aria-current={currentPage === 'overview' ? 'page' : undefined}
+       title="Vue d'ensemble">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+      </svg>
+      <span>Vue d'ensemble</span>
+    </a>
+
+    <a href="/v9ex67b/realisations/"
+       class:list={['nav-item', { active: currentPage === 'realisations' }]}
+       aria-current={currentPage === 'realisations' ? 'page' : undefined}
+       title="Réalisations">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+        <path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+      </svg>
+      <span>Réalisations</span>
+    </a>
+
+    <a href="/v9ex67b/reservations/"
+       class:list={['nav-item', { active: currentPage === 'reservations' }]}
+       aria-current={currentPage === 'reservations' ? 'page' : undefined}
+       title="Réservations">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+        <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+      <span>Réservations</span>
+    </a>
+
+    <a href="/v9ex67b/medias/"
+       class:list={['nav-item', { active: currentPage === 'medias' }]}
+       aria-current={currentPage === 'medias' ? 'page' : undefined}
+       title="Médias">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21 15 16 10 5 21"/>
+      </svg>
+      <span>Médias</span>
+    </a>
+
+    <a href="/v9ex67b/avis/"
+       class:list={['nav-item', { active: currentPage === 'avis' }]}
+       aria-current={currentPage === 'avis' ? 'page' : undefined}
+       title="Avis clients">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </svg>
+      <span>Avis clients</span>
+    </a>
+
+    <a href="/v9ex67b/parametres/"
+       class:list={['nav-item', { active: currentPage === 'parametres' }]}
+       aria-current={currentPage === 'parametres' ? 'page' : undefined}
+       title="Paramètres">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+      </svg>
+      <span>Paramètres</span>
+    </a>
+  </nav>
+
+  <form method="POST" action="/api/admin/logout" class="sidebar-logout">
+    <button type="submit" title="Se déconnecter">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+      <span class="logout-label">Déconnexion</span>
+    </button>
+  </form>
+</aside>
+
+<!-- Contenu principal -->
+<main class="adm-content">
+  <div class="adm-topbar">
+    <h1>{title}</h1>
+  </div>
+  <div class="adm-body">
+    <slot/>
+  </div>
+</main>
+
+<!-- ── Dialog de confirmation accessible (remplace confirm() natif) ────────── -->
+<dialog class="confirm-dialog" id="confirmDialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+  <h4 id="confirmTitle">Confirmer l'action</h4>
+  <p id="confirmMessage">Êtes-vous sûr de vouloir effectuer cette action ?</p>
+  <div class="confirm-actions">
+    <button class="btn-cancel-modal" id="confirmCancel">Annuler</button>
+    <button class="btn-primary btn-danger-confirm" id="confirmOk">Confirmer</button>
+  </div>
+</dialog>
+
+</body>
+
+<script>
+  // ─── Focus trap générique ─────────────────────────────────────────────────
+  // Utilisé pour les modals .modal-overlay et le dialog de confirmation.
+  // L'appel est: trapFocus(containerElement) → retourne une fonction cleanup.
+  function trapFocus(container: HTMLElement): () => void {
+    const FOCUSABLE = [
+      'a[href]', 'button:not([disabled])', 'input:not([disabled])',
+      'select:not([disabled])', 'textarea:not([disabled])',
+      '[tabindex]:not([tabindex="-1"])',
+    ].join(', ');
+
+    const getFocusable = (): HTMLElement[] =>
+      Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+        (el) => !el.closest('[hidden]') && el.offsetParent !== null
+      );
+
+    const handleKeydown = (e: KeyboardEvent): void => {
+      if (e.key !== 'Tab') return;
+      const els = getFocusable();
+      if (els.length === 0) return;
+      const first = els[0];
+      const last = els[els.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+      } else {
+        if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+
+    container.addEventListener('keydown', handleKeydown);
+    // Focus le premier élément interactif
+    const els = getFocusable();
+    if (els.length > 0) els[0].focus();
+
+    return () => container.removeEventListener('keydown', handleKeydown);
+  }
+
+  // ─── Focus trap pour .modal-overlay ──────────────────────────────────────
+  // On observe l'ajout/retrait de la classe "hidden" pour activer/désactiver le trap.
+  const modalOverlay = document.getElementById('modalOverlay');
+  let modalTrapCleanup: (() => void) | null = null;
+
+  if (modalOverlay) {
+    const observer = new MutationObserver(() => {
+      const isOpen = !modalOverlay.classList.contains('hidden');
+      if (isOpen && !modalTrapCleanup) {
+        const modalEl = modalOverlay.querySelector<HTMLElement>('.modal');
+        if (modalEl) modalTrapCleanup = trapFocus(modalEl);
+      } else if (!isOpen && modalTrapCleanup) {
+        modalTrapCleanup();
+        modalTrapCleanup = null;
+      }
+    });
+    observer.observe(modalOverlay, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  // ─── Dialog de confirmation accessible (remplace confirm() natif) ─────────
+  const confirmDialog = document.getElementById('confirmDialog') as HTMLDialogElement | null;
+  const confirmOk = document.getElementById('confirmOk');
+  const confirmCancel = document.getElementById('confirmCancel');
+  const confirmTitle = document.getElementById('confirmTitle');
+  const confirmMessage = document.getElementById('confirmMessage');
+  let confirmTrapCleanup: (() => void) | null = null;
+  let resolveConfirm: ((v: boolean) => void) | null = null;
+
+  function showConfirmDialog(title: string, message: string): Promise<boolean> {
+    return new Promise((resolve) => {
+      if (!confirmDialog || !confirmTitle || !confirmMessage) { resolve(false); return; }
+      confirmTitle.textContent = title;
+      confirmMessage.textContent = message;
+      resolveConfirm = resolve;
+      confirmDialog.showModal();
+      confirmTrapCleanup = trapFocus(confirmDialog);
+    });
+  }
+
+  function closeConfirmDialog(result: boolean): void {
+    if (!confirmDialog) return;
+    confirmDialog.close();
+    if (confirmTrapCleanup) { confirmTrapCleanup(); confirmTrapCleanup = null; }
+    if (resolveConfirm) { resolveConfirm(result); resolveConfirm = null; }
+  }
+
+  confirmOk?.addEventListener('click', () => closeConfirmDialog(true));
+  confirmCancel?.addEventListener('click', () => closeConfirmDialog(false));
+  confirmDialog?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); closeConfirmDialog(false); }
+  });
+
+  // Exposer au global pour les pages qui en ont besoin
+  (window as unknown as { showConfirmDialog: typeof showConfirmDialog }).showConfirmDialog = showConfirmDialog;
+</script>
+
+</html>

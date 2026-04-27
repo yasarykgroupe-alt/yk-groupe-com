@@ -1,0 +1,169 @@
+---
+export const prerender = false;
+
+import AdminLayout from '@layouts/AdminLayout.astro';
+
+// ─── Types réponse API ────────────────────────────────────────────────────────
+interface Review {
+  author_name: string;
+  rating: number;
+  text: string;
+  relative_time_description: string;
+}
+
+interface ReviewsResponse {
+  rating?: number;
+  user_ratings_total?: number;
+  reviews?: Review[];
+  error?: string;
+}
+
+// ─── Données avis ─────────────────────────────────────────────────────────────
+let reviews: Review[] = [];
+let avgRating = 0;
+let totalCount = 0;
+let apiConfigured = true;
+let apiError = '';
+
+const controller = new AbortController();
+const _avisTimeout = setTimeout(() => controller.abort(), 5000);
+try {
+  const url = new URL('/api/reviews', Astro.url.origin);
+  const res = await fetch(url.toString(), {
+    headers: { 'User-Agent': 'YKGroupe-Admin/1.0' },
+    signal: controller.signal,
+  });
+  const data = await res.json() as ReviewsResponse;
+
+  if (data.error === 'not configured') {
+    apiConfigured = false;
+  } else if (data.error) {
+    apiError = data.error;
+  } else {
+    reviews = data.reviews ?? [];
+    avgRating = data.rating ?? 0;
+    totalCount = data.user_ratings_total ?? 0;
+  }
+} catch (e) {
+  if (e instanceof Error && e.name === 'AbortError') {
+    apiError = 'Délai dépassé lors du chargement des avis (timeout 5s).';
+  } else {
+    apiError = e instanceof Error ? e.message : String(e);
+  }
+} finally {
+  clearTimeout(_avisTimeout);
+}
+
+function renderStars(rating: number): string {
+  const full = Math.floor(rating);
+  const empty = 5 - Math.ceil(rating);
+  const half = 5 - full - empty;
+  return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(empty);
+}
+---
+
+<AdminLayout title="Avis clients" currentPage="avis">
+
+  {!apiConfigured && (
+    <div class="alert alert-warn">
+      <strong>API Google Business Profile non configurée</strong><br/>
+      Ajoutez <code style="background:#1A1C2E;padding:1px 5px;border-radius:4px">GOOGLE_OAUTH_CLIENT_ID</code>,
+      <code style="background:#1A1C2E;padding:1px 5px;border-radius:4px">GOOGLE_OAUTH_CLIENT_SECRET</code>,
+      <code style="background:#1A1C2E;padding:1px 5px;border-radius:4px">GOOGLE_OAUTH_REFRESH_TOKEN</code>
+      dans les variables d'environnement Cloudflare Pages.
+      <br/>
+      Ou configurez <code style="background:#1A1C2E;padding:1px 5px;border-radius:4px">GOOGLE_PLACES_API_KEY</code> +
+      <code style="background:#1A1C2E;padding:1px 5px;border-radius:4px">GOOGLE_PLACE_ID</code> (mode simplifié).
+    </div>
+  )}
+
+  {apiError && (
+    <div class="alert alert-warn">
+      <strong>Erreur lors du chargement des avis</strong><br/>
+      {apiError}
+    </div>
+  )}
+
+  <!-- Résumé -->
+  {apiConfigured && !apiError && (
+    <div class="stats" style="margin-bottom:24px">
+      <div class="stat stat-amber">
+        <div class="stat-val">{avgRating > 0 ? avgRating.toFixed(1) : '—'}</div>
+        <div class="stat-label">Note moyenne</div>
+        {avgRating > 0 && (
+          <div class="stars" style="margin-top:6px;font-size:15px">{renderStars(avgRating)}</div>
+        )}
+      </div>
+      <div class="stat stat-cyan">
+        <div class="stat-val">{totalCount > 0 ? totalCount : reviews.length}</div>
+        <div class="stat-label">Total avis</div>
+      </div>
+      <div class="stat stat-green">
+        <div class="stat-val">{reviews.filter((r) => r.rating >= 4).length}</div>
+        <div class="stat-label">Avis positifs (4-5★)</div>
+      </div>
+    </div>
+  )}
+
+  <!-- Table des avis -->
+  <section class="section">
+    <div class="section-title" style="margin-bottom:14px">
+      Derniers avis Google
+      {reviews.length > 0 && <span class="badge">{reviews.length}</span>}
+    </div>
+    <div class="card" tabindex="0">
+      {reviews.length === 0 ? (
+        <div class="empty">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <span>{apiConfigured ? 'Aucun avis disponible.' : 'Configurez l\'API pour afficher les avis.'}</span>
+        </div>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th>Auteur</th>
+              <th>Note</th>
+              <th>Commentaire</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {reviews.map((r) => (
+              <tr>
+                <td>
+                  <strong style="font-size:14px">{r.author_name}</strong>
+                </td>
+                <td>
+                  <span class="stars" style="font-size:14px">{renderStars(r.rating)}</span>
+                  <span style="font-size:12px;color:#8A8FAA;margin-left:4px">{r.rating}/5</span>
+                </td>
+                <td style="max-width:400px">
+                  {r.text ? (
+                    <span style="font-size:13px;color:#C9CCE0;line-height:1.5">{r.text}</span>
+                  ) : (
+                    <span style="color:#5A5F7A;font-size:12px;font-style:italic">Aucun commentaire</span>
+                  )}
+                </td>
+                <td style="color:#8A8FAA;font-size:12px;white-space:nowrap">{r.relative_time_description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  </section>
+
+  <!-- Lien vers le profil Google -->
+  {apiConfigured && (
+    <div style="margin-top:16px;font-size:13px;color:#8A8FAA">
+      Les avis sont mis en cache 1h par Cloudflare. Pour répondre aux avis,
+      rendez-vous directement sur
+      <a href="https://business.google.com" target="_blank" rel="noopener noreferrer" style="color:#00E0FF">
+        Google Business Profile →
+      </a>
+    </div>
+  )}
+
+</AdminLayout>

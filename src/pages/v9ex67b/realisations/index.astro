@@ -1,0 +1,512 @@
+---
+export const prerender = false;
+
+import AdminLayout from '@layouts/AdminLayout.astro';
+import { getDb } from '@lib/db';
+
+// ─── Types ────────────────────────────────────────────────────────────────────
+interface Realisation {
+  id: number;
+  client_name: string;
+  city: string;
+  domain: string;
+  description: string | null;
+  website_url: string | null;
+  cover_image: string | null;
+  lat: number | null;
+  lng: number | null;
+  color: string;
+  show_on_map: number;
+  is_published: number;
+  created_at: string;
+}
+
+// ─── Données DB ───────────────────────────────────────────────────────────────
+let realisations: Realisation[] = [];
+let dbConfigured = false;
+let dbError = '';
+
+try {
+  const db = getDb(Astro.locals);
+  dbConfigured = true;
+  const r = await db.prepare('SELECT * FROM realisations ORDER BY created_at DESC').all<Realisation>();
+  realisations = r.results ?? [];
+} catch (e) {
+  dbError = e instanceof Error ? e.message : String(e);
+}
+
+const DOMAINS = [
+  'Automobile', 'BTP', 'Construction', 'Santé', 'Optique', 'Commerce',
+  'Beauté', 'Design', 'Assurance', 'Alimentation', 'Artisan', 'Restauration',
+  'Immobilier', 'Logistique', 'Conseil', 'Digital', 'Autre',
+];
+---
+
+<AdminLayout title="Réalisations" currentPage="realisations">
+
+  {!dbConfigured && (
+    <div class="alert alert-warn">
+      <strong>Base de données non configurée</strong><br/>
+      {dbError || 'Ajoutez le binding D1 "DB" dans Cloudflare Pages > Settings > Functions.'}
+    </div>
+  )}
+
+  <div class="section-header" style="margin-bottom:20px">
+    <div class="section-title">
+      Portfolio clients
+      <span class="badge">{realisations.length}</span>
+    </div>
+    <button class="btn-primary" id="btnAddRealisation">+ Ajouter</button>
+  </div>
+
+  <div class="card" role="region" aria-label="Liste des réalisations" tabindex="0">
+    {realisations.length === 0 ? (
+      <div class="empty">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+        <span>{dbConfigured ? 'Aucune réalisation. Cliquez sur "+ Ajouter" pour commencer.' : 'DB non configurée.'}</span>
+      </div>
+    ) : (
+      <table>
+        <thead>
+          <tr>
+            <th>Client</th>
+            <th>Ville · Domaine</th>
+            <th>Site web</th>
+            <th>Carte</th>
+            <th>Publié</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {realisations.map((r) => (
+            <tr data-id={r.id}>
+              <td>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span class="color-dot" style={`background:${r.color}`}></span>
+                  <strong>{r.client_name}</strong>
+                </div>
+              </td>
+              <td>
+                <span style="color:#C9CCE0">{r.city}</span><br/>
+                <span style="font-size:12px;color:#8A8FAA">{r.domain}</span>
+              </td>
+              <td>
+                {r.website_url ? (
+                  <a href={r.website_url} target="_blank" rel="noopener noreferrer" style="color:#00E0FF;font-size:12px">
+                    Voir →
+                  </a>
+                ) : (
+                  <span style="color:#343855;font-size:12px">—</span>
+                )}
+              </td>
+              <td>
+                <span class="status-badge" style={r.show_on_map && r.lat ? 'background:#10B98120;color:#10B981' : 'background:#EF444420;color:#EF4444'}>
+                  {r.show_on_map && r.lat ? '✓' : '✗'}
+                </span>
+              </td>
+              <td>
+                <span class="status-badge" style={r.is_published ? 'background:#10B98120;color:#10B981' : 'background:#8A8FAA20;color:#8A8FAA'}>
+                  {r.is_published ? 'Oui' : 'Non'}
+                </span>
+              </td>
+              <td style="display:flex;gap:6px;align-items:center">
+                <button
+                  class="btn-sm btn-edit"
+                  data-action="edit"
+                  data-id={r.id}
+                  data-realisation={JSON.stringify(r)}
+                  aria-label={`Éditer ${r.client_name}`}
+                  title="Éditer"
+                >
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                  </svg>
+                </button>
+                <button
+                  class="btn-sm btn-danger"
+                  data-action="delete"
+                  data-id={r.id}
+                  aria-label={`Supprimer ${r.client_name}`}
+                  title="Supprimer"
+                >
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                    <path d="M10 11v6"/><path d="M14 11v6"/>
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                  </svg>
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+  </div>
+
+  <!-- Modal réalisation -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">Ajouter une réalisation</h3>
+      <form id="realisationForm">
+        <input type="hidden" id="f_id" name="id" value=""/>
+
+        <div class="form-grid">
+          <!-- Nom client -->
+          <div class="field">
+            <label for="f_client_name">Nom du client *</label>
+            <input type="text" id="f_client_name" name="client_name" required placeholder="Ex: Garage des Volcans"/>
+          </div>
+
+          <!-- Domaine -->
+          <div class="field">
+            <label for="f_domain">Domaine / Secteur *</label>
+            <select id="f_domain" name="domain" required>
+              {DOMAINS.map((d) => <option value={d}>{d}</option>)}
+            </select>
+          </div>
+
+          <!-- Ville + géocodage -->
+          <div class="field full">
+            <label>Ville *</label>
+            <div class="geocode-row">
+              <div class="field">
+                <input type="text" id="f_city" name="city" required placeholder="Ex: Clermont-Ferrand"/>
+              </div>
+              <button type="button" class="btn-geocode" id="btnGeocode">Géocoder</button>
+            </div>
+          </div>
+
+          <!-- Lat / Lng -->
+          <div class="field full">
+            <label>Coordonnées GPS (auto-remplies après géocodage)</label>
+            <div class="latLng-row">
+              <input type="number" id="f_lat" name="lat" step="0.000001" placeholder="Latitude (ex: 45.774)"/>
+              <input type="number" id="f_lng" name="lng" step="0.000001" placeholder="Longitude (ex: 3.082)"/>
+            </div>
+          </div>
+
+          <!-- Site web -->
+          <div class="field">
+            <label for="f_website_url">URL du site web</label>
+            <input type="url" id="f_website_url" name="website_url" placeholder="https://..."/>
+          </div>
+
+          <!-- Image de couverture -->
+          <div class="field full">
+            <label>Image de couverture</label>
+            <div class="upload-zone">
+              <img id="imgPreview" alt="Aperçu de l'image" aria-hidden="true" style="width:100%;height:120px;object-fit:cover;border-radius:6px;margin-bottom:8px;display:none"/>
+              <div id="uploadPlaceholder" class="upload-placeholder">Aucune image sélectionnée</div>
+              <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/avif" style="display:none"/>
+              <button type="button" id="btnPickFile" class="btn-upload">Choisir un fichier (JPEG, PNG, WebP — max 5 MB)</button>
+              <div id="uploadStatus" style="display:none;font-size:12px;margin-bottom:8px;padding:6px 10px;border-radius:6px"></div>
+              <div class="upload-divider">ou coller une URL directement</div>
+              <input type="url" id="f_cover_image" name="cover_image" placeholder="https://.../image.jpg"/>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="field full">
+            <label for="f_description">Description (optionnel)</label>
+            <textarea id="f_description" name="description" placeholder="Brève description du projet réalisé…"></textarea>
+          </div>
+
+          <!-- Couleur -->
+          <div class="field">
+            <label for="f_color">Couleur sur la carte</label>
+            <input type="color" id="f_color" name="color" value="#00E0FF" style="height:42px;padding:4px 8px"/>
+          </div>
+
+          <!-- Toggles -->
+          <div class="field" style="display:flex;flex-direction:column;justify-content:flex-end">
+            <label style="margin-bottom:8px;font-size:12px;color:#8A8FAA;font-weight:600">Options</label>
+            <div class="toggle-row">
+              <label><input type="checkbox" id="f_show_on_map" name="show_on_map" checked/> Afficher sur la carte</label>
+              <label><input type="checkbox" id="f_is_published" name="is_published" checked/> Publié</label>
+            </div>
+          </div>
+        </div>
+
+        <p id="modalError" style="color:#EF4444;font-size:13px;margin-top:12px;display:none"></p>
+
+        <div class="modal-actions" style="justify-content:space-between">
+          <button type="button" class="btn-cancel-modal" id="btnCloseModal">Annuler</button>
+          <button type="submit" class="btn-primary" id="btnModalSubmit">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</AdminLayout>
+
+<script>
+  // ─── Couleurs par domaine ─────────────────────────────────────────────────
+  const DOMAIN_COLORS: Record<string, string> = {
+    'Digital': '#00E0FF', 'Conseil': '#00E0FF', 'Automobile': '#00E0FF', 'Logistique': '#00E0FF',
+    'Santé': '#2BE090', 'Optique': '#2BE090',
+    'Artisan': '#FB923C', 'BTP': '#FB923C', 'Construction': '#FB923C',
+    'Commerce': '#F472B6', 'Beauté': '#F472B6',
+    'Immobilier': '#A78BFA',
+    'Restauration': '#FBBF24', 'Alimentation': '#FBBF24',
+    'Design': '#A78BFA', 'Assurance': '#2BE090', 'Autre': '#8A8FAA',
+  };
+
+  // ─── Modal ────────────────────────────────────────────────────────────────
+  const overlay = document.getElementById('modalOverlay');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalError = document.getElementById('modalError');
+
+  function openModal(title: string): void {
+    if (!overlay || !modalTitle) return;
+    modalTitle.textContent = title;
+    overlay.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(): void {
+    if (!overlay) return;
+    overlay.classList.add('hidden');
+    document.body.style.overflow = '';
+    (document.getElementById('realisationForm') as HTMLFormElement | null)?.reset();
+    const idField = document.getElementById('f_id') as HTMLInputElement | null;
+    if (idField) idField.value = '';
+    (document.getElementById('f_color') as HTMLInputElement | null)?.setAttribute('value', '#00E0FF');
+    updatePreview('');
+    if (modalError) modalError.style.display = 'none';
+  }
+
+  document.getElementById('btnCloseModal')?.addEventListener('click', closeModal);
+  overlay?.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  document.getElementById('btnAddRealisation')?.addEventListener('click', () => {
+    (document.getElementById('f_id') as HTMLInputElement | null)!.value = '';
+    openModal('Ajouter une réalisation');
+  });
+
+  // ─── Domaine → couleur auto ───────────────────────────────────────────────
+  document.getElementById('f_domain')?.addEventListener('change', (e) => {
+    const val = (e.target as HTMLSelectElement).value;
+    const colorInput = document.getElementById('f_color') as HTMLInputElement | null;
+    if (colorInput && DOMAIN_COLORS[val]) colorInput.value = DOMAIN_COLORS[val];
+  });
+
+  // ─── Upload image ─────────────────────────────────────────────────────────
+  function updatePreview(url: string): void {
+    const preview = document.getElementById('imgPreview') as HTMLImageElement | null;
+    const placeholder = document.getElementById('uploadPlaceholder');
+    if (url) {
+      if (preview) { preview.src = url; preview.style.display = 'block'; }
+      if (placeholder) placeholder.style.display = 'none';
+    } else {
+      if (preview) { preview.src = ''; preview.style.display = 'none'; }
+      if (placeholder) placeholder.style.display = 'block';
+    }
+  }
+
+  document.getElementById('btnPickFile')?.addEventListener('click', () => {
+    (document.getElementById('fileInput') as HTMLInputElement | null)?.click();
+  });
+
+  document.getElementById('fileInput')?.addEventListener('change', async (e) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    const status = document.getElementById('uploadStatus');
+    const ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
+
+    if (!ALLOWED.includes(file.type)) {
+      if (status) {
+        status.textContent = 'Format non supporté — JPEG, PNG, WebP ou AVIF uniquement';
+        status.style.cssText = 'display:block;background:#EF444415;color:#EF4444;font-size:12px;padding:6px 10px;border-radius:6px;margin-bottom:8px';
+        setTimeout(() => { status.style.display = 'none'; }, 4000);
+      }
+      (e.target as HTMLInputElement).value = '';
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      if (status) {
+        status.textContent = 'Fichier trop lourd — 5 MB maximum';
+        status.style.cssText = 'display:block;background:#EF444415;color:#EF4444;font-size:12px;padding:6px 10px;border-radius:6px;margin-bottom:8px';
+        setTimeout(() => { status.style.display = 'none'; }, 4000);
+      }
+      (e.target as HTMLInputElement).value = '';
+      return;
+    }
+
+    if (status) {
+      status.textContent = 'Envoi en cours…';
+      status.style.cssText = 'display:block;background:#00E0FF15;color:#00E0FF;font-size:12px;padding:6px 10px;border-radius:6px;margin-bottom:8px';
+    }
+
+    const fd = new FormData();
+    fd.append('image', file);
+    try {
+      const res = await fetch('/api/admin/upload', { method: 'POST', body: fd });
+      const data = await res.json() as { url?: string; error?: string };
+      if (res.ok && data.url) {
+        (document.getElementById('f_cover_image') as HTMLInputElement).value = data.url;
+        updatePreview(data.url);
+        if (status) { status.textContent = 'Image uploadée avec succès'; status.style.background = '#2BE09015'; status.style.color = '#2BE090'; }
+      } else {
+        if (status) { status.textContent = data.error ?? 'Erreur upload'; status.style.background = '#EF444415'; status.style.color = '#EF4444'; }
+      }
+    } catch {
+      if (status) { status.textContent = 'Erreur réseau'; status.style.background = '#EF444415'; status.style.color = '#EF4444'; }
+    }
+    setTimeout(() => { if (status) status.style.display = 'none'; }, 4000);
+    (e.target as HTMLInputElement).value = '';
+  });
+
+  document.getElementById('f_cover_image')?.addEventListener('input', (e) => {
+    updatePreview((e.target as HTMLInputElement).value.trim());
+  });
+
+  // ─── Géocodage Nominatim ─────────────────────────────────────────────────
+  document.getElementById('btnGeocode')?.addEventListener('click', async () => {
+    const cityInput = document.getElementById('f_city') as HTMLInputElement | null;
+    const latInput = document.getElementById('f_lat') as HTMLInputElement | null;
+    const lngInput = document.getElementById('f_lng') as HTMLInputElement | null;
+    const btn = document.getElementById('btnGeocode') as HTMLButtonElement | null;
+    const city = cityInput?.value?.trim();
+    if (!city || !btn) return;
+    btn.textContent = '…';
+    btn.disabled = true;
+    try {
+      const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(city + ', France')}&format=json&limit=1`;
+      const res = await fetch(url, { headers: { 'User-Agent': 'YKGroupe-Admin/1.0' } });
+      const data = await res.json() as Array<{ lat: string; lon: string }>;
+      if (data.length > 0 && latInput && lngInput) {
+        latInput.value = parseFloat(data[0].lat).toFixed(6);
+        lngInput.value = parseFloat(data[0].lon).toFixed(6);
+        btn.textContent = 'OK';
+      } else {
+        btn.textContent = 'Non trouvé';
+      }
+    } catch {
+      btn.textContent = 'Erreur';
+    }
+    setTimeout(() => { if (btn) { btn.textContent = 'Géocoder'; btn.disabled = false; } }, 2000);
+  });
+
+  // ─── Éditer une réalisation ───────────────────────────────────────────────
+  function editRealisation(btn: HTMLButtonElement): void {
+    const raw = btn.dataset['realisation'];
+    if (!raw) return;
+    const r = JSON.parse(raw) as {
+      id: number; client_name: string; city: string; domain: string;
+      description: string | null; website_url: string | null; cover_image: string | null;
+      lat: number | null; lng: number | null; color: string; show_on_map: number; is_published: number;
+    };
+    const field = (id: string): HTMLInputElement | null => document.getElementById(id) as HTMLInputElement | null;
+    field('f_id')!.value = String(r.id);
+    field('f_client_name')!.value = r.client_name;
+    field('f_city')!.value = r.city;
+    (document.getElementById('f_domain') as HTMLSelectElement | null)!.value = r.domain;
+    (document.getElementById('f_description') as HTMLTextAreaElement | null)!.value = r.description ?? '';
+    field('f_website_url')!.value = r.website_url ?? '';
+    field('f_cover_image')!.value = r.cover_image ?? '';
+    updatePreview(r.cover_image ?? '');
+    field('f_lat')!.value = r.lat != null ? String(r.lat) : '';
+    field('f_lng')!.value = r.lng != null ? String(r.lng) : '';
+    field('f_color')!.value = r.color;
+    (field('f_show_on_map') as HTMLInputElement)!.checked = !!r.show_on_map;
+    (field('f_is_published') as HTMLInputElement)!.checked = !!r.is_published;
+    openModal('Éditer la réalisation');
+  }
+
+  // ─── Supprimer une réalisation ────────────────────────────────────────────
+  async function deleteRealisation(btn: HTMLButtonElement): Promise<void> {
+    const id = Number(btn.dataset['id']);
+    if (!id) return;
+
+    const clientName = btn.closest('tr')?.querySelector('strong')?.textContent ?? 'cette réalisation';
+    type GlobalWithConfirm = { showConfirmDialog: (t: string, m: string) => Promise<boolean> };
+    const confirmed = await (window as unknown as GlobalWithConfirm).showConfirmDialog(
+      'Supprimer la réalisation',
+      `Supprimer « ${clientName} » définitivement ? Cette action est irréversible.`
+    );
+    if (!confirmed) return;
+
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    const res = await fetch('/api/admin/realisations', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id }),
+    });
+    btn.removeAttribute('aria-busy');
+    if (res.ok) {
+      btn.closest('tr')?.remove();
+    } else {
+      // Réaffiche la dialog avec le message d'erreur — pas d'alert() bloquant
+      await (window as unknown as GlobalWithConfirm).showConfirmDialog(
+        'Erreur',
+        'La suppression a échoué. Veuillez réessayer.'
+      );
+      btn.disabled = false;
+    }
+  }
+
+  // ─── Event delegation sur tbody ──────────────────────────────────────────
+  document.querySelector('tbody')?.addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest('button[data-action]');
+    if (!btn) return;
+    const action = (btn as HTMLElement).dataset['action'];
+    if (action === 'edit') editRealisation(btn as HTMLButtonElement);
+    if (action === 'delete') deleteRealisation(btn as HTMLButtonElement);
+  });
+
+  // ─── Soumettre le formulaire ──────────────────────────────────────────────
+  document.getElementById('realisationForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target as HTMLFormElement;
+    const submitBtn = document.getElementById('btnModalSubmit') as HTMLButtonElement | null;
+    if (modalError) modalError.style.display = 'none';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = '…';
+      submitBtn.setAttribute('aria-busy', 'true');
+    }
+
+    const idVal = (document.getElementById('f_id') as HTMLInputElement | null)?.value;
+    const isEdit = !!idVal;
+    const latVal = (document.getElementById('f_lat') as HTMLInputElement | null)?.value;
+    const lngVal = (document.getElementById('f_lng') as HTMLInputElement | null)?.value;
+
+    const payload = {
+      id: isEdit ? Number(idVal) : undefined,
+      client_name: (form['client_name'] as HTMLInputElement).value.trim(),
+      city: (form['city'] as HTMLInputElement).value.trim(),
+      domain: (form['domain'] as HTMLSelectElement).value,
+      description: (form['description'] as HTMLTextAreaElement).value.trim() || null,
+      website_url: (form['website_url'] as HTMLInputElement).value.trim() || null,
+      cover_image: (form['cover_image'] as HTMLInputElement).value.trim() || null,
+      lat: latVal ? parseFloat(latVal) : null,
+      lng: lngVal ? parseFloat(lngVal) : null,
+      color: (form['color'] as HTMLInputElement).value,
+      show_on_map: (form['show_on_map'] as HTMLInputElement).checked,
+      is_published: (form['is_published'] as HTMLInputElement).checked,
+    };
+
+    const res = await fetch('/api/admin/realisations', {
+      method: isEdit ? 'PUT' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (submitBtn) submitBtn.removeAttribute('aria-busy');
+
+    if (res.ok) {
+      closeModal();
+      window.location.reload();
+    } else {
+      const data = await res.json() as { error?: string };
+      if (modalError) { modalError.textContent = data.error ?? 'Erreur.'; modalError.style.display = 'block'; }
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Enregistrer'; }
+    }
+  });
+</script>

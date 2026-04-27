@@ -1,0 +1,220 @@
+---
+export const prerender = false;
+
+import AdminLayout from '@layouts/AdminLayout.astro';
+
+// ─── État des bindings Cloudflare ─────────────────────────────────────────────
+const env = Astro.locals.runtime?.env;
+
+interface BindingStatus {
+  name: string;
+  description: string;
+  ok: boolean;
+}
+
+const bindings: BindingStatus[] = [
+  {
+    name: 'DB (D1)',
+    description: 'Base de données SQLite — réservations, réalisations, disponibilités',
+    ok: !!env?.DB,
+  },
+  {
+    name: 'RATE_LIMIT (KV)',
+    description: 'Rate limiting anti-spam pour formulaires et routes publiques',
+    ok: !!env?.RATE_LIMIT,
+  },
+  {
+    name: 'ASSETS_BUCKET (R2)',
+    description: 'Stockage images — galerie médias et couvertures réalisations',
+    ok: !!env?.ASSETS_BUCKET,
+  },
+  {
+    name: 'ADMIN_TOKEN',
+    description: 'Token secret d\'authentification admin',
+    ok: !!env?.ADMIN_TOKEN,
+  },
+  {
+    name: 'RESEND_API_KEY',
+    description: 'API Resend — envoi des emails de confirmation',
+    ok: !!env?.RESEND_API_KEY,
+  },
+  {
+    name: 'TURNSTILE_SECRET_KEY',
+    description: 'Cloudflare Turnstile — protection anti-bot formulaire contact',
+    ok: !!env?.TURNSTILE_SECRET_KEY,
+  },
+];
+
+const googleBindings: BindingStatus[] = [
+  {
+    name: 'GOOGLE_OAUTH_CLIENT_ID',
+    description: 'OAuth Google — lecture avis Business Profile',
+    ok: !!(env?.GOOGLE_OAUTH_CLIENT_ID ?? import.meta.env.GOOGLE_OAUTH_CLIENT_ID),
+  },
+  {
+    name: 'GOOGLE_OAUTH_CLIENT_SECRET',
+    description: 'OAuth Google — secret client',
+    ok: !!(env?.GOOGLE_OAUTH_CLIENT_SECRET ?? import.meta.env.GOOGLE_OAUTH_CLIENT_SECRET),
+  },
+  {
+    name: 'GOOGLE_MAPS_API_KEY',
+    description: 'Google Maps JS API — carte interactive',
+    ok: !!(env?.GOOGLE_MAPS_API_KEY ?? import.meta.env.GOOGLE_MAPS_API_KEY),
+  },
+];
+
+const dbOk = !!env?.DB;
+---
+
+<AdminLayout title="Paramètres" currentPage="parametres">
+
+  <!-- Migrations BDD -->
+  <section class="section">
+    <div class="params-section">
+      <h2>Base de données</h2>
+      <div class="card card-pad">
+        <p style="font-size:13px;color:#8A8FAA;margin-bottom:16px;line-height:1.6">
+          Cliquez sur "Appliquer les migrations" après chaque mise à jour du site pour créer les
+          nouvelles tables manquantes. L'opération est <strong style="color:#F4F5FA">non-destructive</strong>
+          — les données existantes ne sont pas effacées.
+        </p>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <button class="btn-primary" id="btnInitDb" disabled={!dbOk} style="display:flex;align-items:center;gap:8px">
+            <svg id="migrationSpinner" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="display:none">
+              <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+            </svg>
+            <span id="btnInitDbLabel">{dbOk ? 'Appliquer les migrations' : 'DB non configurée'}</span>
+          </button>
+          <span id="initDbStatus" style="font-size:13px;color:#8A8FAA" role="status" aria-live="polite"></span>
+        </div>
+        {!dbOk && (
+          <p style="margin-top:12px;font-size:12px;color:#EF4444">
+            Le binding D1 "DB" n'est pas configuré. Ajoutez-le dans Cloudflare Pages &gt; Settings &gt; Functions.
+          </p>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Bindings Cloudflare -->
+  <section class="section">
+    <div class="params-section">
+      <h2>Bindings Cloudflare</h2>
+      <div class="binding-list">
+        {bindings.map((b) => (
+          <div class="binding-item">
+            <span class={b.ok ? 'binding-ok' : 'binding-missing'}>
+              {b.ok ? '●' : '○'}
+            </span>
+            <span class="binding-name">{b.name}</span>
+            <span class="binding-desc">{b.description}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Variables Google -->
+  <section class="section">
+    <div class="params-section">
+      <h2>Intégrations Google</h2>
+      <div class="binding-list">
+        {googleBindings.map((b) => (
+          <div class="binding-item">
+            <span class={b.ok ? 'binding-ok' : 'binding-missing'}>
+              {b.ok ? '●' : '○'}
+            </span>
+            <span class="binding-name">{b.name}</span>
+            <span class="binding-desc">{b.description}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Informations système -->
+  <section class="section">
+    <div class="params-section">
+      <h2>Informations système</h2>
+      <div class="card card-pad">
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+          <div style="display:flex;gap:16px">
+            <span style="color:#8A8FAA;min-width:160px">Framework</span>
+            <span style="color:#F4F5FA">Astro 5 (SSR Cloudflare)</span>
+          </div>
+          <div style="display:flex;gap:16px">
+            <span style="color:#8A8FAA;min-width:160px">Runtime</span>
+            <span style="color:#F4F5FA">Cloudflare Workers (Edge)</span>
+          </div>
+          <div style="display:flex;gap:16px">
+            <span style="color:#8A8FAA;min-width:160px">Dashboard version</span>
+            <span style="color:#F4F5FA">v2.0 — multi-pages</span>
+          </div>
+          <div style="display:flex;gap:16px">
+            <span style="color:#8A8FAA;min-width:160px">Bindings actifs</span>
+            <span style="color:#F4F5FA">{bindings.filter((b) => b.ok).length} / {bindings.length}</span>
+          </div>
+          <div style="display:flex;gap:16px">
+            <span style="color:#8A8FAA;min-width:160px">Intégrations Google</span>
+            <span style="color:#F4F5FA">{googleBindings.filter((b) => b.ok).length} / {googleBindings.length}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Actions rapides -->
+  <section class="section">
+    <div class="params-section">
+      <h2>Actions</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a href="/v9ex67b/" class="btn-secondary" style="text-decoration:none">Retour au dashboard</a>
+        <a href="/" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="text-decoration:none">Voir le site public →</a>
+        <a href="https://dash.cloudflare.com" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="text-decoration:none">Cloudflare Dashboard →</a>
+      </div>
+    </div>
+  </section>
+
+</AdminLayout>
+
+<script>
+  // ─── Spinner animation ────────────────────────────────────────────────────
+  const spinnerStyle = document.createElement('style');
+  spinnerStyle.textContent = `
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #migrationSpinner { transform-origin: center; }
+    #migrationSpinner.spinning { animation: spin .8s linear infinite; display: block !important; }
+    @media (prefers-reduced-motion: reduce) { #migrationSpinner.spinning { animation: none; } }
+  `;
+  document.head.appendChild(spinnerStyle);
+
+  // ─── Migrations BDD ────────────────────────────────────────────────────────
+  document.getElementById('btnInitDb')?.addEventListener('click', async () => {
+    const btn = document.getElementById('btnInitDb') as HTMLButtonElement | null;
+    const label = document.getElementById('btnInitDbLabel');
+    const spinner = document.getElementById('migrationSpinner');
+    const status = document.getElementById('initDbStatus');
+    if (!btn || btn.disabled) return;
+
+    btn.disabled = true;
+    if (label) label.textContent = 'Migrations en cours…';
+    if (spinner) spinner.classList.add('spinning');
+    if (status) { status.textContent = ''; status.style.color = '#8A8FAA'; }
+
+    const res = await fetch('/api/admin/init-db', { method: 'POST' });
+    const data = await res.json() as { success?: boolean; message?: string; error?: string };
+
+    if (spinner) spinner.classList.remove('spinning');
+
+    if (res.ok) {
+      if (status) { status.textContent = '✓ Tables créées / vérifiées.'; status.style.color = '#10B981'; }
+      if (label) label.textContent = 'Appliquer les migrations';
+      btn.disabled = false;
+      setTimeout(() => window.location.reload(), 1800);
+    } else {
+      if (status) { status.textContent = data.error ?? 'Erreur.'; status.style.color = '#EF4444'; }
+      btn.disabled = false;
+      if (label) label.textContent = 'Appliquer les migrations';
+    }
+  });
+</script>

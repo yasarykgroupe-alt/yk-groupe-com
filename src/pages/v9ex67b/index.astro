@@ -1,17 +1,9 @@
 ---
 export const prerender = false;
-import { getDb, getUpcomingBookings, getPastBookings, getAvailability } from '@lib/db';
-import { hashToken } from '@lib/security';
-import type { Booking, Availability } from '@lib/db';
 
-// ─── Auth ────────────────────────────────────────────────────────────────────
-const env = Astro.locals.runtime?.env;
-const adminToken = env?.ADMIN_TOKEN;
-const sessionCookie = Astro.cookies.get('yk_admin');
-const expectedHash = adminToken ? await hashToken(adminToken) : '';
-if (!adminToken || sessionCookie?.value !== expectedHash) {
-  return Astro.redirect('/v9ex67b/login/');
-}
+import AdminLayout from '@layouts/AdminLayout.astro';
+import { getDb, getUpcomingBookings, getPastBookings } from '@lib/db';
+import type { Booking } from '@lib/db';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface Realisation {
@@ -19,12 +11,9 @@ interface Realisation {
   client_name: string;
   city: string;
   domain: string;
-  description: string | null;
   website_url: string | null;
   cover_image: string | null;
   lat: number | null;
-  lng: number | null;
-  color: string;
   show_on_map: number;
   is_published: number;
   created_at: string;
@@ -33,7 +22,6 @@ interface Realisation {
 // ─── Données DB ───────────────────────────────────────────────────────────────
 let upcoming: Booking[] = [];
 let past: Booking[] = [];
-let availability: Availability[] = [];
 let realisations: Realisation[] = [];
 let dbConfigured = false;
 let dbError = '';
@@ -41,27 +29,17 @@ let dbError = '';
 try {
   const db = getDb(Astro.locals);
   dbConfigured = true;
-  const [u, p, a, r] = await Promise.all([
+  const [u, p, r] = await Promise.all([
     getUpcomingBookings(db),
     getPastBookings(db),
-    getAvailability(db),
     db.prepare('SELECT * FROM realisations ORDER BY created_at DESC').all<Realisation>(),
   ]);
   upcoming = u;
   past = p;
-  availability = a;
   realisations = r.results ?? [];
 } catch (e) {
   dbError = e instanceof Error ? e.message : String(e);
 }
-
-const DAY_NAMES = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
-
-const DOMAINS = [
-  'Automobile', 'BTP', 'Construction', 'Santé', 'Optique', 'Commerce',
-  'Beauté', 'Design', 'Assurance', 'Alimentation', 'Artisan', 'Restauration',
-  'Immobilier', 'Logistique', 'Conseil', 'Digital', 'Autre',
-];
 
 function fmtDate(d: string): string {
   return new Date(d + 'T12:00:00Z').toLocaleDateString('fr-FR', {
@@ -69,297 +47,83 @@ function fmtDate(d: string): string {
   });
 }
 
-const statusLabel = (s: string) =>
+const statusLabel = (s: string): string =>
   s === 'confirmed' ? 'Confirmé' : s === 'cancelled' ? 'Annulé' : 'Terminé';
-const statusColor = (s: string) =>
+const statusColor = (s: string): string =>
   s === 'confirmed' ? '#10B981' : s === 'cancelled' ? '#EF4444' : '#8A8FAA';
+
+const upcomingConfirmed = upcoming.filter((b) => b.status === 'confirmed');
+const nextFive = upcomingConfirmed.slice(0, 5);
+const recentFive = realisations.slice(0, 5);
 ---
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Admin — YK Groupe</title>
-  <meta name="robots" content="noindex,nofollow"/>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #07080D; color: #F4F5FA; min-height: 100vh; }
-    .adm-header {
-      background: #101119; border-bottom: 1px solid #22253A;
-      padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    }
-    .adm-header img { height: 28px; }
-    .adm-header span { color: #8A8FAA; font-size: 13px; }
-    .btn-logout {
-      background: #181A26; border: 1px solid #22253A; color: #C9CCE0;
-      font-size: 13px; padding: 6px 14px; border-radius: 8px; cursor: pointer;
-    }
-    .btn-logout:hover { border-color: #EF4444; color: #EF4444; }
-    .adm-main { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
-    .section { margin-bottom: 40px; }
-    .section-title {
-      font-size: 16px; font-weight: 700; color: #F4F5FA;
-      margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
-    }
-    .badge { background: #00E0FF22; color: #00E0FF; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
-    .card { background: #101119; border: 1px solid #22253A; border-radius: 16px; overflow: hidden; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    thead th {
-      text-align: left; padding: 12px 16px; color: #8A8FAA;
-      font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
-      border-bottom: 1px solid #22253A;
-    }
-    tbody tr { border-bottom: 1px solid #181A26; transition: background .15s; }
-    tbody tr:last-child { border-bottom: none; }
-    tbody tr:hover { background: #181A26; }
-    td { padding: 12px 16px; vertical-align: middle; }
-    .status-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
-    .btn-sm {
-      font-size: 12px; padding: 5px 12px; border-radius: 8px; cursor: pointer; transition: background .15s; border: 1px solid;
-    }
-    .btn-cancel { background: #EF444420; border-color: #EF444440; color: #EF4444; }
-    .btn-cancel:hover { background: #EF444430; }
-    .btn-cancel:disabled { opacity: .4; cursor: not-allowed; }
-    .btn-edit { background: #00E0FF15; border-color: #00E0FF30; color: #00E0FF; }
-    .btn-edit:hover { background: #00E0FF25; }
-    .btn-primary {
-      background: linear-gradient(135deg, #00E0FF, #A78BFA);
-      color: #07080D; font-weight: 700; font-size: 13px;
-      padding: 8px 18px; border: none; border-radius: 10px; cursor: pointer;
-    }
-    .empty { padding: 40px; text-align: center; color: #8A8FAA; font-size: 14px; }
-    .avail-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; padding: 20px; }
-    .avail-day { background: #181A26; border: 1px solid #22253A; border-radius: 12px; padding: 16px; }
-    .avail-day label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; }
-    .avail-day input[type="checkbox"] { accent-color: #00E0FF; width: 16px; height: 16px; }
-    .avail-times { display: flex; gap: 8px; margin-top: 10px; }
-    .avail-times input {
-      flex: 1; background: #101119; border: 1px solid #22253A; border-radius: 6px;
-      color: #F4F5FA; font-size: 13px; padding: 6px 8px; outline: none;
-    }
-    .avail-times input:focus { border-color: #00E0FF; }
-    .btn-save-avail {
-      display: block; margin: 0 20px 20px auto;
-      background: linear-gradient(135deg, #00E0FF, #A78BFA);
-      color: #07080D; font-weight: 700; font-size: 14px; padding: 10px 24px;
-      border: none; border-radius: 10px; cursor: pointer;
-    }
-    .alert { padding: 16px 20px; border-radius: 12px; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
-    .alert-warn { background: #FBBF2415; border: 1px solid #FBBF2440; color: #FBBF24; }
-    .btn-init {
-      display: inline-block; margin-top: 10px; background: #FBBF24; color: #07080D;
-      font-weight: 700; font-size: 13px; padding: 8px 18px; border: none; border-radius: 8px; cursor: pointer;
-    }
-    details summary { cursor: pointer; }
-    details summary::marker { color: #8A8FAA; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 32px; }
-    .stat { background: #101119; border: 1px solid #22253A; border-radius: 12px; padding: 20px; text-align: center; }
-    .stat-val { font-size: 28px; font-weight: 900; color: #00E0FF; }
-    .stat-label { font-size: 12px; color: #8A8FAA; margin-top: 4px; }
-    /* Section header avec bouton */
-    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-    .section-header .section-title { margin-bottom: 0; }
-    /* Dot couleur */
-    .color-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
-    /* Modal */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(7,8,13,.85); backdrop-filter: blur(4px);
-      z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px;
-    }
-    .modal-overlay.hidden { display: none; }
-    .modal {
-      background: #101119; border: 1px solid #22253A; border-radius: 20px;
-      padding: 32px; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto;
-    }
-    .modal h3 { font-size: 18px; font-weight: 700; margin-bottom: 20px; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .form-grid .full { grid-column: 1 / -1; }
-    .field label { display: block; font-size: 12px; font-weight: 600; color: #8A8FAA; margin-bottom: 5px; }
-    .field input, .field select, .field textarea {
-      width: 100%; background: #181A26; border: 1px solid #22253A; border-radius: 8px;
-      color: #F4F5FA; font-size: 14px; padding: 10px 12px; outline: none;
-    }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: #00E0FF; }
-    .field textarea { resize: vertical; min-height: 70px; }
-    .field select option { background: #181A26; }
-    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
-    .btn-cancel-modal {
-      background: #181A26; border: 1px solid #22253A; color: #C9CCE0;
-      font-size: 14px; padding: 10px 20px; border-radius: 10px; cursor: pointer;
-    }
-    .geocode-row { display: flex; gap: 8px; align-items: flex-end; }
-    .geocode-row .field { flex: 1; }
-    .btn-geocode {
-      background: #22253A; border: 1px solid #343855; color: #C9CCE0;
-      font-size: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer;
-      white-space: nowrap; flex-shrink: 0;
-    }
-    .btn-geocode:hover { border-color: #00E0FF; color: #00E0FF; }
-    .latLng-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .toggle-row { display: flex; gap: 16px; margin-top: 4px; }
-    .toggle-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 14px; }
-    .toggle-row input[type="checkbox"] { accent-color: #00E0FF; width: 16px; height: 16px; }
-    .upload-zone { border: 1px solid #22253A; border-radius: 10px; padding: 12px; background: #181A26; }
-    .upload-zone input[type="url"] { width: 100%; background: #0D0E18; border: 1px solid #22253A; color: #F4F5FA; font-size: 13px; padding: 8px 12px; border-radius: 8px; }
-    .upload-zone input[type="url"]:focus { border-color: #00E0FF; outline: none; }
-    #imgPreview { width: 100%; height: 120px; object-fit: cover; border-radius: 6px; margin-bottom: 8px; display: none; }
-    .upload-placeholder { padding: 12px; text-align: center; color: #5A5F7A; font-size: 13px; border: 1px dashed #343855; border-radius: 6px; margin-bottom: 8px; }
-    .btn-upload { background: #22253A; border: 1px solid #343855; color: #C9CCE0; font-size: 12px; padding: 8px 14px; border-radius: 8px; cursor: pointer; width: 100%; margin-bottom: 8px; }
-    .btn-upload:hover { border-color: #00E0FF; color: #00E0FF; }
-    .upload-divider { font-size: 11px; color: #5A5F7A; margin: 0 0 6px; }
-    @media (max-width: 640px) {
-      thead th:nth-child(4), td:nth-child(4) { display: none; }
-      .adm-main { padding: 20px 16px; }
-      .form-grid { grid-template-columns: 1fr; }
-      .form-grid .full { grid-column: 1; }
-    }
-  </style>
-</head>
-<body>
+<AdminLayout title="Vue d'ensemble" currentPage="overview">
 
-<!-- Header -->
-<header class="adm-header">
-  <div style="display:flex;align-items:center;gap:12px">
-    <img src="https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/logo-yk-groupe-white.png" alt="YK Groupe" width="120" height="38" style="height:38px;width:auto"/>
-    <span>Dashboard Admin</span>
-  </div>
-  <form method="POST" action="/api/admin/logout">
-    <button type="submit" class="btn-logout">Déconnexion</button>
-  </form>
-</header>
-
-<main class="adm-main">
-
-  <!-- Alert DB non configurée (binding D1 absent) -->
   {!dbConfigured && (
     <div class="alert alert-warn">
-      <strong>⚠️ Base de données non configurée</strong><br/>
+      <strong>Base de données non configurée</strong><br/>
       {dbError || 'Ajoutez le binding D1 "DB" dans Cloudflare Pages > Settings > Functions.'}
+      <br/>
+      <a href="/v9ex67b/parametres/" style="color:#FBBF24;font-weight:700;font-size:13px;margin-top:8px;display:inline-block">
+        Aller aux paramètres →
+      </a>
     </div>
   )}
 
-  <!-- Stats -->
+  <!-- Stats cards -->
   <div class="stats">
-    <div class="stat">
-      <div class="stat-val">{upcoming.filter(b => b.status === 'confirmed').length}</div>
+    <div class="stat stat-cyan">
+      <div class="stat-val">{upcomingConfirmed.length}</div>
       <div class="stat-label">RDV à venir</div>
     </div>
-    <div class="stat">
-      <div class="stat-val">{upcoming.length + past.length}</div>
-      <div class="stat-label">Total RDV</div>
+    <div class="stat stat-violet">
+      <div class="stat-val">{realisations.length}</div>
+      <div class="stat-label">Total réalisations</div>
     </div>
-    <div class="stat">
-      <div class="stat-val">{realisations.filter(r => r.is_published).length}</div>
-      <div class="stat-label">Réalisations</div>
+    <div class="stat stat-green">
+      <div class="stat-val">{realisations.filter((r) => r.is_published).length}</div>
+      <div class="stat-label">Publiées</div>
     </div>
-    <div class="stat">
-      <div class="stat-val">{realisations.filter(r => r.show_on_map && r.lat).length}</div>
+    <div class="stat stat-amber">
+      <div class="stat-val">{realisations.filter((r) => r.show_on_map && r.lat).length}</div>
       <div class="stat-label">Sur la carte</div>
     </div>
   </div>
 
-  <!-- ─── Réalisations ──────────────────────────────────────────────────────── -->
+  <!-- Prochains RDV -->
   <section class="section">
     <div class="section-header">
       <div class="section-title">
-        🗺️ Réalisations
-        <span class="badge">{realisations.length}</span>
+        Prochains RDV
+        <span class="badge">{upcomingConfirmed.length}</span>
       </div>
-      <button class="btn-primary" id="btnAddRealisation">+ Ajouter</button>
+      <a href="/v9ex67b/reservations/" style="font-size:13px;color:#00E0FF;text-decoration:none">
+        Voir tous →
+      </a>
     </div>
     <div class="card">
-      {realisations.length === 0 ? (
-        <div class="empty">Aucune réalisation. Cliquez sur "Ajouter" pour commencer.</div>
+      {nextFive.length === 0 ? (
+        <div class="empty">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span>{dbConfigured ? 'Aucun rendez-vous à venir.' : 'DB non configurée.'}</span>
+        </div>
       ) : (
         <table>
           <thead>
             <tr>
-              <th>Client</th>
-              <th>Ville · Domaine</th>
-              <th>Site web</th>
-              <th>Carte</th>
-              <th>Publié</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {realisations.map((r) => (
-              <tr data-id={r.id}>
-                <td>
-                  <div style="display:flex;align-items:center;gap:8px">
-                    <span class="color-dot" style={`background:${r.color}`}></span>
-                    <strong>{r.client_name}</strong>
-                  </div>
-                </td>
-                <td>
-                  <span style="color:#C9CCE0">{r.city}</span><br/>
-                  <span style="font-size:12px;color:#8A8FAA">{r.domain}</span>
-                </td>
-                <td>
-                  {r.website_url ? (
-                    <a href={r.website_url} target="_blank" rel="noopener noreferrer" style="color:#00E0FF;font-size:12px">
-                      Voir →
-                    </a>
-                  ) : (
-                    <span style="color:#343855;font-size:12px">—</span>
-                  )}
-                </td>
-                <td>
-                  <span class="status-badge" style={r.show_on_map && r.lat ? 'background:#10B98120;color:#10B981' : 'background:#EF444420;color:#EF4444'}>
-                    {r.show_on_map && r.lat ? '✓' : '✗'}
-                  </span>
-                </td>
-                <td>
-                  <span class="status-badge" style={r.is_published ? 'background:#10B98120;color:#10B981' : 'background:#8A8FAA20;color:#8A8FAA'}>
-                    {r.is_published ? 'Oui' : 'Non'}
-                  </span>
-                </td>
-                <td style="display:flex;gap:6px">
-                  <button
-                    class="btn-sm btn-edit"
-                    data-id={r.id}
-                    data-realisation={JSON.stringify(r)}
-                    onclick="editRealisation(this)"
-                  >Éditer</button>
-                  <button
-                    class="btn-sm btn-cancel"
-                    data-id={r.id}
-                    onclick="deleteRealisation(this)"
-                  >Suppr.</button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-    </div>
-  </section>
-
-  <!-- ─── Réservations à venir ─────────────────────────────────────────────── -->
-  <section class="section">
-    <div class="section-title">
-      📅 Réservations à venir
-      <span class="badge">{upcoming.filter(b => b.status === 'confirmed').length}</span>
-    </div>
-    <div class="card">
-      {upcoming.length === 0 ? (
-        <div class="empty">Aucune réservation à venir.</div>
-      ) : (
-        <table>
-          <thead>
-            <tr>
-              <th>Date & heure</th>
+              <th>Date &amp; heure</th>
               <th>Client</th>
               <th>Service</th>
               <th>Contact</th>
               <th>Statut</th>
-              <th></th>
             </tr>
           </thead>
           <tbody>
-            {upcoming.map((b) => (
-              <tr data-id={b.id}>
+            {nextFive.map((b) => (
+              <tr>
                 <td>
                   <strong>{fmtDate(b.date)}</strong><br/>
                   <span style="color:#8A8FAA;font-size:12px">{b.time}</span>
@@ -375,10 +139,62 @@ const statusColor = (s: string) =>
                     {statusLabel(b.status)}
                   </span>
                 </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  </section>
+
+  <!-- Réalisations récentes -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-title">
+        Réalisations récentes
+        <span class="badge">{realisations.length}</span>
+      </div>
+      <a href="/v9ex67b/realisations/" style="font-size:13px;color:#00E0FF;text-decoration:none">
+        Gérer →
+      </a>
+    </div>
+    <div class="card">
+      {recentFive.length === 0 ? (
+        <div class="empty">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+          <span>{dbConfigured ? 'Aucune réalisation.' : 'DB non configurée.'}</span>
+        </div>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Ville</th>
+              <th>Site web</th>
+              <th>Publié</th>
+            </tr>
+          </thead>
+          <tbody>
+            {recentFive.map((r) => (
+              <tr>
+                <td><strong>{r.client_name}</strong></td>
+                <td style="color:#C9CCE0">{r.city}</td>
                 <td>
-                  {b.status === 'confirmed' && (
-                    <button class="btn-sm btn-cancel" data-id={b.id} onclick="cancelBooking(this)">Annuler</button>
+                  {r.website_url ? (
+                    <a href={r.website_url} target="_blank" rel="noopener noreferrer" style="color:#00E0FF;font-size:12px">
+                      Voir →
+                    </a>
+                  ) : (
+                    <span style="color:#343855;font-size:12px">—</span>
                   )}
+                </td>
+                <td>
+                  <span class="status-badge" style={r.is_published ? 'background:#10B98120;color:#10B981' : 'background:#8A8FAA20;color:#8A8FAA'}>
+                    {r.is_published ? 'Oui' : 'Non'}
+                  </span>
                 </td>
               </tr>
             ))}
@@ -388,65 +204,20 @@ const statusColor = (s: string) =>
     </div>
   </section>
 
-  <!-- ─── Disponibilités ───────────────────────────────────────────────────── -->
-  <section class="section">
-    <div class="section-title">⚙️ Disponibilités</div>
-    <div class="card">
-      <div class="avail-grid" id="availGrid">
-        {availability.length === 0 ? (
-          <div style="padding:20px;color:#8A8FAA">Initialisez d'abord la base de données.</div>
-        ) : (
-          availability.map((a) => (
-            <div class="avail-day">
-              <label>
-                <input type="checkbox" data-day={a.day_of_week} checked={!!a.is_active} class="avail-check"/>
-                {DAY_NAMES[a.day_of_week]}
-              </label>
-              <div class="avail-times">
-                <input type="time" value={a.start_time} class="avail-start" data-day={a.day_of_week}/>
-                <input type="time" value={a.end_time} class="avail-end" data-day={a.day_of_week}/>
-              </div>
-            </div>
-          ))
-        )}
-      </div>
-      {availability.length > 0 && (
-        <button class="btn-save-avail" id="btnSaveAvail">Enregistrer les disponibilités</button>
-      )}
-    </div>
-  </section>
-
-  <!-- ─── Maintenance BDD ─────────────────────────────────────────────────── -->
-  <section class="section">
-    <details>
-      <summary class="section-title" style="margin-bottom:0;cursor:pointer">
-        🔧 Maintenance base de données
-      </summary>
-      <div class="card" style="margin-top:16px;padding:20px">
-        <p style="font-size:13px;color:#8A8FAA;margin-bottom:12px">
-          Cliquez ici après chaque mise à jour du site pour créer les nouvelles tables manquantes.
-          L'opération est <strong style="color:#F4F5FA">non-destructive</strong> — les données existantes ne sont pas effacées.
-        </p>
-        <button class="btn-primary" id="btnInitDb">Appliquer les migrations</button>
-        <span id="initDbStatus" style="margin-left:12px;font-size:13px;color:#8A8FAA"></span>
-      </div>
-    </details>
-  </section>
-
-  <!-- ─── Historique ───────────────────────────────────────────────────────── -->
+  <!-- Activité récente (passé) -->
   {past.length > 0 && (
     <section class="section">
       <details>
-        <summary class="section-title" style="margin-bottom:16px">
-          🕐 Historique ({past.length} RDV passés)
+        <summary class="section-title" style="cursor:pointer;margin-bottom:0">
+          Historique des RDV ({past.length} passés)
         </summary>
-        <div class="card" style="margin-top:16px">
+        <div class="card" style="margin-top:14px">
           <table>
             <thead>
-              <tr><th>Date & heure</th><th>Client</th><th>Service</th><th>Statut</th></tr>
+              <tr><th>Date &amp; heure</th><th>Client</th><th>Service</th><th>Statut</th></tr>
             </thead>
             <tbody>
-              {past.map((b) => (
+              {past.slice(0, 10).map((b) => (
                 <tr>
                   <td><strong>{fmtDate(b.date)}</strong> {b.time}</td>
                   <td>{b.client_name}<br/><span style="color:#8A8FAA;font-size:12px">{b.client_email}</span></td>
@@ -460,455 +231,14 @@ const statusColor = (s: string) =>
               ))}
             </tbody>
           </table>
+          {past.length > 10 && (
+            <div style="padding:12px 16px;font-size:13px;color:#8A8FAA;border-top:1px solid #22253A">
+              Et {past.length - 10} RDV supplémentaires — <a href="/v9ex67b/reservations/" style="color:#00E0FF">voir tous</a>
+            </div>
+          )}
         </div>
       </details>
     </section>
   )}
 
-</main>
-
-<!-- ─── Modal Réalisation ─────────────────────────────────────────────────── -->
-<div class="modal-overlay hidden" id="modalOverlay">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <h3 id="modalTitle">Ajouter une réalisation</h3>
-    <form id="realisationForm">
-      <input type="hidden" id="f_id" name="id" value=""/>
-
-      <div class="form-grid">
-        <!-- Nom client -->
-        <div class="field">
-          <label for="f_client_name">Nom du client *</label>
-          <input type="text" id="f_client_name" name="client_name" required placeholder="Ex: Garage des Volcans"/>
-        </div>
-
-        <!-- Domaine -->
-        <div class="field">
-          <label for="f_domain">Domaine / Secteur *</label>
-          <select id="f_domain" name="domain" required>
-            {DOMAINS.map((d) => <option value={d}>{d}</option>)}
-          </select>
-        </div>
-
-        <!-- Ville + géocodage -->
-        <div class="field full">
-          <label>Ville *</label>
-          <div class="geocode-row">
-            <div class="field" style="margin-bottom:0">
-              <input type="text" id="f_city" name="city" required placeholder="Ex: Clermont-Ferrand"/>
-            </div>
-            <button type="button" class="btn-geocode" id="btnGeocode">📍 Géocoder</button>
-          </div>
-        </div>
-
-        <!-- Lat / Lng -->
-        <div class="field full">
-          <label>Coordonnées GPS (auto-remplies après géocodage)</label>
-          <div class="latLng-row">
-            <input type="number" id="f_lat" name="lat" step="0.000001" placeholder="Latitude (ex: 45.774)"/>
-            <input type="number" id="f_lng" name="lng" step="0.000001" placeholder="Longitude (ex: 3.082)"/>
-          </div>
-        </div>
-
-        <!-- Site web -->
-        <div class="field">
-          <label for="f_website_url">URL du site web</label>
-          <input type="url" id="f_website_url" name="website_url" placeholder="https://..."/>
-        </div>
-
-        <!-- Image de couverture -->
-        <div class="field full">
-          <label>Image de couverture</label>
-          <div class="upload-zone">
-            <img id="imgPreview" alt="Aperçu de l'image" aria-hidden="true"/>
-            <div id="uploadPlaceholder" class="upload-placeholder">📷 Aucune image sélectionnée</div>
-            <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/avif" style="display:none"/>
-            <button type="button" id="btnPickFile" class="btn-upload">📂 Choisir un fichier (JPEG, PNG, WebP — max 5 MB)</button>
-            <div id="uploadStatus" style="display:none;font-size:12px;margin-bottom:8px;padding:6px 10px;border-radius:6px"></div>
-            <div class="upload-divider">ou coller une URL directement</div>
-            <input type="url" id="f_cover_image" name="cover_image" placeholder="https://.../image.jpg"/>
-          </div>
-        </div>
-
-        <!-- Description -->
-        <div class="field full">
-          <label for="f_description">Description (optionnel)</label>
-          <textarea id="f_description" name="description" placeholder="Brève description du projet réalisé…"></textarea>
-        </div>
-
-        <!-- Couleur -->
-        <div class="field">
-          <label for="f_color">Couleur sur la carte</label>
-          <input type="color" id="f_color" name="color" value="#00E0FF" style="height:42px;padding:4px 8px"/>
-        </div>
-
-        <!-- Toggles -->
-        <div class="field" style="display:flex;flex-direction:column;justify-content:flex-end">
-          <label style="margin-bottom:8px;font-size:12px;color:#8A8FAA;font-weight:600">Options</label>
-          <div class="toggle-row">
-            <label><input type="checkbox" id="f_show_on_map" name="show_on_map" checked/> Afficher sur la carte</label>
-            <label><input type="checkbox" id="f_is_published" name="is_published" checked/> Publié</label>
-          </div>
-        </div>
-      </div>
-
-      <p id="modalError" style="color:#EF4444;font-size:13px;margin-top:12px;display:none"></p>
-
-      <div class="modal-actions">
-        <button type="button" class="btn-cancel-modal" id="btnCloseModal">Annuler</button>
-        <button type="submit" class="btn-primary" id="btnModalSubmit">Enregistrer</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<script>
-  // ─── Color auto par domaine ───────────────────────────────────────────────
-  const DOMAIN_COLORS: Record<string, string> = {
-    'Digital': '#00E0FF', 'Conseil': '#00E0FF', 'Automobile': '#00E0FF', 'Logistique': '#00E0FF',
-    'Santé': '#2BE090', 'Optique': '#2BE090',
-    'Artisan': '#FB923C', 'BTP': '#FB923C', 'Construction': '#FB923C',
-    'Commerce': '#F472B6', 'Beauté': '#F472B6',
-    'Immobilier': '#A78BFA',
-    'Restauration': '#FBBF24', 'Alimentation': '#FBBF24',
-    'Design': '#A78BFA', 'Assurance': '#2BE090', 'Autre': '#8A8FAA',
-  };
-
-  // ─── Modal ────────────────────────────────────────────────────────────────
-  const overlay = document.getElementById('modalOverlay');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalError = document.getElementById('modalError');
-
-  function openModal(title: string) {
-    if (!overlay || !modalTitle) return;
-    modalTitle.textContent = title;
-    overlay.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeModal() {
-    if (!overlay) return;
-    overlay.classList.add('hidden');
-    document.body.style.overflow = '';
-    const form = document.getElementById('realisationForm') as HTMLFormElement | null;
-    form?.reset();
-    const idField = document.getElementById('f_id') as HTMLInputElement | null;
-    if (idField) idField.value = '';
-    (document.getElementById('f_color') as HTMLInputElement | null)?.setAttribute('value', '#00E0FF');
-    updatePreview('');
-    if (modalError) modalError.style.display = 'none';
-  }
-
-  document.getElementById('btnCloseModal')?.addEventListener('click', closeModal);
-  overlay?.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
-
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
-
-  // ─── Ouvrir pour ajout ────────────────────────────────────────────────────
-  document.getElementById('btnAddRealisation')?.addEventListener('click', () => {
-    (document.getElementById('f_id') as HTMLInputElement | null)!.value = '';
-    openModal('Ajouter une réalisation');
-  });
-
-  // ─── Domaine → couleur auto ───────────────────────────────────────────────
-  document.getElementById('f_domain')?.addEventListener('change', (e) => {
-    const val = (e.target as HTMLSelectElement).value;
-    const colorInput = document.getElementById('f_color') as HTMLInputElement | null;
-    if (colorInput && DOMAIN_COLORS[val]) colorInput.value = DOMAIN_COLORS[val];
-  });
-
-  // ─── Upload image ─────────────────────────────────────────────────────────
-  function updatePreview(url: string) {
-    const preview = document.getElementById('imgPreview') as HTMLImageElement | null;
-    const placeholder = document.getElementById('uploadPlaceholder');
-    if (url) {
-      if (preview) { preview.src = url; preview.style.display = 'block'; }
-      if (placeholder) placeholder.style.display = 'none';
-    } else {
-      if (preview) { preview.src = ''; preview.style.display = 'none'; }
-      if (placeholder) placeholder.style.display = 'block';
-    }
-  }
-
-  document.getElementById('btnPickFile')?.addEventListener('click', () => {
-    (document.getElementById('fileInput') as HTMLInputElement | null)?.click();
-  });
-
-  document.getElementById('fileInput')?.addEventListener('change', async (e) => {
-    const file = (e.target as HTMLInputElement).files?.[0];
-    if (!file) return;
-
-    const status = document.getElementById('uploadStatus');
-
-    // Validation côté client avant envoi
-    const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
-    if (!ALLOWED_TYPES.includes(file.type)) {
-      if (status) {
-        status.textContent = '❌ Format non supporté — JPEG, PNG, WebP ou AVIF uniquement';
-        status.style.display = 'block';
-        status.style.background = '#EF444415';
-        status.style.color = '#EF4444';
-        setTimeout(() => { status.style.display = 'none'; }, 4000);
-      }
-      (e.target as HTMLInputElement).value = '';
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      if (status) {
-        status.textContent = '❌ Fichier trop lourd — 5 MB maximum';
-        status.style.display = 'block';
-        status.style.background = '#EF444415';
-        status.style.color = '#EF4444';
-        setTimeout(() => { status.style.display = 'none'; }, 4000);
-      }
-      (e.target as HTMLInputElement).value = '';
-      return;
-    }
-
-    if (status) {
-      status.textContent = '⏳ Envoi en cours…';
-      status.style.display = 'block';
-      status.style.background = '#00E0FF15';
-      status.style.color = '#00E0FF';
-    }
-
-    const fd = new FormData();
-    fd.append('image', file);
-
-    try {
-      const res = await fetch('/api/admin/upload', { method: 'POST', body: fd });
-      const data = await res.json() as { url?: string; error?: string };
-
-      if (res.ok && data.url) {
-        (document.getElementById('f_cover_image') as HTMLInputElement).value = data.url;
-        updatePreview(data.url);
-        if (status) {
-          status.textContent = '✅ Image uploadée avec succès';
-          status.style.background = '#2BE09015';
-          status.style.color = '#2BE090';
-        }
-      } else {
-        if (status) {
-          status.textContent = '❌ ' + (data.error ?? 'Erreur upload');
-          status.style.background = '#EF444415';
-          status.style.color = '#EF4444';
-        }
-      }
-    } catch {
-      if (status) {
-        status.textContent = '❌ Erreur réseau';
-        status.style.background = '#EF444415';
-        status.style.color = '#EF4444';
-      }
-    }
-
-    setTimeout(() => { if (status) status.style.display = 'none'; }, 4000);
-    (e.target as HTMLInputElement).value = '';
-  });
-
-  document.getElementById('f_cover_image')?.addEventListener('input', (e) => {
-    updatePreview((e.target as HTMLInputElement).value.trim());
-  });
-
-  // ─── Géocodage Nominatim ─────────────────────────────────────────────────
-  document.getElementById('btnGeocode')?.addEventListener('click', async () => {
-    const cityInput = document.getElementById('f_city') as HTMLInputElement | null;
-    const latInput = document.getElementById('f_lat') as HTMLInputElement | null;
-    const lngInput = document.getElementById('f_lng') as HTMLInputElement | null;
-    const btn = document.getElementById('btnGeocode') as HTMLButtonElement | null;
-
-    const city = cityInput?.value?.trim();
-    if (!city || !btn) return;
-
-    btn.textContent = '…';
-    btn.disabled = true;
-
-    try {
-      const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(city + ', France')}&format=json&limit=1`;
-      const res = await fetch(url, { headers: { 'User-Agent': 'YKGroupe-Admin/1.0' } });
-      const data = await res.json() as Array<{ lat: string; lon: string }>;
-
-      if (data.length > 0 && latInput && lngInput) {
-        latInput.value = parseFloat(data[0].lat).toFixed(6);
-        lngInput.value = parseFloat(data[0].lon).toFixed(6);
-        btn.textContent = '✓ OK';
-      } else {
-        btn.textContent = 'Non trouvé';
-      }
-    } catch {
-      btn.textContent = 'Erreur';
-    }
-
-    setTimeout(() => { if (btn) { btn.textContent = '📍 Géocoder'; btn.disabled = false; } }, 2000);
-  });
-
-  // ─── Éditer une réalisation ───────────────────────────────────────────────
-  function editRealisation(btn: HTMLButtonElement) {
-    const raw = btn.dataset['realisation'];
-    if (!raw) return;
-
-    const r = JSON.parse(raw) as {
-      id: number; client_name: string; city: string; domain: string;
-      description: string | null; website_url: string | null; cover_image: string | null;
-      lat: number | null; lng: number | null; color: string; show_on_map: number; is_published: number;
-    };
-
-    const field = (id: string) => document.getElementById(id) as HTMLInputElement | null;
-    field('f_id')!.value = String(r.id);
-    field('f_client_name')!.value = r.client_name;
-    field('f_city')!.value = r.city;
-    (document.getElementById('f_domain') as HTMLSelectElement | null)!.value = r.domain;
-    field('f_description')!.value = r.description ?? '';
-    field('f_website_url')!.value = r.website_url ?? '';
-    field('f_cover_image')!.value = r.cover_image ?? '';
-    updatePreview(r.cover_image ?? '');
-    field('f_lat')!.value = r.lat != null ? String(r.lat) : '';
-    field('f_lng')!.value = r.lng != null ? String(r.lng) : '';
-    field('f_color')!.value = r.color;
-    (field('f_show_on_map') as HTMLInputElement)!.checked = !!r.show_on_map;
-    (field('f_is_published') as HTMLInputElement)!.checked = !!r.is_published;
-
-    openModal('Éditer la réalisation');
-  }
-
-  // ─── Supprimer une réalisation ────────────────────────────────────────────
-  async function deleteRealisation(btn: HTMLButtonElement) {
-    const id = Number(btn.dataset['id']);
-    if (!id || !confirm('Supprimer cette réalisation définitivement ?')) return;
-    btn.disabled = true;
-
-    const res = await fetch('/api/admin/realisations', {
-      method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id }),
-    });
-
-    if (res.ok) {
-      btn.closest('tr')?.remove();
-    } else {
-      alert('Erreur lors de la suppression.');
-      btn.disabled = false;
-    }
-  }
-
-  // ─── Soumettre le formulaire réalisation ──────────────────────────────────
-  document.getElementById('realisationForm')?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const form = e.target as HTMLFormElement;
-    const submitBtn = document.getElementById('btnModalSubmit') as HTMLButtonElement | null;
-    if (modalError) modalError.style.display = 'none';
-    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '…'; }
-
-    const idVal = (document.getElementById('f_id') as HTMLInputElement | null)?.value;
-    const isEdit = !!idVal;
-
-    const latVal = (document.getElementById('f_lat') as HTMLInputElement | null)?.value;
-    const lngVal = (document.getElementById('f_lng') as HTMLInputElement | null)?.value;
-
-    const payload = {
-      id: isEdit ? Number(idVal) : undefined,
-      client_name: (form['client_name'] as HTMLInputElement).value.trim(),
-      city: (form['city'] as HTMLInputElement).value.trim(),
-      domain: (form['domain'] as HTMLSelectElement).value,
-      description: (form['description'] as HTMLTextAreaElement).value.trim() || null,
-      website_url: (form['website_url'] as HTMLInputElement).value.trim() || null,
-      cover_image: (form['cover_image'] as HTMLInputElement).value.trim() || null,
-      lat: latVal ? parseFloat(latVal) : null,
-      lng: lngVal ? parseFloat(lngVal) : null,
-      color: (form['color'] as HTMLInputElement).value,
-      show_on_map: (form['show_on_map'] as HTMLInputElement).checked,
-      is_published: (form['is_published'] as HTMLInputElement).checked,
-    };
-
-    const res = await fetch('/api/admin/realisations', {
-      method: isEdit ? 'PUT' : 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-
-    if (res.ok) {
-      closeModal();
-      window.location.reload();
-    } else {
-      const data = await res.json() as { error?: string };
-      if (modalError) { modalError.textContent = data.error ?? 'Erreur.'; modalError.style.display = 'block'; }
-      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Enregistrer'; }
-    }
-  });
-
-  // ─── Annuler un RDV ────────────────────────────────────────────────────────
-  async function cancelBooking(btn: HTMLButtonElement) {
-    const id = Number(btn.dataset['id']);
-    if (!id || !confirm('Confirmer l\'annulation de ce rendez-vous ?')) return;
-    btn.disabled = true;
-    btn.textContent = '…';
-
-    const res = await fetch('/api/admin/cancel-booking', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id }),
-    });
-
-    if (res.ok) {
-      const row = btn.closest('tr');
-      if (row) {
-        const statusCell = row.querySelector('.status-badge');
-        if (statusCell) {
-          statusCell.textContent = 'Annulé';
-          (statusCell as HTMLElement).style.background = '#EF444420';
-          (statusCell as HTMLElement).style.color = '#EF4444';
-        }
-        btn.remove();
-      }
-    } else {
-      btn.disabled = false;
-      btn.textContent = 'Annuler';
-      alert('Erreur lors de l\'annulation.');
-    }
-  }
-
-  // ─── Enregistrer les disponibilités ────────────────────────────────────────
-  document.getElementById('btnSaveAvail')?.addEventListener('click', async () => {
-    const days = document.querySelectorAll<HTMLInputElement>('.avail-check');
-    const updates: Array<{ day_of_week: number; is_active: boolean; start_time: string; end_time: string }> = [];
-    for (const chk of days) {
-      const day = Number(chk.dataset['day']);
-      const startEl = document.querySelector<HTMLInputElement>(`.avail-start[data-day="${day}"]`);
-      const endEl = document.querySelector<HTMLInputElement>(`.avail-end[data-day="${day}"]`);
-      updates.push({ day_of_week: day, is_active: chk.checked, start_time: startEl?.value ?? '09:00', end_time: endEl?.value ?? '18:00' });
-    }
-    const results = await Promise.all(
-      updates.map((u) => fetch('/api/admin/availability', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(u) }))
-    );
-    alert(results.every((r) => r.ok) ? '✅ Disponibilités enregistrées.' : '❌ Erreur lors de la sauvegarde.');
-  });
-
-  // ─── Migrations BDD ────────────────────────────────────────────────────────
-  document.getElementById('btnInitDb')?.addEventListener('click', async () => {
-    const btn = document.getElementById('btnInitDb') as HTMLButtonElement | null;
-    const status = document.getElementById('initDbStatus');
-    if (!btn) return;
-    btn.disabled = true;
-    btn.textContent = 'Migrations en cours…';
-    if (status) status.textContent = '';
-    const res = await fetch('/api/admin/init-db', { method: 'POST' });
-    const data = await res.json() as { success?: boolean; message?: string; error?: string };
-    if (res.ok) {
-      if (status) status.textContent = '✅ Tables créées / vérifiées.';
-      btn.textContent = 'Appliquer les migrations';
-      btn.disabled = false;
-      window.location.reload();
-    } else {
-      if (status) status.textContent = '❌ ' + (data.error ?? 'Erreur.');
-      btn.disabled = false;
-      btn.textContent = 'Appliquer les migrations';
-    }
-  });
-
-  // Exposer au global (appelés depuis onclick inline)
-  (window as unknown as { cancelBooking: typeof cancelBooking; editRealisation: typeof editRealisation; deleteRealisation: typeof deleteRealisation }).cancelBooking = cancelBooking;
-  (window as unknown as { cancelBooking: typeof cancelBooking; editRealisation: typeof editRealisation; deleteRealisation: typeof deleteRealisation }).editRealisation = editRealisation;
-  (window as unknown as { cancelBooking: typeof cancelBooking; editRealisation: typeof editRealisation; deleteRealisation: typeof deleteRealisation }).deleteRealisation = deleteRealisation;
-</script>
-
-</body>
-</html>
+</AdminLayout>
