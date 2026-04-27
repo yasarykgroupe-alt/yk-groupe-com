@@ -131,6 +131,11 @@ if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
     user_ratings_total?: number;
     reviews?: ApiReview[];
     error?: string;
+    code?: string;
+    stage?: string;
+    detail?: string;
+    hint?: string;
+    source?: string;
   }
 
   function escapeHtml(s: unknown): string {
@@ -152,32 +157,58 @@ if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
     return `Note : ${r} sur 5`;
   }
 
-  function showError(msg: string): void {
+  function showError(msg: string, ctx?: { code?: string; stage?: string; detail?: string; hint?: string; notConfigured?: boolean }): void {
     const errorBox = document.getElementById('admin-reviews-error');
     const errorMsg = document.getElementById('admin-reviews-error-msg');
     if (errorBox && errorMsg) {
-      errorMsg.textContent = msg;
+      const parts: string[] = [escapeHtml(msg)];
+      if (ctx?.code) parts.push(`<br/><small style="color:var(--yk-text-muted)">code: <code>${escapeHtml(ctx.code)}</code>${ctx.stage ? ` · stage: <code>${escapeHtml(ctx.stage)}</code>` : ''}</small>`);
+      if (ctx?.detail) parts.push(`<br/><small style="color:var(--yk-text-muted)">${escapeHtml(ctx.detail)}</small>`);
+      if (ctx?.hint) parts.push(`<br/><small style="color:var(--yk-text-soft)"><strong>Conseil :</strong> ${escapeHtml(ctx.hint)}</small>`);
+      errorMsg.innerHTML = parts.join('');
       errorBox.hidden = false;
     }
-    // Vide les zones busy pour éviter de laisser le skeleton pulser indéfiniment
     const stats = document.getElementById('admin-reviews-stats');
     const grid = document.getElementById('admin-reviews-grid');
     if (stats) stats.setAttribute('aria-busy', 'false');
     if (grid) {
       grid.setAttribute('aria-busy', 'false');
-      grid.innerHTML = `
-        <div class="empty">
-          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/>
-            <line x1="12" y1="8" x2="12" y2="12"/>
-            <line x1="12" y1="16" x2="12.01" y2="16"/>
-          </svg>
-          <strong>Avis indisponibles</strong>
-          <span>Réessayez plus tard ou consultez les paramètres.</span>
-        </div>
-      `;
+      // Empty state actionnable : si NOT_CONFIGURED → liens directs Google Cloud
+      if (ctx?.notConfigured) {
+        grid.innerHTML = `
+          <div class="empty" style="padding:32px 24px;text-align:center">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom:12px;opacity:.6">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <strong style="display:block;margin-bottom:8px">API Google Reviews non configurée</strong>
+            <span style="display:block;max-width:520px;margin:0 auto 16px;color:var(--yk-text-muted);font-size:13px;line-height:1.6">
+              Pour afficher les avis ici, ajouter <code>GOOGLE_PLACES_API_KEY</code> et <code>GOOGLE_PLACE_ID</code>
+              dans Cloudflare Pages &rsaquo; Settings &rsaquo; Environment Variables.
+            </span>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+              <a href="https://console.cloud.google.com/apis/library/places-backend.googleapis.com" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--yk-accent);padding:6px 12px;border:1px solid var(--yk-border);border-radius:6px;text-decoration:none">Activer Places API</a>
+              <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--yk-accent);padding:6px 12px;border:1px solid var(--yk-border);border-radius:6px;text-decoration:none">Créer une clé API</a>
+              <a href="https://developers.google.com/maps/documentation/places/web-service/place-id" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--yk-accent);padding:6px 12px;border:1px solid var(--yk-border);border-radius:6px;text-decoration:none">Récupérer le Place ID</a>
+              <a href="/v9ex67b/parametres/" style="font-size:13px;color:var(--yk-accent);padding:6px 12px;border:1px solid var(--yk-border);border-radius:6px;text-decoration:none">Paramètres &rsaquo;</a>
+            </div>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = `
+          <div class="empty">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <strong>Avis indisponibles</strong>
+            <span>${escapeHtml(msg)}</span>
+          </div>
+        `;
+      }
     }
-    // Reset KPIs
     const ids = ['kpi-avg', 'kpi-total', 'kpi-positive'];
     ids.forEach((id) => {
       const el = document.getElementById(id);
@@ -251,19 +282,24 @@ if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
       });
       window.clearTimeout(timeout);
 
-      if (!res.ok) {
-        showError(`HTTP ${res.status} — ${res.statusText || 'Échec du chargement'}.`);
+      // Parse JSON même en cas d'erreur (la route retourne du JSON détaillé sur 4xx/5xx)
+      let data: ApiResponse;
+      try {
+        data = await res.json() as ApiResponse;
+      } catch {
+        showError(`HTTP ${res.status} — réponse non-JSON (${res.statusText || 'erreur'}).`);
         return;
       }
 
-      const data = await res.json() as ApiResponse;
-
-      if (data.error === 'not configured') {
-        showError("API Google Reviews non configurée. Vérifier les variables d'environnement OAuth (GOOGLE_OAUTH_CLIENT_ID/SECRET/REFRESH_TOKEN) ou Places (GOOGLE_PLACES_API_KEY + GOOGLE_PLACE_ID) sur Cloudflare Pages.");
-        return;
-      }
-      if (data.error) {
-        showError(data.error);
+      if (!res.ok || data.error) {
+        const notConfigured = (data.code === 'NOT_CONFIGURED_PLACES' || data.code === 'NOT_CONFIGURED_OAUTH');
+        showError(data.error ?? `HTTP ${res.status}`, {
+          code: data.code,
+          stage: data.stage,
+          detail: data.detail,
+          hint: data.hint,
+          notConfigured,
+        });
         return;
       }
 
