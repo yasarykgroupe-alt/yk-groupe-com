@@ -126,10 +126,20 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
       headers: { 'Content-Type': 'application/json' },
     });
 
-  // Production guard : on refuse l'init/seed en prod sauf override explicite.
+  const env = locals.runtime?.env;
+
+  // 1) Auth en premier : un attaquant non authentifié ne doit rien apprendre
+  // sur l'environnement (prod/dev) ni sur la config CSRF via les messages d'erreur.
+  if (!await isAdmin(cookies, env)) return json({ error: 'Non autorisé' }, 401);
+
+  // 2) CSRF defense-in-depth : vérifier l'origine sur cette route mutative
+  if (!checkOrigin(request, env?.ALLOWED_ORIGINS)) {
+    return json({ error: 'Origine non autorisée' }, 403);
+  }
+
+  // 3) Production guard : on refuse l'init/seed en prod sauf override explicite.
   // Le but est d'empêcher un accident (re-seed, écrasement) une fois en prod.
   // Pour migration légitime : poser temporairement ALLOW_DB_INIT_IN_PROD=1.
-  const env = locals.runtime?.env;
   const isProd = import.meta.env.PROD === true || env?.NODE_ENV === 'production';
   const overrideAllowed = env?.ALLOW_DB_INIT_IN_PROD === '1';
   if (isProd && !overrideAllowed) {
@@ -138,13 +148,6 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
       403
     );
   }
-
-  // CSRF defense-in-depth : vérifier l'origine sur cette route mutative
-  if (!checkOrigin(request, env?.ALLOWED_ORIGINS)) {
-    return json({ error: 'Origine non autorisée' }, 403);
-  }
-
-  if (!await isAdmin(cookies, env)) return json({ error: 'Non autorisé' }, 401);
 
   const db = env?.DB;
   if (!db) return json({ error: 'D1 non configuré — ajoutez le binding DB dans Cloudflare Pages.' }, 503);

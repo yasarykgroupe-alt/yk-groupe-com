@@ -1,9 +1,14 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
+import { z } from 'zod';
 import { getDb } from '@lib/db';
 import { isAdmin } from '@lib/admin-auth';
 import { checkOrigin } from '@lib/security';
+
+const cancelSchema = z.object({
+  id: z.number().int().positive(),
+});
 
 export const POST: APIRoute = async ({ request, locals, cookies }) => {
   const json = (data: unknown, status = 200) =>
@@ -19,16 +24,18 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
     return json({ error: 'Non autorisé' }, 401);
   }
 
-  let body: { id?: number };
+  let raw: unknown;
   try {
-    body = (await request.json()) as { id?: number };
+    raw = await request.json();
   } catch {
     return json({ error: 'JSON invalide' }, 400);
   }
 
-  if (!body.id || typeof body.id !== 'number') {
-    return json({ error: 'ID de réservation manquant' }, 400);
+  const parsed = cancelSchema.safeParse(raw);
+  if (!parsed.success) {
+    return json({ error: 'ID de réservation manquant ou invalide' }, 400);
   }
+  const body = parsed.data;
 
   let db: D1Database;
   try {

@@ -2,6 +2,12 @@
 export const prerender = false;
 
 import AdminLayout from '@layouts/AdminLayout.astro';
+import { isAdmin } from '@lib/admin-auth';
+
+// ─── Auth guard (au niveau page : Astro.redirect d'un Layout n'est pas propagé)
+if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
+  return Astro.redirect('/v9ex67b/login/');
+}
 
 // ─── Types réponse API ────────────────────────────────────────────────────────
 interface Review {
@@ -60,6 +66,12 @@ function renderStars(rating: number): string {
   const half = 5 - full - empty;
   return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(empty);
 }
+
+// Note descriptive lue par lecteurs d'écran (le visuel ★★★★☆ est masqué via aria-hidden)
+function ratingLabel(rating: number): string {
+  const r = Math.round(rating * 10) / 10;
+  return `Note : ${r} sur 5`;
+}
 ---
 
 <AdminLayout title="Avis clients" currentPage="avis">
@@ -91,8 +103,9 @@ function renderStars(rating: number): string {
         <div class="stat-val">{avgRating > 0 ? avgRating.toFixed(1) : '—'}</div>
         <div class="stat-label">Note moyenne</div>
         {avgRating > 0 && (
-          <div class="stars" style="margin-top:6px;font-size:15px">{renderStars(avgRating)}</div>
+          <div class="stars" style="margin-top:6px;font-size:15px" aria-hidden="true">{renderStars(avgRating)}</div>
         )}
+        {avgRating > 0 && <span class="sr-only">{ratingLabel(avgRating)}</span>}
       </div>
       <div class="stat stat-cyan">
         <div class="stat-val">{totalCount > 0 ? totalCount : reviews.length}</div>
@@ -107,11 +120,11 @@ function renderStars(rating: number): string {
 
   <!-- Table des avis -->
   <section class="section">
-    <div class="section-title" style="margin-bottom:14px">
+    <h2 class="section-title" style="margin-bottom:14px">
       Derniers avis Google
       {reviews.length > 0 && <span class="badge">{reviews.length}</span>}
-    </div>
-    <div class="card" tabindex="0">
+    </h2>
+    <div class="card" role="region" aria-label="Liste des avis Google" tabindex="0">
       {reviews.length === 0 ? (
         <div class="empty">
           <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -136,14 +149,14 @@ function renderStars(rating: number): string {
                   <strong style="font-size:14px">{r.author_name}</strong>
                 </td>
                 <td>
-                  <span class="stars" style="font-size:14px">{renderStars(r.rating)}</span>
-                  <span style="font-size:12px;color:#8A8FAA;margin-left:4px">{r.rating}/5</span>
+                  <span class="stars" style="font-size:14px" aria-hidden="true">{renderStars(r.rating)}</span>
+                  <span style="font-size:12px;color:#8A8FAA;margin-left:4px"><span class="sr-only">{ratingLabel(r.rating)}</span><span aria-hidden="true">{r.rating}/5</span></span>
                 </td>
                 <td style="max-width:400px">
                   {r.text ? (
                     <span style="font-size:13px;color:#C9CCE0;line-height:1.5">{r.text}</span>
                   ) : (
-                    <span style="color:#5A5F7A;font-size:12px;font-style:italic">Aucun commentaire</span>
+                    <span style="color:#9CA2BE;font-size:12px;font-style:italic">Aucun commentaire</span>
                   )}
                 </td>
                 <td style="color:#8A8FAA;font-size:12px;white-space:nowrap">{r.relative_time_description}</td>

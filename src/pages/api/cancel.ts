@@ -17,7 +17,7 @@ function page(icon: string, title: string, message: string, color: string, extra
   <meta name="robots" content="noindex,nofollow"/>
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'Segoe UI',sans-serif;background:#07080D;color:#F4F5FA;
+    body{font-family:'Montserrat Variable','Montserrat',system-ui,-apple-system,sans-serif;background:#07080D;color:#F4F5FA;
          display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
     .card{background:#101119;border:1px solid #22253A;border-radius:20px;
           padding:48px 40px;max-width:480px;width:100%;text-align:center}

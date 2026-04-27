@@ -2,6 +2,12 @@
 export const prerender = false;
 
 import AdminLayout from '@layouts/AdminLayout.astro';
+import { isAdmin } from '@lib/admin-auth';
+
+// ─── Auth guard (au niveau page : Astro.redirect d'un Layout n'est pas propagé)
+if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
+  return Astro.redirect('/v9ex67b/login/');
+}
 
 // R2 listing — si le binding R2 est disponible, on liste les objets
 interface R2MediaItem {
@@ -15,7 +21,11 @@ let r2Configured = false;
 let r2Error = '';
 
 const env = Astro.locals.runtime?.env;
-const R2_PUBLIC_BASE = 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev';
+// URL publique du bucket R2 — env var prioritaire, fallback sur la valeur historique
+const R2_PUBLIC_BASE =
+  env?.R2_PUBLIC_URL ??
+  import.meta.env.R2_PUBLIC_URL ??
+  'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev';
 
 if (env?.ASSETS_BUCKET) {
   try {
@@ -55,7 +65,7 @@ function fmtSize(bytes: number): string {
   <!-- Upload zone -->
   <section class="section">
     <div class="section-header" style="margin-bottom:16px">
-      <div class="section-title">Uploader une image</div>
+      <h2 class="section-title">Uploader une image</h2>
     </div>
     <div class="card card-pad">
       <div style="display:flex;flex-direction:column;gap:12px;max-width:560px">
@@ -67,7 +77,7 @@ function fmtSize(bytes: number): string {
               <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
             </svg>
             <span>Glissez une image ici ou cliquez pour sélectionner</span>
-            <span style="font-size:11px;color:#444965">JPEG, PNG, WebP, AVIF — max 5 MB</span>
+            <span style="font-size:12px;color:#9CA2BE">JPEG, PNG, WebP, AVIF — max 5 MB</span>
           </div>
           <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/avif" style="display:none" aria-label="Sélectionner un fichier image"/>
           <button type="button" id="btnPickFile" class="btn-upload">Choisir un fichier</button>
@@ -85,10 +95,10 @@ function fmtSize(bytes: number): string {
   <!-- Galerie -->
   <section class="section">
     <div class="section-header" style="margin-bottom:16px">
-      <div class="section-title">
+      <h2 class="section-title">
         Galerie
         {r2Configured && <span class="badge">{mediaItems.length}</span>}
-      </div>
+      </h2>
       {r2Configured && (
         <button class="btn-secondary" onclick="location.reload()">Actualiser</button>
       )}
@@ -119,13 +129,27 @@ function fmtSize(bytes: number): string {
               />
               <div class="media-item-info">
                 <div class="media-item-url" title={item.url}>{item.key.split('/').pop()}</div>
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-                  <span style="font-size:11px;color:#5A5F7A">{fmtSize(item.size)}</span>
-                  <button class="btn-copy" data-url={item.url}>
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline;vertical-align:middle;margin-right:3px">
-                      <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                    </svg>Copier URL
-                  </button>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
+                  <span style="font-size:12px;color:#9CA2BE">{fmtSize(item.size)}</span>
+                  <div style="display:flex;gap:4px">
+                    <button class="btn-copy" data-url={item.url}>
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline;vertical-align:middle;margin-right:3px">
+                        <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                      </svg>Copier
+                    </button>
+                    <button
+                      class="btn-copy btn-delete-media"
+                      data-key={item.key}
+                      style="border-color:#EF444440;color:#EF4444"
+                      aria-label={`Supprimer ${item.key.split('/').pop()}`}
+                      title="Supprimer"
+                    >
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                      </svg>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -230,16 +254,35 @@ function fmtSize(bytes: number): string {
           urlDiv.title = data.url;
           urlDiv.textContent = data.url.split('/').pop() ?? '';
           const actions = document.createElement('div');
-          actions.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px';
+          actions.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap';
           const sizeSpan = document.createElement('span');
-          sizeSpan.style.cssText = 'font-size:11px;color:#5A5F7A';
+          sizeSpan.style.cssText = 'font-size:12px;color:#9CA2BE';
           sizeSpan.textContent = '—';
+          sizeSpan.setAttribute('aria-label', 'Taille en cours de calcul');
+
+          const btnGroup = document.createElement('div');
+          btnGroup.style.cssText = 'display:flex;gap:4px';
           const copyBtn = document.createElement('button');
           copyBtn.className = 'btn-copy';
           copyBtn.dataset['url'] = data.url;
-          copyBtn.textContent = 'Copier URL';
+          copyBtn.textContent = 'Copier';
+          // Extraction de la key R2 depuis l'URL publique pour le delete
+          // ex: "https://xxx.r2.dev/realisations/abc.webp" → "realisations/abc.webp"
+          const urlParts = data.url.split('/');
+          const idx = urlParts.indexOf('realisations');
+          const key = idx >= 0 ? urlParts.slice(idx).join('/') : '';
+          const deleteBtn = document.createElement('button');
+          deleteBtn.className = 'btn-copy btn-delete-media';
+          deleteBtn.dataset['key'] = key;
+          deleteBtn.setAttribute('aria-label', `Supprimer ${key.split('/').pop() ?? ''}`);
+          deleteBtn.setAttribute('title', 'Supprimer');
+          deleteBtn.style.cssText = 'border-color:#EF444440;color:#EF4444';
+          deleteBtn.textContent = 'Suppr.';
+          btnGroup.appendChild(copyBtn);
+          btnGroup.appendChild(deleteBtn);
+
           actions.appendChild(sizeSpan);
-          actions.appendChild(copyBtn);
+          actions.appendChild(btnGroup);
           info.appendChild(urlDiv);
           info.appendChild(actions);
           item.appendChild(img);
@@ -268,20 +311,69 @@ function fmtSize(bytes: number): string {
   });
 
   // ─── Copier URL — event delegation (pas d'onclick inline, pas de global window) ──
+  type GlobalWithToast = { showToast: (m: string, t?: 'success' | 'error' | 'info') => void };
+
   function copyUrl(btn: HTMLButtonElement): void {
     const url = btn.dataset['url'];
     if (!url) return;
+    const toast = (window as unknown as GlobalWithToast).showToast;
     navigator.clipboard.writeText(url).then(() => {
       btn.textContent = 'Copié !';
+      toast?.('URL copiée dans le presse-papier', 'success');
       setTimeout(() => { btn.textContent = 'Copier URL'; }, 2000);
     }).catch(() => {
-      alert('Impossible de copier : ' + url);
+      toast?.('Impossible de copier l\'URL — copiez-la manuellement', 'error');
     });
+  }
+
+  // ─── Suppression d'un média ─────────────────────────────────────────────────
+  type GlobalWithConfirm = { showConfirmDialog: (t: string, m: string) => Promise<boolean> };
+
+  async function deleteMedia(btn: HTMLButtonElement): Promise<void> {
+    const key = btn.dataset['key'];
+    if (!key) return;
+    const fileName = key.split('/').pop() ?? key;
+    const confirmed = await (window as unknown as GlobalWithConfirm).showConfirmDialog(
+      'Supprimer le média',
+      `Supprimer définitivement « ${fileName} » du bucket R2 ? Cette action est irréversible.`
+    );
+    if (!confirmed) return;
+
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    const toast = (window as unknown as GlobalWithToast).showToast;
+    try {
+      const res = await fetch('/api/admin/upload', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key }),
+      });
+      if (res.ok) {
+        btn.closest('.media-item')?.remove();
+        toast?.('Image supprimée', 'success');
+      } else {
+        const data = await res.json().catch(() => ({})) as { error?: string };
+        toast?.(data.error ?? 'La suppression a échoué', 'error');
+        btn.disabled = false;
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Erreur réseau';
+      toast?.(`Impossible de joindre le serveur (${msg})`, 'error');
+      btn.disabled = false;
+    } finally {
+      btn.removeAttribute('aria-busy');
+    }
   }
 
   // Délégation sur document — couvre à la fois les items server-rendered et ceux ajoutés dynamiquement
   document.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button.btn-copy');
-    if (btn) copyUrl(btn);
+    const target = e.target as HTMLElement;
+    const deleteBtn = target.closest<HTMLButtonElement>('button.btn-delete-media');
+    if (deleteBtn) {
+      deleteMedia(deleteBtn);
+      return;
+    }
+    const copyBtn = target.closest<HTMLButtonElement>('button.btn-copy');
+    if (copyBtn) copyUrl(copyBtn);
   });
 </script>

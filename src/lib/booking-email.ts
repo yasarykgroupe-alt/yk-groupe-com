@@ -40,7 +40,7 @@ export async function sendBookingEmails(p: BookingEmailParams): Promise<void> {
     to: p.clientEmail,
     subject: `✅ RDV confirmé — ${formattedDate} à ${p.time} | YK Groupe`,
     html: `
-<div style="font-family:'Segoe UI',sans-serif;max-width:600px;margin:0 auto;background:#07080D;color:#F4F5FA;padding:40px 32px;border-radius:16px;border:1px solid #22253A">
+<div style="font-family:'Montserrat Variable','Montserrat',system-ui,-apple-system,sans-serif;max-width:600px;margin:0 auto;background:#07080D;color:#F4F5FA;padding:40px 32px;border-radius:16px;border:1px solid #22253A">
   <div style="text-align:center;margin-bottom:32px">
     <img src="https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/logo-yk-groupe-white.png" alt="YK Groupe" height="36"/>
   </div>

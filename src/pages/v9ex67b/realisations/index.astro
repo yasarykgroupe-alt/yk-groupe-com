@@ -2,7 +2,13 @@
 export const prerender = false;
 
 import AdminLayout from '@layouts/AdminLayout.astro';
+import { isAdmin } from '@lib/admin-auth';
 import { getDb } from '@lib/db';
+
+// ─── Auth guard (au niveau page : Astro.redirect d'un Layout n'est pas propagé)
+if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
+  return Astro.redirect('/v9ex67b/login/');
+}
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface Realisation {
@@ -52,10 +58,10 @@ const DOMAINS = [
   )}
 
   <div class="section-header" style="margin-bottom:20px">
-    <div class="section-title">
+    <h2 class="section-title">
       Portfolio clients
       <span class="badge">{realisations.length}</span>
-    </div>
+    </h2>
     <button class="btn-primary" id="btnAddRealisation">+ Ajouter</button>
   </div>
 
@@ -99,7 +105,7 @@ const DOMAINS = [
                     Voir →
                   </a>
                 ) : (
-                  <span style="color:#343855;font-size:12px">—</span>
+                  <span style="color:#9CA2BE;font-size:12px" aria-label="Aucun site web renseigné">—</span>
                 )}
               </td>
               <td>
@@ -433,21 +439,27 @@ const DOMAINS = [
 
     btn.disabled = true;
     btn.setAttribute('aria-busy', 'true');
-    const res = await fetch('/api/admin/realisations', {
-      method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id }),
-    });
-    btn.removeAttribute('aria-busy');
-    if (res.ok) {
-      btn.closest('tr')?.remove();
-    } else {
-      // Réaffiche la dialog avec le message d'erreur — pas d'alert() bloquant
-      await (window as unknown as GlobalWithConfirm).showConfirmDialog(
-        'Erreur',
-        'La suppression a échoué. Veuillez réessayer.'
-      );
+    type GlobalWithToast = { showToast: (m: string, t?: 'success' | 'error' | 'info') => void };
+    const toast = (window as unknown as GlobalWithToast).showToast;
+    try {
+      const res = await fetch('/api/admin/realisations', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }),
+      });
+      if (res.ok) {
+        btn.closest('tr')?.remove();
+        toast?.('Réalisation supprimée', 'success');
+      } else {
+        toast?.('La suppression a échoué — veuillez réessayer', 'error');
+        btn.disabled = false;
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Erreur réseau';
+      toast?.(`Impossible de joindre le serveur (${msg})`, 'error');
       btn.disabled = false;
+    } finally {
+      btn.removeAttribute('aria-busy');
     }
   }
 
@@ -492,21 +504,30 @@ const DOMAINS = [
       is_published: (form['is_published'] as HTMLInputElement).checked,
     };
 
-    const res = await fetch('/api/admin/realisations', {
-      method: isEdit ? 'PUT' : 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
+    try {
+      const res = await fetch('/api/admin/realisations', {
+        method: isEdit ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
 
-    if (submitBtn) submitBtn.removeAttribute('aria-busy');
-
-    if (res.ok) {
-      closeModal();
-      window.location.reload();
-    } else {
-      const data = await res.json() as { error?: string };
-      if (modalError) { modalError.textContent = data.error ?? 'Erreur.'; modalError.style.display = 'block'; }
+      if (res.ok) {
+        closeModal();
+        window.location.reload();
+      } else {
+        const data = await res.json().catch(() => ({})) as { error?: string };
+        if (modalError) { modalError.textContent = data.error ?? 'Erreur.'; modalError.style.display = 'block'; }
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Enregistrer'; }
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Erreur réseau';
+      if (modalError) {
+        modalError.textContent = `Impossible de joindre le serveur (${msg})`;
+        modalError.style.display = 'block';
+      }
       if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Enregistrer'; }
+    } finally {
+      if (submitBtn) submitBtn.removeAttribute('aria-busy');
     }
   });
 </script>

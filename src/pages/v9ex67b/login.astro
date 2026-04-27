@@ -17,9 +17,19 @@ if (await isAdmin(Astro.cookies, Astro.locals.runtime?.env)) {
   <title>Admin — YK Groupe</title>
   <meta name="robots" content="noindex,nofollow"/>
   <style>
+    /* ─── Montserrat Variable — self-hosted (cohérence charte YK) ─────── */
+    @font-face {
+      font-family: 'Montserrat Variable';
+      font-style: normal;
+      font-display: swap;
+      font-weight: 100 900;
+      src: url('/fonts/montserrat-latin-wght-normal.woff2') format('woff2-variations');
+      unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-family: 'Montserrat Variable', system-ui, -apple-system, sans-serif;
       background: #07080D;
       color: #F4F5FA;
       min-height: 100vh;
@@ -27,6 +37,30 @@ if (await isAdmin(Astro.cookies, Astro.locals.runtime?.env)) {
       align-items: center;
       justify-content: center;
       padding: 24px;
+    }
+    :focus-visible { outline: 2px solid #00E0FF; outline-offset: 2px; border-radius: 4px; }
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 8px;
+      z-index: 1000;
+      background: #00E0FF;
+      color: #07080D;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: top .15s;
+    }
+    .skip-link:focus-visible { top: 8px; outline: 2px solid #07080D; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
     .card {
       background: #101119;
@@ -61,6 +95,7 @@ if (await isAdmin(Astro.cookies, Astro.locals.runtime?.env)) {
       font-weight: 700;
       font-size: 15px;
       padding: 14px;
+      min-height: 44px; /* WCAG 2.5.5 touch target */
       border: none;
       border-radius: 10px;
       cursor: pointer;
@@ -71,7 +106,8 @@ if (await isAdmin(Astro.cookies, Astro.locals.runtime?.env)) {
   </style>
 </head>
 <body>
-  <div class="card">
+  <a href="#login-main" class="skip-link">Aller au formulaire de connexion</a>
+  <main class="card" id="login-main">
     <img src="https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/logo-yk-groupe-white.png" alt="YK Groupe" class="logo"/>
     <h1>Espace admin</h1>
     <p class="sub">Accès réservé à l'équipe YK Groupe.</p>
@@ -79,10 +115,10 @@ if (await isAdmin(Astro.cookies, Astro.locals.runtime?.env)) {
     <form id="loginForm">
       <label for="pwd">Mot de passe</label>
       <input type="password" id="pwd" name="password" autocomplete="current-password" autofocus required/>
-      <div class="error" id="errMsg">Mot de passe incorrect. Réessayez.</div>
+      <div class="error" id="errMsg" role="alert" aria-live="assertive">Mot de passe incorrect. Réessayez.</div>
       <button type="submit" id="submitBtn">Se connecter</button>
     </form>
-  </div>
+  </main>
 
   <script>
     const form = document.getElementById('loginForm');

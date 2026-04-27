@@ -128,3 +128,37 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
     return json({ error: 'Une erreur technique est survenue' }, 500);
   }
 };
+
+// ─── Route DELETE ─────────────────────────────────────────────────────────────
+// Suppression d'un objet du bucket R2 via le binding natif (plus simple que S3 V4).
+// Le client passe la `key` (ex: realisations/1234-abc.webp). On valide qu'elle reste
+// dans le préfixe `realisations/` pour empêcher la suppression d'assets statiques
+// (logos, OG images) résidant dans `site/`.
+
+export const DELETE: APIRoute = async ({ request, locals, cookies }) => {
+  if (!checkOrigin(request, locals.runtime?.env?.ALLOWED_ORIGINS))
+    return json({ error: 'Origine non autorisée' }, 403);
+  if (!await isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
+
+  const bucket = locals.runtime?.env?.ASSETS_BUCKET;
+  if (!bucket) return json({ error: 'Binding R2 ASSETS_BUCKET non configuré' }, 503);
+
+  let raw: unknown;
+  try { raw = await request.json(); }
+  catch { return json({ error: 'JSON invalide' }, 400); }
+
+  const body = raw as { key?: unknown };
+  const key = typeof body.key === 'string' ? body.key.trim() : '';
+  // Validation : non vide, pas d'échappement, scoped au préfixe autorisé
+  if (!key || key.includes('..') || !key.startsWith('realisations/')) {
+    return json({ error: 'key invalide (doit cibler realisations/…)' }, 400);
+  }
+
+  try {
+    await bucket.delete(key);
+    return json({ success: true });
+  } catch (e) {
+    console.error('[upload DELETE]', e);
+    return json({ error: 'Une erreur technique est survenue' }, 500);
+  }
+};

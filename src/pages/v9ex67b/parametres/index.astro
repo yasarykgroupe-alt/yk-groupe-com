@@ -2,6 +2,12 @@
 export const prerender = false;
 
 import AdminLayout from '@layouts/AdminLayout.astro';
+import { isAdmin } from '@lib/admin-auth';
+
+// ─── Auth guard (au niveau page : Astro.redirect d'un Layout n'est pas propagé)
+if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
+  return Astro.redirect('/v9ex67b/login/');
+}
 
 // ─── État des bindings Cloudflare ─────────────────────────────────────────────
 const env = Astro.locals.runtime?.env;
@@ -57,9 +63,9 @@ const googleBindings: BindingStatus[] = [
     ok: !!(env?.GOOGLE_OAUTH_CLIENT_SECRET ?? import.meta.env.GOOGLE_OAUTH_CLIENT_SECRET),
   },
   {
-    name: 'GOOGLE_MAPS_API_KEY',
-    description: 'Google Maps JS API — carte interactive',
-    ok: !!(env?.GOOGLE_MAPS_API_KEY ?? import.meta.env.GOOGLE_MAPS_API_KEY),
+    name: 'PUBLIC_GOOGLE_MAPS_API_KEY',
+    description: 'Google Maps JS API — carte interactive (variable publique)',
+    ok: !!(env?.PUBLIC_GOOGLE_MAPS_API_KEY ?? import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY),
   },
 ];
 
@@ -67,6 +73,14 @@ const dbOk = !!env?.DB;
 ---
 
 <AdminLayout title="Paramètres" currentPage="parametres">
+
+  <!-- Bannière d'état : panneau de diagnostic, pas d'édition -->
+  <div class="alert alert-info" role="status" style="margin-bottom:24px">
+    <strong>Panneau de diagnostic en lecture seule.</strong> Les paramètres applicatifs
+    (durée des créneaux, délai d'avance, fenêtre de réservation) sont configurés en base
+    de données et ne sont pas encore éditables depuis cette interface.
+    Pour les modifier maintenant, contactez l'équipe technique.
+  </div>
 
   <!-- Migrations BDD -->
   <section class="section">

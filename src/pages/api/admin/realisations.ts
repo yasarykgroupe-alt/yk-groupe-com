@@ -1,6 +1,7 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
+import { z } from 'zod';
 import { isAdmin } from '@lib/admin-auth';
 import { checkOrigin } from '@lib/security';
 
@@ -10,11 +11,35 @@ const json = (data: unknown, status = 200) =>
     headers: { 'Content-Type': 'application/json' },
   });
 
-function isSafeUrl(url: unknown): boolean {
-  if (!url) return true;
-  const s = String(url);
-  // On n'autorise que HTTPS pour éviter les mixed-content et les redirections HTTP
-  return s.startsWith('https://');
+// HTTPS-only pour éviter les mixed-content et les redirections HTTP
+const httpsUrl = z.string().refine((s) => s.startsWith('https://'), 'doit commencer par https://');
+
+// Schémas Zod : POST = création (id absent), PUT = update (id requis)
+const realisationBaseSchema = z.object({
+  client_name: z.string().trim().min(1, 'requis'),
+  city: z.string().trim().min(1, 'requis'),
+  domain: z.string().trim().min(1, 'requis'),
+  description: z.string().nullable().optional(),
+  website_url: httpsUrl.nullable().optional(),
+  cover_image: httpsUrl.nullable().optional(),
+  lat: z.number().min(-90).max(90).nullable().optional(),
+  lng: z.number().min(-180).max(180).nullable().optional(),
+  color: z.string().optional(),
+  show_on_map: z.boolean().optional(),
+  is_published: z.boolean().optional(),
+}).refine(
+  (d) => (d.lat == null) === (d.lng == null),
+  { message: 'lat et lng doivent être fournis ensemble', path: ['lat'] }
+);
+
+const realisationCreateSchema = realisationBaseSchema;
+const realisationUpdateSchema = z.object({ id: z.number().int().positive() }).and(realisationBaseSchema);
+const realisationDeleteSchema = z.object({ id: z.number().int().positive() });
+
+function zodErr(parsed: { success: false; error: z.ZodError }): Response {
+  const first = parsed.error.issues[0];
+  const path = first?.path.join('.') ?? 'body';
+  return json({ error: `${path}: ${first?.message ?? 'invalide'}` }, 400);
 }
 
 interface RealisationRow {
@@ -58,33 +83,13 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
   const db = locals.runtime?.env?.DB;
   if (!db) return json({ error: 'DB non configurée' }, 503);
 
-  let body: Record<string, unknown>;
-  try { body = (await request.json()) as Record<string, unknown>; }
+  let raw: unknown;
+  try { raw = await request.json(); }
   catch { return json({ error: 'JSON invalide' }, 400); }
 
-  const { client_name, city, domain, description, website_url, cover_image, lat, lng, color, show_on_map, is_published } = body;
-
-  if (!client_name || !city || !domain) {
-    return json({ error: 'Champs obligatoires : client_name, city, domain' }, 400);
-  }
-
-  if (!isSafeUrl(website_url))
-    return json({ error: 'website_url doit commencer par https://' }, 400);
-  if (!isSafeUrl(cover_image))
-    return json({ error: 'cover_image doit commencer par https://' }, 400);
-
-  if (lat != null) {
-    const latN = Number(lat);
-    if (isNaN(latN) || latN < -90 || latN > 90)
-      return json({ error: 'lat invalide (doit être entre -90 et 90)' }, 400);
-  }
-  if (lng != null) {
-    const lngN = Number(lng);
-    if (isNaN(lngN) || lngN < -180 || lngN > 180)
-      return json({ error: 'lng invalide (doit être entre -180 et 180)' }, 400);
-  }
-  if ((lat != null) !== (lng != null))
-    return json({ error: 'lat et lng doivent être fournis ensemble' }, 400);
+  const parsed = realisationCreateSchema.safeParse(raw);
+  if (!parsed.success) return zodErr(parsed);
+  const body = parsed.data;
 
   try {
     const result = await db
@@ -93,17 +98,17 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .bind(
-        String(client_name),
-        String(city),
-        String(domain),
-        description ? String(description) : null,
-        website_url ? String(website_url) : null,
-        cover_image ? String(cover_image) : null,
-        lat != null ? Number(lat) : null,
-        lng != null ? Number(lng) : null,
-        String(color ?? '#00E0FF'),
-        show_on_map ? 1 : 0,
-        is_published !== false ? 1 : 0
+        body.client_name,
+        body.city,
+        body.domain,
+        body.description ?? null,
+        body.website_url ?? null,
+        body.cover_image ?? null,
+        body.lat ?? null,
+        body.lng ?? null,
+        body.color ?? '#00E0FF',
+        body.show_on_map ? 1 : 0,
+        body.is_published !== false ? 1 : 0
       )
       .run();
     return json({ success: true, id: result.meta.last_row_id });
@@ -121,38 +126,13 @@ export const PUT: APIRoute = async ({ request, locals, cookies }) => {
   const db = locals.runtime?.env?.DB;
   if (!db) return json({ error: 'DB non configurée' }, 503);
 
-  let body: Record<string, unknown>;
-  try { body = (await request.json()) as Record<string, unknown>; }
+  let raw: unknown;
+  try { raw = await request.json(); }
   catch { return json({ error: 'JSON invalide' }, 400); }
 
-  const { id, client_name, city, domain, description, website_url, cover_image, lat, lng, color, show_on_map, is_published } = body;
-
-  if (!id) return json({ error: 'id manquant' }, 400);
-
-  if (String(client_name ?? '').trim() === '')
-    return json({ error: 'client_name ne peut pas être vide' }, 400);
-  if (String(city ?? '').trim() === '')
-    return json({ error: 'city ne peut pas être vide' }, 400);
-  if (String(domain ?? '').trim() === '')
-    return json({ error: 'domain ne peut pas être vide' }, 400);
-
-  if (!isSafeUrl(website_url))
-    return json({ error: 'website_url doit commencer par https://' }, 400);
-  if (!isSafeUrl(cover_image))
-    return json({ error: 'cover_image doit commencer par https://' }, 400);
-
-  if (lat != null) {
-    const latN = Number(lat);
-    if (isNaN(latN) || latN < -90 || latN > 90)
-      return json({ error: 'lat invalide (doit être entre -90 et 90)' }, 400);
-  }
-  if (lng != null) {
-    const lngN = Number(lng);
-    if (isNaN(lngN) || lngN < -180 || lngN > 180)
-      return json({ error: 'lng invalide (doit être entre -180 et 180)' }, 400);
-  }
-  if ((lat != null) !== (lng != null))
-    return json({ error: 'lat et lng doivent être fournis ensemble' }, 400);
+  const parsed = realisationUpdateSchema.safeParse(raw);
+  if (!parsed.success) return zodErr(parsed);
+  const body = parsed.data;
 
   try {
     await db
@@ -164,18 +144,18 @@ export const PUT: APIRoute = async ({ request, locals, cookies }) => {
          WHERE id = ?`
       )
       .bind(
-        String(client_name ?? ''),
-        String(city ?? ''),
-        String(domain ?? ''),
-        description ? String(description) : null,
-        website_url ? String(website_url) : null,
-        cover_image ? String(cover_image) : null,
-        lat != null ? Number(lat) : null,
-        lng != null ? Number(lng) : null,
-        String(color ?? '#00E0FF'),
-        show_on_map ? 1 : 0,
-        is_published !== false ? 1 : 0,
-        Number(id)
+        body.client_name,
+        body.city,
+        body.domain,
+        body.description ?? null,
+        body.website_url ?? null,
+        body.cover_image ?? null,
+        body.lat ?? null,
+        body.lng ?? null,
+        body.color ?? '#00E0FF',
+        body.show_on_map ? 1 : 0,
+        body.is_published !== false ? 1 : 0,
+        body.id
       )
       .run();
     return json({ success: true });
@@ -193,14 +173,15 @@ export const DELETE: APIRoute = async ({ request, locals, cookies }) => {
   const db = locals.runtime?.env?.DB;
   if (!db) return json({ error: 'DB non configurée' }, 503);
 
-  let body: { id?: number };
-  try { body = (await request.json()) as { id?: number }; }
+  let raw: unknown;
+  try { raw = await request.json(); }
   catch { return json({ error: 'JSON invalide' }, 400); }
 
-  if (!body.id) return json({ error: 'id manquant' }, 400);
+  const parsed = realisationDeleteSchema.safeParse(raw);
+  if (!parsed.success) return json({ error: 'id manquant ou invalide' }, 400);
 
   try {
-    await db.prepare('DELETE FROM realisations WHERE id = ?').bind(body.id).run();
+    await db.prepare('DELETE FROM realisations WHERE id = ?').bind(parsed.data.id).run();
     return json({ success: true });
   } catch (e) {
     console.error('[realisations DELETE]', e);

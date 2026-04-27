@@ -2,8 +2,14 @@
 export const prerender = false;
 
 import AdminLayout from '@layouts/AdminLayout.astro';
+import { isAdmin } from '@lib/admin-auth';
 import { getDb, getUpcomingBookings, getPastBookings } from '@lib/db';
 import type { Booking } from '@lib/db';
+
+// ─── Auth guard (au niveau page : Astro.redirect d'un Layout n'est pas propagé)
+if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
+  return Astro.redirect('/v9ex67b/login/');
+}
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface Realisation {
@@ -93,10 +99,10 @@ const recentFive = realisations.slice(0, 5);
   <!-- Prochains RDV -->
   <section class="section">
     <div class="section-header">
-      <div class="section-title">
+      <h2 class="section-title">
         Prochains RDV
         <span class="badge">{upcomingConfirmed.length}</span>
-      </div>
+      </h2>
       <a href="/v9ex67b/reservations/" style="font-size:13px;color:#00E0FF;text-decoration:none">
         Voir tous →
       </a>
@@ -150,10 +156,10 @@ const recentFive = realisations.slice(0, 5);
   <!-- Réalisations récentes -->
   <section class="section">
     <div class="section-header">
-      <div class="section-title">
+      <h2 class="section-title">
         Réalisations récentes
         <span class="badge">{realisations.length}</span>
-      </div>
+      </h2>
       <a href="/v9ex67b/realisations/" style="font-size:13px;color:#00E0FF;text-decoration:none">
         Gérer →
       </a>
@@ -188,7 +194,7 @@ const recentFive = realisations.slice(0, 5);
                       Voir →
                     </a>
                   ) : (
-                    <span style="color:#343855;font-size:12px">—</span>
+                    <span style="color:#9CA2BE;font-size:12px" aria-label="Aucun site web renseigné">—</span>
                   )}
                 </td>
                 <td>
@@ -208,8 +214,10 @@ const recentFive = realisations.slice(0, 5);
   {past.length > 0 && (
     <section class="section">
       <details>
-        <summary class="section-title" style="cursor:pointer;margin-bottom:0">
-          Historique des RDV ({past.length} passés)
+        <summary style="cursor:pointer;margin-bottom:0;list-style:revert">
+          <h2 class="section-title" style="display:inline-flex">
+            Historique des RDV ({past.length} passés)
+          </h2>
         </summary>
         <div class="card" style="margin-top:14px">
           <table>

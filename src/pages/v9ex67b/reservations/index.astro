@@ -2,8 +2,14 @@
 export const prerender = false;
 
 import AdminLayout from '@layouts/AdminLayout.astro';
+import { isAdmin } from '@lib/admin-auth';
 import { getDb, getUpcomingBookings, getPastBookings, getAvailability } from '@lib/db';
 import type { Booking, Availability } from '@lib/db';
+
+// ─── Auth guard (au niveau page : Astro.redirect d'un Layout n'est pas propagé)
+if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
+  return Astro.redirect('/v9ex67b/login/');
+}
 
 // ─── Données DB ───────────────────────────────────────────────────────────────
 let upcoming: Booking[] = [];
@@ -226,32 +232,42 @@ const statusColor = (s: string): string =>
     btn.textContent = '…';
     btn.setAttribute('aria-busy', 'true');
 
-    const res = await fetch('/api/admin/cancel-booking', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id }),
-    });
+    try {
+      const res = await fetch('/api/admin/cancel-booking', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }),
+      });
 
-    btn.removeAttribute('aria-busy');
-
-    if (res.ok) {
-      const row = btn.closest('tr');
-      if (row) {
-        const statusCell = row.querySelector('.status-badge') as HTMLElement | null;
-        if (statusCell) {
-          statusCell.textContent = 'Annulé';
-          statusCell.style.background = '#EF444420';
-          statusCell.style.color = '#EF4444';
+      if (res.ok) {
+        const row = btn.closest('tr');
+        if (row) {
+          const statusCell = row.querySelector('.status-badge') as HTMLElement | null;
+          if (statusCell) {
+            statusCell.textContent = 'Annulé';
+            statusCell.style.background = '#EF444420';
+            statusCell.style.color = '#EF4444';
+          }
+          btn.remove();
         }
-        btn.remove();
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'Annuler';
+        await (window as unknown as GlobalWithConfirm).showConfirmDialog(
+          'Erreur',
+          "L'annulation a échoué. Veuillez réessayer."
+        );
       }
-    } else {
+    } catch (err) {
       btn.disabled = false;
       btn.textContent = 'Annuler';
+      const msg = err instanceof Error ? err.message : 'Erreur réseau';
       await (window as unknown as GlobalWithConfirm).showConfirmDialog(
-        'Erreur',
-        "L'annulation a échoué. Veuillez réessayer."
+        'Erreur réseau',
+        `Impossible de joindre le serveur (${msg}). Veuillez réessayer.`
       );
+    } finally {
+      btn.removeAttribute('aria-busy');
     }
   }
 
@@ -283,27 +299,29 @@ const statusColor = (s: string): string =>
     btn.disabled = true;
     btn.setAttribute('aria-busy', 'true');
 
-    const results = await Promise.all(
-      updates.map((u) => fetch('/api/admin/availability', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(u),
-      }))
-    );
+    type GlobalWithToast = { showToast: (m: string, t?: 'success' | 'error' | 'info') => void };
+    const toast = (window as unknown as GlobalWithToast).showToast;
 
-    btn.disabled = false;
-    btn.removeAttribute('aria-busy');
+    try {
+      const results = await Promise.all(
+        updates.map((u) => fetch('/api/admin/availability', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(u),
+        }))
+      );
 
-    if (results.every((r) => r.ok)) {
-      await (window as unknown as GlobalWithConfirm).showConfirmDialog(
-        'Disponibilités enregistrées',
-        'Les créneaux de disponibilité ont été mis à jour avec succès.'
-      );
-    } else {
-      await (window as unknown as GlobalWithConfirm).showConfirmDialog(
-        'Erreur',
-        'Une erreur est survenue lors de la sauvegarde. Veuillez réessayer.'
-      );
+      if (results.every((r) => r.ok)) {
+        toast?.('Disponibilités enregistrées avec succès', 'success');
+      } else {
+        toast?.('Erreur lors de la sauvegarde — veuillez réessayer', 'error');
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Erreur réseau';
+      toast?.(`Impossible de joindre le serveur (${msg})`, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
     }
   });
 </script>
