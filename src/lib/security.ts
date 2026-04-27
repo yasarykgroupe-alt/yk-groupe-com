@@ -9,6 +9,7 @@
 const DEFAULT_ALLOWED_ORIGINS = [
   'https://yk-groupe.com',
   'https://www.yk-groupe.com',
+  'https://v2.yk-groupe.com',
   'http://localhost:4321',
   'http://127.0.0.1:4321',
 ];
