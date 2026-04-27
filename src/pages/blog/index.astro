@@ -15,7 +15,7 @@ const posts = allPosts
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const frontmatter: SeoFrontmatter = {
-  title: 'Blog — Agence web Clermont-Ferrand | YK Groupe',
+  title: 'Blog web & SEO — Agence Clermont-Ferrand | YK Groupe',
   description:
     "Conseils, guides et ressources pour booster votre présence en ligne. Création web, SEO, Google Ads — l'expertise de l'agence YK Groupe à votre disposition.",
   ogImage: '/og/default.jpg',
@@ -29,17 +29,17 @@ const frontmatter: SeoFrontmatter = {
   noindex: false,
 };
 
-// Couleurs catégorie (correspondant à l'enum de config.ts)
-const categoryColors: Record<string, string> = {
-  'Création web':       'bg-blue-500/10 text-blue-600',
-  'SEO':                'bg-emerald-500/10 text-emerald-600',
-  'Google Ads':         'bg-orange-500/10 text-orange-600',
-  'Réseaux sociaux':    'bg-purple-500/10 text-purple-600',
-  'Conseils digitaux':  'bg-amber-500/10 text-amber-600',
+// Couleurs catégorie — inline styles pour adaptation light/dark (cohérent avec BlogTeaser)
+const categoryColors: Record<string, { bg: string; text: string }> = {
+  'Création web':       { bg: 'rgba(59,130,246,0.12)',  text: '#3B82F6' },
+  'SEO':                { bg: 'rgba(16,185,129,0.12)',  text: '#10B981' },
+  'Google Ads':         { bg: 'rgba(249,115,22,0.12)',  text: '#F97316' },
+  'Réseaux sociaux':    { bg: 'rgba(168,85,247,0.12)',  text: '#A855F7' },
+  'Conseils digitaux':  { bg: 'rgba(251,191,36,0.12)',  text: '#F59E0B' },
 };
 
-function getCatColor(cat: string): string {
-  return categoryColors[cat] ?? 'bg-yk-accent/10 text-yk-accent';
+function getCatColor(cat: string): { bg: string; text: string } {
+  return categoryColors[cat] ?? { bg: 'rgba(0,71,255,0.1)', text: 'var(--yk-accent)' };
 }
 
 function formatDate(d: Date): string {
@@ -106,12 +106,12 @@ function formatDate(d: Date): string {
           <h2 id="articles-title" class="sr-only">Liste des articles</h2>
           <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
             {posts.map((post) => {
-              const catColor = getCatColor(post.data.category);
+              const cat = getCatColor(post.data.category);
               const dateFormatted = formatDate(post.data.pubDate);
               const dateIso = post.data.pubDate.toISOString();
               return (
                 <li data-reveal>
-                  <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface transition-all duration-200 hover:border-yk-accent/40 hover:shadow-lg">
+                  <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface transition-all duration-200 hover:border-yk-accent/40 hover:-translate-y-1 hover:shadow-lg">
                     <!-- Image -->
                     {post.data.image ? (
                       <div class="aspect-video overflow-hidden bg-yk-surface-2">
@@ -130,7 +130,7 @@ function formatDate(d: Date): string {
                         class="flex aspect-video items-center justify-center bg-yk-surface-2"
                         aria-hidden="true"
                       >
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-yk-text-dim" aria-hidden="true">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--yk-text-dim);" aria-hidden="true">
                           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                           <polyline points="14 2 14 8 20 8"/>
                           <line x1="16" y1="13" x2="8" y2="13"/>
@@ -144,20 +144,23 @@ function formatDate(d: Date): string {
                     <div class="flex flex-1 flex-col p-6">
                       <!-- Catégorie -->
                       <p class="mb-3">
-                        <span class={`inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${catColor}`}>
+                        <span
+                          class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide"
+                          style={`background: ${cat.bg}; color: ${cat.text};`}
+                        >
                           {post.data.category}
                         </span>
                       </p>
 
                       <!-- Titre -->
-                      <h2 class="mb-2 line-clamp-2 text-base font-bold leading-snug text-yk-text">
+                      <h3 class="mb-2 line-clamp-2 text-base font-bold leading-snug text-yk-text">
                         <a
                           href={`/blog/${post.slug}/`}
                           class="transition-colors hover:text-yk-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
                         >
                           {post.data.title}
                         </a>
-                      </h2>
+                      </h3>
 
                       <!-- Description -->
                       <p class="mb-4 line-clamp-3 flex-1 text-sm leading-relaxed text-yk-text-muted">

@@ -1,10 +1,11 @@
 ---
+export const prerender = true;
 import PageLayout from '@layouts/PageLayout.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
 const frontmatter: SeoFrontmatter = {
-  title: 'Hébergement web professionnel Auvergne | YK Groupe',
+  title: 'Hébergement web professionnel Clermont-Ferrand | YK',
   description:
     'Hébergement web en Auvergne : serveurs SSD rapides, SSL inclus, sauvegardes quotidiennes. Maintenance WordPress Clermont-Ferrand. Uptime 99,9% garanti.',
   keywords: [
@@ -140,6 +141,7 @@ const offerCatalogSchema = {
   },
 };
 ---
+export const prerender = true;
 
 <script type="application/ld+json" set:html={JSON.stringify(offerCatalogSchema)} is:inline />
 
@@ -226,7 +228,7 @@ const offerCatalogSchema = {
               ]}
             >
               {plan.highlight && (
-                <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-yk-accent px-4 py-1 text-xs font-bold text-white">
+                <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-yk-accent px-4 py-1 text-xs font-bold text-yk-bg">
                   Populaire
                 </span>
               )}

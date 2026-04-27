@@ -8,6 +8,7 @@ import mdx from '@astrojs/mdx';
 export default defineConfig({
   site: 'https://yk-groupe.com',
   adapter: cloudflare({
+    imageService: 'compile',
     routes: {
       extend: {
         exclude: [

@@ -1,4 +1,5 @@
 ---
+export const prerender = true;
 import PageLayout from '@layouts/PageLayout.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
@@ -105,6 +106,7 @@ const whyUs = [
   { label: 'Devis gratuit sous 24h', detail: 'Réponse rapide, sans engagement. On prend le temps de comprendre votre projet.' },
 ];
 ---
+export const prerender = true;
 
 <PageLayout
   {frontmatter}

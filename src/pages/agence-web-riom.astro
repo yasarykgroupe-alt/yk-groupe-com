@@ -1,4 +1,6 @@
 ---
+export const prerender = true;
+
 import PageLayout from '@layouts/PageLayout.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
@@ -6,7 +8,7 @@ import type { SeoFrontmatter } from '@lib/seo';
 // description : "Riom : création site internet professionnel, SEO local et Google Ads avec YK Groupe, agence digitale à Gerzat. Devis gratuit sous 24h."
 // Comptage : 143 chars ✓ ≤ 160
 const frontmatter: SeoFrontmatter = {
-  title: 'Agence web Riom — Création site & SEO | YK Groupe',
+  title: 'Agence web à Riom — Création site & SEO | YK Groupe',
   description:
     'Riom : création site internet professionnel, SEO local et Google Ads avec YK Groupe, agence digitale à Gerzat. Devis gratuit sous 24h.',
   ogImage: '/og/default.jpg',

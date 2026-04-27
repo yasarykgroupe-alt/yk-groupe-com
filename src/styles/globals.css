@@ -146,6 +146,9 @@ html.theme-transitioning [class*="border-yk-"] {
     box-shadow: 0 12px 40px rgba(0,71,255,0.42);
     filter: brightness(1.08);
   }
+  .yk-btn-primary:active {
+    transform: scale(0.98);
+  }
   /* Surcharge Nuit — tout élément parent avec data-theme="dark" */
   [data-theme="dark"] .yk-btn-primary {
     background: linear-gradient(135deg, #00E0FF 0%, #00B8D4 100%);
@@ -168,6 +171,9 @@ html.theme-transitioning [class*="border-yk-"] {
     background: color-mix(in srgb, var(--yk-accent) 10%, transparent);
     color: var(--yk-accent);
     transform: translateY(-1px);
+  }
+  .yk-btn-outline:active {
+    transform: scale(0.98);
   }
 
   /* ── Label de section ── */

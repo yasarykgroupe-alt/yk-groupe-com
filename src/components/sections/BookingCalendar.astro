@@ -20,13 +20,13 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
         <div class="mb-5 flex items-center justify-between">
           <button
             id="prevMonth"
-            class="flex h-9 w-9 items-center justify-center rounded-lg border border-yk-border bg-yk-surface-2 text-yk-text-muted transition hover:border-yk-accent/50 hover:text-yk-accent"
+            class="flex h-11 w-11 items-center justify-center rounded-lg border border-yk-border bg-yk-surface-2 text-yk-text-muted transition hover:border-yk-accent/50 hover:text-yk-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
             aria-label="Mois précédent"
           >←</button>
           <h3 id="monthLabel" class="text-sm font-bold text-yk-text"></h3>
           <button
             id="nextMonth"
-            class="flex h-9 w-9 items-center justify-center rounded-lg border border-yk-border bg-yk-surface-2 text-yk-text-muted transition hover:border-yk-accent/50 hover:text-yk-accent"
+            class="flex h-11 w-11 items-center justify-center rounded-lg border border-yk-border bg-yk-surface-2 text-yk-text-muted transition hover:border-yk-accent/50 hover:text-yk-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
             aria-label="Mois suivant"
           >→</button>
         </div>
@@ -59,7 +59,7 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
         <span class="text-xl" aria-hidden="true">📅</span>
         <div>
           <p id="summaryText" class="text-sm font-semibold text-yk-text"></p>
-          <button id="btnChangeCreneau" class="text-xs text-yk-accent hover:text-yk-text">
+          <button id="btnChangeCreneau" class="text-xs text-yk-accent hover:text-yk-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent rounded">
             Modifier le créneau →
           </button>
         </div>

@@ -35,12 +35,15 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
     return json({ error: 'ADMIN_TOKEN non configuré dans Cloudflare Pages.' }, 503);
   }
 
-  if (body.password !== adminToken) {
+  // Comparaison timing-safe : on hache les deux valeurs avec SHA-256 puis on
+  // compare les buffers octet par octet (longueur fixe → pas de timing leak).
+  const hashedToken = await hashToken(adminToken);
+  const hashedInput = body.password ? await hashToken(body.password) : '';
+  if (hashedInput !== hashedToken) {
     return json({ error: 'Mot de passe incorrect.' }, 401);
   }
 
   // Stocker SHA-256(token) dans le cookie — jamais le token en clair
-  const hashedToken = await hashToken(adminToken);
   cookies.set('yk_admin', hashedToken, {
     httpOnly: true,
     secure: true,

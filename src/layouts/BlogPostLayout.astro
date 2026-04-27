@@ -46,15 +46,15 @@ const seoFrontmatter: SeoFrontmatter = {
   noindex: false,
 };
 
-// Couleurs catégorie (cohérent avec BlogTeaser)
-const categoryColors: Record<string, string> = {
-  'Création web':       'bg-blue-500/10 text-blue-600',
-  'SEO':                'bg-emerald-500/10 text-emerald-600',
-  'Google Ads':         'bg-orange-500/10 text-orange-600',
-  'Réseaux sociaux':    'bg-purple-500/10 text-purple-600',
-  'Conseils digitaux':  'bg-amber-500/10 text-amber-600',
+// Couleurs catégorie — inline styles pour adaptation light/dark (cohérent avec BlogTeaser)
+const categoryColors: Record<string, { bg: string; text: string }> = {
+  'Création web':       { bg: 'rgba(59,130,246,0.12)',  text: '#3B82F6' },
+  'SEO':                { bg: 'rgba(16,185,129,0.12)',  text: '#10B981' },
+  'Google Ads':         { bg: 'rgba(249,115,22,0.12)',  text: '#F97316' },
+  'Réseaux sociaux':    { bg: 'rgba(168,85,247,0.12)',  text: '#A855F7' },
+  'Conseils digitaux':  { bg: 'rgba(251,191,36,0.12)',  text: '#F59E0B' },
 };
-const catColor = categoryColors[frontmatter.category] ?? 'bg-yk-accent/10 text-yk-accent';
+const catColor = categoryColors[frontmatter.category] ?? { bg: 'rgba(0,71,255,0.1)', text: 'var(--yk-accent)' };
 ---
 
 <BaseLayout frontmatter={seoFrontmatter}>
@@ -91,7 +91,10 @@ const catColor = categoryColors[frontmatter.category] ?? 'bg-yk-accent/10 text-y
       <header class="mb-10">
         <!-- Catégorie badge -->
         <p class="mb-4">
-          <span class={`inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${catColor}`}>
+          <span
+            class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide"
+            style={`background: ${catColor.bg}; color: ${catColor.text};`}
+          >
             {frontmatter.category}
           </span>
         </p>

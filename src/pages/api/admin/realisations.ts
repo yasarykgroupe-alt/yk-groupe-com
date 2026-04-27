@@ -12,7 +12,8 @@ const json = (data: unknown, status = 200) =>
 function isSafeUrl(url: unknown): boolean {
   if (!url) return true;
   const s = String(url);
-  return s.startsWith('https://') || s.startsWith('http://');
+  // On n'autorise que HTTPS pour éviter les mixed-content et les redirections HTTP
+  return s.startsWith('https://');
 }
 
 interface RealisationRow {
