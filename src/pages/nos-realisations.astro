@@ -89,8 +89,12 @@ try {
 
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {
-          projects.map((p) => (
-            <article class="group overflow-hidden rounded-2xl border border-yk-border bg-yk-surface">
+          projects.map((p, idx) => (
+            <article
+              class="group overflow-hidden rounded-2xl border border-yk-border bg-yk-surface transition-all hover:border-yk-border-2 hover:-translate-y-0.5 hover:shadow-lg"
+              data-reveal
+              data-reveal-delay={String((idx % 3) + 1) as "1" | "2" | "3"}
+            >
               <!-- Visuel projet -->
               <div class="relative h-52 overflow-hidden">
                 <img
@@ -181,8 +185,12 @@ try {
               name: 'Client Habitat Construction',
               role: 'Constructeur, Clermont-Ferrand',
             },
-          ].map((t) => (
-            <blockquote class="rounded-xl border border-yk-border bg-yk-surface-2 p-6">
+          ].map((t, idx) => (
+            <blockquote
+              class="rounded-xl border border-yk-border bg-yk-surface-2 p-6 transition-all hover:border-yk-border-2 hover:-translate-y-0.5"
+              data-reveal
+              data-reveal-delay={String(idx + 1) as "1" | "2" | "3"}
+            >
               <svg
                 class="mb-4 h-6 w-6 text-yk-accent/50"
                 fill="currentColor"

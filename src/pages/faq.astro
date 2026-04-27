@@ -111,6 +111,8 @@ const frontmatter: SeoFrontmatter = {
               id={`faq-${i + 1}`}
               class="faq-item group rounded-xl border border-yk-border bg-yk-surface"
               name="faq"
+              data-reveal
+              data-reveal-delay={String((i % 3) + 1) as "1" | "2" | "3"}
             >
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5">
                 <span class="text-sm font-semibold text-yk-text md:text-base">
@@ -174,10 +176,12 @@ const frontmatter: SeoFrontmatter = {
             { label: 'Google Ads', href: '/strategie-digitale/google-ads/', desc: 'Campagnes publicitaires rentables' },
             { label: 'Réseaux sociaux', href: '/strategie-digitale/reseaux-sociaux/', desc: 'Community management Auvergne' },
             { label: 'Nos réalisations', href: '/nos-realisations/', desc: '150+ clients accompagnés' },
-          ].map((link) => (
+          ].map((link, idx) => (
             <a
               href={link.href}
-              class="faq-link flex items-center justify-between rounded-xl border border-yk-border bg-yk-surface-2 p-5 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+              class="faq-link flex items-center justify-between rounded-xl border border-yk-border bg-yk-surface-2 p-5 transition-all hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+              data-reveal
+              data-reveal-delay={String((idx % 3) + 1) as "1" | "2" | "3"}
             >
               <div>
                 <p class="text-sm font-semibold text-yk-text">{link.label}</p>

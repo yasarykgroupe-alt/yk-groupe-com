@@ -20,25 +20,31 @@ const {
       class="relative overflow-hidden rounded-2xl px-8 py-14 md:px-16 md:py-20 lg:px-20"
       style="background: linear-gradient(135deg, #07080D 0%, #0D1019 40%, #0A0F1E 70%, #07080D 100%); border: 1px solid #22253A;"
     >
-      <!-- Glow cyan gauche -->
+      <!-- Glow cyan gauche — animé -->
       <span
         class="pointer-events-none absolute -left-20 top-1/2 -translate-y-1/2 h-72 w-72 rounded-full"
         aria-hidden="true"
-        style="background: radial-gradient(circle, rgba(0,224,255,0.20) 0%, transparent 70%);"
+        style="background: radial-gradient(circle, rgba(0,224,255,0.20) 0%, transparent 70%); animation: breathe 4s ease-in-out infinite;"
       ></span>
-      <!-- Glow violet droite -->
+      <!-- Glow violet droite — animé décalé -->
       <span
         class="pointer-events-none absolute -right-20 top-1/2 -translate-y-1/2 h-72 w-72 rounded-full"
         aria-hidden="true"
-        style="background: radial-gradient(circle, rgba(167,139,250,0.15) 0%, transparent 70%);"
+        style="background: radial-gradient(circle, rgba(167,139,250,0.15) 0%, transparent 70%); animation: breathe 4s ease-in-out 2s infinite;"
       ></span>
 
-      <div class="relative z-10 flex flex-col items-stretch gap-8 sm:items-start md:flex-row md:items-center md:justify-between">
+      <div class="relative z-10 flex flex-col items-stretch gap-8 sm:items-start md:flex-row md:items-center md:justify-between" data-reveal>
         <h2
           class="max-w-xl text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl md:text-4xl"
           set:html={title}
         />
-        <a href={ctaHref} class="yk-btn-primary sm:flex-shrink-0 sm:whitespace-nowrap">
+        <a
+          href={ctaHref}
+          class="yk-btn-primary sm:flex-shrink-0 sm:whitespace-nowrap"
+          style="transition: transform 0.15s ease, box-shadow 0.15s ease;"
+          onmousedown="this.style.transform='scale(0.98)'"
+          onmouseup="this.style.transform=''"
+        >
           {ctaLabel}
           <span aria-hidden="true">→</span>
         </a>

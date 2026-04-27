@@ -5,7 +5,7 @@
  *
  * Usage : <JsonLd {frontmatter} title={…} description={…} url={…} />
  */
-import type { SeoFrontmatter } from '@lib/seo';
+import type { SeoFrontmatterOutput } from '@lib/seo';
 import {
   organizationSchema,
   localBusinessSchema,
@@ -20,7 +20,7 @@ import {
 import { resolveCanonical } from '@lib/seo';
 
 interface Props {
-  frontmatter: SeoFrontmatter;
+  frontmatter: SeoFrontmatterOutput;
 }
 
 const { frontmatter } = Astro.props;

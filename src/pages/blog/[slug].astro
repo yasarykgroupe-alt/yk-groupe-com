@@ -1,0 +1,29 @@
+---
+/**
+ * Page article blog — /blog/[slug]/
+ * Rendu statique : getStaticPaths() génère une route par article de la collection.
+ */
+export const prerender = true;
+
+import { getCollection } from 'astro:content';
+import BlogPostLayout from '@layouts/BlogPostLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((p) => ({
+    params: { slug: p.slug },
+    props: { post: p },
+  }));
+}
+
+type Props = {
+  post: Awaited<ReturnType<typeof getCollection<'blog'>>>[number];
+};
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+---
+
+<BlogPostLayout frontmatter={post.data}>
+  <Content />
+</BlogPostLayout>

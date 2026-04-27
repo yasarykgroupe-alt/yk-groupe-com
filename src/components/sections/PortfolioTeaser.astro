@@ -44,10 +44,12 @@ const projects = propProjects ?? fallbackProjects;
     <!-- Grid projets -->
     <div class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
-        projects.map((project) => (
+        projects.map((project, idx) => (
           <a
             href={project.href}
-            class="group relative flex h-[320px] flex-col justify-end overflow-hidden rounded-xl p-6 transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+            class="group relative flex h-[320px] flex-col justify-end overflow-hidden rounded-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+            data-reveal
+            data-reveal-delay={String((idx % 3) + 1) as "1" | "2" | "3"}
           >
             {/* Image réelle du projet */}
             <img

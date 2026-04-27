@@ -12,7 +12,7 @@
  *     <Seo {frontmatter} />
  *   </head>
  */
-import type { SeoFrontmatter } from '@lib/seo';
+import type { SeoFrontmatterOutput } from '@lib/seo';
 import {
   resolveCanonical,
   resolveOgImage,
@@ -22,7 +22,7 @@ import {
 } from '@lib/seo';
 
 interface Props {
-  frontmatter: SeoFrontmatter;
+  frontmatter: SeoFrontmatterOutput;
 }
 
 const { frontmatter } = Astro.props;

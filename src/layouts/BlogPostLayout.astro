@@ -1,0 +1,266 @@
+---
+/**
+ * BlogPostLayout — layout pour les articles de blog.
+ * Wraps BaseLayout avec structure article : breadcrumb, header article, prose, footer article,
+ * et une section "Articles similaires" (placeholder).
+ */
+import BaseLayout from './BaseLayout.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description: string;
+    pubDate: Date;
+    author?: string;
+    category: string;
+    readTime?: number;
+    image?: string;
+    imageAlt?: string;
+    tags?: string[];
+  };
+}
+
+const { frontmatter } = Astro.props;
+
+const pubDateFormatted = new Intl.DateTimeFormat('fr-FR', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+}).format(new Date(frontmatter.pubDate));
+
+const pubDateIso = new Date(frontmatter.pubDate).toISOString();
+
+const seoFrontmatter: SeoFrontmatter = {
+  title: frontmatter.title,
+  description: frontmatter.description,
+  ogImage: frontmatter.image ?? '/og/default.jpg',
+  schema: {
+    type: 'WebPage',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Blog', url: '/blog/' },
+      { name: frontmatter.title, url: Astro.url.pathname },
+    ],
+  },
+  noindex: false,
+};
+
+// Couleurs catégorie (cohérent avec BlogTeaser)
+const categoryColors: Record<string, string> = {
+  'Création web':       'bg-blue-500/10 text-blue-600',
+  'SEO':                'bg-emerald-500/10 text-emerald-600',
+  'Google Ads':         'bg-orange-500/10 text-orange-600',
+  'Réseaux sociaux':    'bg-purple-500/10 text-purple-600',
+  'Conseils digitaux':  'bg-amber-500/10 text-amber-600',
+};
+const catColor = categoryColors[frontmatter.category] ?? 'bg-yk-accent/10 text-yk-accent';
+---
+
+<BaseLayout frontmatter={seoFrontmatter}>
+  <!-- ── Breadcrumb ── -->
+  <div class="border-b border-yk-border bg-yk-bg">
+    <div class="yk-container py-4">
+      <nav aria-label="Fil d'Ariane">
+        <ol class="flex flex-wrap items-center gap-y-1 text-xs text-yk-text-muted">
+          <li class="flex items-center">
+            <a href="/" class="transition-colors hover:text-yk-accent focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-yk-accent">
+              Accueil
+            </a>
+          </li>
+          <li class="flex items-center">
+            <span class="mx-2 select-none opacity-50" aria-hidden="true">/</span>
+            <a href="/blog/" class="transition-colors hover:text-yk-accent focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-yk-accent">
+              Blog
+            </a>
+          </li>
+          <li class="flex items-center">
+            <span class="mx-2 select-none opacity-50" aria-hidden="true">/</span>
+            <span class="text-yk-text-muted" aria-current="page">{frontmatter.title}</span>
+          </li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ── Article principal ── -->
+  <div class="yk-container py-12 lg:py-16">
+    <div class="mx-auto lg:max-w-3xl">
+
+      <!-- En-tête article -->
+      <header class="mb-10">
+        <!-- Catégorie badge -->
+        <p class="mb-4">
+          <span class={`inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${catColor}`}>
+            {frontmatter.category}
+          </span>
+        </p>
+
+        <!-- Titre H1 -->
+        <h1 class="text-3xl font-extrabold leading-[1.1] tracking-tight text-yk-text md:text-4xl lg:text-5xl">
+          {frontmatter.title}
+        </h1>
+
+        <!-- Meta : date, auteur, temps de lecture -->
+        <div class="mt-6 flex flex-wrap items-center gap-4 text-sm text-yk-text-muted">
+          <!-- Date -->
+          <time datetime={pubDateIso} class="flex items-center gap-1.5">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            {pubDateFormatted}
+          </time>
+
+          <!-- Séparateur -->
+          <span class="text-yk-border-2" aria-hidden="true">·</span>
+
+          <!-- Auteur -->
+          <span class="flex items-center gap-1.5">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            {frontmatter.author ?? 'YK Groupe'}
+          </span>
+
+          <!-- Séparateur -->
+          <span class="text-yk-border-2" aria-hidden="true">·</span>
+
+          <!-- Temps de lecture -->
+          <span class="flex items-center gap-1.5">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12,6 12,12 16,14"/>
+            </svg>
+            {frontmatter.readTime ?? 5} min de lecture
+          </span>
+        </div>
+
+        <!-- Image hero (si fournie) -->
+        {frontmatter.image && (
+          <div class="mt-8 overflow-hidden rounded-2xl border border-yk-border">
+            <img
+              src={frontmatter.image}
+              alt={frontmatter.imageAlt ?? frontmatter.title}
+              width="864"
+              height="486"
+              loading="eager"
+              decoding="async"
+              class="w-full object-cover"
+            />
+          </div>
+        )}
+      </header>
+
+      <!-- Corps de l'article -->
+      <article
+        class="prose prose-lg max-w-none
+          prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:text-yk-text
+          prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
+          prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
+          prose-p:text-yk-text-2 prose-p:leading-relaxed
+          prose-a:text-yk-accent prose-a:font-medium prose-a:no-underline hover:prose-a:underline
+          prose-strong:text-yk-text prose-strong:font-bold
+          prose-ul:text-yk-text-2 prose-li:leading-relaxed
+          prose-ol:text-yk-text-2
+          prose-blockquote:border-yk-accent prose-blockquote:text-yk-text-muted
+          prose-code:text-yk-accent prose-code:bg-yk-surface-2 prose-code:rounded prose-code:px-1
+          prose-pre:bg-yk-surface-2 prose-pre:border prose-pre:border-yk-border"
+      >
+        <slot />
+      </article>
+
+      <!-- Pied d'article : tags + CTA -->
+      <footer class="mt-12 border-t border-yk-border pt-8">
+        <!-- Tags -->
+        {frontmatter.tags && frontmatter.tags.length > 0 && (
+          <div class="mb-6 flex flex-wrap gap-2">
+            {frontmatter.tags.map((tag) => (
+              <span class="rounded-full border border-yk-border px-3 py-1 text-xs text-yk-text-muted">
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
+
+        <!-- CTA -->
+        <div class="rounded-2xl border border-yk-border bg-yk-surface p-6 text-center">
+          <p class="mb-1 text-sm font-bold uppercase tracking-widest" style="color: var(--yk-accent);">
+            Passez à l'action
+          </p>
+          <p class="mb-5 text-xl font-extrabold text-yk-text">
+            Vous avez un projet web à Clermont-Ferrand&nbsp;?
+          </p>
+          <a
+            href="/contact/"
+            class="yk-btn-primary inline-flex !rounded-xl !px-6 !py-3 !text-sm"
+          >
+            Devis gratuit en 24h →
+          </a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ── Articles similaires (placeholder) ── -->
+  <section class="border-t border-yk-border bg-yk-surface-3 py-12 lg:py-16" aria-labelledby="related-title">
+    <div class="yk-container">
+      <h2 id="related-title" class="mb-8 text-2xl font-extrabold text-yk-text">
+        Articles similaires
+      </h2>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Placeholder cards -->
+        {[1, 2, 3].map(() => (
+          <div class="rounded-2xl border border-yk-border bg-yk-surface p-6">
+            <span class="mb-3 inline-block rounded-full bg-yk-accent/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-yk-accent">
+              Création web
+            </span>
+            <h3 class="mb-2 font-bold text-yk-text">
+              D'autres ressources pour votre présence en ligne
+            </h3>
+            <p class="text-sm text-yk-text-muted">
+              Retrouvez tous nos conseils et guides dans la section blog de YK Groupe.
+            </p>
+            <a
+              href="/blog/"
+              class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-yk-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+            >
+              Voir tous les articles
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: frontmatter.title,
+  description: frontmatter.description,
+  datePublished: pubDateIso,
+  author: {
+    '@type': 'Organization',
+    name: frontmatter.author ?? 'YK Groupe',
+    url: 'https://yk-groupe.com',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'YK Groupe',
+    url: 'https://yk-groupe.com',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://yk-groupe.com/images/logo-yk-groupe-white.svg',
+    },
+  },
+  ...(frontmatter.image ? { image: `https://yk-groupe.com${frontmatter.image}` } : {}),
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `https://yk-groupe.com${Astro.url.pathname}`,
+  },
+})} is:inline />

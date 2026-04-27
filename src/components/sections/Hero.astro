@@ -11,17 +11,18 @@ import Button from '@components/ui/Button.astro';
   style="background: linear-gradient(135deg, #07080D 0%, #0D1524 60%, #07080D 100%);"
   data-theme="dark"
 >
-  <!-- Glow cyan (droite) + violet (gauche) — visibles sur tous les écrans -->
+  <!-- Orbe cyan animé (droite) -->
   <div
     class="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[65%]"
     aria-hidden="true"
-    style="background: radial-gradient(ellipse 90% 50% at 80% 40%, rgba(0,224,255,0.10) 0%, transparent 65%);"
+    style="background: radial-gradient(ellipse 90% 50% at 80% 40%, rgba(0,224,255,0.10) 0%, transparent 65%); animation: orb-drift 28s ease-in-out infinite;"
   >
   </div>
+  <!-- Orbe violet animé (gauche) -->
   <div
     class="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[40%]"
     aria-hidden="true"
-    style="background: radial-gradient(ellipse 80% 50% at 10% 70%, rgba(167,139,250,0.08) 0%, transparent 70%);"
+    style="background: radial-gradient(ellipse 80% 50% at 10% 70%, rgba(167,139,250,0.08) 0%, transparent 70%); animation: orb-drift 35s ease-in-out infinite reverse;"
   >
   </div>
 
@@ -42,8 +43,8 @@ import Button from '@components/ui/Button.astro';
 
   <div class="yk-container relative z-10">
     <div class="max-w-3xl">
-      <!-- Badge -->
-      <p class="yk-hero-badge mb-8">
+      <!-- Badge — animation d'entrée -->
+      <p class="yk-hero-badge mb-8" style="animation: hero-fade-in 0.6s ease both;">
         <span
           class="h-1.5 w-1.5 rounded-full animate-pulse-slow"
           style="background: #00E0FF;"
@@ -51,8 +52,11 @@ import Button from '@components/ui/Button.astro';
         Agence Web · Clermont-Ferrand
       </p>
 
-      <!-- H1 avec gradient Nuit -->
-      <h1 class="text-hero-sm font-extrabold leading-[1.05] tracking-tight text-white md:text-hero-md lg:text-hero-lg">
+      <!-- H1 avec gradient Nuit + animation d'entrée -->
+      <h1
+        class="text-hero-sm font-extrabold leading-[1.05] tracking-tight text-white md:text-hero-md lg:text-hero-lg"
+        style="animation: hero-fade-in 0.7s ease 0.1s both;"
+      >
         Agence web <span class="whitespace-nowrap">Clermont-Ferrand</span> qui génère
         <span
           class="block bg-clip-text text-transparent"
@@ -63,14 +67,20 @@ import Button from '@components/ui/Button.astro';
       </h1>
 
       <!-- Accroche -->
-      <p class="mt-8 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
+      <p
+        class="mt-8 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg"
+        style="animation: hero-fade-in 0.7s ease 0.2s both;"
+      >
         YK Groupe, votre agence digitale à Gerzat (Clermont-Ferrand), accompagne les TPE/PME
         d'Auvergne : création de site internet sur mesure, référencement SEO local et campagnes
         Google Ads qui convertissent vraiment. Devis gratuit sous 24h.
       </p>
 
       <!-- CTAs -->
-      <div class="mt-10 flex flex-wrap gap-4">
+      <div
+        class="mt-10 flex flex-wrap gap-4"
+        style="animation: hero-fade-in 0.7s ease 0.3s both;"
+      >
         <Button href="/contact/" variant="primary">
           Demander un devis gratuit
           <span aria-hidden="true">→</span>

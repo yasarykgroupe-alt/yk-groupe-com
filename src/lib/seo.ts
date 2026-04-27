@@ -52,9 +52,20 @@ export const SeoFrontmatterSchema = z.object({
   ogImage: z.string().default('/og/default.jpg'),
   keywords: z.array(z.string()).optional(),
   schema: SchemaInfoSchema,
-  noindex: z.boolean().default(false),
+  noindex: z.boolean().optional().default(false),
 });
-export type SeoFrontmatter = z.infer<typeof SeoFrontmatterSchema>;
+
+/**
+ * Type utilisé dans les pages pour déclarer le frontmatter (type d'entrée).
+ * noindex et ogImage sont optionnels car ils ont des valeurs par défaut.
+ */
+export type SeoFrontmatter = z.input<typeof SeoFrontmatterSchema>;
+
+/**
+ * Type interne après validation Zod (toutes les valeurs par défaut appliquées).
+ * Utilisé dans les composants qui reçoivent des données déjà validées.
+ */
+export type SeoFrontmatterOutput = z.output<typeof SeoFrontmatterSchema>;
 
 // ─── Constantes site ───
 export const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://yk-groupe.com';

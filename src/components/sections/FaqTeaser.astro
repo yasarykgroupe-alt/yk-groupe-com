@@ -44,8 +44,8 @@ const faqs = [
 
       <div class="mt-14 space-y-3">
         {
-          faqs.map((faq) => (
-            <details class="yk-faq-item group rounded-xl border border-yk-border bg-yk-surface-2 transition-colors hover:border-yk-border-2">
+          faqs.map((faq, idx) => (
+            <details class="yk-faq-item group rounded-xl border border-yk-border bg-yk-surface-2 transition-colors hover:border-yk-border-2" data-reveal data-reveal-delay={String((idx % 4) + 1) as "1" | "2" | "3" | "4"}>
               <summary class="flex cursor-pointer list-none items-center justify-between gap-6 p-6 md:p-8">
                 <span class="text-base font-semibold leading-snug text-yk-text md:text-lg">
                   {faq.question}

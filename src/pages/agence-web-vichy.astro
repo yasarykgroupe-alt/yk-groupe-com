@@ -1,0 +1,286 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+// description : "Vichy : création site internet, SEO local et Google Ads pour hôtels, restaurants et commerces. YK Groupe, agence digitale Auvergne. Devis sous 24h."
+// Comptage : 158 chars ✓ ≤ 160
+const frontmatter: SeoFrontmatter = {
+  title: 'Agence web Vichy — Création site & SEO | YK Groupe',
+  description:
+    'Vichy : création site internet, SEO local et Google Ads pour hôtels, restaurants et commerces. YK Groupe, agence digitale Auvergne. Devis sous 24h.',
+  ogImage: '/og/default.jpg',
+  keywords: [
+    'agence web Vichy',
+    'création site internet Vichy',
+    'SEO Vichy',
+    'agence digitale Allier',
+    'site web hôtel Vichy',
+    'référencement naturel Vichy',
+    'Google Ads Vichy',
+  ],
+  schema: {
+    type: 'WebPage',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Agence web Vichy', url: '/agence-web-vichy/' },
+    ],
+    faq: [
+      {
+        question: 'Vous déplacez-vous à Vichy pour les rendez-vous ?',
+        answer:
+          'Oui. YK Groupe intervient à Vichy et dans tout le bassin Allier / Auvergne. Vichy est à environ 45 minutes de notre agence à Gerzat. Nous nous déplaçons pour le brief initial, la présentation des maquettes et la formation à la prise en main de votre site. Les échanges peuvent aussi se faire en visioconférence pour plus de flexibilité.',
+      },
+      {
+        question: 'Quel délai pour créer un site internet pour mon hôtel ou restaurant à Vichy ?',
+        answer:
+          'Pour un hôtel ou un restaurant, comptez 4 à 6 semaines selon les fonctionnalités souhaitées : galerie photos, menu en ligne, module de réservation, intégration TripAdvisor. Un site vitrine simple (artisan, commerce) est livré en 3 à 4 semaines. Délai communiqué précisément dans le devis.',
+      },
+      {
+        question: 'Quels types d\'entreprises à Vichy accompagnez-vous ?',
+        answer:
+          'Hôtels thermaux, restaurants, spas, commerces de centre-ville, professions libérales, artisans, associations — nous accompagnons tous les secteurs actifs à Vichy. Notre connaissance du tourisme thermal et de l\'hôtellerie nous permet de créer des sites qui convertissent les visiteurs en réservations.',
+      },
+      {
+        question: 'Quel est le tarif pour un site vitrine à Vichy ?',
+        answer:
+          'Nos sites vitrine démarrent à 1 200€. Un site hôtel ou restaurant avec galerie, menus et système de réservation est tarifé sur devis selon les fonctionnalités. Tous nos projets incluent SEO on-page, responsive mobile, formulaire sécurisé et 3 mois de suivi SEO. Devis gratuit sous 24h.',
+      },
+    ],
+  },
+};
+
+const services = [
+  {
+    title: 'Création de site vitrine',
+    description:
+      'Site professionnel sur mesure pour hôtels, restaurants, spas et commerces de Vichy. Design soigné, SEO intégré, réservation en ligne si besoin.',
+    href: '/creation-de-site-internet/site-vitrine/',
+    label: 'En savoir plus sur le site vitrine',
+  },
+  {
+    title: 'SEO local Vichy',
+    description:
+      'Référencement naturel ciblé sur Vichy et la région Allier. Vos clients — touristes, locaux, professionnels — vous trouvent en premier sur Google.',
+    href: '/strategie-digitale/referencement-seo/',
+    label: 'En savoir plus sur le SEO',
+  },
+  {
+    title: 'Google Ads Vichy',
+    description:
+      'Campagnes Google Ads saisonnières et géolocalisées sur Vichy. Idéal pour l\'hôtellerie, la restauration et les commerces touristiques en période haute.',
+    href: '/strategie-digitale/google-ads/',
+    label: 'En savoir plus sur Google Ads',
+  },
+];
+
+const arguments_ = [
+  {
+    title: 'À 45 min de Vichy',
+    detail:
+      'Notre agence est basée à Gerzat, à moins de 45 minutes de Vichy. Déplacements faciles, réactivité maximale sur chaque étape de votre projet.',
+  },
+  {
+    title: 'Expertise tourisme et hôtellerie',
+    detail:
+      'Vichy concentre une offre hôtelière, thermale et gastronomique unique en Auvergne. Nous créons des sites qui mettent en valeur cette singularité et génèrent des réservations.',
+  },
+  {
+    title: '150+ clients locaux satisfaits',
+    detail:
+      'Plus de 150 TPE et PME d\'Auvergne nous font confiance depuis 2022. Clermont-Ferrand, Riom, Issoire, Vichy — nous intervenons dans toute la région.',
+  },
+  {
+    title: 'ROI mesurable',
+    detail:
+      'Positions Google suivies, trafic analysé, leads comptabilisés. Vous savez exactement ce que votre investissement digital vous rapporte, mois après mois.',
+  },
+];
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Agence web locale"
+  title="Agence web à Vichy<br /><span class='text-yk-accent'>Création de site & SEO</span>"
+  subtitle="YK Groupe accompagne les hôtels, restaurants, spas et commerces de Vichy dans leur transformation digitale. Création de site internet, SEO local et Google Ads — à 45 min de chez vous, depuis Gerzat."
+>
+  <!-- Hero CTA -->
+  <section class="bg-yk-surface-2 py-10">
+    <div class="yk-container flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+      <a href="/contact/" class="yk-btn-primary">
+        Demander un devis gratuit
+        <span aria-hidden="true">→</span>
+      </a>
+      <p class="text-sm text-yk-text-muted">Réponse garantie sous 24h, sans engagement</p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="bg-yk-bg py-20 lg:py-28" aria-labelledby="services-heading">
+    <div class="yk-container">
+      <div class="mb-14">
+        <p class="yk-section-label mb-4">Ce qu'on propose</p>
+        <h2
+          id="services-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+        >
+          Nos services pour les<br />
+          <span class="text-yk-text-muted">entreprises de Vichy</span>
+        </h2>
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
+          Hôtellerie thermale, gastronomie, commerces de centre-ville, artisans — YK Groupe crée des
+          sites internet performants adaptés à chaque secteur d'activité à Vichy et dans l'Allier.
+        </p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        {
+          services.map((s) => (
+            <div class="flex flex-col rounded-xl border border-yk-border bg-yk-surface-2 p-6">
+              <div class="mb-4 h-1.5 w-12 rounded-full bg-yk-accent" />
+              <h3 class="mb-3 text-base font-bold text-yk-text">{s.title}</h3>
+              <p class="flex-1 text-sm leading-relaxed text-yk-text-muted">{s.description}</p>
+              <a
+                href={s.href}
+                class="mt-5 text-sm font-semibold text-yk-accent transition-colors hover:text-yk-text focus-visible:outline-2 focus-visible:outline-yk-accent rounded"
+                aria-label={s.label}
+              >
+                Découvrir →
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Arguments locaux -->
+  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="arguments-heading">
+    <div class="yk-container">
+      <div class="mb-14">
+        <p class="yk-section-label mb-4">Pourquoi nous choisir</p>
+        <h2
+          id="arguments-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+        >
+          Pourquoi choisir YK Groupe<br />
+          <span class="text-yk-text-muted">à Vichy&nbsp;?</span>
+        </h2>
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
+          Nous intervenons dans toute la zone Vichy, Moulins, Clermont-Ferrand et l'Allier. Agence
+          de proximité, nous comprenons les enjeux du tourisme thermal et du commerce local.
+        </p>
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2">
+        {
+          arguments_.map((a) => (
+            <div class="rounded-xl border border-yk-border bg-yk-surface p-6">
+              <h3 class="mb-2 text-base font-bold text-yk-text">{a.title}</h3>
+              <p class="text-sm leading-relaxed text-yk-text-muted">{a.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="mt-10 rounded-xl border border-yk-border bg-yk-surface p-6 text-sm text-yk-text-muted">
+        <p>
+          <strong class="text-yk-text">Votre établissement à Vichy est-il bien visible en ligne&nbsp;?</strong>{' '}
+          Les touristes et les clients locaux cherchent hôtels, restaurants et soins sur Google avant
+          de réserver. Un site internet professionnel et bien référencé est indispensable pour capter
+          cette clientèle. Consultez{' '}
+          <a
+            href="/nos-realisations/"
+            class="text-yk-accent underline underline-offset-2 hover:no-underline"
+          >
+            nos réalisations
+          </a>{' '}
+          et{' '}
+          <a
+            href="/notre-histoire/"
+            class="text-yk-accent underline underline-offset-2 hover:no-underline"
+          >
+            notre histoire
+          </a>
+          .
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-yk-bg py-20 lg:py-28" aria-labelledby="faq-heading">
+    <div class="yk-container">
+      <div class="mx-auto max-w-3xl">
+        <p class="yk-section-label mb-4">Vos questions</p>
+        <h2
+          id="faq-heading"
+          class="mb-10 text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+        >
+          Questions fréquentes<br />
+          <span class="text-yk-text-muted">agence web à Vichy</span>
+        </h2>
+        <div class="space-y-3">
+          {
+            frontmatter.schema.faq?.map((item) => (
+              <details class="group rounded-xl border border-yk-border bg-yk-surface-2">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-yk-text marker:content-none">
+                  {item.question}
+                  <svg
+                    class="h-4 w-4 flex-shrink-0 text-yk-accent transition-transform group-open:rotate-45"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                </summary>
+                <p class="px-5 pb-5 text-sm leading-relaxed text-yk-text-muted">{item.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Maillage interne -->
+  <section class="bg-yk-surface-2 py-12">
+    <div class="yk-container">
+      <p class="mb-4 text-sm font-semibold text-yk-text-muted">
+        Explorez nos services et réalisations&nbsp;:
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/creation-de-site-internet/"
+          class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text"
+        >
+          Création de site internet →
+        </a>
+        <a
+          href="/strategie-digitale/referencement-seo/"
+          class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text"
+        >
+          Référencement SEO →
+        </a>
+        <a
+          href="/nos-realisations/"
+          class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text"
+        >
+          Nos réalisations →
+        </a>
+        <a
+          href="/contact/"
+          class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text"
+        >
+          Demander un devis →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Votre projet web à Vichy — réponse sous&nbsp;24h"
+    ctaLabel="Devis gratuit sans engagement"
+    ctaHref="/contact/"
+  />
+</PageLayout>

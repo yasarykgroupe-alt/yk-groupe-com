@@ -32,6 +32,7 @@ const navItems: NavItem[] = [
   },
   { label: 'Réalisations', href: '/nos-realisations/' },
   { label: 'FAQ',          href: '/faq/' },
+  { label: 'Blog',         href: '/blog/' },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -41,7 +42,7 @@ const currentPath = Astro.url.pathname;
   class="sticky top-0 z-50 border-b border-yk-border bg-yk-bg"
   role="banner"
 >
-  <div class="yk-container flex h-20 items-center justify-between gap-4">
+  <div class="yk-container flex h-16 items-center justify-between gap-3">
 
     <!-- ── Logo ── -->
     <a href="/" aria-label="Accueil — YK Groupe" class="flex-shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yk-accent rounded-md">
@@ -50,7 +51,7 @@ const currentPath = Astro.url.pathname;
         alt="YK Groupe — Impactez, Connectez"
         width="200"
         height="64"
-        class="h-12 w-auto yk-logo-white"
+        class="h-10 w-auto yk-logo-white"
         loading="eager"
         fetchpriority="high"
         decoding="async"
@@ -58,7 +59,7 @@ const currentPath = Astro.url.pathname;
     </a>
 
     <!-- ── Navigation desktop ── -->
-    <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Navigation principale">
+    <nav class="hidden items-center gap-0 lg:flex" aria-label="Navigation principale">
       {
         navItems.map((item) => {
           const isActive =
@@ -72,7 +73,7 @@ const currentPath = Astro.url.pathname;
                 <button
                   type="button"
                   class:list={[
-                    'flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent',
+                    'flex items-center gap-1 rounded-xl px-3 py-2 text-[13px] font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent',
                     isActive
                       ? 'bg-yk-accent/10 text-yk-accent'
                       : 'text-yk-text-2 hover:bg-yk-surface-2 hover:text-yk-text',
@@ -152,7 +153,7 @@ const currentPath = Astro.url.pathname;
             <a
               href={item.href}
               class:list={[
-                'rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent',
+                'rounded-xl px-3 py-2 text-[13px] font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent',
                 isActive
                   ? 'bg-yk-accent/10 text-yk-accent'
                   : 'text-yk-text-2 hover:bg-yk-surface-2 hover:text-yk-text',
@@ -167,7 +168,7 @@ const currentPath = Astro.url.pathname;
 
       <a
         href="/contact/"
-        class="yk-btn-primary ml-3 !rounded-xl !px-5 !py-2.5 !text-sm !font-semibold"
+        class="yk-btn-primary ml-2 !rounded-xl !px-4 !py-2 !text-[13px] !font-semibold"
       >
         Contactez-nous
       </a>

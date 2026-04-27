@@ -155,8 +155,12 @@ const included = [
     <div class="yk-container">
       <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {
-          stats.map((s) => (
-            <div class="rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center">
+          stats.map((s, idx) => (
+            <div
+              class="rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center transition-all hover:border-yk-border-2 hover:-translate-y-0.5"
+              data-reveal
+              data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
+            >
               <p class="text-3xl font-black text-yk-accent">{s.metric}</p>
               <p class="mt-1 text-sm text-yk-text-muted">{s.label}</p>
             </div>
@@ -169,7 +173,7 @@ const included = [
   <!-- Features -->
   <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="features-heading">
     <div class="yk-container">
-      <div class="mb-14">
+      <div class="mb-14" data-reveal>
         <p class="yk-section-label mb-4">Ce qu'on livre</p>
         <h2
           id="features-heading"
@@ -185,8 +189,12 @@ const included = [
 
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {
-          features.map((f) => (
-            <div class="rounded-xl border border-yk-border bg-yk-surface p-6">
+          features.map((f, idx) => (
+            <div
+              class="rounded-xl border border-yk-border bg-yk-surface p-6 transition-all hover:border-yk-border-2 hover:-translate-y-0.5"
+              data-reveal
+              data-reveal-delay={String((idx % 3) + 1) as "1" | "2" | "3"}
+            >
               <div class="mb-4 h-1.5 w-12 rounded-full bg-yk-accent" />
               <h3 class="mb-3 text-base font-bold text-yk-text">{f.title}</h3>
               <p class="text-sm leading-relaxed text-yk-text-muted">{f.detail}</p>

@@ -1,0 +1,190 @@
+---
+/**
+ * BlogTeaser — section accueil affichant les 3 derniers articles de blog.
+ * Priorise les articles marqués featured:true, sinon les 3 plus récents.
+ * Si la collection est vide, la section n'est pas rendue.
+ */
+import { getCollection } from 'astro:content';
+
+// Récupérer tous les articles
+const allPosts = await getCollection('blog');
+
+// Prioriser les featured, puis les plus récents pour compléter jusqu'à 3
+const featured = allPosts
+  .filter((p) => p.data.featured)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const nonFeatured = allPosts
+  .filter((p) => !p.data.featured)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const posts = [...featured, ...nonFeatured].slice(0, 3);
+
+// Guard : section masquée si aucun article
+const hasPosts = posts.length > 0;
+
+// Couleurs par catégorie (correspondant à l'enum de config.ts)
+const categoryColors: Record<string, { bg: string; text: string }> = {
+  'Création web':       { bg: 'rgba(59,130,246,0.1)',  text: '#3B82F6' },
+  'SEO':                { bg: 'rgba(16,185,129,0.1)',  text: '#10B981' },
+  'Google Ads':         { bg: 'rgba(249,115,22,0.1)',  text: '#F97316' },
+  'Réseaux sociaux':    { bg: 'rgba(168,85,247,0.1)',  text: '#A855F7' },
+  'Conseils digitaux':  { bg: 'rgba(251,191,36,0.1)',  text: '#F59E0B' },
+};
+
+function getCatStyle(cat: string): { bg: string; text: string } {
+  return categoryColors[cat] ?? { bg: 'rgba(0,71,255,0.1)', text: 'var(--yk-accent)' };
+}
+
+function formatDate(d: Date): string {
+  return new Intl.DateTimeFormat('fr-FR', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  }).format(d);
+}
+---
+
+{hasPosts && (
+  <section
+    class="py-16 lg:py-24"
+    style="background: var(--yk-gradient-alt);"
+    aria-labelledby="blog-teaser-title"
+  >
+    <div class="yk-container">
+
+      <!-- En-tête de section -->
+      <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="yk-section-label mb-3">Notre blog</p>
+          <h2
+            id="blog-teaser-title"
+            class="max-w-xl text-2xl font-extrabold leading-tight tracking-tight text-yk-text md:text-3xl lg:text-4xl"
+          >
+            Conseils &amp; ressources pour<br />
+            <span style="color: var(--yk-accent);">votre présence en ligne</span>
+          </h2>
+        </div>
+
+        <!-- CTA desktop -->
+        <a
+          href="/blog/"
+          class="hidden shrink-0 items-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-semibold transition-all hover:border-yk-accent/60 hover:bg-yk-accent/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent sm:inline-flex"
+          style="border-color: var(--yk-border-2); color: var(--yk-accent);"
+        >
+          Voir tous les articles
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- Grille 3 cards -->
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+        {posts.map((post, i) => {
+          const cat = getCatStyle(post.data.category);
+          return (
+            <li data-reveal data-reveal-delay={String(i + 1)}>
+              <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface transition-all duration-200 hover:border-yk-accent/40 hover:-translate-y-1 hover:shadow-lg">
+
+                <!-- Image ou placeholder -->
+                {post.data.image ? (
+                  <div class="aspect-video overflow-hidden bg-yk-surface-2">
+                    <img
+                      src={post.data.image}
+                      alt={post.data.imageAlt ?? post.data.title}
+                      width="480"
+                      height="270"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    class="flex aspect-video items-center justify-center"
+                    style="background: var(--yk-surface-2);"
+                    aria-hidden="true"
+                  >
+                    <svg
+                      width="40"
+                      height="40"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      style="color: var(--yk-text-dim);"
+                      aria-hidden="true"
+                    >
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                      <polyline points="14 2 14 8 20 8"/>
+                      <line x1="16" y1="13" x2="8" y2="13"/>
+                      <line x1="16" y1="17" x2="8" y2="17"/>
+                    </svg>
+                  </div>
+                )}
+
+                <!-- Contenu -->
+                <div class="flex flex-1 flex-col p-5">
+                  <!-- Badge catégorie -->
+                  <p class="mb-3">
+                    <span
+                      class="inline-block rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide"
+                      style={`background: ${cat.bg}; color: ${cat.text};`}
+                    >
+                      {post.data.category}
+                    </span>
+                  </p>
+
+                  <!-- Titre (2 lignes max) -->
+                  <h3 class="mb-2 line-clamp-2 text-base font-bold leading-snug text-yk-text">
+                    <a
+                      href={`/blog/${post.slug}/`}
+                      class="transition-colors hover:text-yk-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent focus-visible:rounded"
+                    >
+                      {post.data.title}
+                    </a>
+                  </h3>
+
+                  <!-- Description (3 lignes max) -->
+                  <p class="mb-4 line-clamp-3 flex-1 text-sm leading-relaxed text-yk-text-muted">
+                    {post.data.description}
+                  </p>
+
+                  <!-- Pied : date + readTime + lien -->
+                  <div class="flex items-center justify-between border-t border-yk-border pt-4">
+                    <div class="flex items-center gap-2 text-xs text-yk-text-muted">
+                      <time datetime={post.data.pubDate.toISOString()}>
+                        {formatDate(post.data.pubDate)}
+                      </time>
+                      <span aria-hidden="true">·</span>
+                      <span>{post.data.readTime} min</span>
+                    </div>
+                    <a
+                      href={`/blog/${post.slug}/`}
+                      class="inline-flex items-center gap-1 text-xs font-semibold transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+                      style="color: var(--yk-accent);"
+                      aria-label={`Lire l'article : ${post.data.title}`}
+                    >
+                      Lire l'article
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </li>
+          );
+        })}
+      </ul>
+
+      <!-- CTA mobile (sous la grille) -->
+      <div class="mt-8 text-center sm:hidden">
+        <a
+          href="/blog/"
+          class="yk-btn-outline inline-flex !rounded-xl !px-6 !py-3 !text-sm"
+        >
+          Voir tous les articles →
+        </a>
+      </div>
+
+    </div>
+  </section>
+)}

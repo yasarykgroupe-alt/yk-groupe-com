@@ -35,7 +35,7 @@ const steps = [
 <section class="bg-yk-bg py-24 lg:py-32" aria-labelledby="process-heading">
   <div class="yk-container">
     <!-- Header -->
-    <div class="max-w-3xl">
+    <div class="max-w-3xl" data-reveal>
       <p class="yk-section-label mb-4">Comment ça marche</p>
       <h2
         id="process-heading"
@@ -54,7 +54,11 @@ const steps = [
     <div class="mt-16 grid gap-px bg-yk-border md:grid-cols-2 lg:grid-cols-4">
       {
         steps.map((step, idx) => (
-          <div class="group relative bg-yk-surface p-6 transition-colors hover:bg-yk-surface-2 md:p-10">
+          <div
+            class="group relative bg-yk-surface p-6 transition-all hover:bg-yk-surface-2 hover:-translate-y-0.5 md:p-10"
+            data-reveal
+            data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
+          >
             {/* Ligne verticale cyan à droite sur desktop (sauf dernier) */}
             {idx < steps.length - 1 && (
               <span

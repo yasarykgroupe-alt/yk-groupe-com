@@ -28,7 +28,7 @@ const points = [
   <div class="yk-container">
     <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-24">
       <!-- Colonne gauche : carte-visuel -->
-      <div class="relative min-h-[300px] sm:min-h-[420px] lg:min-h-[500px]">
+      <div class="relative min-h-[300px] sm:min-h-[420px] lg:min-h-[500px]" data-reveal>
         <!-- Photo équipe YK Groupe -->
         <div class="absolute inset-0 overflow-hidden rounded-3xl">
           <img
@@ -38,7 +38,7 @@ const points = [
             alt="Équipe YK Groupe — agence digitale à Gerzat, Clermont-Ferrand"
             width="800"
             height="800"
-            class="h-full w-full object-cover"
+            class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             loading="lazy"
             decoding="async"
           />
@@ -52,7 +52,7 @@ const points = [
         </div>
         <!-- Card stat flottante bas-droite — toujours dans l'image -->
         <div
-          class="absolute bottom-4 right-3 min-w-[120px] rounded-2xl border border-yk-border bg-yk-surface p-4 shadow-card sm:bottom-8 sm:right-4 sm:min-w-[150px] sm:p-6"
+          class="absolute bottom-4 right-3 min-w-[120px] rounded-2xl border border-yk-border bg-yk-surface p-4 shadow-card transition-transform duration-300 hover:-translate-y-1 sm:bottom-8 sm:right-4 sm:min-w-[150px] sm:p-6"
         >
           <div class="text-3xl font-black leading-none text-yk-accent sm:text-4xl">4</div>
           <div class="mt-1 text-xs text-yk-text-muted">ans à vos côtés</div>
@@ -60,7 +60,7 @@ const points = [
       </div>
 
       <!-- Colonne droite : texte + points -->
-      <div>
+      <div data-reveal data-reveal-delay="1">
         <p class="yk-section-label mb-4">Notre approche</p>
         <h2
           id="about-heading"

@@ -134,8 +134,12 @@ const milestones = [
               { num: '2022', label: 'année de fondation', sub: 'à Gerzat' },
               { num: '100%', label: 'Lighthouse score', sub: 'sur chaque livraison' },
               { num: "4 ans", label: "d'expertise digitale", sub: "web, SEO, Ads" },
-            ].map((stat) => (
-              <div class="rounded-xl border border-yk-border bg-yk-surface p-6">
+            ].map((stat, idx) => (
+              <div
+                class="rounded-xl border border-yk-border bg-yk-surface p-6 transition-all hover:border-yk-border-2 hover:-translate-y-0.5"
+                data-reveal
+                data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
+              >
                 <p class="text-3xl font-black text-yk-accent">{stat.num}</p>
                 <p class="mt-1 text-sm font-semibold text-yk-text">{stat.label}</p>
                 <p class="text-xs text-yk-text-muted">{stat.sub}</p>
@@ -162,8 +166,12 @@ const milestones = [
 
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {
-          values.map((v) => (
-            <div class="rounded-xl border border-yk-border bg-yk-surface-2 p-7">
+          values.map((v, idx) => (
+            <div
+              class="rounded-xl border border-yk-border bg-yk-surface-2 p-7 transition-all hover:border-yk-border-2 hover:-translate-y-0.5"
+              data-reveal
+              data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
+            >
               <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl" style="border: 1px solid color-mix(in srgb, var(--yk-accent) 20%, transparent); background: color-mix(in srgb, var(--yk-accent) 10%, transparent);">
                 {v.icon === 'map-pin' && (
                   <svg
@@ -280,7 +288,7 @@ const milestones = [
       <div class="relative space-y-0">
         {
           milestones.map((m, i) => (
-            <div class="relative flex gap-5 pb-12 last:pb-0 sm:gap-8">
+            <div class="relative flex gap-5 pb-12 last:pb-0 sm:gap-8" data-reveal data-reveal-delay={String((i % 4) + 1) as "1" | "2" | "3" | "4"}>
               <!-- Ligne verticale -->
               {i < milestones.length - 1 && (
                 <span

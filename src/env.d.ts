@@ -32,8 +32,10 @@ interface D1Database {
 interface CloudflareRuntimeEnv {
   DB: D1Database;
   RATE_LIMIT?: KVNamespace;
+  CF_ACCOUNT_ID: string;
   R2_ACCESS_KEY_ID: string;
   R2_SECRET_ACCESS_KEY: string;
+  R2_PUBLIC_URL: string;
   ADMIN_TOKEN: string;
   RESEND_API_KEY: string;
   CONTACT_EMAIL_FROM: string;
@@ -65,6 +67,11 @@ interface ImportMetaEnv {
   readonly CONTACT_EMAIL_FROM: string;
   readonly CONTACT_EMAIL_TO: string;
   readonly PUBLIC_CF_ANALYTICS_TOKEN: string;
+  readonly CF_ACCOUNT_ID: string;
+  readonly R2_ACCESS_KEY_ID: string;
+  readonly R2_SECRET_ACCESS_KEY: string;
+  readonly R2_PUBLIC_URL: string;
+  readonly ADMIN_TOKEN: string;
   readonly PUBLIC_GOOGLE_MAPS_API_KEY: string;
   readonly GOOGLE_PLACES_API_KEY: string;
   readonly GOOGLE_PLACE_ID: string;

@@ -1,0 +1,286 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+// description : "Aubière : création site internet professionnel, SEO local et Google Ads pour TPE/PME avec YK Groupe, agence digitale à Gerzat. Devis sous 24h."
+// Comptage : 152 chars ✓ ≤ 160
+const frontmatter: SeoFrontmatter = {
+  title: 'Agence web Aubière — Création site & SEO | YK Groupe',
+  description:
+    'Aubière : création site internet professionnel, SEO local et Google Ads pour TPE/PME avec YK Groupe, agence digitale à Gerzat. Devis sous 24h.',
+  ogImage: '/og/default.jpg',
+  keywords: [
+    'agence web Aubière',
+    'création site internet Aubière',
+    'SEO Aubière',
+    'agence digitale Clermont-Ferrand',
+    'site web PME Aubière',
+    'référencement naturel Aubière',
+    'Google Ads Aubière',
+  ],
+  schema: {
+    type: 'WebPage',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Agence web Aubière', url: '/agence-web-aubiere/' },
+    ],
+    faq: [
+      {
+        question: 'Vous déplacez-vous à Aubière pour les rendez-vous ?',
+        answer:
+          'Bien sûr. Aubière est limitrophe de Clermont-Ferrand et à 15 minutes seulement de notre agence à Gerzat. Nous nous déplaçons facilement à Aubière pour les réunions de lancement, les points d\'avancement et les formations. Visioconférence possible selon vos préférences.',
+      },
+      {
+        question: 'Quel délai pour créer un site internet pour mon entreprise à Aubière ?',
+        answer:
+          'Un site vitrine standard est livré en 3 à 4 semaines. Un site e-commerce ou un site avec fonctionnalités avancées (espace client, catalogue, prise de rendez-vous) nécessite 5 à 8 semaines. Le planning est communiqué dans le devis et rigoureusement respecté.',
+      },
+      {
+        question: 'Quels types d\'entreprises à Aubière accompagnez-vous ?',
+        answer:
+          'PME de la zone commerciale, artisans, professions de santé, consultants, commerces — Aubière concentre un tissu économique très dense en bordure de Clermont-Ferrand. Nous accompagnons tous les profils de TPE et PME avec des solutions adaptées à chaque secteur d\'activité.',
+      },
+      {
+        question: 'Quel est le tarif pour un site vitrine à Aubière ?',
+        answer:
+          'Nos sites vitrine démarrent à 1 200€. Le tarif final dépend du nombre de pages, des fonctionnalités et du niveau de personnalisation graphique. Toutes nos offres incluent SEO on-page, responsive mobile, formulaire de contact sécurisé et 3 mois de suivi SEO. Devis gratuit sous 24h.',
+      },
+    ],
+  },
+};
+
+const services = [
+  {
+    title: 'Création de site vitrine',
+    description:
+      'Site professionnel rapide et optimisé Google pour présenter votre activité à Aubière et dans l\'agglomération clermontoise. Design sur mesure, 0 template générique.',
+    href: '/creation-de-site-internet/site-vitrine/',
+    label: 'En savoir plus sur le site vitrine',
+  },
+  {
+    title: 'SEO local Aubière',
+    description:
+      'Référencement naturel ciblé sur Aubière, Clermont-Ferrand et le Puy-de-Dôme. Vos clients locaux vous trouvent sur Google avant vos concurrents directs.',
+    href: '/strategie-digitale/referencement-seo/',
+    label: 'En savoir plus sur le SEO',
+  },
+  {
+    title: 'Google Ads Aubière',
+    description:
+      'Campagnes Google Ads géolocalisées sur Aubière et l\'agglomération de Clermont-Ferrand. Leads qualifiés dès la première semaine, budget optimisé.',
+    href: '/strategie-digitale/google-ads/',
+    label: 'En savoir plus sur Google Ads',
+  },
+];
+
+const arguments_ = [
+  {
+    title: 'À 15 min d\'Aubière',
+    detail:
+      'Notre agence est basée à Gerzat, à seulement 15 minutes d\'Aubière. Proximité maximale pour des échanges rapides et un suivi de projet sans friction.',
+  },
+  {
+    title: 'Connaissance de l\'agglomération',
+    detail:
+      'Aubière est au cœur de la métropole clermontoise. Nous connaissons parfaitement les zones commerciales, le tissu PME et les habitudes des consommateurs locaux.',
+  },
+  {
+    title: '150+ clients satisfaits',
+    detail:
+      'Plus de 150 TPE et PME d\'Auvergne nous font confiance depuis 2022 : Clermont-Ferrand, Aubière, Gerzat, Cournon, Cébazat — toute l\'agglomération est notre terrain.',
+  },
+  {
+    title: 'Résultats mesurables',
+    detail:
+      'Positions Google, trafic organique, taux de conversion — chaque indicateur est suivi et reporté mensuellement. Vous mesurez le retour concret de votre investissement digital.',
+  },
+];
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Agence web locale"
+  title="Agence web à Aubière<br /><span class='text-yk-accent'>Création de site & SEO</span>"
+  subtitle="YK Groupe accompagne les TPE et PME d'Aubière dans leur transformation digitale. Création de site internet, SEO local et Google Ads — à 15 min de chez vous, depuis Gerzat."
+>
+  <!-- Hero CTA -->
+  <section class="bg-yk-surface-2 py-10">
+    <div class="yk-container flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+      <a href="/contact/" class="yk-btn-primary">
+        Demander un devis gratuit
+        <span aria-hidden="true">→</span>
+      </a>
+      <p class="text-sm text-yk-text-muted">Réponse garantie sous 24h, sans engagement</p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="bg-yk-bg py-20 lg:py-28" aria-labelledby="services-heading">
+    <div class="yk-container">
+      <div class="mb-14">
+        <p class="yk-section-label mb-4">Ce qu'on propose</p>
+        <h2
+          id="services-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+        >
+          Nos services pour les<br />
+          <span class="text-yk-text-muted">entreprises d'Aubière</span>
+        </h2>
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
+          Création de site internet, référencement SEO et campagnes Google Ads — une offre digitale
+          complète pour les TPE et PME d'Aubière et de l'agglomération de Clermont-Ferrand.
+        </p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        {
+          services.map((s) => (
+            <div class="flex flex-col rounded-xl border border-yk-border bg-yk-surface-2 p-6">
+              <div class="mb-4 h-1.5 w-12 rounded-full bg-yk-accent" />
+              <h3 class="mb-3 text-base font-bold text-yk-text">{s.title}</h3>
+              <p class="flex-1 text-sm leading-relaxed text-yk-text-muted">{s.description}</p>
+              <a
+                href={s.href}
+                class="mt-5 text-sm font-semibold text-yk-accent transition-colors hover:text-yk-text focus-visible:outline-2 focus-visible:outline-yk-accent rounded"
+                aria-label={s.label}
+              >
+                Découvrir →
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Arguments locaux -->
+  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="arguments-heading">
+    <div class="yk-container">
+      <div class="mb-14">
+        <p class="yk-section-label mb-4">Pourquoi nous choisir</p>
+        <h2
+          id="arguments-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+        >
+          Pourquoi choisir YK Groupe<br />
+          <span class="text-yk-text-muted">à Aubière&nbsp;?</span>
+        </h2>
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
+          Nous intervenons dans toute la zone Aubière, Clermont-Ferrand, Cournon-d'Auvergne,
+          Chamalières et le Puy-de-Dôme. Agence de proximité, réactive et orientée résultats.
+        </p>
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2">
+        {
+          arguments_.map((a) => (
+            <div class="rounded-xl border border-yk-border bg-yk-surface p-6">
+              <h3 class="mb-2 text-base font-bold text-yk-text">{a.title}</h3>
+              <p class="text-sm leading-relaxed text-yk-text-muted">{a.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="mt-10 rounded-xl border border-yk-border bg-yk-surface p-6 text-sm text-yk-text-muted">
+        <p>
+          <strong class="text-yk-text">PME ou artisan à Aubière&nbsp;?</strong>{' '}
+          Votre concurrence à Clermont-Ferrand est déjà bien positionnée sur Google. Agir maintenant
+          sur le SEO local d'Aubière, c'est capter un trafic qualifié avant que la concurrence s'en
+          empare. Consultez{' '}
+          <a
+            href="/nos-realisations/"
+            class="text-yk-accent underline underline-offset-2 hover:no-underline"
+          >
+            nos réalisations
+          </a>{' '}
+          et{' '}
+          <a
+            href="/notre-histoire/"
+            class="text-yk-accent underline underline-offset-2 hover:no-underline"
+          >
+            notre histoire
+          </a>
+          .
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-yk-bg py-20 lg:py-28" aria-labelledby="faq-heading">
+    <div class="yk-container">
+      <div class="mx-auto max-w-3xl">
+        <p class="yk-section-label mb-4">Vos questions</p>
+        <h2
+          id="faq-heading"
+          class="mb-10 text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+        >
+          Questions fréquentes<br />
+          <span class="text-yk-text-muted">agence web à Aubière</span>
+        </h2>
+        <div class="space-y-3">
+          {
+            frontmatter.schema.faq?.map((item) => (
+              <details class="group rounded-xl border border-yk-border bg-yk-surface-2">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-yk-text marker:content-none">
+                  {item.question}
+                  <svg
+                    class="h-4 w-4 flex-shrink-0 text-yk-accent transition-transform group-open:rotate-45"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                </summary>
+                <p class="px-5 pb-5 text-sm leading-relaxed text-yk-text-muted">{item.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Maillage interne -->
+  <section class="bg-yk-surface-2 py-12">
+    <div class="yk-container">
+      <p class="mb-4 text-sm font-semibold text-yk-text-muted">
+        Explorez nos services et réalisations&nbsp;:
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/creation-de-site-internet/"
+          class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text"
+        >
+          Création de site internet →
+        </a>
+        <a
+          href="/strategie-digitale/referencement-seo/"
+          class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text"
+        >
+          Référencement SEO →
+        </a>
+        <a
+          href="/nos-realisations/"
+          class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text"
+        >
+          Nos réalisations →
+        </a>
+        <a
+          href="/contact/"
+          class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text"
+        >
+          Demander un devis →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Votre projet web à Aubière — réponse sous&nbsp;24h"
+    ctaLabel="Devis gratuit sans engagement"
+    ctaHref="/contact/"
+  />
+</PageLayout>

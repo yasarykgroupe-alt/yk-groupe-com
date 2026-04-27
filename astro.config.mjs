@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import cloudflare from '@astrojs/cloudflare';
+import mdx from '@astrojs/mdx';
 
 // https://astro.build/config
 export default defineConfig({
@@ -19,6 +20,12 @@ export default defineConfig({
       },
     },
   }),
+  // Sessions : non utilisées dans ce projet — configurer le driver explicitement
+  // pour éviter le warning du Cloudflare adapter qui cherche le binding "SESSION"
+  session: {
+    driver: 'cloudflare-kv-binding',
+    options: { binding: 'RATE_LIMIT' },
+  },
   trailingSlash: 'always',
   build: {
     format: 'directory',
@@ -30,6 +37,7 @@ export default defineConfig({
     },
   },
   integrations: [
+    mdx(),
     sitemap({
       changefreq: 'weekly',
       priority: 0.7,

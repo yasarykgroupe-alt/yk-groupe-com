@@ -13,9 +13,8 @@ const MAX_SIZE = 5 * 1024 * 1024;
 const ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
 const EXT: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif' };
 
-const CF_ACCOUNT_ID = import.meta.env.CF_ACCOUNT_ID ?? '';
 const R2_BUCKET = 'yk-images';
-const R2_PUBLIC_URL = import.meta.env.R2_PUBLIC_URL ?? 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev';
+const R2_PUBLIC_URL_DEFAULT = 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev';
 
 // ─── AWS Signature V4 pour l'API S3 de Cloudflare R2 ─────────────────────────
 
@@ -45,11 +44,12 @@ async function putR2(
   contentType: string,
   accessKeyId: string,
   secretKey: string,
+  accountId: string,
 ): Promise<Response> {
   const now = new Date();
   const amzDate = now.toISOString().replace(/[-:.]/g, '').slice(0, 15) + 'Z';
   const dateShort = amzDate.slice(0, 8);
-  const host = `${CF_ACCOUNT_ID}.r2.cloudflarestorage.com`;
+  const host = `${accountId}.r2.cloudflarestorage.com`;
   const payloadHash = toHex(await sha256(body));
   const encodedKey = key.split('/').map(encodeURIComponent).join('/');
 
@@ -83,10 +83,16 @@ async function putR2(
 export const POST: APIRoute = async ({ request, locals, cookies }) => {
   if (!await isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
 
-  const accessKeyId = locals.runtime?.env?.R2_ACCESS_KEY_ID;
-  const secretKey = locals.runtime?.env?.R2_SECRET_ACCESS_KEY;
+  const accessKeyId = locals.runtime?.env?.R2_ACCESS_KEY_ID ?? import.meta.env.R2_ACCESS_KEY_ID;
+  const secretKey = locals.runtime?.env?.R2_SECRET_ACCESS_KEY ?? import.meta.env.R2_SECRET_ACCESS_KEY;
+  const accountId = locals.runtime?.env?.CF_ACCOUNT_ID ?? import.meta.env.CF_ACCOUNT_ID ?? '';
+  const r2PublicUrl = locals.runtime?.env?.R2_PUBLIC_URL ?? import.meta.env.R2_PUBLIC_URL ?? R2_PUBLIC_URL_DEFAULT;
+
   if (!accessKeyId || !secretKey) {
     return json({ error: 'R2_ACCESS_KEY_ID ou R2_SECRET_ACCESS_KEY non configurés dans Cloudflare Pages.' }, 503);
+  }
+  if (!accountId) {
+    return json({ error: 'CF_ACCOUNT_ID non configuré dans Cloudflare Pages.' }, 503);
   }
 
   let formData: FormData;
@@ -104,13 +110,13 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
 
   try {
     const buffer = await file.arrayBuffer();
-    const res = await putR2(key, buffer, file.type, accessKeyId, secretKey);
+    const res = await putR2(key, buffer, file.type, accessKeyId, secretKey, accountId);
     if (!res.ok) {
       const text = await res.text();
       console.error('[upload] R2 error', res.status, text);
       return json({ error: 'Une erreur technique est survenue' }, 500);
     }
-    return json({ success: true, url: `${R2_PUBLIC_URL}/${key}` });
+    return json({ success: true, url: `${r2PublicUrl}/${key}` });
   } catch (e) {
     console.error('[upload]', e);
     return json({ error: 'Une erreur technique est survenue' }, 500);
