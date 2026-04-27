@@ -30,7 +30,11 @@ export default defineConfig({
   trailingSlash: 'always',
   build: {
     format: 'directory',
-    inlineStylesheets: 'always',
+    // 'auto' : inline les feuilles de style légères (<4 KB) dans <head>, externalise
+    // le reste. 'always' faisait gonfler le HTML à 100+ KB (Tailwind complet inline).
+    // CLAUDE.md cible HTML < 80 KB pré-Brotli — on garde le CSS critical inline et
+    // on charge Tailwind compilé via <link> (cache HTTP réutilisable cross-pages).
+    inlineStylesheets: 'auto',
   },
   vite: {
     css: {
@@ -43,7 +47,14 @@ export default defineConfig({
       changefreq: 'weekly',
       priority: 0.7,
       lastmod: new Date(),
-      filter: (page) => !page.includes('/v9ex67b/'),
+      filter: (page) => !page.includes('/v9ex67b/') && !page.includes('/api/'),
+      // Routes SSR (prerender=false) ne sont pas découvertes automatiquement par
+      // @astrojs/sitemap : on les ajoute explicitement ici.
+      customPages: [
+        'https://yk-groupe.com/',
+        'https://yk-groupe.com/contact/',
+        'https://yk-groupe.com/nos-realisations/',
+      ],
       i18n: {
         defaultLocale: 'fr',
         locales: {

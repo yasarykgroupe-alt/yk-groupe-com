@@ -1,8 +1,10 @@
 ---
 export const prerender = true;
+import { Image } from 'astro:assets';
 import PageLayout from '@layouts/PageLayout.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
+import developpementImage from '@/assets/developpement.webp';
 
 const frontmatter: SeoFrontmatter = {
   title: 'Création site internet Clermont-Ferrand | YK Groupe',
@@ -106,7 +108,6 @@ const whyUs = [
   { label: 'Devis gratuit sous 24h', detail: 'Réponse rapide, sans engagement. On prend le temps de comprendre votre projet.' },
 ];
 ---
-export const prerender = true;
 
 <PageLayout
   {frontmatter}
@@ -170,11 +171,13 @@ export const prerender = true;
   <div class="bg-yk-surface-2 px-0 py-12 lg:py-16">
     <div class="yk-container">
       <div class="overflow-hidden rounded-2xl shadow-card">
-        <img
-          src="/images/developpement.webp"
+        <Image
+          src={developpementImage}
           alt="Développement web professionnel — YK Groupe, agence web à Clermont-Ferrand"
-          width="900"
-          height="630"
+          widths={[600, 900, 1200]}
+          sizes="(max-width: 768px) 100vw, 900px"
+          width={900}
+          height={630}
           class="w-full object-cover max-h-[420px]"
           loading="lazy"
           decoding="async"

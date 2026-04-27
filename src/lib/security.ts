@@ -4,17 +4,59 @@
 
 // ─── CSRF : vérification de l'origine ────────────────────────────────────────
 
-const ALLOWED_ORIGINS = [
+// Origines autorisées par défaut. Les previews Cloudflare Pages (`*.pages.dev`)
+// sont autorisées dynamiquement dans le matcher ci-dessous.
+const DEFAULT_ALLOWED_ORIGINS = [
   'https://yk-groupe.com',
   'https://www.yk-groupe.com',
+  'http://localhost:4321',
+  'http://127.0.0.1:4321',
 ];
 
-export function checkOrigin(request: Request): boolean {
+function parseAllowedOrigins(allowedOriginsEnv: string | undefined): string[] {
+  if (!allowedOriginsEnv) return DEFAULT_ALLOWED_ORIGINS;
+  return allowedOriginsEnv
+    .split(',')
+    .map((o) => o.trim())
+    .filter((o) => o.length > 0);
+}
+
+function originMatches(candidate: string, allowed: string[]): boolean {
+  return allowed.some((o) => candidate === o) || candidate.endsWith('.pages.dev');
+}
+
+/**
+ * Vérifie l'origine d'une requête (CSRF defense-in-depth).
+ *
+ * - Si `Origin` est présent → doit matcher la liste autorisée.
+ * - Sinon, fallback sur `Referer` (certains navigateurs strippent Origin).
+ * - Si aucun des deux → on REFUSE (politique stricte sur routes admin mutatives).
+ *
+ * Note : c'est une couche supplémentaire. Le cookie `SameSite:strict` + `isAdmin`
+ * restent les protections principales contre CSRF.
+ */
+export function checkOrigin(
+  request: Request,
+  allowedOriginsEnv?: string
+): boolean {
+  const allowed = parseAllowedOrigins(allowedOriginsEnv);
+
   const origin = request.headers.get('origin');
-  if (!origin) return true; // requête same-origin (pas d'en-tête Origin)
-  return ALLOWED_ORIGINS.some(
-    (o) => origin === o || origin.endsWith('.pages.dev')
-  );
+  if (origin) return originMatches(origin, allowed);
+
+  // Fallback Referer si Origin absent (certains user-agents l'omettent sur same-origin)
+  const referer = request.headers.get('referer');
+  if (referer) {
+    try {
+      const refererOrigin = new URL(referer).origin;
+      return originMatches(refererOrigin, allowed);
+    } catch {
+      return false;
+    }
+  }
+
+  // Ni Origin ni Referer → on bloque (politique stricte pour routes admin)
+  return false;
 }
 
 // ─── Rate limiting via KV Cloudflare (fail-open si KV non configuré) ─────────

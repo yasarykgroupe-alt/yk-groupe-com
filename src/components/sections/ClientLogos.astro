@@ -11,23 +11,25 @@ interface Client {
   emoji: string;
 }
 
+// Noms fictifs RGPD-compliant — alignés sur le seed `init-db.ts`.
+// Aucune donnée client réelle n'est exposée publiquement.
 const clients: Client[] = [
-  { name: 'Kaan Auto', sector: 'Automobile', emoji: '🚗' },
-  { name: 'Pro Façade Toiture', sector: 'BTP', emoji: '🏗️' },
-  { name: 'Kiné Rehab 63', sector: 'Santé', emoji: '💆' },
-  { name: 'Habitat Construction', sector: 'Construction', emoji: '🏠' },
-  { name: 'Hookah Shop', sector: 'Commerce', emoji: '🛍️' },
-  { name: 'Mike Artisan Peintre', sector: 'Artisan', emoji: '🖌️' },
-  { name: 'Cabinet Médical Royat', sector: 'Santé', emoji: '⚕️' },
-  { name: 'Menuiserie Auvergne', sector: 'Artisan', emoji: '🪵' },
+  { name: 'Garage des Volcans', sector: 'Automobile', emoji: '🚗' },
+  { name: 'Façade & Toiture Auvergne', sector: 'BTP', emoji: '🏗️' },
+  { name: 'Cabinet Kiné du Puy', sector: 'Santé', emoji: '💆' },
+  { name: 'Habitat & Construction 63', sector: 'Construction', emoji: '🏠' },
+  { name: 'Boutique du Centre', sector: 'Commerce', emoji: '🛍️' },
+  { name: 'Peinture Décor Riom', sector: 'Artisan', emoji: '🖌️' },
+  { name: 'Cabinet Médical de Royat', sector: 'Santé', emoji: '⚕️' },
+  { name: 'Menuiserie de Gerzat', sector: 'Artisan', emoji: '🪵' },
   { name: 'Restaurant Le Gerzat', sector: 'Restauration', emoji: '🍽️' },
-  { name: 'Transport Puy-de-Dôme', sector: 'Logistique', emoji: '🚛' },
-  { name: 'Immobilier Riom', sector: 'Immobilier', emoji: '🏡' },
-  { name: 'Opticien Clermont', sector: 'Optique', emoji: '👓' },
-  { name: 'Pharmacie Aubière', sector: 'Santé', emoji: '💊' },
-  { name: 'Électricien 63', sector: 'Artisan', emoji: '⚡' },
+  { name: 'Transport du Puy-de-Dôme', sector: 'Logistique', emoji: '🚛' },
+  { name: 'Agence Immobilière de Riom', sector: 'Immobilier', emoji: '🏡' },
+  { name: 'Opticien des Dômes', sector: 'Optique', emoji: '👓' },
+  { name: "Pharmacie d'Aubière", sector: 'Santé', emoji: '💊' },
+  { name: 'Électricien de Cébazat', sector: 'Artisan', emoji: '⚡' },
   { name: 'Plomberie Issoire', sector: 'Artisan', emoji: '🔧' },
-  { name: 'Coiffure Chamalières', sector: 'Beauté', emoji: '✂️' },
+  { name: 'Coiffure de Chamalières', sector: 'Beauté', emoji: '✂️' },
 ];
 
 // Dupliquer pour le ticker infini — 6 par rangée = couverture écran + boucle fluide

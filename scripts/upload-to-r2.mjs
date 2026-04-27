@@ -18,7 +18,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 
 // ─── Config R2 ────────────────────────────────────────────────────────────────
 
-const CF_ACCOUNT_ID = 'e13ab0bc90a8210bbed0d68e335fa449';
+const CF_ACCOUNT_ID = process.env.CF_ACCOUNT_ID;
 const R2_BUCKET     = 'yk-images';
 const R2_PUBLIC_URL = 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev';
 const R2_PREFIX     = 'site';
@@ -29,6 +29,11 @@ const SECRET_KEY    = process.env.R2_SECRET_ACCESS_KEY;
 if (!ACCESS_KEY_ID || !SECRET_KEY) {
   console.log('\n⏭️   R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY absents — upload ignoré (build local)\n');
   process.exit(0);
+}
+
+if (!CF_ACCOUNT_ID) {
+  console.error('\n❌  CF_ACCOUNT_ID manquant — définir la variable d\'env avant de lancer l\'upload R2.\n');
+  process.exit(1);
 }
 
 // ─── Types MIME ───────────────────────────────────────────────────────────────

@@ -3,7 +3,9 @@
  * About — section "notre approche / projet client" avec 3 points et CTA.
  * Thème Nuit — fond sombre, accents cyan.
  */
+import { Image } from 'astro:assets';
 import Button from '@components/ui/Button.astro';
+import aboutTeam from '@/assets/about-team.webp';
 
 const points = [
   {
@@ -31,13 +33,13 @@ const points = [
       <div class="relative min-h-[300px] sm:min-h-[420px] lg:min-h-[500px]" data-reveal>
         <!-- Photo équipe YK Groupe -->
         <div class="group absolute inset-0 overflow-hidden rounded-3xl">
-          <img
-            src="/images/about-team@400.webp"
-            srcset="/images/about-team@400.webp 400w, /images/about-team@800.webp 800w"
-            sizes="(max-width: 1023px) calc(100vw - 3rem), 640px"
+          <Image
+            src={aboutTeam}
             alt="Équipe YK Groupe — agence digitale à Gerzat, Clermont-Ferrand"
-            width="800"
-            height="800"
+            widths={[400, 600, 800]}
+            sizes="(max-width: 1023px) calc(100vw - 3rem), 640px"
+            width={800}
+            height={800}
             class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             loading="lazy"
             decoding="async"
@@ -45,8 +47,8 @@ const points = [
         </div>
         <!-- Badge flottant top-gauche — ancré dans l'image, jamais en overflow -->
         <div
-          class="absolute left-3 top-4 inline-block rounded-xl px-3 py-2.5 text-xs font-bold text-white sm:left-4 sm:top-6 sm:px-5 sm:py-3 sm:text-sm"
-          style="background: linear-gradient(135deg, #0047FF, #0036CC); box-shadow: 0 8px 24px rgba(0,71,255,0.32);"
+          class="absolute left-3 top-4 inline-block rounded-xl px-3 py-2.5 text-xs font-bold sm:left-4 sm:top-6 sm:px-5 sm:py-3 sm:text-sm"
+          style="background: linear-gradient(135deg, var(--yk-accent), color-mix(in srgb, var(--yk-accent) 75%, #000)); color: var(--yk-bg); box-shadow: 0 8px 24px rgba(var(--yk-accent-rgb), 0.32);"
         >
           <span aria-hidden="true">🏆</span> Top agence Auvergne
         </div>

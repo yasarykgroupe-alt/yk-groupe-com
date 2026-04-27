@@ -1,7 +1,7 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
-import { hashToken, checkRateLimit } from '@lib/security';
+import { hashToken, checkRateLimit, checkOrigin } from '@lib/security';
 
 export const POST: APIRoute = async ({ request, locals, cookies }) => {
   const json = (data: unknown, status = 200) =>
@@ -9,6 +9,11 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
       status,
       headers: { 'Content-Type': 'application/json' },
     });
+
+  // CSRF defense-in-depth : refuser les requêtes hors origines autorisées
+  if (!checkOrigin(request, locals.runtime?.env?.ALLOWED_ORIGINS)) {
+    return json({ error: 'Origine non autorisée' }, 403);
+  }
 
   // Rate limiting : 5 tentatives / 15 min / IP
   const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';

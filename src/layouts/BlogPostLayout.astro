@@ -6,6 +6,8 @@
  */
 import BaseLayout from './BaseLayout.astro';
 import type { SeoFrontmatter } from '@lib/seo';
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 
 interface Props {
   frontmatter: {
@@ -15,13 +17,21 @@ interface Props {
     author?: string;
     category: string;
     readTime?: number;
-    image?: string;
+    // image peut être un chemin string (asset public/) OU un ImageMetadata
+    // (asset référencé via src/assets/ dans le frontmatter MDX et résolu par image() Zod).
+    image?: string | ImageMetadata;
     imageAlt?: string;
     tags?: string[];
   };
 }
 
 const { frontmatter } = Astro.props;
+
+// Résout l'URL string de l'image (pour Schema.org BlogPosting + og:image fallback)
+const imageUrl: string | undefined =
+  typeof frontmatter.image === 'string'
+    ? frontmatter.image
+    : frontmatter.image?.src;
 
 const pubDateFormatted = new Intl.DateTimeFormat('fr-FR', {
   year: 'numeric',
@@ -34,27 +44,38 @@ const pubDateIso = new Date(frontmatter.pubDate).toISOString();
 const seoFrontmatter: SeoFrontmatter = {
   title: frontmatter.title,
   description: frontmatter.description,
-  ogImage: frontmatter.image ?? '/og/default.jpg',
+  ogImage: imageUrl ?? '/og/default.jpg',
+  ogType: 'article',
   schema: {
-    type: 'WebPage',
+    type: 'BlogPosting',
     breadcrumb: [
       { name: 'Accueil', url: '/' },
       { name: 'Blog', url: '/blog/' },
       { name: frontmatter.title, url: Astro.url.pathname },
     ],
+    blogPosting: {
+      headline: frontmatter.title,
+      datePublished: pubDateIso,
+      author: frontmatter.author ?? 'YK Groupe',
+      image: imageUrl,
+      imageAlt: frontmatter.imageAlt,
+    },
   },
   noindex: false,
 };
 
-// Couleurs catégorie — inline styles pour adaptation light/dark (cohérent avec BlogTeaser)
-const categoryColors: Record<string, { bg: string; text: string }> = {
-  'Création web':       { bg: 'rgba(59,130,246,0.12)',  text: '#3B82F6' },
-  'SEO':                { bg: 'rgba(16,185,129,0.12)',  text: '#10B981' },
-  'Google Ads':         { bg: 'rgba(249,115,22,0.12)',  text: '#F97316' },
-  'Réseaux sociaux':    { bg: 'rgba(168,85,247,0.12)',  text: '#A855F7' },
-  'Conseils digitaux':  { bg: 'rgba(251,191,36,0.12)',  text: '#F59E0B' },
+// Couleurs catégorie — tokens CSS adaptatifs light/dark (WCAG AA garanti, cohérent BlogTeaser)
+const categoryTokens: Record<string, { bg: string; text: string }> = {
+  'Création web':       { bg: 'var(--yk-cat-creation-bg)', text: 'var(--yk-cat-creation)' },
+  'SEO':                { bg: 'var(--yk-cat-seo-bg)',      text: 'var(--yk-cat-seo)'      },
+  'Google Ads':         { bg: 'var(--yk-cat-ads-bg)',      text: 'var(--yk-cat-ads)'      },
+  'Réseaux sociaux':    { bg: 'var(--yk-cat-social-bg)',   text: 'var(--yk-cat-social)'   },
+  'Conseils digitaux':  { bg: 'var(--yk-cat-conseils-bg)', text: 'var(--yk-cat-conseils)' },
 };
-const catColor = categoryColors[frontmatter.category] ?? { bg: 'rgba(0,71,255,0.1)', text: 'var(--yk-accent)' };
+const catColor = categoryTokens[frontmatter.category] ?? {
+  bg: 'color-mix(in srgb, var(--yk-accent) 12%, transparent)',
+  text: 'var(--yk-accent)',
+};
 ---
 
 <BaseLayout frontmatter={seoFrontmatter}>
@@ -142,18 +163,34 @@ const catColor = categoryColors[frontmatter.category] ?? { bg: 'rgba(0,71,255,0.
           </span>
         </div>
 
-        <!-- Image hero (si fournie) -->
+        <!-- Image hero (LCP de la page article — fetchpriority high) -->
         {frontmatter.image && (
           <div class="mt-8 overflow-hidden rounded-2xl border border-yk-border">
-            <img
-              src={frontmatter.image}
-              alt={frontmatter.imageAlt ?? frontmatter.title}
-              width="864"
-              height="486"
-              loading="eager"
-              decoding="async"
-              class="w-full object-cover"
-            />
+            {typeof frontmatter.image === 'string' ? (
+              <img
+                src={frontmatter.image}
+                alt={frontmatter.imageAlt ?? frontmatter.title}
+                width="864"
+                height="486"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="w-full object-cover"
+              />
+            ) : (
+              <Image
+                src={frontmatter.image}
+                alt={frontmatter.imageAlt ?? frontmatter.title}
+                width={864}
+                height={486}
+                widths={[640, 864, 1200]}
+                sizes="(min-width: 1024px) 768px, 100vw"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="w-full object-cover"
+              />
+            )}
           </div>
         )}
       </header>
@@ -240,30 +277,3 @@ const catColor = categoryColors[frontmatter.category] ?? { bg: 'rgba(0,71,255,0.
     </div>
   </section>
 </BaseLayout>
-
-<script type="application/ld+json" set:html={JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: frontmatter.title,
-  description: frontmatter.description,
-  datePublished: pubDateIso,
-  author: {
-    '@type': 'Organization',
-    name: frontmatter.author ?? 'YK Groupe',
-    url: 'https://yk-groupe.com',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'YK Groupe',
-    url: 'https://yk-groupe.com',
-    logo: {
-      '@type': 'ImageObject',
-      url: 'https://yk-groupe.com/images/logo-yk-groupe-white.svg',
-    },
-  },
-  ...(frontmatter.image ? { image: `https://yk-groupe.com${frontmatter.image}` } : {}),
-  mainEntityOfPage: {
-    '@type': 'WebPage',
-    '@id': `https://yk-groupe.com${Astro.url.pathname}`,
-  },
-})} is:inline />

@@ -1,9 +1,18 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import portfolio1 from '@/assets/portfolio-1.webp';
+import portfolio2 from '@/assets/portfolio-2.webp';
+import portfolio3 from '@/assets/portfolio-3.webp';
+import portfolio4 from '@/assets/portfolio-4.webp';
+import portfolio5 from '@/assets/portfolio-5.webp';
+import portfolio6 from '@/assets/portfolio-6.webp';
+
 interface ProjectItem {
   title: string;
   category: string;
   href: string;
-  img: string;
+  img: ImageMetadata | string;
 }
 
 interface Props {
@@ -12,13 +21,15 @@ interface Props {
 
 const { projects: propProjects } = Astro.props;
 
+// Noms fictifs RGPD-compliant — alignés sur le seed `init-db.ts`.
+// Aucune donnée client réelle n'est exposée publiquement.
 const fallbackProjects: ProjectItem[] = [
-  { title: 'Kaan Auto', category: 'Automobile · Site vitrine', href: '/nos-realisations/', img: '/images/portfolio-1.webp' },
-  { title: 'Pro Façade Toiture', category: 'Artisan BTP · Site vitrine + SEO', href: '/nos-realisations/', img: '/images/portfolio-2.webp' },
-  { title: 'Kine Rehab 63', category: 'Santé · Site vitrine', href: '/nos-realisations/', img: '/images/portfolio-3.webp' },
-  { title: 'Habitat Construction', category: 'BTP · Site vitrine', href: '/nos-realisations/', img: '/images/portfolio-4.webp' },
-  { title: 'Hookah Shop', category: 'E-commerce · WooCommerce + SEO', href: '/nos-realisations/', img: '/images/portfolio-5.webp' },
-  { title: 'Mike Artisan Peintre', category: 'Artisan · Site vitrine + Google Ads', href: '/nos-realisations/', img: '/images/portfolio-6.webp' },
+  { title: 'Garage des Volcans', category: 'Automobile · Site vitrine', href: '/nos-realisations/', img: portfolio1 },
+  { title: 'Façade & Toiture Auvergne', category: 'Artisan BTP · Site vitrine + SEO', href: '/nos-realisations/', img: portfolio2 },
+  { title: 'Cabinet Kiné du Puy', category: 'Santé · Site vitrine', href: '/nos-realisations/', img: portfolio3 },
+  { title: 'Habitat & Construction 63', category: 'BTP · Site vitrine', href: '/nos-realisations/', img: portfolio4 },
+  { title: 'Boutique du Centre', category: 'E-commerce · WooCommerce + SEO', href: '/nos-realisations/', img: portfolio5 },
+  { title: 'Peinture Décor Riom', category: 'Artisan · Site vitrine + Google Ads', href: '/nos-realisations/', img: portfolio6 },
 ];
 
 const projects = propProjects ?? fallbackProjects;
@@ -52,15 +63,29 @@ const projects = propProjects ?? fallbackProjects;
             data-reveal-delay={String((idx % 3) + 1) as "1" | "2" | "3"}
           >
             {/* Image réelle du projet */}
-            <img
-              src={project.img}
-              alt={`Réalisation YK Groupe — ${project.title}`}
-              width="640"
-              height="320"
-              class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              loading="lazy"
-              decoding="async"
-            />
+            {typeof project.img === 'string' ? (
+              <img
+                src={project.img}
+                alt={`Réalisation YK Groupe — ${project.title}`}
+                width="640"
+                height="640"
+                class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <Image
+                src={project.img}
+                alt={`Réalisation YK Groupe — ${project.title}`}
+                widths={[400, 640, 800]}
+                sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                width={640}
+                height={640}
+                class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
 
             {/* Overlay gradient bas */}
             <span

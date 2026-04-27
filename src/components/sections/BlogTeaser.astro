@@ -5,6 +5,7 @@
  * Si la collection est vide, la section n'est pas rendue.
  */
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 
 // Récupérer tous les articles
 const allPosts = await getCollection('blog');
@@ -23,17 +24,18 @@ const posts = [...featured, ...nonFeatured].slice(0, 3);
 // Guard : section masquée si aucun article
 const hasPosts = posts.length > 0;
 
-// Couleurs par catégorie (correspondant à l'enum de config.ts)
+// Couleurs par catégorie — utilisent des CSS variables adaptatives (light/dark)
+// définies dans globals.css → garantit un ratio WCAG AA ≥ 4.5:1 dans les deux thèmes.
 const categoryColors: Record<string, { bg: string; text: string }> = {
-  'Création web':       { bg: 'rgba(59,130,246,0.1)',  text: '#3B82F6' },
-  'SEO':                { bg: 'rgba(16,185,129,0.1)',  text: '#10B981' },
-  'Google Ads':         { bg: 'rgba(249,115,22,0.1)',  text: '#F97316' },
-  'Réseaux sociaux':    { bg: 'rgba(168,85,247,0.1)',  text: '#A855F7' },
-  'Conseils digitaux':  { bg: 'rgba(251,191,36,0.1)',  text: '#F59E0B' },
+  'Création web':       { bg: 'var(--yk-cat-creation-bg)', text: 'var(--yk-cat-creation)' },
+  'SEO':                { bg: 'var(--yk-cat-seo-bg)',      text: 'var(--yk-cat-seo)' },
+  'Google Ads':         { bg: 'var(--yk-cat-ads-bg)',      text: 'var(--yk-cat-ads)' },
+  'Réseaux sociaux':    { bg: 'var(--yk-cat-social-bg)',   text: 'var(--yk-cat-social)' },
+  'Conseils digitaux':  { bg: 'var(--yk-cat-conseils-bg)', text: 'var(--yk-cat-conseils)' },
 };
 
 function getCatStyle(cat: string): { bg: string; text: string } {
-  return categoryColors[cat] ?? { bg: 'rgba(0,71,255,0.1)', text: 'var(--yk-accent)' };
+  return categoryColors[cat] ?? { bg: 'rgba(var(--yk-accent-rgb),0.10)', text: 'var(--yk-accent)' };
 }
 
 function formatDate(d: Date): string {
@@ -88,15 +90,29 @@ function formatDate(d: Date): string {
                 <!-- Image ou placeholder -->
                 {post.data.image ? (
                   <div class="aspect-video overflow-hidden bg-yk-surface-2">
-                    <img
-                      src={post.data.image}
-                      alt={post.data.imageAlt ?? post.data.title}
-                      width="480"
-                      height="270"
-                      loading="lazy"
-                      decoding="async"
-                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
+                    {typeof post.data.image === 'string' ? (
+                      <img
+                        src={post.data.image}
+                        alt={post.data.imageAlt ?? post.data.title}
+                        width="480"
+                        height="270"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <Image
+                        src={post.data.image}
+                        alt={post.data.imageAlt ?? post.data.title}
+                        width={480}
+                        height={270}
+                        widths={[320, 480, 640]}
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    )}
                   </div>
                 ) : (
                   <div

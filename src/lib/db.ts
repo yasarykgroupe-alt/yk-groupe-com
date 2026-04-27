@@ -68,6 +68,37 @@ export async function getAvailability(db: D1Database): Promise<Availability[]> {
 
 // ─── Génération de créneaux ───────────────────────────────────────────────────
 
+/**
+ * Convertit une date locale Europe/Paris (YYYY-MM-DD HH:MM) en timestamp UTC
+ * en utilisant l'API Intl pour calculer l'offset DST correct (CET/CEST).
+ * Approche : on construit la date comme si elle était en UTC, puis on demande
+ * à Intl à quelle heure correspondrait ce timestamp à Paris ; la différence
+ * donne l'offset à appliquer.
+ */
+function parisLocalToUtcMs(date: string, time: string): number {
+  const naiveUtcMs = Date.parse(`${date}T${time}:00Z`);
+  const fmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Paris',
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit',
+    hour12: false,
+  });
+  const parts = fmt.formatToParts(new Date(naiveUtcMs));
+  const get = (t: Intl.DateTimeFormatPartTypes): string =>
+    parts.find((p) => p.type === t)?.value ?? '00';
+  const parisHour = get('hour') === '24' ? '00' : get('hour');
+  const parisAsIfUtcMs = Date.UTC(
+    parseInt(get('year'), 10),
+    parseInt(get('month'), 10) - 1,
+    parseInt(get('day'), 10),
+    parseInt(parisHour, 10),
+    parseInt(get('minute'), 10),
+    parseInt(get('second'), 10),
+  );
+  const offsetMs = parisAsIfUtcMs - naiveUtcMs;
+  return naiveUtcMs - offsetMs;
+}
+
 function timeToMinutes(time: string): number {
   const parts = time.split(':');
   const h = parseInt(parts[0] ?? '0', 10);
@@ -141,7 +172,9 @@ export async function getAvailableSlots(db: D1Database, date: string): Promise<s
 
   return allSlots.filter((slot) => {
     if (bookedTimes.has(slot)) return false;
-    const slotTs = new Date(`${date}T${slot}:00`).getTime();
+    // Les rendez-vous sont saisis en heure locale Europe/Paris ; on convertit
+    // vers UTC avec l'offset DST correct (CET +01:00 / CEST +02:00).
+    const slotTs = parisLocalToUtcMs(date, slot);
     return slotTs - now >= minNoticeMs;
   });
 }

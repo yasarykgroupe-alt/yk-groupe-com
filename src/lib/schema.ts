@@ -9,7 +9,7 @@
  * Outil de validation : https://search.google.com/test/rich-results
  */
 
-import type { BreadcrumbItem, FaqItem } from './seo';
+import type { BreadcrumbItem, FaqItem, BlogPostingMeta } from './seo';
 import { SITE_URL, SITE_NAME } from './seo';
 
 // ─── Constantes YK Groupe ─────────────────────────────────────
@@ -229,6 +229,43 @@ export function buildFaqSchema(items: FaqItem[]) {
         text: item.answer,
       },
     })),
+  };
+}
+
+// ─── BlogPosting (articles de blog) ─────────────────────────
+type BlogPostingSchemaOptions = {
+  meta: BlogPostingMeta;
+  description: string;
+  url: string;
+};
+
+export function buildBlogPostingSchema(options: BlogPostingSchemaOptions) {
+  const { meta, description, url } = options;
+  const imageUrl = meta.image
+    ? meta.image.startsWith('http')
+      ? meta.image
+      : `${SITE_URL}${meta.image.startsWith('/') ? meta.image : `/${meta.image}`}`
+    : `${SITE_URL}/og/default.jpg`;
+
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${url}#blogposting`,
+    headline: meta.headline,
+    description,
+    image: imageUrl,
+    datePublished: meta.datePublished,
+    ...(meta.dateModified ? { dateModified: meta.dateModified } : {}),
+    author: {
+      '@type': 'Organization',
+      name: meta.author,
+      url: SITE_URL,
+    },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': url,
+    },
+    inLanguage: 'fr-FR',
   };
 }
 

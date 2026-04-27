@@ -62,7 +62,8 @@ const frontmatter: SeoFrontmatter = {
   ],
   schema: {
     type: 'WebPage',
-    breadcrumb: [{ name: 'Accueil', url: '/' }],
+    // Pas de breadcrumb sur la home : Google Rich Results invalide
+    // les BreadcrumbList à 1 seul item, et la home n'a pas de parent.
   },
   noindex: false,
 };

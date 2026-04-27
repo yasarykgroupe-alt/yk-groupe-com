@@ -1,9 +1,11 @@
 ---
 export const prerender = true;
 
+import { Image } from 'astro:assets';
 import PageLayout from '@layouts/PageLayout.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
+import founderImage from '@/assets/founder-yasar-keskin.webp';
 
 const frontmatter: SeoFrontmatter = {
   title: 'Notre histoire — Agence web YK Groupe, Gerzat 2022',
@@ -325,12 +327,13 @@ const milestones = [
       <div class="grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">
         <!-- Photo du fondateur -->
         <div class="overflow-hidden rounded-2xl shadow-card">
-          <img
-            src="/images/founder-yasar-keskin.webp"
+          <Image
+            src={founderImage}
             alt="Yasar KESKIN — fondateur de YK Groupe, agence digitale à Gerzat, Clermont-Ferrand"
-            width="600"
-            height="400"
+            widths={[600, 900, 1200]}
             sizes="(max-width: 1024px) 100vw, 50vw"
+            width={1200}
+            height={636}
             class="w-full object-cover"
             loading="lazy"
             decoding="async"

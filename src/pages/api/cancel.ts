@@ -2,7 +2,7 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { getDb } from '@lib/db';
-import { checkOrigin } from '@lib/security';
+import { checkOrigin, escapeHtml } from '@lib/security';
 
 const html = (body: string, status = 200) =>
   new Response(body, { status, headers: { 'Content-Type': 'text/html;charset=UTF-8' } });
@@ -92,7 +92,7 @@ export const GET: APIRoute = async ({ url, locals }) => {
     page(
       '⚠️',
       'Annuler votre rendez-vous ?',
-      `Rendez-vous du <strong>${formattedDate}</strong> à <strong>${booking.time}</strong>.<br/><br/>Cette action est irréversible.`,
+      `Rendez-vous du <strong>${escapeHtml(formattedDate)}</strong> à <strong>${escapeHtml(booking.time)}</strong>.<br/><br/>Cette action est irréversible.`,
       '#FBBF24',
       confirmForm
     )
@@ -147,7 +147,7 @@ export const POST: APIRoute = async ({ request, url, locals }) => {
     page(
       '✅',
       'Rendez-vous annulé',
-      `Votre rendez-vous du <strong>${formattedDate}</strong> à <strong>${booking.time}</strong> a bien été annulé.<br/><br/>Si vous souhaitez reprendre un rendez-vous, vous pouvez le faire directement sur notre site.`,
+      `Votre rendez-vous du <strong>${escapeHtml(formattedDate)}</strong> à <strong>${escapeHtml(booking.time)}</strong> a bien été annulé.<br/><br/>Si vous souhaitez reprendre un rendez-vous, vous pouvez le faire directement sur notre site.`,
       '#00E0FF'
     )
   );

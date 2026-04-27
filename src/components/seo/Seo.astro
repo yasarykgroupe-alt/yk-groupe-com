@@ -33,7 +33,19 @@ const ogImage = resolveOgImage(frontmatter.ogImage);
 const robots = frontmatter.noindex
   ? 'noindex, nofollow'
   : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
-const keywords = frontmatter.keywords?.join(', ') ?? '';
+
+// Note : <meta name="keywords"> volontairement non injecté.
+// Google ignore ce tag depuis 2009 (officiel : https://developers.google.com/search/blog/2009/09/google-does-not-use-keywords-meta-tag).
+// Le champ `keywords` du frontmatter reste accepté par le schema Zod pour servir de
+// documentation interne (intentions SEO par page) sans polluer le HTML.
+
+// og:type dynamique — 'article' pour les pages de blog (BlogPosting), 'website' sinon
+const isArticle =
+  frontmatter.ogType === 'article' ||
+  frontmatter.schema.type === 'BlogPosting' ||
+  pathname.startsWith('/blog/') && pathname !== '/blog/' && pathname !== '/blog';
+const ogType: 'website' | 'article' = isArticle ? 'article' : (frontmatter.ogType ?? 'website');
+const articleMeta = frontmatter.schema.blogPosting;
 ---
 
 <!-- Meta charset + viewport (en 1er dans <head> pour parse optimal) -->
@@ -43,18 +55,18 @@ const keywords = frontmatter.keywords?.join(', ') ?? '';
 <!-- Title + Description -->
 <title>{frontmatter.title}</title>
 <meta name="description" content={frontmatter.description} />
-{keywords && <meta name="keywords" content={keywords} />}
 
-<!-- Canonical + hreflang (pas de x-default : site monolingue FR uniquement) -->
+<!-- Canonical + hreflang (site monolingue FR : x-default = fr-FR, même URL) -->
 <link rel="canonical" href={canonical} />
 <link rel="alternate" hreflang={SITE_LANG} href={canonical} />
+<link rel="alternate" hreflang="x-default" href={canonical} />
 
 <!-- Robots -->
 <meta name="robots" content={robots} />
 <meta name="googlebot" content={robots} />
 
 <!-- Open Graph -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={ogType} />
 <meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:locale" content={SITE_LOCALE} />
 <meta property="og:title" content={frontmatter.title} />
@@ -64,6 +76,13 @@ const keywords = frontmatter.keywords?.join(', ') ?? '';
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={frontmatter.title} />
+{ogType === 'article' && articleMeta && (
+  <>
+    <meta property="article:published_time" content={articleMeta.datePublished} />
+    {articleMeta.dateModified && <meta property="article:modified_time" content={articleMeta.dateModified} />}
+    <meta property="article:author" content={articleMeta.author} />
+  </>
+)}
 
 <!-- Twitter Cards -->
 <meta name="twitter:card" content="summary_large_image" />

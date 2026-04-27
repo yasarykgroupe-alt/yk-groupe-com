@@ -6,6 +6,7 @@
 export const prerender = true;
 
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
@@ -17,7 +18,7 @@ const posts = allPosts
 const frontmatter: SeoFrontmatter = {
   title: 'Blog web & SEO — Agence Clermont-Ferrand | YK Groupe',
   description:
-    "Conseils, guides et ressources pour booster votre présence en ligne. Création web, SEO, Google Ads — l'expertise de l'agence YK Groupe à votre disposition.",
+    "Blog YK Groupe : guides création web, SEO local, Google Ads à Clermont-Ferrand. Conseils experts pour TPE/PME en Auvergne et Puy-de-Dôme.",
   ogImage: '/og/default.jpg',
   schema: {
     type: 'CollectionPage',
@@ -29,17 +30,18 @@ const frontmatter: SeoFrontmatter = {
   noindex: false,
 };
 
-// Couleurs catégorie — inline styles pour adaptation light/dark (cohérent avec BlogTeaser)
+// Couleurs catégorie — utilisent des CSS variables adaptatives (light/dark)
+// définies dans globals.css → garantit un ratio WCAG AA ≥ 4.5:1 dans les deux thèmes.
 const categoryColors: Record<string, { bg: string; text: string }> = {
-  'Création web':       { bg: 'rgba(59,130,246,0.12)',  text: '#3B82F6' },
-  'SEO':                { bg: 'rgba(16,185,129,0.12)',  text: '#10B981' },
-  'Google Ads':         { bg: 'rgba(249,115,22,0.12)',  text: '#F97316' },
-  'Réseaux sociaux':    { bg: 'rgba(168,85,247,0.12)',  text: '#A855F7' },
-  'Conseils digitaux':  { bg: 'rgba(251,191,36,0.12)',  text: '#F59E0B' },
+  'Création web':       { bg: 'var(--yk-cat-creation-bg)', text: 'var(--yk-cat-creation)' },
+  'SEO':                { bg: 'var(--yk-cat-seo-bg)',      text: 'var(--yk-cat-seo)' },
+  'Google Ads':         { bg: 'var(--yk-cat-ads-bg)',      text: 'var(--yk-cat-ads)' },
+  'Réseaux sociaux':    { bg: 'var(--yk-cat-social-bg)',   text: 'var(--yk-cat-social)' },
+  'Conseils digitaux':  { bg: 'var(--yk-cat-conseils-bg)', text: 'var(--yk-cat-conseils)' },
 };
 
 function getCatColor(cat: string): { bg: string; text: string } {
-  return categoryColors[cat] ?? { bg: 'rgba(0,71,255,0.1)', text: 'var(--yk-accent)' };
+  return categoryColors[cat] ?? { bg: 'rgba(var(--yk-accent-rgb),0.10)', text: 'var(--yk-accent)' };
 }
 
 function formatDate(d: Date): string {
@@ -103,7 +105,20 @@ function formatDate(d: Date): string {
         </div>
       ) : (
         <>
-          <h2 id="articles-title" class="sr-only">Liste des articles</h2>
+          <div class="mx-auto mb-10 max-w-3xl text-center">
+            <p class="yk-section-label mb-4">Derniers articles</p>
+            <h2
+              id="articles-title"
+              class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+            >
+              Articles récents — conseils web &amp; SEO<br />
+              <span class="text-yk-text-muted">pour les TPE/PME d'Auvergne</span>
+            </h2>
+            <p class="mt-5 text-sm leading-relaxed text-yk-text-muted">
+              Guides pratiques sur la création de site internet, le référencement naturel et Google
+              Ads à Clermont-Ferrand et dans le Puy-de-Dôme. Mis à jour régulièrement par l'agence.
+            </p>
+          </div>
           <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
             {posts.map((post) => {
               const cat = getCatColor(post.data.category);
@@ -115,15 +130,29 @@ function formatDate(d: Date): string {
                     <!-- Image -->
                     {post.data.image ? (
                       <div class="aspect-video overflow-hidden bg-yk-surface-2">
-                        <img
-                          src={post.data.image}
-                          alt={post.data.imageAlt ?? post.data.title}
-                          width="640"
-                          height="360"
-                          loading="lazy"
-                          decoding="async"
-                          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
+                        {typeof post.data.image === 'string' ? (
+                          <img
+                            src={post.data.image}
+                            alt={post.data.imageAlt ?? post.data.title}
+                            width="640"
+                            height="360"
+                            loading="lazy"
+                            decoding="async"
+                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          />
+                        ) : (
+                          <Image
+                            src={post.data.image}
+                            alt={post.data.imageAlt ?? post.data.title}
+                            width={640}
+                            height={360}
+                            widths={[400, 640, 800]}
+                            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                            loading="lazy"
+                            decoding="async"
+                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          />
+                        )}
                       </div>
                     ) : (
                       <div

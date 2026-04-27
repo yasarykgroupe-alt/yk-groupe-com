@@ -3,6 +3,7 @@ export const prerender = false;
 import type { APIRoute } from 'astro';
 import { getDb, getAvailability } from '@lib/db';
 import { isAdmin } from '@lib/admin-auth';
+import { checkOrigin } from '@lib/security';
 
 export const GET: APIRoute = async ({ locals, cookies }) => {
   const json = (data: unknown, status = 200) =>
@@ -32,6 +33,8 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
       headers: { 'Content-Type': 'application/json' },
     });
 
+  if (!checkOrigin(request, locals.runtime?.env?.ALLOWED_ORIGINS))
+    return json({ error: 'Origine non autorisée' }, 403);
   if (!await isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
 
   let body: { day_of_week?: number; start_time?: string; end_time?: string; is_active?: boolean };

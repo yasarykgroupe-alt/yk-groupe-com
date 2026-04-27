@@ -13,7 +13,8 @@ export type SchemaType =
   | 'ContactPage'
   | 'Service'
   | 'FAQPage'
-  | 'CollectionPage';
+  | 'CollectionPage'
+  | 'BlogPosting';
 
 // ─── BreadcrumbList item ───
 export const BreadcrumbItemSchema = z.object({
@@ -29,9 +30,28 @@ export const FaqItemSchema = z.object({
 });
 export type FaqItem = z.infer<typeof FaqItemSchema>;
 
+// ─── BlogPosting metadata (pour articles de blog) ───
+export const BlogPostingMetaSchema = z.object({
+  headline: z.string().min(1),
+  datePublished: z.string().min(1), // ISO 8601
+  dateModified: z.string().optional(),
+  author: z.string().min(1).default('YK Groupe'),
+  image: z.string().optional(),
+  imageAlt: z.string().optional(),
+});
+export type BlogPostingMeta = z.infer<typeof BlogPostingMetaSchema>;
+
 // ─── Schema page info ───
 export const SchemaInfoSchema = z.object({
-  type: z.enum(['WebPage', 'AboutPage', 'ContactPage', 'Service', 'FAQPage', 'CollectionPage']),
+  type: z.enum([
+    'WebPage',
+    'AboutPage',
+    'ContactPage',
+    'Service',
+    'FAQPage',
+    'CollectionPage',
+    'BlogPosting',
+  ]),
   breadcrumb: z.array(BreadcrumbItemSchema).optional(),
   service: z
     .object({
@@ -41,8 +61,13 @@ export const SchemaInfoSchema = z.object({
     })
     .optional(),
   faq: z.array(FaqItemSchema).optional(),
+  blogPosting: BlogPostingMetaSchema.optional(),
 });
 export type SchemaInfo = z.infer<typeof SchemaInfoSchema>;
+
+// ─── Open Graph type (website par défaut, article pour les pages blog) ───
+export const OgTypeSchema = z.enum(['website', 'article']).default('website');
+export type OgType = z.infer<typeof OgTypeSchema>;
 
 // ─── Frontmatter SEO ───
 export const SeoFrontmatterSchema = z.object({
@@ -50,6 +75,7 @@ export const SeoFrontmatterSchema = z.object({
   description: z.string().min(1).max(160, 'Meta description doit faire ≤ 160 caractères'),
   canonical: z.string().url().optional(),
   ogImage: z.string().default('/og/default.jpg'),
+  ogType: OgTypeSchema.optional(),
   keywords: z.array(z.string()).optional(),
   schema: SchemaInfoSchema,
   noindex: z.boolean().optional().default(false),

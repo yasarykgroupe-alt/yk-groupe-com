@@ -15,6 +15,7 @@ import {
   buildPageSchema,
   buildServiceSchema,
   buildFaqSchema,
+  buildBlogPostingSchema,
   buildJsonLdGraph,
 } from '@lib/schema';
 import { resolveCanonical } from '@lib/seo';
@@ -43,8 +44,9 @@ if (pathname === '/contact/' || pathname === '/contact') {
   entities.push(localBusinessSchema);
 }
 
-// Breadcrumb si fourni
-if (schema.breadcrumb && schema.breadcrumb.length > 0) {
+// Breadcrumb : émis uniquement si ≥ 2 items.
+// Google Rich Results invalide les BreadcrumbList à 1 seul item (ex. home).
+if (schema.breadcrumb && schema.breadcrumb.length > 1) {
   entities.push(buildBreadcrumbSchema(schema.breadcrumb));
 }
 
@@ -73,6 +75,17 @@ switch (schema.type) {
       entities.push(buildFaqSchema(schema.faq));
     }
     entities.push(buildPageSchema({ type: 'WebPage', title, description, url }));
+    break;
+  case 'BlogPosting':
+    if (schema.blogPosting) {
+      entities.push(
+        buildBlogPostingSchema({
+          meta: schema.blogPosting,
+          description,
+          url,
+        }),
+      );
+    }
     break;
 }
 

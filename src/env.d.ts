@@ -49,6 +49,9 @@ interface CloudflareRuntimeEnv {
   GOOGLE_OAUTH_CLIENT_ID: string;
   GOOGLE_OAUTH_CLIENT_SECRET: string;
   GOOGLE_OAUTH_REFRESH_TOKEN: string;
+  ALLOWED_ORIGINS?: string;
+  ALLOW_DB_INIT_IN_PROD?: string;
+  NODE_ENV?: string;
 }
 
 type Runtime = import('@astrojs/cloudflare').Runtime<CloudflareRuntimeEnv>;

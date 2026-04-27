@@ -2,6 +2,7 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { isAdmin } from '@lib/admin-auth';
+import { checkOrigin } from '@lib/security';
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -50,6 +51,8 @@ export const GET: APIRoute = async ({ locals, cookies }) => {
 };
 
 export const POST: APIRoute = async ({ request, locals, cookies }) => {
+  if (!checkOrigin(request, locals.runtime?.env?.ALLOWED_ORIGINS))
+    return json({ error: 'Origine non autorisée' }, 403);
   if (!await isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
 
   const db = locals.runtime?.env?.DB;
@@ -66,9 +69,9 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
   }
 
   if (!isSafeUrl(website_url))
-    return json({ error: 'website_url doit commencer par http:// ou https://' }, 400);
+    return json({ error: 'website_url doit commencer par https://' }, 400);
   if (!isSafeUrl(cover_image))
-    return json({ error: 'cover_image doit commencer par http:// ou https://' }, 400);
+    return json({ error: 'cover_image doit commencer par https://' }, 400);
 
   if (lat != null) {
     const latN = Number(lat);
@@ -111,6 +114,8 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
 };
 
 export const PUT: APIRoute = async ({ request, locals, cookies }) => {
+  if (!checkOrigin(request, locals.runtime?.env?.ALLOWED_ORIGINS))
+    return json({ error: 'Origine non autorisée' }, 403);
   if (!await isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
 
   const db = locals.runtime?.env?.DB;
@@ -132,9 +137,9 @@ export const PUT: APIRoute = async ({ request, locals, cookies }) => {
     return json({ error: 'domain ne peut pas être vide' }, 400);
 
   if (!isSafeUrl(website_url))
-    return json({ error: 'website_url doit commencer par http:// ou https://' }, 400);
+    return json({ error: 'website_url doit commencer par https://' }, 400);
   if (!isSafeUrl(cover_image))
-    return json({ error: 'cover_image doit commencer par http:// ou https://' }, 400);
+    return json({ error: 'cover_image doit commencer par https://' }, 400);
 
   if (lat != null) {
     const latN = Number(lat);
@@ -181,6 +186,8 @@ export const PUT: APIRoute = async ({ request, locals, cookies }) => {
 };
 
 export const DELETE: APIRoute = async ({ request, locals, cookies }) => {
+  if (!checkOrigin(request, locals.runtime?.env?.ALLOWED_ORIGINS))
+    return json({ error: 'Origine non autorisée' }, 403);
   if (!await isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
 
   const db = locals.runtime?.env?.DB;

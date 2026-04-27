@@ -1,8 +1,15 @@
 ---
 export const prerender = false;
+import type { ImageMetadata } from 'astro';
 import PageLayout from '@layouts/PageLayout.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
+import portfolio1 from '@/assets/portfolio-1.webp';
+import portfolio2 from '@/assets/portfolio-2.webp';
+import portfolio3 from '@/assets/portfolio-3.webp';
+import portfolio4 from '@/assets/portfolio-4.webp';
+import portfolio5 from '@/assets/portfolio-5.webp';
+import portfolio6 from '@/assets/portfolio-6.webp';
 
 const frontmatter: SeoFrontmatter = {
   title: 'Réalisations agence web Auvergne — 150+ projets | YK',
@@ -35,18 +42,20 @@ interface ProjectItem {
   services: string[];
   location: string;
   result: string;
-  img: string;
+  img: ImageMetadata | string;
   website_url?: string | null;
 }
 
-// Données de démonstration (affichées si DB vide ou non configurée)
+// Données de démonstration (affichées si DB vide ou non configurée).
+// Noms fictifs RGPD-compliant — alignés sur le seed `init-db.ts`.
+// Aucune donnée client réelle n'est exposée publiquement.
 const FALLBACK_PROJECTS: ProjectItem[] = [
-  { client: 'Kaan Auto', sector: 'Automobile', services: ['Site vitrine', 'SEO local'], location: 'Clermont-Ferrand', result: 'Top 3 Google "garage auto Clermont-Ferrand" en 3 mois', img: '/images/portfolio-1.webp' },
-  { client: 'Pro Façade Toiture', sector: 'Artisan BTP', services: ['Site vitrine', 'Google Ads'], location: 'Puy-de-Dôme', result: '+280% de demandes de devis depuis la refonte', img: '/images/portfolio-2.webp' },
-  { client: 'Kiné Rehab 63', sector: 'Santé', services: ['Site vitrine', 'SEO local'], location: 'Aubière', result: 'Fiche Google optimisée — 200+ avis positifs', img: '/images/portfolio-3.webp' },
-  { client: 'Habitat Construction', sector: 'Construction', services: ['Site vitrine', 'SEO', 'Google Ads'], location: 'Clermont-Ferrand', result: '× 4 de leads qualifiés en 6 mois', img: '/images/portfolio-4.webp' },
-  { client: 'Hookah Shop', sector: 'Commerce', services: ['Site e-commerce', 'SEO'], location: 'Clermont-Ferrand', result: 'Boutique en ligne lancée — 50+ commandes/mois', img: '/images/portfolio-5.webp' },
-  { client: 'Mike Artisan Peintre', sector: 'Artisan', services: ['Site vitrine', 'Réseaux sociaux'], location: 'Riom', result: 'Calendrier complet 2 mois après la mise en ligne', img: '/images/portfolio-6.webp' },
+  { client: 'Garage des Volcans', sector: 'Automobile', services: ['Site vitrine', 'SEO local'], location: 'Clermont-Ferrand', result: 'Top 3 Google "garage auto Clermont-Ferrand" en 3 mois', img: portfolio1 },
+  { client: 'Façade & Toiture Auvergne', sector: 'Artisan BTP', services: ['Site vitrine', 'Google Ads'], location: 'Puy-de-Dôme', result: '+280% de demandes de devis depuis la refonte', img: portfolio2 },
+  { client: 'Cabinet Kiné du Puy', sector: 'Santé', services: ['Site vitrine', 'SEO local'], location: 'Aubière', result: 'Fiche Google optimisée — 200+ avis positifs', img: portfolio3 },
+  { client: 'Habitat & Construction 63', sector: 'Construction', services: ['Site vitrine', 'SEO', 'Google Ads'], location: 'Clermont-Ferrand', result: '× 4 de leads qualifiés en 6 mois', img: portfolio4 },
+  { client: 'Boutique du Centre', sector: 'Commerce', services: ['Site e-commerce', 'SEO'], location: 'Clermont-Ferrand', result: 'Boutique en ligne lancée — 50+ commandes/mois', img: portfolio5 },
+  { client: 'Peinture Décor Riom', sector: 'Artisan', services: ['Site vitrine', 'Réseaux sociaux'], location: 'Riom', result: 'Calendrier complet 2 mois après la mise en ligne', img: portfolio6 },
 ];
 
 // Charger les réalisations depuis D1 si disponible
@@ -67,13 +76,19 @@ try {
         services: [r.domain],
         location: r.city,
         result: r.description ?? `Projet ${r.domain} à ${r.city}`,
-        img: r.cover_image ?? '/images/portfolio-1.webp',
+        img: r.cover_image ?? portfolio1,
         website_url: r.website_url?.startsWith('http') ? r.website_url : null,
       }));
     }
   }
 } catch { /* DB pas encore configurée — fallback */ }
 
+// Précalcule l'URL de l'image pour éviter le narrowing JSX (qui ne marche pas
+// avec un ternaire dans le template Astro pour ImageMetadata vs string).
+const projectsView = projects.map((p) => ({
+  ...p,
+  imgSrc: typeof p.img === 'string' ? p.img : p.img.src,
+}));
 ---
 
 <PageLayout
@@ -85,11 +100,25 @@ try {
   <!-- Projets -->
   <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="projects-heading">
     <div class="yk-container">
-      <h2 id="projects-heading" class="sr-only">Nos projets clients</h2>
+      <div class="mx-auto mb-12 max-w-3xl text-center">
+        <p class="yk-section-label mb-4">Nos projets clients</p>
+        <h2
+          id="projects-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+        >
+          Nos dernières réalisations clients<br />
+          <span class="text-yk-text-muted">à Clermont-Ferrand et en Auvergne</span>
+        </h2>
+        <p class="mt-5 text-sm leading-relaxed text-yk-text-muted">
+          Sites vitrine, boutiques en ligne, refontes SEO et campagnes Google Ads — un aperçu des
+          projets livrés à des TPE et PME du Puy-de-Dôme : Clermont-Ferrand, Gerzat, Riom, Aubière,
+          Issoire et Vichy.
+        </p>
+      </div>
 
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {
-          projects.map((p, idx) => (
+          projectsView.map((p, idx) => (
             <article
               class="group overflow-hidden rounded-2xl border border-yk-border bg-yk-surface transition-all hover:border-yk-border-2 hover:-translate-y-0.5 hover:shadow-lg"
               data-reveal
@@ -98,10 +127,10 @@ try {
               <!-- Visuel projet -->
               <div class="relative h-52 overflow-hidden">
                 <img
-                  src={p.img}
+                  src={p.imgSrc}
                   alt={`${p.client} — réalisation YK Groupe`}
                   width="640"
-                  height="208"
+                  height="640"
                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                   decoding="async"
@@ -170,19 +199,21 @@ try {
       <div class="grid gap-6 md:grid-cols-3">
         {
           [
+            // Témoignages RGPD-compliant : auteurs anonymisés (prénom + initiale ou neutre).
+            // Aucun nom de client réel exposé — alignement avec seed `init-db.ts`.
             {
               text: 'YK Groupe a transformé notre présence en ligne. En moins de 4 mois, on était en top 3 Google sur nos mots-clés principaux à Clermont-Ferrand.',
-              name: 'Client Pro Façade Toiture',
-              role: 'Artisan, Puy-de-Dôme',
+              name: 'Pierre L.',
+              role: 'Artisan BTP, Puy-de-Dôme',
             },
             {
               text: "Très réactifs, professionnels et ils connaissent vraiment le marché local. Notre chiffre d'affaires a augmenté significativement grâce au SEO et au site.",
-              name: 'Client Kaan Auto',
+              name: 'Marie D.',
               role: 'Garage automobile, Clermont-Ferrand',
             },
             {
               text: "On recommande YK Groupe à toutes les entreprises d'Auvergne qui veulent être visibles sur Google. Des résultats concrets et une équipe à l'écoute.",
-              name: 'Client Habitat Construction',
+              name: 'Client satisfait',
               role: 'Constructeur, Clermont-Ferrand',
             },
           ].map((t, idx) => (

@@ -44,6 +44,18 @@
   --yk-gradient-alt:  linear-gradient(135deg, #F6F7FB 0%, #EEF2FF 50%, #F6F7FB 100%);
 
   --yk-orb-opacity: 0.07;
+
+  /* Catégories blog — couleurs assombries pour ratio ≥ 4.5:1 sur fond clair (Électrique) */
+  --yk-cat-creation:    #1D4ED8; /* bleu — Création web   */
+  --yk-cat-seo:         #0E7C5C; /* vert — SEO            */
+  --yk-cat-ads:         #C2410C; /* orange — Google Ads   */
+  --yk-cat-social:      #7E22CE; /* violet — Réseaux soc. */
+  --yk-cat-conseils:    #B45309; /* ambre — Conseils digi.*/
+  --yk-cat-creation-bg: rgba(29, 78, 216, 0.10);
+  --yk-cat-seo-bg:      rgba(14, 124, 92, 0.10);
+  --yk-cat-ads-bg:      rgba(194, 65, 12, 0.10);
+  --yk-cat-social-bg:   rgba(126, 34, 206, 0.10);
+  --yk-cat-conseils-bg: rgba(180, 83, 9, 0.10);
 }
 
 [data-theme="dark"] {
@@ -72,6 +84,18 @@
   --yk-gradient-alt:  linear-gradient(135deg, #07080D 0%, #101119 40%, #0D1524 70%, #07080D 100%);
 
   --yk-orb-opacity: 0.15;
+
+  /* Catégories blog — couleurs claires pour ratio ≥ 4.5:1 sur fond sombre (Nuit) */
+  --yk-cat-creation:    #60A5FA; /* bleu clair   */
+  --yk-cat-seo:         #34D399; /* vert clair   */
+  --yk-cat-ads:         #FB923C; /* orange clair */
+  --yk-cat-social:      #C084FC; /* violet clair */
+  --yk-cat-conseils:    #FBBF24; /* ambre clair  */
+  --yk-cat-creation-bg: rgba(96, 165, 250, 0.14);
+  --yk-cat-seo-bg:      rgba(52, 211, 153, 0.14);
+  --yk-cat-ads-bg:      rgba(251, 146, 60, 0.14);
+  --yk-cat-social-bg:   rgba(192, 132, 252, 0.14);
+  --yk-cat-conseils-bg: rgba(251, 191, 36, 0.14);
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -215,7 +239,10 @@ html.theme-transitioning [class*="border-yk-"] {
     background: linear-gradient(to right, transparent, color-mix(in srgb, var(--yk-accent) 35%, transparent), transparent);
   }
 
-  /* ── Badge d'accroche (Hero, sections sombres) ── */
+  /* ── Badge d'accroche (Hero, sections sombres) ──
+     Adaptatif : suit l'accent du thème courant (cyan en Nuit, bleu en Électrique).
+     Couleur, fond et bordure dérivés de --yk-accent / --yk-accent-rgb pour rester cohérent
+     dans les deux thèmes et garantir un ratio WCAG AA ≥ 4.5:1. */
   .yk-hero-badge {
     display: inline-flex;
     align-items: center;
@@ -226,9 +253,9 @@ html.theme-transitioning [class*="border-yk-"] {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
-    border: 1px solid rgba(0, 224, 255, 0.28);
-    background: rgba(0, 224, 255, 0.08);
-    color: #00E0FF;
+    border: 1px solid rgba(var(--yk-accent-rgb), 0.32);
+    background: rgba(var(--yk-accent-rgb), 0.10);
+    color: var(--yk-accent);
   }
 }
 

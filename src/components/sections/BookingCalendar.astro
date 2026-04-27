@@ -16,7 +16,7 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
     <div class="grid gap-6 lg:grid-cols-[1fr_300px]">
 
       <!-- Calendrier -->
-      <div class="rounded-2xl border border-yk-border bg-yk-surface p-6">
+      <div class="yk-cal-card rounded-2xl border border-yk-border bg-yk-surface p-6">
         <div class="mb-5 flex items-center justify-between">
           <button
             id="prevMonth"
@@ -31,13 +31,17 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
           >→</button>
         </div>
 
-        <div class="mb-2 grid grid-cols-7 text-center">
-          {['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map((d) => (
-            <div class="py-1 text-xs font-semibold text-yk-text-muted">{d}</div>
-          ))}
-        </div>
+        <div class="yk-cal-scroll">
+          <div class="yk-cal-inner">
+            <div class="mb-2 grid grid-cols-7 text-center">
+              {['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map((d) => (
+                <div class="py-1 text-xs font-semibold text-yk-text-muted">{d}</div>
+              ))}
+            </div>
 
-        <div id="calGrid" class="grid grid-cols-7 gap-1"></div>
+            <div id="calGrid" class="yk-cal-grid grid grid-cols-7 gap-1"></div>
+          </div>
+        </div>
         <p class="mt-4 text-xs text-yk-text-muted"><span aria-hidden="true">✅</span> Disponible · Sélectionnez une date</p>
       </div>
 
@@ -181,10 +185,10 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.textContent = day;
-      btn.className = 'relative flex h-11 w-full items-center justify-center rounded-lg text-sm font-medium transition-all';
+      btn.className = 'yk-cal-day relative flex h-11 min-h-[44px] w-full min-w-[44px] items-center justify-center rounded-lg text-sm font-medium transition-all';
 
       if (isSelected) {
-        btn.style.cssText = 'background:linear-gradient(135deg,#0047FF,#0036CC);color:#FFFFFF;font-weight:700;box-shadow:0 4px 16px rgba(0,71,255,0.30)';
+        btn.style.cssText = 'background:var(--yk-accent);color:var(--yk-bg);font-weight:700;box-shadow:0 4px 16px rgba(var(--yk-accent-rgb),0.30)';
       } else if (!avail || isPast) {
         btn.style.cssText = 'color:var(--yk-border-2);cursor:not-allowed';
         btn.disabled = true;
@@ -322,3 +326,82 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
 
   renderCalendar();
 </script>
+
+<style>
+  /* ─── Wrapper scrollable (utilisé uniquement en fallback ultra-étroit) ─── */
+  .yk-cal-scroll {
+    /* Par défaut : pas de scroll, layout normal */
+    width: 100%;
+  }
+  .yk-cal-inner {
+    width: 100%;
+  }
+
+  /* ─── Palier 1 : viewport 360-374 px ───────────────────────────────────
+     Réduction modérée du padding et du gap pour libérer 7 × 44 px sans overflow.
+     Calcul : 375 − 48 (yk-container) − 32 (carte) − 12 (6 gaps × 2) = 283 px
+     7 cellules × 44 px = 308 px → encore tendu, donc on attaque dès 375. */
+  @media (max-width: 374px) {
+    .yk-cal-card {
+      padding: 1rem;            /* 24 → 16 px */
+    }
+    .yk-cal-grid {
+      gap: 0.125rem;             /* 4 → 2 px */
+    }
+    .yk-cal-day {
+      font-size: 0.8125rem;      /* 14 → 13 px */
+    }
+  }
+
+  /* ─── Palier 2 : viewport 340-359 px ───────────────────────────────────
+     On supprime le padding latéral du conteneur parent via marges négatives
+     et on étend la carte au bord de l'écran. Cela libère 48 px supplémentaires. */
+  @media (max-width: 359px) {
+    .yk-cal-card {
+      padding: 0.75rem;          /* 16 → 12 px */
+      margin-left: -1rem;        /* casse le px-6 du yk-container */
+      margin-right: -1rem;
+      border-radius: 0;          /* bord à bord, plus lisible */
+      border-left: 0;
+      border-right: 0;
+    }
+  }
+
+  /* ─── Palier 3 : viewport ≤ 339 px (incluant 320 px exact) ─────────────
+     Mathématiquement impossible d'afficher 7 × 44 px (= 308 px) + gaps + padding
+     dans 320 px sans déborder. On bascule la GRILLE en scroll horizontal
+     interne. Touch targets restent strictement ≥ 44 × 44 px (WCAG 2.5.5 AAA).
+     L'overflow est confiné au wrapper, jamais au viewport. */
+  @media (max-width: 339px) {
+    .yk-cal-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      /* Indicateur visuel : fade gradient sur les bords pour signaler le scroll */
+      mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+      /* Padding latéral pour que la première/dernière cellule ne soit pas masquée par le fade */
+      padding: 0 12px;
+      margin: 0 -12px;
+    }
+    .yk-cal-inner {
+      /* Largeur min = 7 × 44 px touch + 6 × 2 px gap = 320 px */
+      min-width: 320px;
+    }
+    .yk-cal-day {
+      scroll-snap-align: start;
+    }
+    /* Scrollbar discrète */
+    .yk-cal-scroll::-webkit-scrollbar {
+      height: 4px;
+    }
+    .yk-cal-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .yk-cal-scroll::-webkit-scrollbar-thumb {
+      background: var(--yk-border);
+      border-radius: 2px;
+    }
+  }
+</style>
