@@ -126,6 +126,6 @@ export const POST: APIRoute = async ({ locals, cookies }) => {
     return json({ success: true, message: 'Base de données initialisée avec succès.' });
   } catch (err) {
     console.error('[init-db]', err);
-    return json({ error: String(err) }, 500);
+    return json({ error: 'Une erreur technique est survenue' }, 500);
   }
 };

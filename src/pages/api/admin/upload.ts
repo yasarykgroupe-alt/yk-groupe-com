@@ -13,9 +13,9 @@ const MAX_SIZE = 5 * 1024 * 1024;
 const ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
 const EXT: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif' };
 
-const CF_ACCOUNT_ID = 'e13ab0bc90a8210bbed0d68e335fa449';
+const CF_ACCOUNT_ID = import.meta.env.CF_ACCOUNT_ID ?? '';
 const R2_BUCKET = 'yk-images';
-const R2_PUBLIC_URL = 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev';
+const R2_PUBLIC_URL = import.meta.env.R2_PUBLIC_URL ?? 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev';
 
 // ─── AWS Signature V4 pour l'API S3 de Cloudflare R2 ─────────────────────────
 
@@ -107,10 +107,12 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
     const res = await putR2(key, buffer, file.type, accessKeyId, secretKey);
     if (!res.ok) {
       const text = await res.text();
-      return json({ error: `R2 error ${res.status}: ${text}` }, 500);
+      console.error('[upload] R2 error', res.status, text);
+      return json({ error: 'Une erreur technique est survenue' }, 500);
     }
     return json({ success: true, url: `${R2_PUBLIC_URL}/${key}` });
   } catch (e) {
-    return json({ error: String(e) }, 500);
+    console.error('[upload]', e);
+    return json({ error: 'Une erreur technique est survenue' }, 500);
   }
 };

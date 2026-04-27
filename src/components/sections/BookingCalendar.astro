@@ -188,6 +188,7 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
       } else if (!avail || isPast) {
         btn.style.cssText = 'color:var(--yk-border-2);cursor:not-allowed';
         btn.disabled = true;
+        btn.classList.add('opacity-40', 'cursor-not-allowed');
       } else {
         btn.style.cssText = 'background:var(--yk-surface-2);color:var(--yk-text);cursor:pointer';
         btn.addEventListener('click', (function(ds) { return function() { onDateSelect(ds); }; })(dateStr));
@@ -266,6 +267,7 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
     var btn = document.getElementById('btnSubmit');
     var errDiv = document.getElementById('bkFormError');
     btn.disabled = true;
+    btn.classList.add('opacity-40', 'cursor-not-allowed');
     btn.textContent = 'Confirmation…';
     errDiv.classList.add('hidden');
 
@@ -294,12 +296,14 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
         errDiv.textContent = data.error || 'Une erreur est survenue. Réessayez.';
         errDiv.classList.remove('hidden');
         btn.disabled = false;
+        btn.classList.remove('opacity-40', 'cursor-not-allowed');
         btn.textContent = 'Confirmer le rendez-vous →';
       }
     } catch {
       errDiv.textContent = 'Erreur réseau. Vérifiez votre connexion et réessayez.';
       errDiv.classList.remove('hidden');
       btn.disabled = false;
+      btn.classList.remove('opacity-40', 'cursor-not-allowed');
       btn.textContent = 'Confirmer le rendez-vous →';
     }
   });

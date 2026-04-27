@@ -43,7 +43,8 @@ export const GET: APIRoute = async ({ locals, cookies }) => {
       .all<RealisationRow>();
     return json({ realisations: rows.results ?? [] });
   } catch (e) {
-    return json({ error: String(e) }, 500);
+    console.error('[realisations GET]', e);
+    return json({ error: 'Une erreur technique est survenue' }, 500);
   }
 };
 
@@ -78,6 +79,8 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
     if (isNaN(lngN) || lngN < -180 || lngN > 180)
       return json({ error: 'lng invalide (doit être entre -180 et 180)' }, 400);
   }
+  if ((lat != null) !== (lng != null))
+    return json({ error: 'lat et lng doivent être fournis ensemble' }, 400);
 
   try {
     const result = await db
@@ -101,7 +104,8 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
       .run();
     return json({ success: true, id: result.meta.last_row_id });
   } catch (e) {
-    return json({ error: String(e) }, 500);
+    console.error('[realisations POST]', e);
+    return json({ error: 'Une erreur technique est survenue' }, 500);
   }
 };
 
@@ -119,6 +123,13 @@ export const PUT: APIRoute = async ({ request, locals, cookies }) => {
 
   if (!id) return json({ error: 'id manquant' }, 400);
 
+  if (String(client_name ?? '').trim() === '')
+    return json({ error: 'client_name ne peut pas être vide' }, 400);
+  if (String(city ?? '').trim() === '')
+    return json({ error: 'city ne peut pas être vide' }, 400);
+  if (String(domain ?? '').trim() === '')
+    return json({ error: 'domain ne peut pas être vide' }, 400);
+
   if (!isSafeUrl(website_url))
     return json({ error: 'website_url doit commencer par http:// ou https://' }, 400);
   if (!isSafeUrl(cover_image))
@@ -134,6 +145,8 @@ export const PUT: APIRoute = async ({ request, locals, cookies }) => {
     if (isNaN(lngN) || lngN < -180 || lngN > 180)
       return json({ error: 'lng invalide (doit être entre -180 et 180)' }, 400);
   }
+  if ((lat != null) !== (lng != null))
+    return json({ error: 'lat et lng doivent être fournis ensemble' }, 400);
 
   try {
     await db
@@ -161,7 +174,8 @@ export const PUT: APIRoute = async ({ request, locals, cookies }) => {
       .run();
     return json({ success: true });
   } catch (e) {
-    return json({ error: String(e) }, 500);
+    console.error('[realisations PUT]', e);
+    return json({ error: 'Une erreur technique est survenue' }, 500);
   }
 };
 
@@ -181,6 +195,7 @@ export const DELETE: APIRoute = async ({ request, locals, cookies }) => {
     await db.prepare('DELETE FROM realisations WHERE id = ?').bind(body.id).run();
     return json({ success: true });
   } catch (e) {
-    return json({ error: String(e) }, 500);
+    console.error('[realisations DELETE]', e);
+    return json({ error: 'Une erreur technique est survenue' }, 500);
   }
 };

@@ -36,7 +36,8 @@ export async function checkRateLimit(opts: RateLimitOptions): Promise<boolean> {
     if (count >= opts.limit) return false;
     await opts.kv.put(rlKey, String(count + 1), { expirationTtl: opts.windowSeconds });
     return true;
-  } catch {
+  } catch (e) {
+    console.error('[rate-limit] KV indisponible:', e);
     return true; // erreur KV → fail-open, ne pas bloquer l'utilisateur
   }
 }

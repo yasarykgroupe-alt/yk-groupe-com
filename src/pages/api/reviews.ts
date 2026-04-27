@@ -81,7 +81,7 @@ export const GET: APIRoute = async ({ locals }) => {
       });
     } catch (err) {
       console.error('[api/reviews] Places fallback:', err);
-      return new Response(JSON.stringify({ error: String(err) }), {
+      return new Response(JSON.stringify({ error: 'Une erreur technique est survenue' }), {
         status: 500,
         headers: { 'Content-Type': 'application/json' },
       });
@@ -157,7 +157,7 @@ export const GET: APIRoute = async ({ locals }) => {
     );
   } catch (err) {
     console.error('[api/reviews]', err);
-    return new Response(JSON.stringify({ error: String(err) }), {
+    return new Response(JSON.stringify({ error: 'Une erreur technique est survenue' }), {
       status: 500,
       headers: { 'Content-Type': 'application/json' },
     });

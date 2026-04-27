@@ -37,11 +37,11 @@ const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     <Seo {frontmatter} />
     <JsonLd {frontmatter} />
 
-    <!-- Anti-flash : lit localStorage AVANT le premier rendu -->
+    <!-- Anti-flash : lit localStorage AVANT le premier rendu, fallback prefers-color-scheme -->
     <script is:inline>
       (function () {
         var stored = localStorage.getItem('yk-theme');
-        var theme = stored === 'dark' ? 'dark' : 'light';
+        var theme = stored === 'dark' ? 'dark' : stored === 'light' ? 'light' : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>

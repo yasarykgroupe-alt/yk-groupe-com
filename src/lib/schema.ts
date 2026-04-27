@@ -86,7 +86,7 @@ export const localBusinessSchema = {
   '@id': `${SITE_URL}/#localbusiness`,
   name: `${SITE_NAME} — Agence digitale à Clermont-Ferrand`,
   image: `${SITE_URL}/logo.svg`,
-  priceRange: '€€',
+  priceRange: 'À partir de 1 200€',
   address: YK_GERZAT_ADDRESS,
   geo: YK_GPS,
   areaServed: YK_AREA_SERVED,
