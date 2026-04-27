@@ -109,13 +109,21 @@ if (await isAdmin(Astro.cookies, Astro.locals.runtime?.env)) {
       }
 
       // Différenciation feedback selon le statut HTTP
+      let msg = 'Mot de passe incorrect. Réessayez.';
       if (res.status === 429) {
-        errMsg.textContent = 'Trop de tentatives. Réessayez dans 15 minutes.';
-      } else if (res.status === 403) {
-        errMsg.textContent = 'Accès refusé.';
-      } else {
-        errMsg.textContent = 'Mot de passe incorrect. Réessayez.';
+        msg = 'Trop de tentatives. Réessayez dans 15 minutes.';
+      } else if (res.status === 503) {
+        try {
+          const d = await res.json() as { error?: string };
+          msg = d.error ?? 'ADMIN_TOKEN non configuré dans Cloudflare Pages.';
+        } catch { msg = 'ADMIN_TOKEN non configuré dans Cloudflare Pages.'; }
+      } else if (res.status !== 401) {
+        try {
+          const d = await res.json() as { error?: string };
+          msg = d.error ?? msg;
+        } catch { /* garde le message par défaut */ }
       }
+      errMsg.textContent = msg;
       errMsg.style.display = 'block';
       btn.removeAttribute('disabled');
       btn.textContent = 'Se connecter';
