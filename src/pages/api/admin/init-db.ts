@@ -31,6 +31,11 @@ const SCHEMA = [
     token        TEXT    UNIQUE NOT NULL,
     created_at   TEXT    NOT NULL DEFAULT (datetime('now'))
   )`,
+  // Garantit l'unicité (date, time) au niveau DB (defense-in-depth contre
+  // double-réservation simultanée). Compatible avec les bases existantes
+  // grâce à IF NOT EXISTS — sera également appliqué lors d'une migration
+  // sur la base prod (le batch est idempotent).
+  `CREATE UNIQUE INDEX IF NOT EXISTS idx_bookings_date_time ON bookings(date, time)`,
   `CREATE TABLE IF NOT EXISTS settings (
     key   TEXT PRIMARY KEY,
     value TEXT NOT NULL

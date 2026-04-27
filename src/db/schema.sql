@@ -34,6 +34,14 @@ CREATE TABLE IF NOT EXISTS bookings (
   created_at   TEXT    NOT NULL DEFAULT (datetime('now'))
 );
 
+-- Contrainte d'unicité (date, time) — garantit qu'un même créneau ne peut
+-- pas être réservé deux fois simultanément (race condition niveau DB).
+-- SQLite/D1 ne supporte pas ALTER TABLE ADD CONSTRAINT, donc on utilise un
+-- INDEX UNIQUE qui joue le même rôle et est compatible D1 + transparent
+-- pour le code applicatif (createBooking continue de gérer le conflit via
+-- l'INSERT … WHERE NOT EXISTS, l'index est une garantie defense-in-depth).
+CREATE UNIQUE INDEX IF NOT EXISTS idx_bookings_date_time ON bookings(date, time);
+
 -- Paramètres globaux
 CREATE TABLE IF NOT EXISTS settings (
   key   TEXT PRIMARY KEY,

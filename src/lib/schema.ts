@@ -182,16 +182,31 @@ export function buildPageSchema(options: PageSchemaOptions) {
 }
 
 // ─── Service (pages services) ───────────────────────────────
+export type OfferCatalogPlan = {
+  name: string;
+  description: string;
+  features?: string[];
+};
+
 type ServiceSchemaOptions = {
   name: string;
   description: string;
   areaServed?: string[];
   priceRange?: string;
   url?: string;
+  /**
+   * Catalogue d'offres (plans tarifaires) — optionnel.
+   * Quand fourni, émet un `hasOfferCatalog` Schema.org rich-snippet-ready.
+   * Pattern : pages services à plans tarifaires (ex. hebergement-web).
+   */
+  hasOfferCatalog?: {
+    name: string;
+    plans: OfferCatalogPlan[];
+  };
 };
 
 export function buildServiceSchema(options: ServiceSchemaOptions) {
-  return {
+  const base: Record<string, unknown> = {
     '@type': 'Service',
     name: options.name,
     description: options.description,
@@ -206,6 +221,28 @@ export function buildServiceSchema(options: ServiceSchemaOptions) {
       areaServed: options.areaServed ?? YK_AREA_SERVED,
     },
   };
+
+  if (options.hasOfferCatalog) {
+    base.hasOfferCatalog = {
+      '@type': 'OfferCatalog',
+      name: options.hasOfferCatalog.name,
+      itemListElement: options.hasOfferCatalog.plans.map((plan, i) => ({
+        '@type': 'Offer',
+        position: i + 1,
+        name: `Plan ${plan.name}`,
+        description: plan.description,
+        itemOffered: {
+          '@type': 'Service',
+          name: `${options.name} ${plan.name}`,
+          ...(plan.features && plan.features.length > 0
+            ? { description: plan.features.join(', ') }
+            : {}),
+        },
+      })),
+    };
+  }
+
+  return base;
 }
 
 // ─── AggregateRating (page d'accueil + contact) ─────────────

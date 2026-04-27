@@ -93,7 +93,7 @@ function formatDate(d: Date): string {
                     {typeof post.data.image === 'string' ? (
                       <img
                         src={post.data.image}
-                        alt={post.data.imageAlt ?? post.data.title}
+                        alt={post.data.imageAlt}
                         width="480"
                         height="270"
                         loading="lazy"
@@ -103,7 +103,7 @@ function formatDate(d: Date): string {
                     ) : (
                       <Image
                         src={post.data.image}
-                        alt={post.data.imageAlt ?? post.data.title}
+                        alt={post.data.imageAlt}
                         width={480}
                         height={270}
                         widths={[320, 480, 640]}

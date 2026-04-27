@@ -56,6 +56,14 @@
   --yk-cat-ads-bg:      rgba(194, 65, 12, 0.10);
   --yk-cat-social-bg:   rgba(126, 34, 206, 0.10);
   --yk-cat-conseils-bg: rgba(180, 83, 9, 0.10);
+
+  /* État erreur — rouge sémantique
+     Light : #B91C1C (red-700) sur #FFFFFF → 6.93:1 AAA texte normal
+     Bg / border atténués pour bandeaux d'alerte */
+  --yk-error:        #B91C1C;
+  --yk-error-rgb:    185, 28, 28;
+  --yk-error-bg:     rgba(185, 28, 28, 0.08);
+  --yk-error-border: rgba(185, 28, 28, 0.30);
 }
 
 [data-theme="dark"] {
@@ -96,6 +104,14 @@
   --yk-cat-ads-bg:      rgba(251, 146, 60, 0.14);
   --yk-cat-social-bg:   rgba(192, 132, 252, 0.14);
   --yk-cat-conseils-bg: rgba(251, 191, 36, 0.14);
+
+  /* État erreur — variant clair Nuit
+     Dark : #FCA5A5 (red-300) sur #101119 → 8.94:1 AAA texte normal
+     Sur #07080D → 9.40:1 AAA */
+  --yk-error:        #FCA5A5;
+  --yk-error-rgb:    252, 165, 165;
+  --yk-error-bg:     rgba(252, 165, 165, 0.10);
+  --yk-error-border: rgba(252, 165, 165, 0.32);
 }
 
 /* ══════════════════════════════════════════════════════════

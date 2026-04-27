@@ -41,6 +41,14 @@ export const BlogPostingMetaSchema = z.object({
 });
 export type BlogPostingMeta = z.infer<typeof BlogPostingMetaSchema>;
 
+// ─── OfferCatalog plan (pour Service.hasOfferCatalog) ───
+export const OfferCatalogPlanSchema = z.object({
+  name: z.string().min(1),
+  description: z.string().min(1),
+  features: z.array(z.string()).optional(),
+});
+export type OfferCatalogPlanInput = z.infer<typeof OfferCatalogPlanSchema>;
+
 // ─── Schema page info ───
 export const SchemaInfoSchema = z.object({
   type: z.enum([
@@ -58,6 +66,12 @@ export const SchemaInfoSchema = z.object({
       name: z.string(),
       description: z.string(),
       areaServed: z.array(z.string()).optional(),
+      hasOfferCatalog: z
+        .object({
+          name: z.string().min(1),
+          plans: z.array(OfferCatalogPlanSchema).min(1),
+        })
+        .optional(),
     })
     .optional(),
   faq: z.array(FaqItemSchema).optional(),

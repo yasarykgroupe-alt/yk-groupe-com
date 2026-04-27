@@ -20,15 +20,17 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
         <div class="mb-5 flex items-center justify-between">
           <button
             id="prevMonth"
+            type="button"
             class="flex h-11 w-11 items-center justify-center rounded-lg border border-yk-border bg-yk-surface-2 text-yk-text-muted transition hover:border-yk-accent/50 hover:text-yk-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
             aria-label="Mois précédent"
-          >←</button>
+          ><span aria-hidden="true">←</span></button>
           <h3 id="monthLabel" class="text-sm font-bold text-yk-text"></h3>
           <button
             id="nextMonth"
+            type="button"
             class="flex h-11 w-11 items-center justify-center rounded-lg border border-yk-border bg-yk-surface-2 text-yk-text-muted transition hover:border-yk-accent/50 hover:text-yk-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
             aria-label="Mois suivant"
-          >→</button>
+          ><span aria-hidden="true">→</span></button>
         </div>
 
         <div class="yk-cal-scroll">
@@ -75,14 +77,14 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
         <div class="grid gap-4 sm:grid-cols-2">
           <div>
             <label for="bk_name" class="mb-1.5 block text-xs font-semibold text-yk-text-2">
-              Prénom & nom <span class="text-red-500">*</span>
+              Prénom & nom <span class="text-yk-error" aria-hidden="true">*</span>
             </label>
             <input type="text" id="bk_name" name="client_name" required autocomplete="name" placeholder="Jean Dupont"
               class="yk-form-input"/>
           </div>
           <div>
             <label for="bk_email" class="mb-1.5 block text-xs font-semibold text-yk-text-2">
-              Email <span class="text-red-500">*</span>
+              Email <span class="text-yk-error" aria-hidden="true">*</span>
             </label>
             <input type="email" id="bk_email" name="client_email" required autocomplete="email" placeholder="jean@entreprise.fr"
               class="yk-form-input"/>
@@ -111,7 +113,7 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
             class="yk-form-input resize-none"></textarea>
         </div>
 
-        <div id="bkFormError" class="hidden rounded-lg border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-500"></div>
+        <div id="bkFormError" class="hidden rounded-lg border border-yk-error-border bg-yk-error-bg px-4 py-3 text-sm text-yk-error" role="alert" aria-live="assertive"></div>
 
         <button type="submit" id="btnSubmit" class="yk-btn-primary w-full !justify-center !text-sm">
           Confirmer le rendez-vous →
@@ -217,7 +219,7 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
       var data = await res.json();
       renderSlots(data.slots || []);
     } catch {
-      panel.innerHTML = '<p class="text-sm text-red-400">Erreur de chargement.</p>';
+      panel.innerHTML = '<p class="text-sm text-yk-error">Erreur de chargement.</p>';
     }
   }
 

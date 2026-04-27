@@ -1,6 +1,7 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
+import { checkRateLimit } from '@lib/security';
 
 async function getAccessToken(clientId: string, clientSecret: string, refreshToken: string): Promise<string> {
   const res = await fetch('https://oauth2.googleapis.com/token', {
@@ -50,8 +51,27 @@ interface GBPReviewsResponse {
   nextPageToken?: string;
 }
 
-export const GET: APIRoute = async ({ locals }) => {
+export const GET: APIRoute = async ({ locals, request }) => {
   const cfEnv: CloudflareRuntimeEnv | Record<string, never> = locals.runtime?.env ?? {};
+
+  // Rate limiting : 30 req/min/IP. Defense-in-depth en plus du cache edge 1h
+  // (un attaquant pourrait sinon multiplier les requêtes pour tenter d'épuiser
+  // le quota Google Business Profile API). Fail-open si KV non configuré
+  // — cohérent avec le pattern des autres routes (contact, book).
+  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  const allowed = await checkRateLimit({
+    kv: cfEnv.RATE_LIMIT,
+    ip,
+    key: 'reviews',
+    limit: 30,
+    windowSeconds: 60,
+  });
+  if (!allowed) {
+    return new Response(JSON.stringify({ error: 'Trop de requêtes. Veuillez réessayer dans une minute.' }), {
+      status: 429,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
 
   const clientId: string = cfEnv.GOOGLE_OAUTH_CLIENT_ID ?? import.meta.env.GOOGLE_OAUTH_CLIENT_ID ?? '';
   const clientSecret: string = cfEnv.GOOGLE_OAUTH_CLIENT_SECRET ?? import.meta.env.GOOGLE_OAUTH_CLIENT_SECRET ?? '';

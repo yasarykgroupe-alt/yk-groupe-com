@@ -4,6 +4,27 @@ import PageLayout from '@layouts/PageLayout.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
+const plans = [
+  {
+    name: 'Essentiel',
+    ideal: "Sites vitrine jusqu'à 20 pages",
+    highlight: false,
+    features: ["5 Go d'espace disque", 'SSL inclus', 'Sauvegardes hebdomadaires', 'Support email', '1 compte email professionnel'],
+  },
+  {
+    name: 'Pro',
+    ideal: 'Sites vitrine et e-commerce actifs',
+    highlight: true,
+    features: ["20 Go d'espace disque", 'SSL premium', 'Sauvegardes quotidiennes', 'Support prioritaire', '5 comptes email', 'Monitoring uptime', 'Mises à jour incluses'],
+  },
+  {
+    name: 'Business',
+    ideal: "E-commerce et sites à fort trafic",
+    highlight: false,
+    features: ["50 Go d'espace disque", 'SSL premium EV', 'Sauvegardes temps réel', 'Support téléphonique', 'Emails illimités', 'CDN global', 'Rapports mensuels'],
+  },
+];
+
 const frontmatter: SeoFrontmatter = {
   title: 'Hébergement web professionnel Clermont-Ferrand | YK',
   description:
@@ -35,6 +56,14 @@ const frontmatter: SeoFrontmatter = {
         'Clermont-Ferrand', 'Gerzat', 'Auvergne', 'Puy-de-Dôme',
         'Aubière', 'Riom', 'Issoire', 'Chamalières',
       ],
+      hasOfferCatalog: {
+        name: "Plans d'hébergement web",
+        plans: plans.map((plan) => ({
+          name: plan.name,
+          description: plan.ideal,
+          features: plan.features,
+        })),
+      },
     },
     faq: [
       {
@@ -99,50 +128,7 @@ const features = [
   },
 ];
 
-const plans = [
-  {
-    name: 'Essentiel',
-    ideal: "Sites vitrine jusqu'à 20 pages",
-    highlight: false,
-    features: ["5 Go d'espace disque", 'SSL inclus', 'Sauvegardes hebdomadaires', 'Support email', '1 compte email professionnel'],
-  },
-  {
-    name: 'Pro',
-    ideal: 'Sites vitrine et e-commerce actifs',
-    highlight: true,
-    features: ["20 Go d'espace disque", 'SSL premium', 'Sauvegardes quotidiennes', 'Support prioritaire', '5 comptes email', 'Monitoring uptime', 'Mises à jour incluses'],
-  },
-  {
-    name: 'Business',
-    ideal: "E-commerce et sites à fort trafic",
-    highlight: false,
-    features: ["50 Go d'espace disque", 'SSL premium EV', 'Sauvegardes temps réel', 'Support téléphonique', 'Emails illimités', 'CDN global', 'Rapports mensuels'],
-  },
-];
-const offerCatalogSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'Hébergement web professionnel en Auvergne',
-  provider: { '@type': 'Organization', name: 'YK Groupe', url: 'https://yk-groupe.com' },
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: "Plans d'hébergement web",
-    itemListElement: plans.map((plan, i) => ({
-      '@type': 'Offer',
-      position: i + 1,
-      name: `Plan ${plan.name}`,
-      description: plan.ideal,
-      itemOffered: {
-        '@type': 'Service',
-        name: `Hébergement web ${plan.name}`,
-        description: plan.features.join(', '),
-      },
-    })),
-  },
-};
 ---
-
-<script type="application/ld+json" set:html={JSON.stringify(offerCatalogSchema)} is:inline />
 
 <PageLayout
   {frontmatter}

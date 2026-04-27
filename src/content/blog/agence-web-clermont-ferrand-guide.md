@@ -2,6 +2,7 @@
 title: "Comment choisir votre agence web à Clermont-Ferrand en 2025"
 description: "Guide complet pour choisir la meilleure agence web à Clermont-Ferrand : critères, tarifs, questions à poser. Conseils d'experts pour TPE/PME en Auvergne."
 pubDate: 2025-04-10
+dateModified: 2026-04-27
 author: "YK Groupe"
 category: "Création web"
 tags: ["agence web", "Clermont-Ferrand", "création site internet", "TPE PME"]

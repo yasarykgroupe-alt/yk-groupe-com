@@ -101,22 +101,22 @@ const SERVICES = [
               <div class="grid gap-6 sm:grid-cols-2">
                 <div>
                   <label for="name" class="mb-2 block text-sm font-semibold text-yk-text">
-                    Votre nom <span class="text-red-500" aria-hidden="true">*</span>
+                    Votre nom <span class="text-yk-error" aria-hidden="true">*</span>
                   </label>
                   <input type="text" id="name" name="name" required minlength="2" autocomplete="name"
                     class="yk-form-input"
                     placeholder="Jean Dupont" aria-required="true"/>
-                  <p id="name-error" class="mt-1.5 hidden text-xs text-red-500" role="alert"></p>
+                  <p id="name-error" class="mt-1.5 hidden text-xs text-yk-error" role="alert"></p>
                 </div>
 
                 <div>
                   <label for="email" class="mb-2 block text-sm font-semibold text-yk-text">
-                    Votre email <span class="text-red-500" aria-hidden="true">*</span>
+                    Votre email <span class="text-yk-error" aria-hidden="true">*</span>
                   </label>
                   <input type="email" id="email" name="email" required autocomplete="email"
                     class="yk-form-input"
                     placeholder="jean@exemple.fr" aria-required="true"/>
-                  <p id="email-error" class="mt-1.5 hidden text-xs text-red-500" role="alert"></p>
+                  <p id="email-error" class="mt-1.5 hidden text-xs text-yk-error" role="alert"></p>
                 </div>
               </div>
 
@@ -131,7 +131,7 @@ const SERVICES = [
 
               <div>
                 <label for="subject" class="mb-2 block text-sm font-semibold text-yk-text">
-                  Votre besoin <span class="text-red-500" aria-hidden="true">*</span>
+                  Votre besoin <span class="text-yk-error" aria-hidden="true">*</span>
                 </label>
                 <select id="subject" name="subject" required
                   class="yk-form-select"
@@ -149,13 +149,13 @@ const SERVICES = [
 
               <div>
                 <label for="message" class="mb-2 block text-sm font-semibold text-yk-text">
-                  Décrivez votre projet <span class="text-red-500" aria-hidden="true">*</span>
+                  Décrivez votre projet <span class="text-yk-error" aria-hidden="true">*</span>
                 </label>
                 <textarea id="message" name="message" required minlength="20" rows="5"
                   class="yk-form-input resize-none"
                   placeholder="Présentez votre activité, vos objectifs, votre budget approximatif..."
                   aria-required="true"></textarea>
-                <p id="message-error" class="mt-1.5 hidden text-xs text-red-500" role="alert"></p>
+                <p id="message-error" class="mt-1.5 hidden text-xs text-yk-error" role="alert"></p>
               </div>
 
               {turnstileSiteKey && (
@@ -166,7 +166,7 @@ const SERVICES = [
                 <strong class="block font-bold">Message envoyé !</strong>
                 On vous répondra sous 24h. Merci de votre confiance.
               </div>
-              <div id="form-error" class="hidden rounded-xl border border-red-400/30 bg-red-500/10 px-5 py-4 text-sm text-red-500" role="alert" aria-live="assertive">
+              <div id="form-error" class="hidden rounded-xl border border-yk-error-border bg-yk-error-bg px-5 py-4 text-sm text-yk-error" role="alert" aria-live="assertive">
                 Une erreur s'est produite. Veuillez réessayer ou nous écrire directement par email.
               </div>
 

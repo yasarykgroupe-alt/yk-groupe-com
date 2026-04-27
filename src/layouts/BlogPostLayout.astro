@@ -14,13 +14,16 @@ interface Props {
     title: string;
     description: string;
     pubDate: Date;
+    dateModified?: Date;
     author?: string;
     category: string;
     readTime?: number;
     // image peut être un chemin string (asset public/) OU un ImageMetadata
     // (asset référencé via src/assets/ dans le frontmatter MDX et résolu par image() Zod).
     image?: string | ImageMetadata;
-    imageAlt?: string;
+    // imageAlt : requis (Zod content collection le valide >= 10 chars).
+    // On garde le type strict ici pour supprimer le fallback bancal `?? title`.
+    imageAlt: string;
     tags?: string[];
   };
 }
@@ -40,6 +43,9 @@ const pubDateFormatted = new Intl.DateTimeFormat('fr-FR', {
 }).format(new Date(frontmatter.pubDate));
 
 const pubDateIso = new Date(frontmatter.pubDate).toISOString();
+const modifiedDateIso = frontmatter.dateModified
+  ? new Date(frontmatter.dateModified).toISOString()
+  : undefined;
 
 const seoFrontmatter: SeoFrontmatter = {
   title: frontmatter.title,
@@ -56,6 +62,7 @@ const seoFrontmatter: SeoFrontmatter = {
     blogPosting: {
       headline: frontmatter.title,
       datePublished: pubDateIso,
+      ...(modifiedDateIso ? { dateModified: modifiedDateIso } : {}),
       author: frontmatter.author ?? 'YK Groupe',
       image: imageUrl,
       imageAlt: frontmatter.imageAlt,
@@ -169,7 +176,7 @@ const catColor = categoryTokens[frontmatter.category] ?? {
             {typeof frontmatter.image === 'string' ? (
               <img
                 src={frontmatter.image}
-                alt={frontmatter.imageAlt ?? frontmatter.title}
+                alt={frontmatter.imageAlt}
                 width="864"
                 height="486"
                 loading="eager"
@@ -180,7 +187,7 @@ const catColor = categoryTokens[frontmatter.category] ?? {
             ) : (
               <Image
                 src={frontmatter.image}
-                alt={frontmatter.imageAlt ?? frontmatter.title}
+                alt={frontmatter.imageAlt}
                 width={864}
                 height={486}
                 widths={[640, 864, 1200]}
