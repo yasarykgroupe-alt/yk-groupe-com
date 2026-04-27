@@ -63,6 +63,10 @@ interface CloudflareRuntimeEnv {
   GOOGLE_OAUTH_CLIENT_ID: string;
   GOOGLE_OAUTH_CLIENT_SECRET: string;
   GOOGLE_OAUTH_REFRESH_TOKEN: string;
+  /** Override : "accounts/{id}". Si vide → auto-discovery via accounts.list (caché 1h en KV). */
+  GOOGLE_BUSINESS_ACCOUNT_ID?: string;
+  /** Override : "locations/{id}". Si vide → auto-discovery via locations.list (caché 1h en KV). */
+  GOOGLE_BUSINESS_LOCATION_ID?: string;
   USE_OAUTH_REVIEWS?: string;
   ALLOWED_ORIGINS?: string;
   ALLOW_DB_INIT_IN_PROD?: string;
@@ -96,6 +100,8 @@ interface ImportMetaEnv {
   readonly GOOGLE_OAUTH_CLIENT_ID: string;
   readonly GOOGLE_OAUTH_CLIENT_SECRET: string;
   readonly GOOGLE_OAUTH_REFRESH_TOKEN: string;
+  readonly GOOGLE_BUSINESS_ACCOUNT_ID: string;
+  readonly GOOGLE_BUSINESS_LOCATION_ID: string;
   readonly USE_OAUTH_REVIEWS: string;
 }
 
