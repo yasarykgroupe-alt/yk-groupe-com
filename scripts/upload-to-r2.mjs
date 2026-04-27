@@ -26,14 +26,14 @@ const R2_PREFIX     = 'site';
 const ACCESS_KEY_ID = process.env.R2_ACCESS_KEY_ID;
 const SECRET_KEY    = process.env.R2_SECRET_ACCESS_KEY;
 
-if (!ACCESS_KEY_ID || !SECRET_KEY) {
-  console.log('\n⏭️   R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY absents — upload ignoré (build local)\n');
-  process.exit(0);
-}
+const missing = [];
+if (!CF_ACCOUNT_ID) missing.push('CF_ACCOUNT_ID');
+if (!ACCESS_KEY_ID) missing.push('R2_ACCESS_KEY_ID');
+if (!SECRET_KEY)    missing.push('R2_SECRET_ACCESS_KEY');
 
-if (!CF_ACCOUNT_ID) {
-  console.error('\n❌  CF_ACCOUNT_ID manquant — définir la variable d\'env avant de lancer l\'upload R2.\n');
-  process.exit(1);
+if (missing.length > 0) {
+  console.log(`\n⏭️   Upload R2 ignoré — vars manquantes : ${missing.join(', ')}\n   (configurer dans Cloudflare Pages → Settings → Environment Variables pour activer la sync auto des images)\n`);
+  process.exit(0);
 }
 
 // ─── Types MIME ───────────────────────────────────────────────────────────────
