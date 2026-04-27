@@ -48,7 +48,10 @@ async function putR2(
   accountId: string,
 ): Promise<Response> {
   const now = new Date();
-  const amzDate = now.toISOString().replace(/[-:.]/g, '').slice(0, 15) + 'Z';
+  // Note: caractères supprimés un par un (tiret, deux-points, point) pour éviter
+  // que Tailwind JIT n'interprète une character-class regex comme une classe CSS
+  // arbitraire (warning esbuild css-syntax-error sur `<stdin>:NNNN`).
+  const amzDate = now.toISOString().replace(/-/g, '').replace(/:/g, '').replace(/\./g, '').slice(0, 15) + 'Z';
   const dateShort = amzDate.slice(0, 8);
   const host = `${accountId}.r2.cloudflarestorage.com`;
   const payloadHash = toHex(await sha256(body));
