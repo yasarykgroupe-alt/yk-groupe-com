@@ -27,33 +27,75 @@ if (await isAdmin(Astro.cookies, Astro.locals.runtime?.env)) {
       unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
     }
 
+    :root {
+      color-scheme: dark;
+      --yk-accent: #00E0FF;
+      --yk-accent-glow: rgba(0,224,255,.25);
+      --yk-bg: #07080D;
+      --yk-text: #F4F5FA;
+      --yk-text-muted: #9CA2BE;
+      --yk-text-soft: #C9CCE0;
+      --yk-border: rgba(255,255,255,.06);
+      --yk-error: #FCA5A5; /* éclairci pour AA dark */
+      --yk-ease: cubic-bezier(.4,0,.2,1);
+      --yk-ease-out: cubic-bezier(.16,1,.3,1);
+    }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    /* Solution élégante : fond avec gradient radial multi-couleur — donne un sentiment "studio premium"
+       dès l'arrivée, sans utiliser d'image */
     body {
       font-family: 'Montserrat Variable', system-ui, -apple-system, sans-serif;
-      background: #07080D;
-      color: #F4F5FA;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background:
+        radial-gradient(ellipse 60% 50% at 30% 20%, rgba(0,224,255,.10), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 75% 85%, rgba(167,139,250,.08), transparent 60%),
+        var(--yk-bg);
+      color: var(--yk-text);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
+      position: relative;
+      overflow: hidden;
     }
-    :focus-visible { outline: 2px solid #00E0FF; outline-offset: 2px; border-radius: 4px; }
+    /* Halo cyan subtil derrière la card */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 420px;
+      height: 420px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(0,224,255,.08), transparent 65%);
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    :focus-visible {
+      outline: 2px solid var(--yk-accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+      box-shadow: 0 0 0 4px var(--yk-accent-glow);
+    }
+    input { caret-color: var(--yk-accent); }
     .skip-link {
       position: absolute;
       top: -40px;
       left: 8px;
       z-index: 1000;
-      background: #00E0FF;
-      color: #07080D;
-      padding: 8px 14px;
-      border-radius: 8px;
+      background: var(--yk-accent);
+      color: var(--yk-bg);
+      padding: 10px 16px;
+      border-radius: 10px;
       font-size: 13px;
       font-weight: 700;
       text-decoration: none;
-      transition: top .15s;
+      transition: top .2s var(--yk-ease-out);
     }
-    .skip-link:focus-visible { top: 8px; outline: 2px solid #07080D; outline-offset: 2px; }
+    .skip-link:focus-visible { top: 8px; outline: 2px solid var(--yk-bg); outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -62,47 +104,141 @@ if (await isAdmin(Astro.cookies, Astro.locals.runtime?.env)) {
         scroll-behavior: auto !important;
       }
     }
+    /* Solution élégante : card avec gradient diagonal subtil + scale-in à l'arrivée
+       + ombre renforcée = sentiment "porte qui s'ouvre", premier moment du dashboard soigné */
     .card {
-      background: #101119;
-      border: 1px solid #22253A;
+      position: relative;
+      z-index: 1;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.04), transparent 50%),
+        rgba(16,17,25,.85);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid rgba(255,255,255,.10);
       border-radius: 20px;
       padding: 48px 40px;
       width: 100%;
       max-width: 420px;
+      box-shadow:
+        0 24px 64px rgba(0,0,0,.6),
+        0 0 0 1px rgba(255,255,255,.04) inset,
+        0 0 80px rgba(0,224,255,.05);
+      animation: cardEnter .5s var(--yk-ease-out) both;
     }
-    .logo { display: block; height: 36px; margin: 0 auto 32px; }
-    h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
-    p.sub { color: #8A8FAA; font-size: 14px; margin-bottom: 28px; }
-    label { display: block; font-size: 13px; font-weight: 600; color: #C9CCE0; margin-bottom: 6px; }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: scale(.96) translateY(12px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .logo {
+      display: block;
+      height: 38px;
+      margin: 0 auto 32px;
+      filter: drop-shadow(0 0 18px rgba(0,224,255,.15));
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -.015em;
+      text-align: center;
+    }
+    p.sub {
+      color: var(--yk-text-muted);
+      font-size: 14px;
+      margin-bottom: 32px;
+      text-align: center;
+      line-height: 1.5;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--yk-text-muted);
+      margin-bottom: 8px;
+      letter-spacing: .02em;
+    }
+    /* Solution élégante : input premium qui flotte sur la card,
+       glow cyan au focus = signature visuelle = première interaction réussie */
     input[type="password"] {
       width: 100%;
-      background: #181A26;
-      border: 1px solid #22253A;
+      background: rgba(255,255,255,.025);
+      border: 1px solid var(--yk-border);
       border-radius: 10px;
-      color: #F4F5FA;
+      color: var(--yk-text);
+      font-family: inherit;
       font-size: 15px;
-      padding: 12px 16px;
+      padding: 13px 16px;
       outline: none;
-      transition: border-color .2s;
+      transition:
+        border-color .2s var(--yk-ease),
+        background .2s var(--yk-ease),
+        box-shadow .2s var(--yk-ease);
     }
-    input[type="password"]:focus { border-color: #00E0FF; }
-    .error { color: #FF6B6B; font-size: 13px; margin-top: 10px; display: none; }
+    input[type="password"]::placeholder { color: rgba(255,255,255,.28); }
+    input[type="password"]:hover {
+      border-color: rgba(255,255,255,.12);
+      background: rgba(255,255,255,.035);
+    }
+    input[type="password"]:focus {
+      border-color: var(--yk-accent);
+      background: rgba(0,224,255,.025);
+      box-shadow: 0 0 0 4px var(--yk-accent-glow);
+    }
+    .error {
+      color: var(--yk-error);
+      font-size: 13px;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: rgba(239,68,68,.08);
+      border: 1px solid rgba(239,68,68,.25);
+      border-radius: 10px;
+      display: none;
+      line-height: 1.5;
+    }
+    /* Bouton submit premium — gradient + inner highlight + lift au hover */
     button[type="submit"] {
       width: 100%;
-      margin-top: 20px;
-      background: linear-gradient(135deg, #00E0FF, #A78BFA);
-      color: #07080D;
+      margin-top: 22px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.10), transparent 50%),
+        linear-gradient(135deg, var(--yk-accent), #6EC9D8);
+      color: #06121A;
+      font-family: inherit;
       font-weight: 700;
       font-size: 15px;
+      letter-spacing: .01em;
       padding: 14px;
-      min-height: 44px; /* WCAG 2.5.5 touch target */
-      border: none;
+      min-height: 44px;
+      border: 1px solid rgba(255,255,255,.12);
       border-radius: 10px;
       cursor: pointer;
-      transition: opacity .2s;
+      box-shadow:
+        0 1px 0 rgba(255,255,255,.18) inset,
+        0 1px 2px rgba(0,0,0,.4),
+        0 0 0 1px rgba(0,0,0,.2);
+      transition:
+        transform .15s var(--yk-ease),
+        box-shadow .2s var(--yk-ease),
+        filter .15s var(--yk-ease);
     }
-    button[type="submit"]:hover { opacity: .9; }
-    button[type="submit"]:disabled { opacity: .5; cursor: not-allowed; }
+    button[type="submit"]:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,.22) inset,
+        0 8px 20px rgba(0,224,255,.30),
+        0 2px 4px rgba(0,0,0,.4);
+    }
+    button[type="submit"]:active {
+      transform: translateY(0);
+      filter: brightness(.95);
+    }
+    button[type="submit"]:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+      transform: none;
+      filter: none;
+    }
   </style>
 </head>
 <body>
@@ -133,7 +269,7 @@ if (await isAdmin(Astro.cookies, Astro.locals.runtime?.env)) {
       btn.setAttribute('disabled', '');
       btn.textContent = 'Connexion…';
 
-      const res = await fetch('/api/admin/login', {
+      const res = await fetch('/api/admin/login/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password: pwdInput.value }),

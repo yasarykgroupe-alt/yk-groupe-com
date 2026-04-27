@@ -15,11 +15,13 @@ const DEFAULT_ALLOWED_ORIGINS = [
 ];
 
 function parseAllowedOrigins(allowedOriginsEnv: string | undefined): string[] {
-  if (!allowedOriginsEnv) return DEFAULT_ALLOWED_ORIGINS;
-  return allowedOriginsEnv
-    .split(',')
-    .map((o) => o.trim())
-    .filter((o) => o.length > 0);
+  // Toujours combiner DEFAULT_ALLOWED_ORIGINS + env var (au lieu de remplacer).
+  // Évite que les domaines officiels (yk-groupe.com, www., v2.) soient
+  // accidentellement désactivés par une mauvaise valeur env.
+  const fromEnv = allowedOriginsEnv
+    ? allowedOriginsEnv.split(',').map((o) => o.trim()).filter((o) => o.length > 0)
+    : [];
+  return [...DEFAULT_ALLOWED_ORIGINS, ...fromEnv];
 }
 
 function originMatches(candidate: string, allowed: string[]): boolean {

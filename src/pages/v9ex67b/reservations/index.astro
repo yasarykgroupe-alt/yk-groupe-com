@@ -47,7 +47,7 @@ const statusColor = (s: string): string =>
   s === 'confirmed' ? '#10B981' : s === 'cancelled' ? '#EF4444' : '#8A8FAA';
 ---
 
-<AdminLayout title="Réservations" currentPage="reservations">
+<AdminLayout title="Réservations" currentPage="reservations" subtitle="Rendez-vous à venir, historique et configuration des disponibilités">
 
   {!dbConfigured && (
     <div class="alert alert-warn">
@@ -233,7 +233,7 @@ const statusColor = (s: string): string =>
     btn.setAttribute('aria-busy', 'true');
 
     try {
-      const res = await fetch('/api/admin/cancel-booking', {
+      const res = await fetch('/api/admin/cancel-booking/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id }),
@@ -304,7 +304,7 @@ const statusColor = (s: string): string =>
 
     try {
       const results = await Promise.all(
-        updates.map((u) => fetch('/api/admin/availability', {
+        updates.map((u) => fetch('/api/admin/availability/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(u),

@@ -72,7 +72,7 @@ const googleBindings: BindingStatus[] = [
 const dbOk = !!env?.DB;
 ---
 
-<AdminLayout title="Paramètres" currentPage="parametres">
+<AdminLayout title="Paramètres" currentPage="parametres" subtitle="État des bindings Cloudflare, migrations BDD et informations système">
 
   <!-- Bannière d'état : panneau de diagnostic, pas d'édition -->
   <div class="alert alert-info" role="status" style="margin-bottom:24px">
@@ -215,7 +215,7 @@ const dbOk = !!env?.DB;
     if (spinner) spinner.classList.add('spinning');
     if (status) { status.textContent = ''; status.style.color = '#8A8FAA'; }
 
-    const res = await fetch('/api/admin/init-db', { method: 'POST' });
+    const res = await fetch('/api/admin/init-db/', { method: 'POST' });
     const data = await res.json() as { success?: boolean; message?: string; error?: string };
 
     if (spinner) spinner.classList.remove('spinning');
