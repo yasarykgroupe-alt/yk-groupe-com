@@ -9,7 +9,7 @@ import { defineCollection, z } from 'astro:content';
 const blog = defineCollection({
   type: 'content',
   schema: z.object({
-    title: z.string().min(30).max(70),
+    title: z.string().min(30).max(60),
     description: z.string().min(100).max(160),
     pubDate: z.coerce.date(),
     author: z.string().default('YK Groupe'),
