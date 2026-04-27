@@ -275,7 +275,9 @@ if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
     try {
       const controller = new AbortController();
       const timeout = window.setTimeout(() => controller.abort(), 8000);
-      const res = await fetch('/api/reviews', {
+      // Slash final pour éviter le 308 redirect (trailingSlash: 'always')
+      // + ?_t=timestamp pour bypasser le cache CF Edge (cache-control no-cache n'agit que sur le browser)
+      const res = await fetch(`/api/reviews/?_t=${Date.now()}`, {
         headers: { 'X-Admin-Caller': 'YKGroupe-Admin/1.0' },
         cache: 'no-cache',
         signal: controller.signal,
