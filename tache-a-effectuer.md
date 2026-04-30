@@ -11,13 +11,13 @@
 |-------|--------|
 | Repo GitHub créé + Cloudflare Pages connecté | ✅ |
 | Domaine `v2.yk-groupe.com` actif (HTTPS) | ✅ |
-| Tous les secrets Cloudflare configurés (Resend, Turnstile, Maps, OAuth2…) | ✅ |
+| Tous les secrets Cloudflare configurés (Resend, Turnstile, Maps, Trustindex…) | ✅ |
 | 15 pages marketing créées et déployées | ✅ |
 | 6 pages services enrichies (stats, processus, FAQ 6 Q&R, Schema.org) | ✅ |
 | 2 hubs de services enrichis avec FAQ (création web + stratégie digitale) | ✅ |
 | Thème Nuit appliqué sur tout le site | ✅ |
 | Carte 47 clients Google Maps (thème sombre, fitBounds) | ✅ |
-| Avis Google via Business Profile OAuth2 (6 vrais avis) | ✅ |
+| Avis Google via Trustindex widget (compte gratuit, depuis 2026-04-30) | ✅ |
 | Responsive mobile/tablet corrigé sur tous les composants | ✅ |
 | Mentions légales complètes (SARLU, SIRET, RCS, TVA) | ✅ |
 
