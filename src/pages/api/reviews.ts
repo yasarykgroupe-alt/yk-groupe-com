@@ -283,7 +283,11 @@ export const GET: APIRoute = async ({ locals, request, cookies, url }) => {
   const withDebug = debugRequested && adminUnlocked;
 
   // ── Lecture env (cf binding > import.meta.env build-time) ─────────────────
-  const useOAuthEnv = (cfEnv.USE_OAUTH_REVIEWS ?? import.meta.env.USE_OAUTH_REVIEWS) === '1';
+  // USE_OAUTH_REVIEWS tri-état :
+  //   '1'        → OAuth forcé ON (même si secrets manquants → erreur explicite)
+  //   '0'        → OAuth forcé OFF, fallback Places (utile si quota v4 pas encore approuvé)
+  //   undefined  → auto-detect (OAuth si les 3 secrets présents, sinon Places)
+  const useOAuthRaw = cfEnv.USE_OAUTH_REVIEWS ?? import.meta.env.USE_OAUTH_REVIEWS;
   const clientId: string =
     cfEnv.GOOGLE_OAUTH_CLIENT_ID ?? import.meta.env.GOOGLE_OAUTH_CLIENT_ID ?? '';
   const clientSecret: string =
@@ -299,11 +303,12 @@ export const GET: APIRoute = async ({ locals, request, cookies, url }) => {
   const placeId: string =
     cfEnv.GOOGLE_PLACE_ID ?? import.meta.env.GOOGLE_PLACE_ID ?? '';
 
-  // OAuth est utilisé si :
-  //   - USE_OAUTH_REVIEWS=1 explicitement, OU
-  //   - les 3 secrets OAuth sont présents (auto-detect, comportement par défaut)
+  // Résolution de la voie selon le tri-état USE_OAUTH_REVIEWS (cf. comment ci-dessus)
   const oauthAvailable = Boolean(clientId && clientSecret && refreshToken);
-  const useOAuth = useOAuthEnv || oauthAvailable;
+  const useOAuth =
+    useOAuthRaw === '1' ? true :
+    useOAuthRaw === '0' ? false :
+    oauthAvailable;
 
   // Diagnostic vars (toujours produit, exposé seulement si withDebug ou erreur de config)
   const envDiag = {
@@ -314,7 +319,7 @@ export const GET: APIRoute = async ({ locals, request, cookies, url }) => {
     GOOGLE_BUSINESS_LOCATION_ID: overrideLocationId ? 'set' : 'unset (auto-discovery)',
     GOOGLE_PLACES_API_KEY: apiKey ? 'set' : 'MISSING',
     GOOGLE_PLACE_ID: placeId ? 'set' : 'MISSING',
-    USE_OAUTH_REVIEWS: useOAuthEnv ? '1' : 'unset',
+    USE_OAUTH_REVIEWS: useOAuthRaw ?? 'unset (auto)',
     KV_RATE_LIMIT: cfEnv.RATE_LIMIT ? 'bound' : 'unbound',
   };
 
