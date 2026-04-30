@@ -1,7 +1,23 @@
 ---
 /**
- * TestimonialsGrid — Avis Google en live.
- * Rendu statique immédiat (SEO-safe), puis remplacement client-side via /api/reviews.
+ * TestimonialsGrid — Avis clients.
+ *
+ * Architecture (depuis 2026-04-30) :
+ * - Grille statique (SEO + render immédiat) avec 6 avis Google authentiques
+ * - Widget Trustindex optionnel sous la grille, activé si PUBLIC_TRUSTINDEX_WIDGET_ID
+ *   est défini dans Cloudflare Pages env vars Production.
+ *
+ * Trustindex remplace le système OAuth Business Profile / Places API précédent
+ * (cf. commits du 2026-04-30) qui requérait approbation manuelle Google v4
+ * (1-3 semaines) et était limité à 5 avis sur la voie Places.
+ *
+ * Setup Trustindex :
+ *   1. Compte gratuit sur https://trustindex.io/
+ *   2. Connecter Google Business Profile
+ *   3. Créer un widget, choisir layout
+ *   4. Copier l'ID widget (visible dans l'URL du dashboard ou l'embed code)
+ *   5. Cloudflare Pages → env vars → PUBLIC_TRUSTINDEX_WIDGET_ID = <id>
+ *   6. Redeploy
  */
 
 interface Review {
@@ -74,6 +90,9 @@ const staticReviews: Review[] = [
 const overallRating = 4.9;
 const totalReviews = 12;
 const googleProfileUrl = 'https://share.google/Z8HomwYjgL49cG34t';
+
+// Trustindex widget ID — activé seulement si l'env var est définie côté build/runtime
+const trustindexWidgetId = import.meta.env.PUBLIC_TRUSTINDEX_WIDGET_ID ?? '';
 ---
 
 <section class="bg-yk-bg py-24 lg:py-32" aria-labelledby="testimonials-heading">
@@ -96,7 +115,6 @@ const googleProfileUrl = 'https://share.google/Z8HomwYjgL49cG34t';
         href={googleProfileUrl}
         target="_blank"
         rel="noopener noreferrer"
-        id="google-rating-badge"
         class="group flex flex-shrink-0 items-center gap-4 rounded-2xl border border-yk-border bg-yk-surface px-5 py-4 transition-all hover:border-yk-border-2 hover:bg-yk-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent sm:gap-5 sm:px-7 sm:py-5"
         aria-label="Voir nos avis Google"
       >
@@ -108,7 +126,7 @@ const googleProfileUrl = 'https://share.google/Z8HomwYjgL49cG34t';
         </svg>
         <div>
           <div class="flex items-center gap-2">
-            <span id="rating-value" class="text-2xl font-black text-yk-text">{overallRating}</span>
+            <span class="text-2xl font-black text-yk-text">{overallRating}</span>
             <div class="flex gap-0.5" role="img" aria-label={`${overallRating} étoiles sur 5`}>
               {Array.from({ length: 5 }).map(() => (
                 <svg class="h-4 w-4 text-[#FBBF24]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -117,13 +135,13 @@ const googleProfileUrl = 'https://share.google/Z8HomwYjgL49cG34t';
               ))}
             </div>
           </div>
-          <p id="rating-count" class="mt-0.5 text-xs text-yk-text-muted">{totalReviews} avis Google vérifiés</p>
+          <p class="mt-0.5 text-xs text-yk-text-muted">{totalReviews} avis Google vérifiés</p>
         </div>
       </a>
     </div>
 
-    <!-- Grille avis (statique → remplacée par API si disponible) -->
-    <div id="reviews-grid" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <!-- Grille avis statique (SEO + render immédiat) -->
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {
         staticReviews.map((review, idx) => (
           <article
@@ -178,6 +196,19 @@ const googleProfileUrl = 'https://share.google/Z8HomwYjgL49cG34t';
       }
     </div>
 
+    {/* Widget Trustindex (avis Google live, mis à jour 24-48h) — opt-in via env var */}
+    {trustindexWidgetId && (
+      <div class="mt-16">
+        <div class="trustindex-widget"></div>
+        <script
+          is:inline
+          defer
+          async
+          src={`https://cdn.trustindex.io/loader.js?${trustindexWidgetId}`}
+        ></script>
+      </div>
+    )}
+
     <!-- CTA vers Google -->
     <div class="mt-12 text-center">
       <a
@@ -192,7 +223,7 @@ const googleProfileUrl = 'https://share.google/Z8HomwYjgL49cG34t';
           <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
           <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
         </svg>
-        <span id="cta-count">Voir tous nos avis Google ({totalReviews})</span>
+        <span>Voir tous nos avis Google ({totalReviews})</span>
         <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
         </svg>
@@ -200,85 +231,3 @@ const googleProfileUrl = 'https://share.google/Z8HomwYjgL49cG34t';
     </div>
   </div>
 </section>
-
-<script>
-  const COLORS = ['#00B8D4','#A78BFA','#2BE090','#FBBF24','#F472B6','#FB923C','#60A5FA','#34D399'];
-
-  function esc(s: string): string {
-    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#x27;');
-  }
-
-  function initials(name: string): string {
-    return name.split(' ').map((w: string) => w[0] || '').join('').toUpperCase().slice(0, 2);
-  }
-
-  function stars(rating: number): string {
-    return Array.from({ length: 5 }, (_, i) =>
-      `<svg class="h-4 w-4" style="color:${i < rating ? '#FBBF24' : 'var(--yk-text-dim)'}" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>`
-    ).join('');
-  }
-
-  interface ApiReview { author_name: string; rating: number; text: string; relative_time_description: string; }
-
-  function card(review: ApiReview, i: number): string {
-    const color = COLORS[i % COLORS.length];
-    const init = initials(review.author_name);
-    const r = Math.min(5, Math.max(1, review.rating));
-    const quote = review.text
-      ? `<blockquote class="mt-4 flex-1 text-sm leading-relaxed text-yk-text-2">"${esc(review.text)}"</blockquote>`
-      : '';
-    return `<article class="group flex flex-col rounded-2xl border border-yk-border bg-yk-surface p-6 transition-all hover:border-yk-border-2 hover:bg-yk-surface-2">
-      <div class="flex items-start justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold text-[#07080D]" style="background-color:${color}" aria-hidden="true">${init}</div>
-          <div><p class="text-sm font-bold text-yk-text">${esc(review.author_name)}</p><p class="text-xs text-yk-text-muted">Avis Google</p></div>
-        </div>
-        <svg class="h-5 w-5 text-[#4285F4] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-      </div>
-      <div class="mt-4 flex gap-0.5" role="img" aria-label="${r} étoiles sur 5">${stars(r)}</div>
-      ${quote}
-      <footer class="mt-5 flex items-center border-t border-yk-border pt-4">
-        <p class="text-xs text-yk-text-muted">${esc(review.relative_time_description)}</p>
-      </footer>
-    </article>`;
-  }
-
-  async function loadReviews() {
-    try {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 5000);
-      const res = await fetch('/api/reviews', { signal: controller.signal });
-      clearTimeout(timeout);
-      if (!res.ok) return;
-      const data = await res.json();
-
-      // Met à jour le badge de note
-      if (data.rating) {
-        const el = document.getElementById('rating-value');
-        if (el) el.textContent = data.rating.toFixed(1);
-      }
-      if (data.user_ratings_total) {
-        const n = data.user_ratings_total;
-        const countEl = document.getElementById('rating-count');
-        const ctaEl = document.getElementById('cta-count');
-        if (countEl) countEl.textContent = `${n} avis Google vérifiés`;
-        if (ctaEl) ctaEl.textContent = `Voir tous nos avis Google (${n})`;
-      }
-
-      // Remplace la grille avec TOUS les avis (y compris sans texte)
-      if (!data.reviews?.length) return;
-      const grid = document.getElementById('reviews-grid');
-      if (grid) grid.innerHTML = data.reviews.map(card).join('');
-    } catch {
-      // Fallback silencieux — avis statiques restent affichés
-    }
-  }
-
-  const section = document.getElementById('reviews-grid');
-  if (section) {
-    const obs = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) { loadReviews(); obs.disconnect(); }
-    }, { rootMargin: '300px' });
-    obs.observe(section);
-  }
-</script>

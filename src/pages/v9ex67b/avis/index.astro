@@ -9,425 +9,72 @@ if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
   return Astro.redirect('/v9ex67b/login/');
 }
 
-// ─── Pattern client-side ──────────────────────────────────────────────────────
-// Aucun fetch SSR (le loopback /api/reviews depuis le Worker Cloudflare Pages
-// échoue régulièrement). On rend un skeleton, puis le script ci-dessous appelle
-// /api/reviews côté client et remplace les KPIs + la grille.
-// Cf. src/components/sections/TestimonialsGrid.astro pour le même pattern public.
+// Depuis 2026-04-30, les avis sont gérés via Trustindex (compte gratuit).
+// L'ancienne intégration OAuth Business Profile a été retirée — Google
+// imposait soit un quota approval manuel (1-3 sem), soit la limite Places
+// API à 5 avis. Trustindex centralise tout sur leur dashboard.
 ---
 
-<AdminLayout title="Avis clients" currentPage="avis" subtitle="Avis Google Business Profile — résumé et derniers commentaires">
+<AdminLayout title="Avis clients" currentPage="avis" subtitle="Avis Google gérés via Trustindex">
 
-  <!-- ── Bandeau d'erreur (caché tant que tout va bien) ─────────────────────── -->
-  <div id="admin-reviews-error" class="alert alert-warn" hidden role="alert" aria-live="polite">
-    <strong>Erreur lors du chargement des avis</strong><br/>
-    <span id="admin-reviews-error-msg"></span>
-  </div>
-
-  <!-- ── KPI résumé ─────────────────────────────────────────────────────────── -->
-  <section
-    id="admin-reviews-stats"
-    class="stats"
-    aria-label="Indicateurs avis Google"
-    aria-busy="true"
-  >
-    <div class="stat stat-amber">
-      <div class="stat-val" id="kpi-avg">—</div>
-      <div class="stat-label">Note moyenne</div>
-      <div class="stars sk-line sk-w-60 kpi-stars-sk" aria-hidden="true" id="kpi-avg-stars"></div>
-    </div>
-    <div class="stat stat-cyan">
-      <div class="stat-val" id="kpi-total">—</div>
-      <div class="stat-label">Total avis</div>
-    </div>
-    <div class="stat stat-green">
-      <div class="stat-val" id="kpi-positive">—</div>
-      <div class="stat-label">Avis positifs (4-5★)</div>
-    </div>
-  </section>
-
-  <!-- ── Liste des avis ─────────────────────────────────────────────────────── -->
   <section class="section">
-    <div class="section-header">
-      <h2 class="section-title">
-        Derniers avis Google
-        <span class="badge" id="reviews-count-badge" hidden>0</span>
-      </h2>
-    </div>
+    <div class="card" role="region" aria-label="Gestion des avis">
+      <div style="padding: 32px 28px; max-width: 720px;">
 
-    <div class="card" role="region" aria-label="Liste des avis Google" tabindex="0">
-      <div id="admin-reviews-grid" aria-busy="true" aria-live="polite">
-        <!-- Skeleton initial (3 lignes pulsantes) — remplacé après fetch -->
-        <table aria-hidden="true">
-          <thead>
-            <tr>
-              <th>Auteur</th>
-              <th>Note</th>
-              <th>Commentaire</th>
-              <th>Date</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><span class="sk-line sk-w-100"></span></td><td><span class="sk-line sk-w-60"></span></td><td><span class="sk-line sk-w-100"></span></td><td><span class="sk-line sk-w-60"></span></td></tr>
-            <tr><td><span class="sk-line sk-w-80"></span></td><td><span class="sk-line sk-w-60"></span></td><td><span class="sk-line sk-w-100"></span></td><td><span class="sk-line sk-w-60"></span></td></tr>
-            <tr><td><span class="sk-line sk-w-100"></span></td><td><span class="sk-line sk-w-60"></span></td><td><span class="sk-line sk-w-80"></span></td><td><span class="sk-line sk-w-60"></span></td></tr>
-          </tbody>
-        </table>
-        <p class="sr-only">Chargement des avis Google en cours…</p>
+        <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--yk-text);">
+          Avis Google — gérés sur Trustindex
+        </h2>
+
+        <p style="color: var(--yk-text-soft); line-height: 1.6; margin-bottom: 20px;">
+          Depuis le 30/04/2026, les avis Google sont chargés via le widget Trustindex
+          (compte gratuit). La gestion (réponses, modération, mise en avant) se fait
+          directement sur le dashboard Trustindex.
+        </p>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px;">
+          <a
+            href="https://app.trustindex.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; background: var(--yk-accent); color: var(--yk-bg); border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px; transition: opacity 0.2s;"
+          >
+            Ouvrir le dashboard Trustindex
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            </svg>
+          </a>
+
+          <a
+            href="https://share.google/Z8HomwYjgL49cG34t"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; background: transparent; color: var(--yk-text); border: 1px solid var(--yk-border-strong); border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px;"
+          >
+            Voir la fiche Google Business
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            </svg>
+          </a>
+        </div>
+
+        <div style="background: var(--yk-surface-2); border: 1px solid var(--yk-border); border-radius: 10px; padding: 20px;">
+          <h3 style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--yk-text-muted); margin-bottom: 12px;">
+            Configuration Cloudflare
+          </h3>
+          <p style="color: var(--yk-text-soft); font-size: 14px; line-height: 1.6; margin-bottom: 8px;">
+            Une fois le widget créé sur Trustindex, copier son ID dans les variables d'environnement Cloudflare Pages :
+          </p>
+          <code style="display: block; background: var(--yk-bg); padding: 10px 14px; border-radius: 6px; font-size: 13px; color: var(--yk-accent); margin-bottom: 12px;">
+            PUBLIC_TRUSTINDEX_WIDGET_ID = &lt;votre-id-widget&gt;
+          </code>
+          <p style="color: var(--yk-text-muted); font-size: 12px; line-height: 1.5;">
+            Le widget apparaît automatiquement sur la home page sous la grille statique d'avis.
+            Tant que cette variable n'est pas définie, seuls les 6 avis statiques sont affichés.
+          </p>
+        </div>
+
       </div>
     </div>
   </section>
-
-  <!-- ── Lien vers Google Business Profile ──────────────────────────────────── -->
-  <div class="reviews-footer">
-    <p>
-      Les avis sont mis en cache <strong>1 heure</strong> par Cloudflare. Pour répondre aux avis,
-      rendez-vous directement sur
-      <a href="https://business.google.com" target="_blank" rel="noopener noreferrer">
-        Google Business Profile <span aria-hidden="true">→</span>
-      </a>
-    </p>
-  </div>
-
-  <!-- ── Skeleton CSS — pulse subtil cohérent avec les tokens dashboard ─────── -->
-  <style>
-    .sk-line {
-      display: inline-block;
-      height: 12px;
-      border-radius: 4px;
-      background: linear-gradient(
-        90deg,
-        rgba(255,255,255,.04) 0%,
-        rgba(255,255,255,.10) 50%,
-        rgba(255,255,255,.04) 100%
-      );
-      background-size: 200% 100%;
-      animation: skShimmer 1.4s var(--yk-ease) infinite;
-      vertical-align: middle;
-    }
-    .sk-w-60  { width: 60px; }
-    .sk-w-80  { width: 140px; }
-    .sk-w-100 { width: 100%; max-width: 240px; }
-    @keyframes skShimmer {
-      0%   { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .sk-line { animation: none; }
-    }
-    .kpi-stars-sk {
-      margin-top: 12px;
-      height: 14px;
-    }
-    .kpi-stars-loaded {
-      margin-top: 12px;
-      font-size: 17px;
-      color: #FBBF24;
-      letter-spacing: 3px;
-      filter: drop-shadow(0 0 8px rgba(251,191,36,.3));
-    }
-    /* Footer reviews — bloc séparé visuellement, pas un fragment perdu */
-    .reviews-footer {
-      margin-top: 32px;
-      padding: 20px 24px;
-      background: rgba(255,255,255,.02);
-      border: 1px solid var(--yk-border);
-      border-radius: 14px;
-    }
-    .reviews-footer p {
-      font-size: 13.5px;
-      color: var(--yk-text-muted);
-      line-height: 1.65;
-      margin: 0;
-    }
-    .reviews-footer strong {
-      color: var(--yk-text);
-      font-weight: 600;
-    }
-    .reviews-footer a {
-      color: var(--yk-accent);
-      text-decoration: none;
-      font-weight: 500;
-      transition: opacity .24s var(--yk-ease-out);
-    }
-    .reviews-footer a:hover {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .reviews-footer span {
-      display: inline-block;
-      transition: transform .28s var(--yk-ease-out);
-    }
-    .reviews-footer a:hover span { transform: translateX(3px); }
-
-    /* Review table cells */
-    .review-text {
-      font-size: 13.5px;
-      color: var(--yk-text-soft);
-      line-height: 1.55;
-    }
-    .review-empty {
-      color: var(--yk-text-muted);
-      font-size: 12.5px;
-      font-style: italic;
-    }
-    .review-stars { font-size: 14px; }
-    .review-rating {
-      font-size: 12px;
-      color: var(--yk-text-muted);
-      margin-left: 6px;
-      font-variant-numeric: tabular-nums;
-    }
-    .review-cell { max-width: 420px; }
-    .review-date { white-space: nowrap; font-size: 12.5px; }
-  </style>
 
 </AdminLayout>
-
-<!-- ── Script client-side : fetch /api/reviews puis hydrate KPIs + grille ──── -->
-<script>
-  interface ApiReview {
-    author_name: string;
-    rating: number;
-    text: string;
-    relative_time_description: string;
-  }
-  interface ApiResponse {
-    rating?: number;
-    user_ratings_total?: number;
-    reviews?: ApiReview[];
-    error?: string;
-    code?: string;
-    stage?: string;
-    detail?: string;
-    hint?: string;
-    source?: string;
-  }
-
-  function escapeHtml(s: unknown): string {
-    return String(s ?? '').replace(/[&<>"']/g, (c) => {
-      const map: Record<string, string> = {
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-      };
-      return map[c] ?? c;
-    });
-  }
-
-  function renderStars(rating: number): string {
-    const r = Math.max(0, Math.min(5, Math.round(rating)));
-    return '★'.repeat(r) + '☆'.repeat(5 - r);
-  }
-
-  function ratingLabel(rating: number): string {
-    const r = Math.round(rating * 10) / 10;
-    return `Note : ${r} sur 5`;
-  }
-
-  function showError(msg: string, ctx?: { code?: string; stage?: string; detail?: string; hint?: string; notConfigured?: boolean }): void {
-    const errorBox = document.getElementById('admin-reviews-error');
-    const errorMsg = document.getElementById('admin-reviews-error-msg');
-    if (errorBox && errorMsg) {
-      const parts: string[] = [escapeHtml(msg)];
-      if (ctx?.code) parts.push(`<br/><small style="color:var(--yk-text-muted)">code: <code>${escapeHtml(ctx.code)}</code>${ctx.stage ? ` · stage: <code>${escapeHtml(ctx.stage)}</code>` : ''}</small>`);
-      if (ctx?.detail) parts.push(`<br/><small style="color:var(--yk-text-muted)">${escapeHtml(ctx.detail)}</small>`);
-      if (ctx?.hint) parts.push(`<br/><small style="color:var(--yk-text-soft)"><strong>Conseil :</strong> ${escapeHtml(ctx.hint)}</small>`);
-      errorMsg.innerHTML = parts.join('');
-      errorBox.hidden = false;
-    }
-    const stats = document.getElementById('admin-reviews-stats');
-    const grid = document.getElementById('admin-reviews-grid');
-    if (stats) stats.setAttribute('aria-busy', 'false');
-    if (grid) {
-      grid.setAttribute('aria-busy', 'false');
-      // Empty state actionnable : si NOT_CONFIGURED → liens directs Google Cloud
-      if (ctx?.notConfigured) {
-        grid.innerHTML = `
-          <div class="empty" style="padding:32px 24px;text-align:center">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom:12px;opacity:.6">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
-              <line x1="12" y1="17" x2="12.01" y2="17"/>
-            </svg>
-            <strong style="display:block;margin-bottom:8px">API Google Reviews non configurée</strong>
-            <span style="display:block;max-width:520px;margin:0 auto 16px;color:var(--yk-text-muted);font-size:13px;line-height:1.6">
-              Pour afficher les avis ici, ajouter <code>GOOGLE_PLACES_API_KEY</code> et <code>GOOGLE_PLACE_ID</code>
-              dans Cloudflare Pages &rsaquo; Settings &rsaquo; Environment Variables.
-            </span>
-            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-              <a href="https://console.cloud.google.com/apis/library/places-backend.googleapis.com" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--yk-accent);padding:6px 12px;border:1px solid var(--yk-border);border-radius:6px;text-decoration:none">Activer Places API</a>
-              <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--yk-accent);padding:6px 12px;border:1px solid var(--yk-border);border-radius:6px;text-decoration:none">Créer une clé API</a>
-              <a href="https://developers.google.com/maps/documentation/places/web-service/place-id" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--yk-accent);padding:6px 12px;border:1px solid var(--yk-border);border-radius:6px;text-decoration:none">Récupérer le Place ID</a>
-              <a href="/v9ex67b/parametres/" style="font-size:13px;color:var(--yk-accent);padding:6px 12px;border:1px solid var(--yk-border);border-radius:6px;text-decoration:none">Paramètres &rsaquo;</a>
-            </div>
-          </div>
-        `;
-      } else {
-        grid.innerHTML = `
-          <div class="empty">
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="12" y1="8" x2="12" y2="12"/>
-              <line x1="12" y1="16" x2="12.01" y2="16"/>
-            </svg>
-            <strong>Avis indisponibles</strong>
-            <span>${escapeHtml(msg)}</span>
-          </div>
-        `;
-      }
-    }
-    const ids = ['kpi-avg', 'kpi-total', 'kpi-positive'];
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = '—';
-    });
-    const avgStars = document.getElementById('kpi-avg-stars');
-    if (avgStars) avgStars.remove();
-  }
-
-  function renderEmpty(message: string): void {
-    const grid = document.getElementById('admin-reviews-grid');
-    if (!grid) return;
-    grid.setAttribute('aria-busy', 'false');
-    grid.innerHTML = `
-      <div class="empty">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-        </svg>
-        <strong>${escapeHtml(message)}</strong>
-      </div>
-    `;
-  }
-
-  function renderTable(reviews: ApiReview[]): void {
-    const grid = document.getElementById('admin-reviews-grid');
-    if (!grid) return;
-    grid.setAttribute('aria-busy', 'false');
-    const rows = reviews.map((r) => {
-      const rating = Math.max(1, Math.min(5, r.rating));
-      const text = r.text
-        ? `<span class="review-text">${escapeHtml(r.text)}</span>`
-        : `<span class="review-empty">Aucun commentaire</span>`;
-      return `
-        <tr>
-          <td><strong class="cell-primary">${escapeHtml(r.author_name)}</strong></td>
-          <td>
-            <span class="stars review-stars" aria-hidden="true">${renderStars(rating)}</span>
-            <span class="review-rating">
-              <span class="sr-only">${escapeHtml(ratingLabel(rating))}</span>
-              <span aria-hidden="true">${rating}/5</span>
-            </span>
-          </td>
-          <td class="review-cell">${text}</td>
-          <td class="cell-meta review-date">${escapeHtml(r.relative_time_description ?? '')}</td>
-        </tr>
-      `;
-    }).join('');
-    grid.innerHTML = `
-      <table>
-        <thead>
-          <tr>
-            <th>Auteur</th>
-            <th>Note</th>
-            <th>Commentaire</th>
-            <th>Date</th>
-          </tr>
-        </thead>
-        <tbody>${rows}</tbody>
-      </table>
-    `;
-  }
-
-  async function loadAdminReviews(): Promise<void> {
-    try {
-      const controller = new AbortController();
-      const timeout = window.setTimeout(() => controller.abort(), 8000);
-      // Slash final pour éviter le 308 redirect (trailingSlash: 'always')
-      // + ?_t=timestamp pour bypasser le cache CF Edge (cache-control no-cache n'agit que sur le browser)
-      const res = await fetch(`/api/reviews/?_t=${Date.now()}`, {
-        headers: { 'X-Admin-Caller': 'YKGroupe-Admin/1.0' },
-        cache: 'no-cache',
-        signal: controller.signal,
-      });
-      window.clearTimeout(timeout);
-
-      // Parse JSON même en cas d'erreur (la route retourne du JSON détaillé sur 4xx/5xx)
-      let data: ApiResponse;
-      try {
-        data = await res.json() as ApiResponse;
-      } catch {
-        showError(`HTTP ${res.status} — réponse non-JSON (${res.statusText || 'erreur'}).`);
-        return;
-      }
-
-      if (!res.ok || data.error) {
-        const notConfigured = (data.code === 'NOT_CONFIGURED_PLACES' || data.code === 'NOT_CONFIGURED_OAUTH');
-        showError(data.error ?? `HTTP ${res.status}`, {
-          code: data.code,
-          stage: data.stage,
-          detail: data.detail,
-          hint: data.hint,
-          notConfigured,
-        });
-        return;
-      }
-
-      const reviews = data.reviews ?? [];
-      const avg = data.rating ?? 0;
-      const total = data.user_ratings_total ?? 0;
-
-      // ── Hydratation KPIs ─────────────────────────────────────────────────
-      const stats = document.getElementById('admin-reviews-stats');
-      if (stats) stats.setAttribute('aria-busy', 'false');
-
-      const kpiAvg = document.getElementById('kpi-avg');
-      if (kpiAvg) kpiAvg.textContent = avg > 0 ? avg.toFixed(1) : '—';
-
-      const kpiAvgStars = document.getElementById('kpi-avg-stars');
-      if (kpiAvgStars) {
-        if (avg > 0) {
-          kpiAvgStars.classList.remove('sk-line', 'sk-w-60', 'kpi-stars-sk');
-          kpiAvgStars.classList.add('kpi-stars-loaded');
-          kpiAvgStars.textContent = renderStars(avg);
-          // Ajout du sr-only juste après pour décrire la note
-          const srSpan = document.createElement('span');
-          srSpan.className = 'sr-only';
-          srSpan.textContent = ratingLabel(avg);
-          kpiAvgStars.parentElement?.appendChild(srSpan);
-        } else {
-          kpiAvgStars.remove();
-        }
-      }
-
-      const kpiTotal = document.getElementById('kpi-total');
-      if (kpiTotal) kpiTotal.textContent = String(total > 0 ? total : reviews.length);
-
-      const kpiPositive = document.getElementById('kpi-positive');
-      if (kpiPositive) kpiPositive.textContent = String(reviews.filter((r) => r.rating >= 4).length);
-
-      // ── Hydratation grille ───────────────────────────────────────────────
-      const badge = document.getElementById('reviews-count-badge');
-      if (badge) {
-        badge.textContent = String(reviews.length);
-        badge.hidden = reviews.length === 0;
-      }
-
-      if (reviews.length === 0) {
-        renderEmpty('Aucun avis Google récupéré.');
-        return;
-      }
-      renderTable(reviews);
-    } catch (e) {
-      const msg = e instanceof Error
-        ? (e.name === 'AbortError' ? 'Délai dépassé (8s) lors du chargement des avis.' : e.message)
-        : String(e);
-      console.error('[admin-reviews]', e);
-      showError(msg);
-    }
-  }
-
-  if (document.readyState !== 'loading') {
-    loadAdminReviews();
-  } else {
-    document.addEventListener('DOMContentLoaded', loadAdminReviews);
-  }
-</script>

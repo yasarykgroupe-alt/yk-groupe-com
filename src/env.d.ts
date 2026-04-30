@@ -58,16 +58,8 @@ interface CloudflareRuntimeEnv {
   PUBLIC_TURNSTILE_SITE_KEY: string;
   PUBLIC_CF_ANALYTICS_TOKEN: string;
   PUBLIC_GOOGLE_MAPS_API_KEY: string;
-  GOOGLE_PLACES_API_KEY: string;
-  GOOGLE_PLACE_ID: string;
-  GOOGLE_OAUTH_CLIENT_ID: string;
-  GOOGLE_OAUTH_CLIENT_SECRET: string;
-  GOOGLE_OAUTH_REFRESH_TOKEN: string;
-  /** Override : "accounts/{id}". Si vide → auto-discovery via accounts.list (caché 1h en KV). */
-  GOOGLE_BUSINESS_ACCOUNT_ID?: string;
-  /** Override : "locations/{id}". Si vide → auto-discovery via locations.list (caché 1h en KV). */
-  GOOGLE_BUSINESS_LOCATION_ID?: string;
-  USE_OAUTH_REVIEWS?: string;
+  /** ID widget Trustindex (cf. https://trustindex.io/). Public. Vide → pas de widget injecté. */
+  PUBLIC_TRUSTINDEX_WIDGET_ID?: string;
   ALLOWED_ORIGINS?: string;
   ALLOW_DB_INIT_IN_PROD?: string;
   NODE_ENV?: string;
@@ -95,14 +87,7 @@ interface ImportMetaEnv {
   readonly R2_PUBLIC_URL: string;
   readonly ADMIN_TOKEN: string;
   readonly PUBLIC_GOOGLE_MAPS_API_KEY: string;
-  readonly GOOGLE_PLACES_API_KEY: string;
-  readonly GOOGLE_PLACE_ID: string;
-  readonly GOOGLE_OAUTH_CLIENT_ID: string;
-  readonly GOOGLE_OAUTH_CLIENT_SECRET: string;
-  readonly GOOGLE_OAUTH_REFRESH_TOKEN: string;
-  readonly GOOGLE_BUSINESS_ACCOUNT_ID: string;
-  readonly GOOGLE_BUSINESS_LOCATION_ID: string;
-  readonly USE_OAUTH_REVIEWS: string;
+  readonly PUBLIC_TRUSTINDEX_WIDGET_ID: string;
 }
 
 interface ImportMeta {

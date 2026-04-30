@@ -53,19 +53,14 @@ const bindings: BindingStatus[] = [
 
 const googleBindings: BindingStatus[] = [
   {
-    name: 'GOOGLE_OAUTH_CLIENT_ID',
-    description: 'OAuth Google — lecture avis Business Profile',
-    ok: !!(env?.GOOGLE_OAUTH_CLIENT_ID ?? import.meta.env.GOOGLE_OAUTH_CLIENT_ID),
-  },
-  {
-    name: 'GOOGLE_OAUTH_CLIENT_SECRET',
-    description: 'OAuth Google — secret client',
-    ok: !!(env?.GOOGLE_OAUTH_CLIENT_SECRET ?? import.meta.env.GOOGLE_OAUTH_CLIENT_SECRET),
-  },
-  {
     name: 'PUBLIC_GOOGLE_MAPS_API_KEY',
     description: 'Google Maps JS API — carte interactive (variable publique)',
     ok: !!(env?.PUBLIC_GOOGLE_MAPS_API_KEY ?? import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY),
+  },
+  {
+    name: 'PUBLIC_TRUSTINDEX_WIDGET_ID',
+    description: 'Widget Trustindex — avis Google live (compte gratuit trustindex.io)',
+    ok: !!(env?.PUBLIC_TRUSTINDEX_WIDGET_ID ?? import.meta.env.PUBLIC_TRUSTINDEX_WIDGET_ID),
   },
 ];
 
