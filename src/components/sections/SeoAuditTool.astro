@@ -1,0 +1,376 @@
+---
+/**
+ * SeoAuditTool — Audit SEO instantané via Google PageSpeed Insights API.
+ *
+ * Saisit une URL → score global + 4 sous-scores Lighthouse (Performance,
+ * Accessibilité, SEO, Best Practices) + jusqu'à 5 recommandations
+ * priorisées par sévérité. Mobile-first (Google Mobile-First Indexing).
+ *
+ * Backend : src/pages/api/audit.ts (rate-limit 5/h/IP, cache KV 24h).
+ */
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+---
+
+<section
+  id="audit-seo"
+  class="bg-yk-bg py-24 lg:py-32"
+  aria-labelledby="audit-seo-heading"
+>
+  <div class="yk-container">
+    <!-- Header -->
+    <div class="mx-auto mb-12 max-w-3xl text-center">
+      <p class="yk-section-label mb-4">Audit gratuit</p>
+      <h2
+        id="audit-seo-heading"
+        class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl lg:text-5xl"
+      >
+        Audit SEO instantané<br />
+        <span class="text-yk-text-2">de votre site web</span>
+      </h2>
+      <p class="mt-6 text-base leading-relaxed text-yk-text-muted md:text-lg">
+        Collez l'URL de votre site, recevez en 30 secondes un rapport Lighthouse
+        complet : performance, SEO, accessibilité, bonnes pratiques. Audit basé
+        sur Google PageSpeed Insights — la même technologie qu'utilise Google
+        pour classer les sites.
+      </p>
+    </div>
+
+    <!-- Form -->
+    <form
+      id="audit-form"
+      class="mx-auto flex max-w-2xl flex-col gap-3 sm:flex-row"
+      novalidate
+    >
+      <label for="audit-url" class="sr-only">URL du site à auditer</label>
+      <input
+        id="audit-url"
+        name="url"
+        type="url"
+        required
+        autocomplete="url"
+        inputmode="url"
+        placeholder="https://votre-site.com"
+        pattern="https?://.+"
+        class="flex-1 rounded-xl border border-yk-border bg-yk-surface px-5 py-4 text-base text-yk-text placeholder:text-yk-text-muted focus:border-yk-accent focus:outline-2 focus:outline-offset-2 focus:outline-yk-accent"
+      />
+      <button
+        id="audit-submit"
+        type="submit"
+        class="inline-flex items-center justify-center gap-2 rounded-xl bg-yk-accent px-6 py-4 text-base font-bold text-yk-bg transition-all hover:bg-yk-accent-soft hover:text-yk-text disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        <span class="audit-btn-label">Lancer l'audit</span>
+        <svg
+          class="audit-btn-spinner hidden h-5 w-5 animate-spin"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-opacity="0.25"/>
+          <path d="M22 12a10 10 0 0 1-10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </form>
+
+    {turnstileSiteKey && (
+      <div
+        id="audit-turnstile"
+        class="cf-turnstile mx-auto mt-4 flex max-w-2xl justify-center"
+        data-sitekey={turnstileSiteKey}
+        data-callback="auditTurnstileSet"
+        data-error-callback="auditTurnstileReset"
+        data-expired-callback="auditTurnstileReset"
+        data-theme="dark"
+        data-size="flexible"
+      ></div>
+      <script
+        is:inline
+        defer
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+      ></script>
+    )}
+
+    <p class="mx-auto mt-3 max-w-2xl text-center text-xs text-yk-text-muted">
+      L'analyse prend 15-30 secondes. Résultats mis en cache 24 heures par URL.
+    </p>
+
+    <!-- Error -->
+    <div
+      id="audit-error"
+      role="alert"
+      hidden
+      class="mx-auto mt-6 max-w-2xl rounded-xl border border-[var(--yk-error)] bg-[rgba(239,68,68,0.08)] p-4 text-sm text-yk-text"
+    ></div>
+
+    <!-- Result -->
+    <div id="audit-result" hidden class="mx-auto mt-12 max-w-4xl">
+      <!-- Overall score -->
+      <div class="rounded-2xl border border-yk-border bg-yk-surface p-8 sm:p-10">
+        <p class="text-xs font-bold uppercase tracking-widest text-yk-text-muted">
+          Score global
+        </p>
+        <p class="mt-2 break-all text-sm text-yk-text-2">
+          <span id="audit-final-url"></span>
+        </p>
+
+        <div class="mt-6 flex flex-col items-center gap-8 sm:flex-row sm:items-center sm:gap-10">
+          <!-- Big score circle -->
+          <div class="relative h-32 w-32 flex-shrink-0 sm:h-40 sm:w-40">
+            <svg class="h-full w-full -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/>
+              <circle
+                id="audit-overall-arc"
+                cx="50" cy="50" r="45" fill="none"
+                stroke="currentColor" stroke-width="8" stroke-linecap="round"
+                stroke-dasharray="282.7" stroke-dashoffset="282.7"
+                class="transition-[stroke-dashoffset,color] duration-700 ease-out text-[var(--yk-success)]"
+              />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="audit-overall-value" class="text-4xl font-black text-yk-text sm:text-5xl">—</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-yk-text-muted">/ 100</span>
+            </div>
+          </div>
+
+          <!-- Sub-scores -->
+          <div class="flex w-full flex-col gap-3">
+            <!-- 4 bars injectées par JS avec data-cat -->
+            <div class="audit-subscore" data-cat="performance">
+              <div class="flex items-baseline justify-between text-sm">
+                <span class="font-bold text-yk-text">Performance</span>
+                <span class="audit-subscore-value font-bold text-yk-text-2">—</span>
+              </div>
+              <div class="mt-1 h-2 overflow-hidden rounded-full bg-[rgba(255,255,255,0.05)]">
+                <div class="audit-subscore-bar h-full w-0 rounded-full transition-[width,background-color] duration-700 ease-out" style="background-color: var(--yk-success);"></div>
+              </div>
+            </div>
+            <div class="audit-subscore" data-cat="seo">
+              <div class="flex items-baseline justify-between text-sm">
+                <span class="font-bold text-yk-text">SEO</span>
+                <span class="audit-subscore-value font-bold text-yk-text-2">—</span>
+              </div>
+              <div class="mt-1 h-2 overflow-hidden rounded-full bg-[rgba(255,255,255,0.05)]">
+                <div class="audit-subscore-bar h-full w-0 rounded-full transition-[width,background-color] duration-700 ease-out" style="background-color: var(--yk-success);"></div>
+              </div>
+            </div>
+            <div class="audit-subscore" data-cat="accessibility">
+              <div class="flex items-baseline justify-between text-sm">
+                <span class="font-bold text-yk-text">Accessibilité</span>
+                <span class="audit-subscore-value font-bold text-yk-text-2">—</span>
+              </div>
+              <div class="mt-1 h-2 overflow-hidden rounded-full bg-[rgba(255,255,255,0.05)]">
+                <div class="audit-subscore-bar h-full w-0 rounded-full transition-[width,background-color] duration-700 ease-out" style="background-color: var(--yk-success);"></div>
+              </div>
+            </div>
+            <div class="audit-subscore" data-cat="bestPractices">
+              <div class="flex items-baseline justify-between text-sm">
+                <span class="font-bold text-yk-text">Bonnes pratiques</span>
+                <span class="audit-subscore-value font-bold text-yk-text-2">—</span>
+              </div>
+              <div class="mt-1 h-2 overflow-hidden rounded-full bg-[rgba(255,255,255,0.05)]">
+                <div class="audit-subscore-bar h-full w-0 rounded-full transition-[width,background-color] duration-700 ease-out" style="background-color: var(--yk-success);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div id="audit-recos" class="mt-10 hidden">
+          <h3 class="text-sm font-bold uppercase tracking-widest text-yk-text-muted">
+            Pistes d'amélioration prioritaires
+          </h3>
+          <ul id="audit-recos-list" class="mt-4 space-y-3"></ul>
+        </div>
+
+        <!-- CTA -->
+        <div class="mt-10 flex flex-col items-center gap-3 border-t border-yk-border pt-8 sm:flex-row sm:justify-between">
+          <p class="text-sm text-yk-text-2">
+            Envie d'améliorer ces résultats avec notre équipe ?
+          </p>
+          <a
+            href="/contact/"
+            class="inline-flex items-center gap-2 rounded-xl bg-yk-accent px-5 py-3 text-sm font-bold text-yk-bg transition-all hover:opacity-90"
+          >
+            Discuter de votre stratégie
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  interface AuditResponse {
+    scores: { performance: number; accessibility: number; seo: number; bestPractices: number };
+    overall: number;
+    finalUrl: string;
+    recommendations: Array<{
+      id: string;
+      title: string;
+      description: string;
+      impact: 'high' | 'medium' | 'low';
+      category: 'performance' | 'accessibility' | 'seo' | 'best-practices';
+    }>;
+  }
+
+  // Turnstile callback (global) — capture le token quand il est résolu
+  let auditTurnstileToken = '';
+  (window as unknown as Record<string, unknown>).auditTurnstileSet = (token: string) => {
+    auditTurnstileToken = token;
+  };
+  (window as unknown as Record<string, unknown>).auditTurnstileReset = () => {
+    auditTurnstileToken = '';
+  };
+
+  const form = document.getElementById('audit-form') as HTMLFormElement | null;
+  const input = document.getElementById('audit-url') as HTMLInputElement | null;
+  const submitBtn = document.getElementById('audit-submit') as HTMLButtonElement | null;
+  const errorBox = document.getElementById('audit-error');
+  const resultBox = document.getElementById('audit-result');
+  const finalUrlEl = document.getElementById('audit-final-url');
+  const overallValueEl = document.getElementById('audit-overall-value');
+  const overallArcEl = document.getElementById('audit-overall-arc') as SVGCircleElement | null;
+  const recosBox = document.getElementById('audit-recos');
+  const recosList = document.getElementById('audit-recos-list');
+
+  if (!form || !input || !submitBtn || !errorBox || !resultBox || !finalUrlEl
+      || !overallValueEl || !overallArcEl || !recosBox || !recosList) {
+    // Composant non monté — sortir silencieusement
+  } else {
+    function colorFor(score: number): string {
+      if (score >= 90) return 'var(--yk-success)';
+      if (score >= 50) return 'var(--yk-warning)';
+      return 'var(--yk-error)';
+    }
+
+    function setLoading(loading: boolean): void {
+      submitBtn!.disabled = loading;
+      const label = submitBtn!.querySelector('.audit-btn-label');
+      const spinner = submitBtn!.querySelector('.audit-btn-spinner');
+      if (label && spinner) {
+        if (loading) {
+          label.textContent = 'Analyse en cours…';
+          spinner.classList.remove('hidden');
+        } else {
+          label.textContent = "Lancer l'audit";
+          spinner.classList.add('hidden');
+        }
+      }
+    }
+
+    function showError(msg: string): void {
+      errorBox!.textContent = msg;
+      errorBox!.hidden = false;
+      resultBox!.hidden = true;
+    }
+
+    function escapeHtml(s: string): string {
+      return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+              .replace(/"/g,'&quot;').replace(/'/g,'&#x27;');
+    }
+
+    const IMPACT_LABEL: Record<string, string> = {
+      high: 'Critique',
+      medium: 'Important',
+      low: 'Mineur',
+    };
+    const IMPACT_COLOR: Record<string, string> = {
+      high: 'var(--yk-error)',
+      medium: 'var(--yk-warning)',
+      low: 'var(--yk-text-muted)',
+    };
+
+    function renderResult(data: AuditResponse): void {
+      finalUrlEl!.textContent = data.finalUrl;
+
+      // Score global
+      const overall = data.overall;
+      overallValueEl!.textContent = String(overall);
+      overallArcEl!.style.color = colorFor(overall);
+      const circumference = 282.7; // 2π × 45
+      const offset = circumference - (overall / 100) * circumference;
+      overallArcEl!.style.strokeDashoffset = String(offset);
+
+      // Sous-scores
+      const subs: Record<string, number> = {
+        performance: data.scores.performance,
+        seo: data.scores.seo,
+        accessibility: data.scores.accessibility,
+        bestPractices: data.scores.bestPractices,
+      };
+      document.querySelectorAll<HTMLElement>('.audit-subscore').forEach((el) => {
+        const cat = el.dataset.cat as keyof typeof subs;
+        const score = subs[cat] ?? 0;
+        const valueEl = el.querySelector('.audit-subscore-value');
+        const barEl = el.querySelector<HTMLElement>('.audit-subscore-bar');
+        if (valueEl) valueEl.textContent = `${score} / 100`;
+        if (barEl) {
+          barEl.style.width = `${score}%`;
+          barEl.style.backgroundColor = colorFor(score);
+        }
+      });
+
+      // Recommandations
+      if (data.recommendations.length === 0) {
+        recosBox!.hidden = true;
+      } else {
+        recosBox!.hidden = false;
+        recosList!.innerHTML = data.recommendations
+          .map((r) => `
+            <li class="rounded-xl border border-yk-border bg-yk-surface-2 p-4">
+              <div class="flex items-start gap-3">
+                <span
+                  class="mt-1 flex-shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest"
+                  style="background-color: ${IMPACT_COLOR[r.impact]}33; color: ${IMPACT_COLOR[r.impact]};"
+                >${IMPACT_LABEL[r.impact]}</span>
+                <div class="flex-1">
+                  <p class="text-sm font-bold text-yk-text">${escapeHtml(r.title)}</p>
+                  <p class="mt-1 text-sm text-yk-text-2">${escapeHtml(r.description)}</p>
+                </div>
+              </div>
+            </li>
+          `)
+          .join('');
+      }
+
+      resultBox!.hidden = false;
+      errorBox!.hidden = true;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const url = input.value.trim();
+      if (!url) return;
+
+      errorBox!.hidden = true;
+      setLoading(true);
+
+      try {
+        const res = await fetch('/api/audit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url, turnstile: auditTurnstileToken }),
+        });
+        const data = await res.json() as AuditResponse | { error: string };
+        if (!res.ok || 'error' in data) {
+          showError('error' in data ? data.error : 'Audit échoué. Réessayez plus tard.');
+          return;
+        }
+        renderResult(data);
+        // Reset Turnstile pour permettre un nouvel audit
+        const tsContainer = document.getElementById('audit-turnstile');
+        const turnstileApi = (window as unknown as { turnstile?: { reset: (el: Element) => void } }).turnstile;
+        if (turnstileApi && tsContainer) turnstileApi.reset(tsContainer);
+        auditTurnstileToken = '';
+      } catch (err) {
+        console.error('[audit] fetch failed', err);
+        showError('Erreur réseau. Vérifiez votre connexion.');
+      } finally {
+        setLoading(false);
+      }
+    });
+  }
+</script>
