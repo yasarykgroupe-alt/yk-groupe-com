@@ -437,6 +437,19 @@ Quand validé, on repoint yk-groupe.com du WordPress vers Cloudflare Pages.
 
 ---
 
+## 🧠 Principes de coding (karpathy-guidelines)
+
+Avant tout patch ou refactor non-trivial, vérifier ces 4 règles. Réf : <https://github.com/forrestchang/andrej-karpathy-skills>.
+
+1. **Think Before Coding** — énumérer les assumptions et alternatives avant d'écrire ; si plusieurs interprétations existent, demander au user au lieu de choisir silencieusement.
+2. **Simplicity First** — code minimum qui résout le problème ; pas de feature spéculative, pas d'abstraction pour usage unique, pas de gestion d'erreur pour scénarios impossibles.
+3. **Surgical Changes** — toucher uniquement ce qui est demandé ; ne pas "améliorer" du code adjacent, ne pas reformatter, matcher le style existant.
+4. **Goal-Driven Execution** — définir des critères de succès vérifiables (`astro check 0/0/0`, build OK, page testée navigateur) ; loop jusqu'à validation.
+
+**Anti-pattern observé en session 2026-04-30** : commit `1cb7aa6` (USE_OAUTH_REVIEWS tri-state) ajouté comme workaround OAuth alors que l'utilisateur a finalement choisi Trustindex → code mort en 30 min. Leçon : avant de patcher un bug intermédiaire, demander si la stratégie globale est verrouillée.
+
+---
+
 ## 🧾 Rappels permanents pour Claude
 
 - 🎯 Livrer 100/100/100/100 Lighthouse, pas 95
