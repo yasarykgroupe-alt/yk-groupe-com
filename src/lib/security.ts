@@ -99,6 +99,20 @@ export async function hashToken(token: string): Promise<string> {
     .join('');
 }
 
+// Comparaison à temps constant pour deux chaînes de longueur égale (typiquement
+// deux hashes hex SHA-256, longueur fixe 64). Évite le timing leak d'un `===`
+// qui sort dès le 1er octet différent — l'attaquant pourrait deviner le hash
+// octet par octet à coups de chronométrage. Web Crypto n'expose pas
+// timingSafeEqual, donc on déroule un OR cumulatif sur tous les octets.
+export function timingSafeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
 // ─── Échappement HTML (protection XSS dans les templates email) ──────────────
 
 export function escapeHtml(str: string): string {

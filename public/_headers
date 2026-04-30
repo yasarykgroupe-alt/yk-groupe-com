@@ -31,3 +31,13 @@
 
 /robots.txt
   Cache-Control: public, max-age=86400
+
+# Admin & API routes — jamais indexer (defense-in-depth en plus du robots.txt
+# et des <meta robots> sur AdminLayout). X-Robots-Tag écrase celui défini sur /*.
+/v9ex67b/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+  Cache-Control: private, no-store
+
+/api/admin/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+  Cache-Control: private, no-store

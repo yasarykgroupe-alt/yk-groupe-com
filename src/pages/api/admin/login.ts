@@ -1,7 +1,7 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
-import { hashToken, checkRateLimit } from '@lib/security';
+import { hashToken, checkRateLimit, timingSafeEqual } from '@lib/security';
 
 export const POST: APIRoute = async ({ request, locals, cookies }) => {
   const json = (data: unknown, status = 200) =>
@@ -39,11 +39,11 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
     return json({ error: 'ADMIN_TOKEN non configuré dans Cloudflare Pages.' }, 503);
   }
 
-  // Comparaison timing-safe : on hache les deux valeurs avec SHA-256 puis on
-  // compare les buffers octet par octet (longueur fixe → pas de timing leak).
+  // Comparaison à temps constant : on hache les deux valeurs avec SHA-256
+  // (longueur fixe 64 hex) puis on compare via timingSafeEqual (XOR cumulatif).
   const hashedToken = await hashToken(adminToken);
   const hashedInput = body.password ? await hashToken(body.password) : '';
-  if (hashedInput !== hashedToken) {
+  if (!timingSafeEqual(hashedInput, hashedToken)) {
     return json({ error: 'Mot de passe incorrect.' }, 401);
   }
 
