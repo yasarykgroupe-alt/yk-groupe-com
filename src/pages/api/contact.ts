@@ -128,7 +128,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       return json({ error: "Erreur d'envoi. Veuillez réessayer ou nous contacter par téléphone." }, 500);
     }
   } else {
-    console.log('[contact API] Message reçu (Resend non configuré)');
+    console.warn('[contact API] Message reçu (Resend non configuré)');
   }
 
   return json({ success: true, message: 'Message envoyé. On vous répondra sous 24h.' });
