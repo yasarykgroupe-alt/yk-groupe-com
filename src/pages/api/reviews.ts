@@ -150,8 +150,12 @@ async function fetchViaOAuth(deps: OAuthDeps): Promise<Response> {
     return jsonResponse(payload, 200, true);
   } catch (err) {
     if (err instanceof GoogleBusinessError) {
+      // Status 503 (pas 502) : Cloudflare Pages intercepte 502 et remplace le
+      // body JSON par sa page HTML "Bad Gateway", masquant le diagnostic.
+      // 503 = "Service Unavailable" — sémantiquement correct ici (Google API
+      // upstream a échoué) et passe à travers Cloudflare sans réécriture.
       return errorResponse(
-        502,
+        503,
         {
           code: `OAUTH_${err.step.toUpperCase().replace(/-/g, '_')}_ERROR`,
           stage: err.step,
@@ -193,8 +197,9 @@ async function fetchViaPlaces(apiKey: string, placeId: string, withDebug: boolea
   const res = await fetch(url);
   if (!res.ok) {
     const body = await res.text().catch(() => '');
+    // 503 plutôt que 502 — Cloudflare Pages intercepte 502 (cf. fetchViaOAuth)
     return errorResponse(
-      502,
+      503,
       {
         code: 'PLACES_HTTP_ERROR',
         stage: 'places-fetch',
@@ -219,7 +224,7 @@ async function fetchViaPlaces(apiKey: string, placeId: string, withDebug: boolea
       ZERO_RESULTS: 'Aucun résultat pour ce Place ID.',
     };
     return errorResponse(
-      502,
+      503,
       {
         code: `PLACES_${data.status}`,
         stage: 'places-status',
