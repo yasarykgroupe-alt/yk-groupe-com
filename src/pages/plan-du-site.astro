@@ -1,0 +1,158 @@
+---
+export const prerender = true;
+
+import PageLayout from '@layouts/PageLayout.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+import { villes } from '@/data/villes';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Plan du site — YK Groupe, agence web Clermont-Ferrand',
+  description: 'Retrouvez toutes les pages du site YK Groupe : création de site internet, SEO, Google Ads, nos réalisations et nos pages locales par ville en Auvergne.',
+  ogImage: '/og/default.jpg',
+  schema: {
+    type: 'WebPage',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Plan du site', url: '/plan-du-site/' },
+    ],
+  },
+};
+
+const sections = [
+  {
+    title: 'Pages principales',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>`,
+    pages: [
+      { label: 'Accueil', href: '/', desc: 'Présentation de l\'agence et de nos services' },
+      { label: 'Notre histoire', href: '/notre-histoire/', desc: 'L\'équipe YK Groupe, notre histoire depuis 2022' },
+      { label: 'Nos réalisations', href: '/nos-realisations/', desc: 'Portfolio de nos projets livrés en Auvergne' },
+      { label: 'Blog', href: '/blog/', desc: 'Articles, conseils et actualités digitales' },
+      { label: 'FAQ', href: '/faq/', desc: 'Questions fréquentes sur nos services' },
+      { label: 'Contact', href: '/contact/', desc: 'Demandez un devis gratuit sous 24h' },
+    ],
+  },
+  {
+    title: 'Création de site internet',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>`,
+    pages: [
+      { label: 'Création de site internet', href: '/creation-de-site-internet/', desc: 'Toutes nos offres de création web en Auvergne' },
+      { label: 'Site vitrine', href: '/creation-de-site-internet/site-vitrine/', desc: 'Site vitrine professionnel pour TPE/PME' },
+      { label: 'Site e-commerce', href: '/creation-de-site-internet/site-e-commerce/', desc: 'Boutique en ligne clé en main' },
+      { label: 'Hébergement web', href: '/creation-de-site-internet/hebergement-web/', desc: 'Hébergement sécurisé et performant' },
+    ],
+  },
+  {
+    title: 'Stratégie digitale',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>`,
+    pages: [
+      { label: 'Stratégie digitale', href: '/strategie-digitale/', desc: 'Vision 360° de votre présence en ligne' },
+      { label: 'Référencement SEO', href: '/strategie-digitale/referencement-seo/', desc: 'Top Google sur vos mots-clés locaux' },
+      { label: 'Google Ads', href: '/strategie-digitale/google-ads/', desc: 'Campagnes publicitaires pilotées au ROI' },
+      { label: 'Réseaux sociaux', href: '/strategie-digitale/reseaux-sociaux/', desc: 'Community management et social ads' },
+    ],
+  },
+  {
+    title: 'Informations légales',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>`,
+    pages: [
+      { label: 'Mentions légales', href: '/mentions-legales/', desc: 'Éditeur, hébergeur et informations légales' },
+      { label: 'Politique de cookies', href: '/politique-de-cookies/', desc: 'Gestion des cookies et vie privée' },
+      { label: 'Plan du site', href: '/plan-du-site/', desc: 'Cette page — toutes les pages du site' },
+    ],
+  },
+];
+---
+
+<PageLayout {frontmatter} title="Plan du site">
+
+  <!-- Intro -->
+  <section class="bg-yk-surface-2 py-16 lg:py-20">
+    <div class="yk-container">
+      <p class="mb-12 max-w-2xl text-sm leading-relaxed text-yk-text-muted" data-reveal>
+        Retrouvez ici l'ensemble des pages publiques du site YK Groupe, organisées par thème pour faciliter votre navigation.
+      </p>
+
+      <!-- Sections principales -->
+      <div class="grid gap-8 md:grid-cols-2">
+        {sections.map((section, sIdx) => (
+          <div
+            class="yk-card-glow rounded-2xl border border-yk-border bg-yk-surface p-6"
+            data-reveal
+            data-reveal-delay={String((sIdx % 2) + 1) as "1" | "2"}
+          >
+            <!-- En-tête section -->
+            <div class="mb-5 flex items-center gap-3">
+              <div class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl" style="background: color-mix(in srgb, var(--yk-accent) 10%, transparent); color: var(--yk-accent); border: 1px solid color-mix(in srgb, var(--yk-accent) 20%, transparent);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" set:html={section.icon} />
+              </div>
+              <h2 class="text-base font-bold text-yk-text">{section.title}</h2>
+            </div>
+            <!-- Liste pages -->
+            <ul class="space-y-1">
+              {section.pages.map((page) => (
+                <li>
+                  <a
+                    href={page.href}
+                    class="group flex items-start gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-yk-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+                  >
+                    <span class="mt-0.5 flex-shrink-0 text-yk-text-dim transition-colors group-hover:text-yk-accent" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"/>
+                      </svg>
+                    </span>
+                    <span>
+                      <span class="block text-sm font-semibold text-yk-text group-hover:text-yk-accent transition-colors">{page.label}</span>
+                      <span class="block text-xs leading-relaxed text-yk-text-muted">{page.desc}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <!-- Section villes -->
+      <div class="mt-8 rounded-2xl border border-yk-border bg-yk-surface p-6" data-reveal>
+        <div class="mb-5 flex items-center gap-3">
+          <div class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl" style="background: color-mix(in srgb, var(--yk-accent) 10%, transparent); color: var(--yk-accent); border: 1px solid color-mix(in srgb, var(--yk-accent) 20%, transparent);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-yk-text">Nos pages locales en Auvergne</h2>
+            <p class="text-xs text-yk-text-muted">{villes.length} villes couvertes dans le Puy-de-Dôme et alentours</p>
+          </div>
+        </div>
+        <ul class="grid grid-cols-2 gap-1 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          {villes.map((ville) => (
+            <li>
+              <a
+                href={`/agence-web-${ville.slug}/`}
+                class="group flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-yk-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+              >
+                <span class="flex-shrink-0 text-yk-text-dim transition-colors group-hover:text-yk-accent" aria-hidden="true">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"/>
+                  </svg>
+                </span>
+                <span class="font-medium text-yk-text-muted transition-colors group-hover:text-yk-accent">{ville.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Maillage interne -->
+      <div class="mt-10 text-center" data-reveal>
+        <p class="mb-4 text-sm text-yk-text-muted">Vous cherchez autre chose ?</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a href="/contact/" class="yk-btn-primary">Demander un devis →</a>
+          <a href="/faq/" class="yk-btn-secondary">Consulter la FAQ →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</PageLayout>
