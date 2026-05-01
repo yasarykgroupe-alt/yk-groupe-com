@@ -18,6 +18,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     aria-hidden="true"
     style="background: radial-gradient(ellipse 70% 100% at 50% 0%, rgba(var(--yk-accent-rgb), 0.07), transparent 80%);"
   ></div>
+  <!-- Ambient orb bottom-left (violet) -->
+  <div class="pointer-events-none absolute bottom-0 left-0 h-72 w-72 rounded-full hidden lg:block" style="background:radial-gradient(circle,rgba(167,139,250,0.06) 0%,transparent 70%);filter:blur(56px);" aria-hidden="true"></div>
 
   <div class="yk-container relative z-10">
 
@@ -39,7 +41,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
     <!-- Formulaire -->
     <div class="mx-auto max-w-2xl" data-reveal data-reveal-delay="1">
-      <div class="rounded-2xl border border-yk-border bg-yk-surface p-6 shadow-sm sm:p-8">
+      <div class="rounded-2xl border border-yk-border bg-yk-surface p-6 shadow-sm transition-all hover:border-yk-border-2 hover:shadow-lg sm:p-8">
         <form id="audit-form" class="flex flex-col gap-3 sm:flex-row" novalidate>
           <label for="audit-url" class="sr-only">URL du site à auditer</label>
           <input

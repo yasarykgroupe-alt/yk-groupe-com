@@ -37,8 +37,12 @@ const row1 = [...clients.slice(0, 6), ...clients.slice(0, 6)];
 const row2 = [...clients.slice(6, 12), ...clients.slice(6, 12)];
 ---
 
-<section class="bg-yk-surface py-16 lg:py-20" aria-label="Nos clients en Auvergne">
-  <div class="mb-10 text-center">
+<section class="relative overflow-hidden bg-yk-surface py-16 lg:py-20" aria-label="Nos clients en Auvergne">
+  <!-- ░ Shimmer top -->
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+  <!-- ░ Ambient orb top-right (accent) -->
+  <div class="pointer-events-none absolute -top-16 right-0 h-64 w-64 rounded-full hidden lg:block" style="background:radial-gradient(circle,rgba(var(--yk-accent-rgb),0.06) 0%,transparent 70%);filter:blur(48px);" aria-hidden="true"></div>
+  <div class="mb-10 text-center" data-reveal>
     <p class="yk-section-label mb-3">Ils nous font confiance</p>
     <p class="text-sm text-yk-text-muted">
       150+ entreprises d'Auvergne font confiance à YK Groupe

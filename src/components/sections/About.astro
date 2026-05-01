@@ -28,6 +28,8 @@ const points = [
 ---
 
 <section class="relative overflow-hidden bg-yk-surface py-24 lg:py-32" aria-labelledby="about-heading">
+  <!-- ░ Shimmer top -->
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
   <!-- ░ Dot-grid fond -->
   <div class="pointer-events-none absolute inset-0 yk-dot-grid opacity-[0.22]" aria-hidden="true"></div>
   <!-- ░ Ambient orb top-right (cyan) -->
@@ -94,14 +96,10 @@ const points = [
 
         <ul class="mt-10 space-y-6">
           {
-            points.map((point) => (
-              <li class="flex gap-4">
-                <span
-                  class="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full"
-                  style="background: color-mix(in srgb, var(--yk-accent) 14%, transparent);"
-                  aria-hidden="true"
-                >
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--yk-accent);" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            points.map((point, idx) => (
+              <li class="flex gap-4 transition-transform duration-300 hover:translate-x-1" data-reveal data-reveal-delay={String(idx + 1) as "1" | "2" | "3"}>
+                <span class="yk-step-badge mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-xs" aria-hidden="true">
+                  {String(idx + 1).padStart(2, '0')}
                 </span>
                 <div>
                   <h3 class="mb-1 text-base font-bold text-yk-text">{point.title}</h3>
