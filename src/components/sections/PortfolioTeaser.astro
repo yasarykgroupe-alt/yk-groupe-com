@@ -32,6 +32,15 @@ const fallbackProjects: ProjectItem[] = [
   { title: 'Peinture Décor Riom', category: 'Artisan · Site vitrine + Google Ads', href: '/nos-realisations/', img: portfolio6 },
 ];
 
+const results: Record<string, string> = {
+  'Garage des Volcans': 'Top 3 Google en 3 mois',
+  'Façade & Toiture Auvergne': '+280% de demandes de devis',
+  'Cabinet Kiné du Puy': '200+ avis Google positifs',
+  'Habitat & Construction 63': '×4 leads qualifiés en 6 mois',
+  'Boutique du Centre': '50+ commandes/mois dès le lancement',
+  'Peinture Décor Riom': 'Agenda complet 2 mois après mise en ligne',
+};
+
 const projects = propProjects ?? fallbackProjects;
 ---
 
@@ -98,6 +107,14 @@ const projects = propProjects ?? fallbackProjects;
               class="pointer-events-none absolute left-0 top-[15%] h-[70%] w-0.5 bg-yk-accent opacity-0 transition-opacity group-hover:opacity-100"
               aria-hidden="true"
             />
+
+            {/* Badge résultat — apparaît au hover */}
+            {results[project.title] && (
+              <span class="absolute right-4 top-4 z-20 translate-y-1 rounded-full px-3 py-1.5 text-[10px] font-bold opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+                style="background: rgba(var(--yk-accent-rgb), 0.92); color: var(--yk-bg);">
+                {results[project.title]}
+              </span>
+            )}
 
             {/* Contenu */}
             <div class="relative z-10">

@@ -91,11 +91,11 @@ const services = [
             class="group relative block overflow-hidden bg-yk-surface p-6 transition-all duration-300 hover:bg-yk-surface-2 hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-yk-accent md:p-10 lg:p-12"
             style="box-shadow: 0 0 0 0 transparent; transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.2s ease;"
           >
-            {/* Barre accent top au hover */}
+            {/* Barre accent top au hover — shimmer premium */}
             <span
-              class="absolute inset-x-0 top-0 h-0.5 opacity-0 transition-opacity group-hover:opacity-100"
+              class="yk-service-shimmer absolute inset-x-0 top-0 h-px opacity-0 transition-opacity duration-300"
               aria-hidden="true"
-              style="background: linear-gradient(90deg, transparent, var(--yk-accent), transparent);"
+              style="background: linear-gradient(90deg, transparent 0%, var(--yk-accent) 20%, #A78BFA 50%, var(--yk-accent) 80%, transparent 100%); background-size: 200% 100%;"
             />
 
             {/* Icône SVG */}
@@ -140,7 +140,19 @@ const services = [
     color: color-mix(in srgb, var(--yk-text) 5%, transparent);
     display: block;
   }
+  /* Glow premium au hover (cyan) */
   .group:hover {
-    box-shadow: 0 12px 40px color-mix(in srgb, var(--yk-accent) 12%, transparent);
+    box-shadow: 0 16px 48px rgba(var(--yk-accent-rgb), 0.12),
+                inset 0 1px 0 rgba(var(--yk-accent-rgb), 0.08);
+  }
+  /* Barre accent top — shimmer animé au hover */
+  .group:hover .yk-service-shimmer {
+    opacity: 1;
+    background-size: 200% 100%;
+    animation: shimmer-slide 1.5s linear infinite;
+  }
+  @keyframes shimmer-slide {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
   }
 </style>
