@@ -37,11 +37,14 @@ const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     <Seo {frontmatter} />
     <JsonLd {frontmatter} />
 
+    <!-- Preload logo LCP (premier grand visuel peint par le navigateur) -->
+    <link rel="preload" href="/images/logo-yk-groupe-white.svg" as="image" type="image/svg+xml" />
     <!-- Preload police principale — évite FOUT (URL statique = preload match exact) -->
     <link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Preconnect CDN assets (images R2, scripts externes) -->
     <link rel="preconnect" href="https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev" crossorigin />
+    <link rel="preconnect" href="https://cdn.trustindex.io" crossorigin />
     <link rel="dns-prefetch" href="https://challenges.cloudflare.com" />
     <link rel="dns-prefetch" href="https://maps.googleapis.com" />
 
