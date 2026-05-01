@@ -54,9 +54,9 @@ export default {
         sans: ['"Montserrat Variable"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        'hero-sm': ['32px', { lineHeight: '1.05', letterSpacing: '-0.5px' }],
-        'hero-md': ['56px', { lineHeight: '1.02', letterSpacing: '-1.5px' }],
-        'hero-lg': ['60px', { lineHeight: '1.03', letterSpacing: '-1.8px' }],
+        'hero-sm': ['28px', { lineHeight: '1.05', letterSpacing: '-0.5px' }],
+        'hero-md': ['42px', { lineHeight: '1.02', letterSpacing: '-1.2px' }],
+        'hero-lg': ['48px', { lineHeight: '1.03', letterSpacing: '-1.5px' }],
       },
       spacing: {
         18: '4.5rem',
