@@ -144,3 +144,47 @@ const row2 = [...clients.slice(6, 12), ...clients.slice(6, 12)];
     .logo-static-grid { display: block !important; }
   }
 </style>
+
+<script is:inline>
+(function () {
+  var DOMAIN_EMOJI = {
+    'Automobile': '🚗', 'BTP': '🏗️', 'Construction': '🏠', 'Santé': '⚕️',
+    'Optique': '👓', 'Commerce': '🛍️', 'Beauté': '✂️', 'Design': '🎨',
+    'Assurance': '🛡️', 'Alimentation': '🥗', 'Artisan': '🔧',
+    'Restauration': '🍽️', 'Immobilier': '🏡', 'Logistique': '🚛',
+    'Conseil': '💼', 'Digital': '💻', 'Autre': '⭐',
+  };
+
+  function makeCard(c) {
+    var emoji = DOMAIN_EMOJI[c.sector] || '⭐';
+    return '<div class="flex flex-shrink-0 items-center gap-2 rounded-xl border border-yk-border bg-yk-surface-2 px-4 py-2.5 sm:gap-3 sm:px-5 sm:py-3">'
+      + '<span class="text-lg sm:text-xl" aria-hidden="true">' + emoji + '</span>'
+      + '<div><p class="whitespace-nowrap text-xs font-semibold text-yk-text-2 sm:text-sm">' + c.name.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</p>'
+      + '<p class="text-[11px] text-yk-text-muted sm:text-xs">' + (c.sector || '').replace(/&/g,'&amp;') + '</p></div>'
+      + '</div>';
+  }
+
+  function rebuildTicker(clients) {
+    if (!clients || clients.length < 4) return; // pas assez pour un ticker fluide
+    var half = Math.ceil(clients.length / 2);
+    var row1 = clients.slice(0, half);
+    var row2 = clients.slice(half);
+    // Dupliquer pour boucle infinie
+    var html1 = row1.concat(row1).map(makeCard).join('');
+    var html2 = row2.concat(row2).map(makeCard).join('');
+    var r1el = document.querySelector('.logo-ticker-ltr');
+    var r2el = document.querySelector('.logo-ticker-rtl');
+    if (r1el) r1el.innerHTML = html1;
+    if (r2el) r2el.innerHTML = html2;
+  }
+
+  fetch('/api/clients?type=ticker', { signal: AbortSignal.timeout(3000) })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (data && Array.isArray(data.clients) && data.clients.length > 0) {
+        rebuildTicker(data.clients);
+      }
+    })
+    .catch(function () { /* silence — fallback statique reste affiché */ });
+})();
+</script>
