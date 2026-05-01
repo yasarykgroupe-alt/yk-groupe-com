@@ -64,6 +64,12 @@
   --yk-error-rgb:    185, 28, 28;
   --yk-error-bg:     rgba(185, 28, 28, 0.08);
   --yk-error-border: rgba(185, 28, 28, 0.30);
+
+  /* États sémantiques — succès & avertissement (Lighthouse scores) */
+  --yk-success:        #16a34a;
+  --yk-success-bg:     rgba(22, 163, 74, 0.08);
+  --yk-warning:        #b45309;
+  --yk-warning-bg:     rgba(180, 83, 9, 0.08);
 }
 
 [data-theme="dark"] {
@@ -112,6 +118,12 @@
   --yk-error-rgb:    252, 165, 165;
   --yk-error-bg:     rgba(252, 165, 165, 0.10);
   --yk-error-border: rgba(252, 165, 165, 0.32);
+
+  /* États sémantiques — variantes claires Nuit */
+  --yk-success:        #4ade80;
+  --yk-success-bg:     rgba(74, 222, 128, 0.10);
+  --yk-warning:        #fbbf24;
+  --yk-warning-bg:     rgba(251, 191, 36, 0.10);
 }
 
 /* ══════════════════════════════════════════════════════════
