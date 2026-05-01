@@ -78,10 +78,10 @@ const frontmatter: SeoFrontmatter = {
 };
 
 const stats = [
-  { metric: '< 48h', label: 'Activation des campagnes' },
-  { metric: '× 2,4', label: 'ROI moyen constaté' },
-  { metric: '100%', label: 'Transparent sur les coûts' },
-  { metric: '0€', label: "Frais d'engagement" },
+  { metric: '< 48h', label: 'Activation des campagnes', color: 'var(--yk-accent)' },
+  { metric: '× 2,4', label: 'ROI moyen constaté', color: '#A78BFA' },
+  { metric: '100%', label: 'Transparent sur les coûts', color: '#FBBF24' },
+  { metric: '0€', label: "Frais d'engagement", color: '#2BE090' },
 ];
 
 const campaignTypes = [
@@ -117,12 +117,31 @@ const process = [
   { step: '03', title: 'Lancement et optimisation', text: 'On lance les campagnes, on surveille les performances en temps réel et on ajuste les enchères quotidiennement pour maximiser votre ROI.' },
   { step: '04', title: 'Rapport mensuel', text: "Rapport de performance clair : impressions, clics, coût par acquisition, retour sur investissement. Zéro jargon, zéro zone d'ombre." },
 ];
+
+const whyUs = [
+  {
+    title: 'Certification Google Partner',
+    text: "Notre équipe est certifiée Google Ads. On maîtrise les dernières fonctionnalités et les meilleures pratiques d'optimisation.",
+  },
+  {
+    title: 'Ciblage local ultra-précis',
+    text: 'On cible exactement les zones qui comptent pour vous : Clermont-Ferrand, Gerzat, Aubière, Riom, Issoire... à la commune près.',
+  },
+  {
+    title: 'Transparent sur les coûts',
+    text: 'Vous savez exactement combien vous payez en budget pub et combien vous payez en honoraires de gestion. Zéro opacité.',
+  },
+  {
+    title: 'Flexibilité sans engagement',
+    text: "Vous gardez le contrôle de votre budget Google Ads. On s'adapte à vos saisons et vos objectifs commerciaux.",
+  },
+];
 ---
 
 <PageLayout
   {frontmatter}
   badge="Stratégie digitale"
-  title="Agence Google Ads<br /><span class='text-yk-accent'>Clermont-Ferrand</span>"
+  title="Agence Google Ads<br /><span class='yk-gradient-text'>Clermont-Ferrand</span>"
   subtitle="Des campagnes Google Ads rentables à Clermont-Ferrand et en Auvergne. YK Groupe gère vos annonces pour générer des leads qualifiés et maximiser votre retour sur investissement."
 >
   <PageIllustration slot="illustration" type="google-ads" />
@@ -133,11 +152,11 @@ const process = [
         {
           stats.map((s, idx) => (
             <div
-              class="yk-stat-card rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center"
+              class="yk-stat-card yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center"
               data-reveal
               data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
             >
-              <p class="text-2xl font-black text-yk-accent sm:text-3xl">{s.metric}</p>
+              <p class="text-2xl font-black sm:text-3xl" style={`color: ${s.color}`}>{s.metric}</p>
               <p class="mt-1 text-sm text-yk-text-muted">{s.label}</p>
             </div>
           ))
@@ -156,7 +175,7 @@ const process = [
           class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
           Chaque euro investi<br />
-          <span class="text-yk-text-muted">rapporte un maximum</span>
+          <span class="yk-gradient-text">rapporte un maximum</span>
         </h2>
         <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
           Google Ads regroupe plusieurs types de campagnes aux logiques différentes. On choisit ensemble les formats les plus adaptés à votre activité à Clermont-Ferrand, à votre budget et à vos objectifs — leads, ventes, appels, visites en boutique.
@@ -167,7 +186,7 @@ const process = [
         {
           campaignTypes.map((c, idx) => (
             <div
-              class="yk-feature-card rounded-xl border border-yk-border bg-yk-surface p-6"
+              class="yk-feature-card yk-card-glow relative overflow-hidden rounded-xl border border-yk-border bg-yk-surface p-6"
               data-reveal
               data-reveal-delay={String((idx % 2) + 1) as "1" | "2"}
             >
@@ -181,6 +200,7 @@ const process = [
               <p class="mt-4 rounded-lg bg-yk-accent/10 px-3 py-2 text-xs font-medium text-yk-accent/90">
                 {c.best}
               </p>
+              <span class="pointer-events-none absolute bottom-3 right-4 select-none text-6xl font-black leading-none opacity-[0.05]" style="color: var(--yk-accent);" aria-hidden="true">{idx + 1}</span>
             </div>
           ))
         }
@@ -196,7 +216,7 @@ const process = [
         <p class="yk-section-label mb-4">ROI prouvé</p>
         <h2 id="ads-results-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
           Nos campagnes Google Ads<br />
-          <span class="text-yk-text-muted">en chiffres réels</span>
+          <span class="yk-gradient-text">en chiffres réels</span>
         </h2>
       </div>
       <div class="grid gap-4 sm:grid-cols-3">
@@ -241,13 +261,13 @@ const process = [
           <p class="yk-section-label mb-4">Comment ça se passe</p>
           <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
             De zéro à rentable<br />
-            <span class="text-yk-text-muted">en 4 étapes</span>
+            <span class="yk-gradient-text">en 4 étapes</span>
           </h2>
 
           <div class="mt-10 space-y-5">
             {
               process.map((p) => (
-                <div class="flex gap-5">
+                <div class="flex gap-5 transition-transform duration-300 hover:translate-x-1">
                   <span class="yk-step-badge flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-xs">
                     {p.step}
                   </span>
@@ -266,30 +286,13 @@ const process = [
           <p class="yk-section-label mb-4">Pourquoi nous</p>
           <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
             Un gestionnaire certifié<br />
-            <span class="text-yk-text-muted">qui connaît votre marché</span>
+            <span class="yk-gradient-text">qui connaît votre marché</span>
           </h2>
 
           <div class="mt-8 space-y-4">
             {
-              [
-                {
-                  title: 'Certification Google Partner',
-                  text: "Notre équipe est certifiée Google Ads. On maîtrise les dernières fonctionnalités et les meilleures pratiques d'optimisation.",
-                },
-                {
-                  title: 'Ciblage local ultra-précis',
-                  text: 'On cible exactement les zones qui comptent pour vous : Clermont-Ferrand, Gerzat, Aubière, Riom, Issoire... à la commune près.',
-                },
-                {
-                  title: 'Transparent sur les coûts',
-                  text: 'Vous savez exactement combien vous payez en budget pub et combien vous payez en honoraires de gestion. Zéro opacité.',
-                },
-                {
-                  title: 'Flexibilité sans engagement',
-                  text: "Vous gardez le contrôle de votre budget Google Ads. On s'adapte à vos saisons et vos objectifs commerciaux.",
-                },
-              ].map((item) => (
-                <div class="rounded-xl border border-yk-border bg-yk-surface-2 p-5">
+              whyUs.map((item, idx) => (
+                <div class="yk-feature-card yk-card-glow relative overflow-hidden rounded-xl border border-yk-border bg-yk-surface p-5" data-reveal data-reveal-delay={String((idx % 2) + 1) as "1" | "2"}>
                   <p class="text-sm font-bold text-yk-text">{item.title}</p>
                   <p class="mt-1 text-xs leading-relaxed text-yk-text-muted">{item.text}</p>
                 </div>
@@ -302,36 +305,39 @@ const process = [
   </section>
 
   <!-- FAQ -->
-  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="faq-heading">
+  <section class="relative overflow-hidden bg-yk-bg py-20 lg:py-28" aria-labelledby="faq-heading">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mx-auto max-w-3xl">
-        <p class="yk-section-label mb-4">Questions fréquentes</p>
-        <h2
-          id="faq-heading"
-          class="mb-10 text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
-        >
-          Tout ce que vous voulez<br />
-          <span class="text-yk-text-muted">savoir sur Google Ads</span>
-        </h2>
+        <div class="mb-10" data-reveal>
+          <p class="yk-section-label mb-4">Questions fréquentes</p>
+          <h2
+            id="faq-heading"
+            class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+          >
+            Tout ce que vous voulez<br />
+            <span class="yk-gradient-text">savoir sur Google Ads</span>
+          </h2>
+        </div>
 
         <div class="yk-page-faq space-y-3">
           {
-            frontmatter.schema.faq?.map((item) => (
-              <details class="group rounded-xl border border-yk-border bg-yk-surface transition-all duration-300">
-                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-yk-text marker:content-none">
-                  {item.question}
-                  <svg
-                    class="h-4 w-4 flex-shrink-0 text-yk-accent transition-transform group-open:rotate-45"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    aria-hidden="true"
-                  >
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                  </svg>
+            frontmatter.schema.faq?.map((item, idx) => (
+              <details class="faq-local group rounded-xl border border-yk-border bg-yk-surface transition-all duration-300">
+                <summary class="flex cursor-pointer items-start justify-between gap-4 p-5 marker:content-none">
+                  <div class="flex min-w-0 items-start gap-3">
+                    <span class="mt-0.5 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: color-mix(in srgb, var(--yk-accent) 50%, transparent);">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span class="text-sm font-semibold leading-snug text-yk-text">{item.question}</span>
+                  </div>
+                  <span class="faq-local-icon flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-yk-border text-yk-text-muted transition-all" aria-hidden="true">
+                    <svg class="h-3.5 w-3.5 transition-transform group-open:rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                    </svg>
+                  </span>
                 </summary>
-                <p class="px-5 pb-5 text-sm leading-relaxed text-yk-text-muted">{item.answer}</p>
+                <p class="px-5 pb-5 pt-1 text-sm leading-relaxed text-yk-text-muted">{item.answer}</p>
               </details>
             ))
           }
@@ -341,7 +347,7 @@ const process = [
   </section>
 
   <!-- Liens internes -->
-  <section class="bg-yk-bg py-12">
+  <section class="bg-yk-surface-2 py-12">
     <div class="yk-container">
       <p class="mb-4 text-sm font-semibold text-yk-text-muted">En complément du Google Ads :</p>
       <div class="flex flex-wrap gap-3">
@@ -368,3 +374,15 @@ const process = [
     ctaHref="/contact/"
   />
 </PageLayout>
+
+<style>
+  .faq-local[open] {
+    border-color: color-mix(in srgb, var(--yk-accent) 30%, transparent);
+    background: color-mix(in srgb, var(--yk-accent) 2%, var(--yk-surface));
+  }
+  .faq-local[open] .faq-local-icon {
+    border-color: color-mix(in srgb, var(--yk-accent) 40%, transparent);
+    background: color-mix(in srgb, var(--yk-accent) 10%, transparent);
+    color: var(--yk-accent);
+  }
+</style>
