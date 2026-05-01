@@ -40,8 +40,7 @@ const currentPath = Astro.url.pathname;
 
 <header
   id="site-header"
-  data-theme="dark"
-  class="sticky top-0 z-50 border-b border-yk-border bg-yk-bg/95 backdrop-blur-xl transition-shadow duration-300"
+  class="sticky top-0 z-50 border-b border-gray-100 bg-white transition-shadow duration-300"
   role="banner"
 >
   <div class="yk-container flex h-[68px] items-center justify-between gap-3">
@@ -49,11 +48,11 @@ const currentPath = Astro.url.pathname;
     <!-- ── Logo ── -->
     <a href="/" aria-label="Accueil — YK Groupe" class="flex-shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yk-accent rounded-md">
       <img
-        src="/images/logo-yk-groupe-white.svg"
+        src="/images/logo-yk-groupe-dark.svg"
         alt="YK Groupe — Impactez, Connectez"
         width="200"
         height="64"
-        class="h-10 w-auto yk-logo-white"
+        class="h-10 w-auto"
         loading="eager"
         decoding="async"
         fetchpriority="high"
@@ -200,8 +199,7 @@ const currentPath = Astro.url.pathname;
   <!-- ── Menu mobile ── -->
   <nav
     id="mobile-menu"
-    class="hidden border-t border-yk-border bg-yk-bg lg:hidden"
-    data-theme="dark"
+    class="hidden border-t border-gray-100 bg-white lg:hidden"
     aria-label="Navigation mobile"
   >
     <div class="yk-container py-4">
@@ -372,9 +370,9 @@ const currentPath = Astro.url.pathname;
   if (header) {
     const onScroll = () => {
       if (window.scrollY > 8) {
-        header.classList.add('shadow-[0_2px_32px_rgba(0,0,0,0.5)]');
+        header.classList.add('shadow-[0_2px_16px_rgba(0,0,0,0.08)]');
       } else {
-        header.classList.remove('shadow-[0_2px_32px_rgba(0,0,0,0.5)]');
+        header.classList.remove('shadow-[0_2px_16px_rgba(0,0,0,0.08)]');
       }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
