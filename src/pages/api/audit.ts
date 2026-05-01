@@ -156,6 +156,14 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return json({ error: 'Requête invalide' }, 400);
   }
 
+  // Normalisation : ajoute https:// si l'utilisateur a saisi uniquement le domaine
+  if (body && typeof body === 'object' && 'url' in body && typeof (body as Record<string, unknown>).url === 'string') {
+    const rawUrl = ((body as Record<string, unknown>).url as string).trim();
+    if (rawUrl && !/^https?:\/\//i.test(rawUrl)) {
+      (body as Record<string, unknown>).url = `https://${rawUrl}`;
+    }
+  }
+
   const parsed = AuditSchema.safeParse(body);
   if (!parsed.success) return json({ error: 'URL invalide' }, 422);
 
