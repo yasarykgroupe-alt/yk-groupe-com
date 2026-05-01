@@ -1,0 +1,751 @@
+---
+export type PageType =
+  | 'notre-histoire'
+  | 'nos-realisations'
+  | 'faq'
+  | 'contact'
+  | 'creation-web'
+  | 'site-vitrine'
+  | 'site-ecommerce'
+  | 'hebergement'
+  | 'strategie-digitale'
+  | 'seo'
+  | 'google-ads'
+  | 'reseaux-sociaux';
+
+interface Props { type: PageType }
+const { type } = Astro.props;
+---
+
+<style>
+  .pi-float  { animation: pi-float  5s ease-in-out infinite; }
+  .pi-float2 { animation: pi-float  6s ease-in-out 1.4s infinite reverse; }
+  .pi-float3 { animation: pi-float  7s ease-in-out 0.7s infinite; }
+  .pi-pulse  { animation: pi-pulse  2.5s ease-in-out infinite; }
+  .pi-ping   { animation: pi-ping   2.2s ease-out infinite; }
+  .pi-draw   { animation: pi-draw   1.6s ease-out 0.4s both; }
+  .pi-bar    { animation: pi-bar    1.2s cubic-bezier(.34,1.2,.64,1) 0.6s both;
+               transform-box: fill-box; transform-origin: bottom center; }
+  @keyframes pi-float  { 0%,100%{transform:translateY(0)}  50%{transform:translateY(-10px)} }
+  @keyframes pi-pulse  { 0%,100%{opacity:1}               50%{opacity:.45} }
+  @keyframes pi-ping   { 0%{transform:scale(1);opacity:.6} 100%{transform:scale(2.4);opacity:0} }
+  @keyframes pi-draw   { from{stroke-dashoffset:var(--dl,600)} to{stroke-dashoffset:0} }
+  @keyframes pi-bar    { from{transform:scaleY(0)}         to{transform:scaleY(1)} }
+  @media (prefers-reduced-motion: reduce) {
+    .pi-float,.pi-float2,.pi-float3,.pi-pulse,.pi-ping { animation: none; }
+    .pi-draw  { stroke-dashoffset: 0; }
+    .pi-bar   { transform: scaleY(1); }
+  }
+</style>
+
+<!-- ═══════════════════════════════════════════════
+     NOTRE HISTOIRE — Timeline 2022 → 2025
+═══════════════════════════════════════════════ -->
+{type === 'notre-histoire' && (
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true">
+    <!-- Ligne timeline fond -->
+    <line x1="170" y1="18" x2="170" y2="248" stroke="var(--yk-border-2)" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <!-- Progression animée -->
+    <line x1="170" y1="248" x2="170" y2="18" stroke="var(--yk-accent)" stroke-width="2"
+      stroke-dasharray="230 230" class="pi-draw" style="--dl:230"/>
+
+    <!-- 2022 -->
+    <circle cx="170" cy="42" r="10" fill="var(--yk-accent)"/>
+    <circle cx="170" cy="42" r="18" stroke="var(--yk-accent)" stroke-width="1" fill="none" opacity=".2"/>
+    <rect x="56" y="30" width="88" height="24" rx="8" fill="color-mix(in srgb,var(--yk-accent) 10%,transparent)" stroke="color-mix(in srgb,var(--yk-accent) 28%,transparent)" stroke-width="1"/>
+    <text x="100" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="var(--yk-accent)" font-family="system-ui">2022</text>
+    <rect x="190" y="28" width="140" height="28" rx="8" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+    <text x="200" y="41" font-size="8" font-weight="700" fill="var(--yk-text)" font-family="system-ui">Fondation YK Groupe</text>
+    <text x="200" y="51" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">Gerzat · Clermont-Ferrand</text>
+
+    <!-- 2023 -->
+    <circle cx="170" cy="107" r="10" fill="color-mix(in srgb,var(--yk-accent) 75%,#A78BFA)"/>
+    <circle cx="170" cy="107" r="18" stroke="var(--yk-accent)" stroke-width="1" fill="none" opacity=".15"/>
+    <rect x="56" y="95" width="88" height="24" rx="8" fill="color-mix(in srgb,var(--yk-accent) 7%,transparent)" stroke="color-mix(in srgb,var(--yk-accent) 20%,transparent)" stroke-width="1"/>
+    <text x="100" y="111" text-anchor="middle" font-size="11" font-weight="800" fill="var(--yk-text-2)" font-family="system-ui">2023</text>
+    <rect x="190" y="93" width="140" height="28" rx="8" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+    <text x="200" y="106" font-size="8" font-weight="700" fill="var(--yk-text)" font-family="system-ui">50+ clients accompagnés</text>
+    <text x="200" y="116" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">Équipe & services élargis</text>
+
+    <!-- 2024 -->
+    <circle cx="170" cy="172" r="10" fill="color-mix(in srgb,var(--yk-accent) 50%,#A78BFA)"/>
+    <circle cx="170" cy="172" r="18" stroke="var(--yk-accent)" stroke-width="1" fill="none" opacity=".12"/>
+    <rect x="56" y="160" width="88" height="24" rx="8" fill="color-mix(in srgb,var(--yk-accent) 5%,transparent)" stroke="color-mix(in srgb,var(--yk-accent) 15%,transparent)" stroke-width="1"/>
+    <text x="100" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="var(--yk-text-2)" font-family="system-ui">2024</text>
+    <rect x="190" y="158" width="140" height="28" rx="8" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+    <text x="200" y="171" font-size="8" font-weight="700" fill="var(--yk-text)" font-family="system-ui">100+ projets livrés</text>
+    <text x="200" y="181" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">Leader digitale Auvergne</text>
+
+    <!-- 2025 -->
+    <circle cx="170" cy="237" r="10" fill="#FBBF24"/>
+    <circle cx="170" cy="237" r="18" stroke="#FBBF24" stroke-width="1" fill="none" opacity=".25"/>
+    <rect x="56" y="225" width="88" height="24" rx="8" fill="rgba(251,191,36,.1)" stroke="rgba(251,191,36,.4)" stroke-width="1"/>
+    <text x="100" y="241" text-anchor="middle" font-size="11" font-weight="800" fill="#92400E" font-family="system-ui">2025</text>
+    <rect x="190" y="223" width="140" height="28" rx="8" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+    <text x="200" y="236" font-size="8" font-weight="700" fill="var(--yk-text)" font-family="system-ui">150+ clients · top agence</text>
+    <text x="200" y="246" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">Clermont-Ferrand · Auvergne</text>
+  </svg>
+)}
+
+<!-- ═══════════════════════════════════════════════
+     NOS RÉALISATIONS — Grille portfolio
+═══════════════════════════════════════════════ -->
+{type === 'nos-realisations' && (
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true">
+    <!-- Barre filtre en haut -->
+    <rect x="10" y="10" width="380" height="28" rx="8" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+    <rect x="20" y="18" width="60" height="12" rx="6" fill="var(--yk-accent)" opacity=".9"/>
+    <rect x="90" y="18" width="55" height="12" rx="6" fill="var(--yk-border)"/>
+    <rect x="155" y="18" width="55" height="12" rx="6" fill="var(--yk-border)"/>
+    <rect x="220" y="18" width="55" height="12" rx="6" fill="var(--yk-border)"/>
+    <text x="50" y="27" text-anchor="middle" font-size="7" fill="white" font-weight="700" font-family="system-ui">Tous</text>
+
+    <!-- 6 mini-projets (2 rangées × 3) -->
+    <!-- Rangée 1 -->
+    <rect x="10" y="50" width="116" height="88" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+    <rect x="10" y="50" width="116" height="52" rx="10" fill="color-mix(in srgb,var(--yk-accent) 12%,transparent)"/>
+    <rect x="10" y="88" width="116" height="14" fill="color-mix(in srgb,var(--yk-accent) 12%,transparent)"/>
+    <!-- Ligne déco dans la carte -->
+    <path d="M26 76 Q60 62 94 72" stroke="var(--yk-accent)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <circle cx="60" cy="65" r="8" fill="rgba(0,71,255,0.15)" stroke="var(--yk-accent)" stroke-width="1"/>
+    <text x="20" y="113" font-size="7" fill="var(--yk-text)" font-weight="700" font-family="system-ui">Site vitrine</text>
+    <text x="20" y="124" font-size="6" fill="var(--yk-text-muted)" font-family="system-ui">Restaurant • Auvergne</text>
+
+    <rect x="142" y="50" width="116" height="88" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+    <rect x="142" y="50" width="116" height="52" rx="10" fill="rgba(167,139,250,0.12)"/>
+    <rect x="142" y="88" width="116" height="14" fill="rgba(167,139,250,0.12)"/>
+    <rect x="154" y="62" width="35" height="28" rx="5" fill="rgba(167,139,250,0.25)" stroke="rgba(167,139,250,0.5)" stroke-width="0.75"/>
+    <rect x="196" y="62" width="48" height="12" rx="4" fill="rgba(167,139,250,0.3)"/>
+    <rect x="196" y="78" width="35" height="8" rx="3" fill="rgba(167,139,250,0.2)"/>
+    <text x="152" y="113" font-size="7" fill="var(--yk-text)" font-weight="700" font-family="system-ui">E-commerce</text>
+    <text x="152" y="124" font-size="6" fill="var(--yk-text-muted)" font-family="system-ui">Mode • Clermont-Fd</text>
+
+    <rect x="274" y="50" width="116" height="88" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+    <rect x="274" y="50" width="116" height="52" rx="10" fill="rgba(74,222,128,0.10)"/>
+    <rect x="274" y="88" width="116" height="14" fill="rgba(74,222,128,0.10)"/>
+    <path d="M284 88 Q320 68 350 74 L350 88 Z" fill="rgba(74,222,128,0.2)"/>
+    <circle cx="348" cy="68" r="7" fill="rgba(74,222,128,0.3)" stroke="#4ade80" stroke-width="1"/>
+    <text x="284" y="113" font-size="7" fill="var(--yk-text)" font-weight="700" font-family="system-ui">SEO local</text>
+    <text x="284" y="124" font-size="6" fill="var(--yk-text-muted)" font-family="system-ui">Santé • Puy-de-Dôme</text>
+
+    <!-- Rangée 2 -->
+    <rect x="10" y="152" width="116" height="88" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+    <rect x="10" y="152" width="116" height="52" rx="10" fill="rgba(251,191,36,0.10)"/>
+    <rect x="10" y="190" width="116" height="14" fill="rgba(251,191,36,0.10)"/>
+    <rect x="24" y="162" width="88" height="16" rx="4" fill="rgba(251,191,36,0.25)"/>
+    <rect x="24" y="182" width="60" height="5" rx="2" fill="rgba(251,191,36,0.2)"/>
+    <text x="20" y="215" font-size="7" fill="var(--yk-text)" font-weight="700" font-family="system-ui">Google Ads</text>
+    <text x="20" y="226" font-size="6" fill="var(--yk-text-muted)" font-family="system-ui">Artisan • Riom</text>
+
+    <rect x="142" y="152" width="116" height="88" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+    <rect x="142" y="152" width="116" height="52" rx="10" fill="color-mix(in srgb,var(--yk-accent) 8%,transparent)"/>
+    <rect x="142" y="190" width="116" height="14" fill="color-mix(in srgb,var(--yk-accent) 8%,transparent)"/>
+    <circle cx="200" cy="178" r="22" stroke="var(--yk-accent)" stroke-width="1" fill="none" opacity=".3"/>
+    <circle cx="200" cy="178" r="14" fill="color-mix(in srgb,var(--yk-accent) 15%,transparent)" stroke="var(--yk-accent)" stroke-width="1"/>
+    <text x="152" y="215" font-size="7" fill="var(--yk-text)" font-weight="700" font-family="system-ui">Social media</text>
+    <text x="152" y="226" font-size="6" fill="var(--yk-text-muted)" font-family="system-ui">Beauté • Gerzat</text>
+
+    <rect x="274" y="152" width="116" height="88" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+    <rect x="274" y="152" width="116" height="52" rx="10" fill="rgba(244,63,94,0.07)"/>
+    <rect x="274" y="190" width="116" height="14" fill="rgba(244,63,94,0.07)"/>
+    <rect x="284" y="158" width="28" height="28" rx="5" fill="rgba(244,63,94,0.15)"/>
+    <rect x="318" y="158" width="60" height="9" rx="3" fill="rgba(244,63,94,0.12)"/>
+    <rect x="318" y="172" width="45" height="6" rx="2" fill="rgba(244,63,94,0.08)"/>
+    <text x="284" y="215" font-size="7" fill="var(--yk-text)" font-weight="700" font-family="system-ui">Hébergement</text>
+    <text x="284" y="226" font-size="6" fill="var(--yk-text-muted)" font-family="system-ui">PME • Issoire</text>
+
+    <!-- Badge flottant -->
+    <g class="pi-float">
+      <rect x="140" y="230" width="120" height="24" rx="10" fill="var(--yk-accent)" />
+      <text x="200" y="246" text-anchor="middle" font-size="9" font-weight="800" fill="white" font-family="system-ui">150+ projets livrés</text>
+    </g>
+  </svg>
+)}
+
+<!-- ═══════════════════════════════════════════════
+     FAQ — Accordéons & bulles Q/R
+═══════════════════════════════════════════════ -->
+{type === 'faq' && (
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true">
+    <!-- Barre de recherche -->
+    <rect x="20" y="10" width="300" height="32" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1.5"/>
+    <circle cx="42" cy="26" r="7" stroke="var(--yk-text-dim)" stroke-width="1.5" fill="none"/>
+    <line x1="47" y1="31" x2="52" y2="36" stroke="var(--yk-text-dim)" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="58" y="20" width="120" height="12" rx="4" fill="var(--yk-border)"/>
+
+    <!-- 4 lignes accordéon -->
+    {[
+      { y: 56,  label: 'Combien coûte un site internet ?',   open: true  },
+      { y: 101, label: 'Combien de temps pour un site ?',    open: false },
+      { y: 146, label: 'Vous travaillez en dehors de Clermont-Ferrand ?', open: false },
+      { y: 191, label: 'Que comprend la prestation SEO ?',   open: false },
+    ].map(({ y, label, open }) => (
+      <>
+        <rect x="20" y={y} width="300" height={open ? 38 : 34} rx="10"
+          fill={open ? 'color-mix(in srgb,var(--yk-accent) 6%,transparent)' : 'var(--yk-surface)'}
+          stroke={open ? 'color-mix(in srgb,var(--yk-accent) 25%,transparent)' : 'var(--yk-border)'}
+          stroke-width="1"/>
+        <text x="36" y={y + 21} font-size="8" fill={open ? 'var(--yk-accent)' : 'var(--yk-text)'}
+          font-weight={open ? '700' : '600'} font-family="system-ui">{label}</text>
+        {open && <text x="36" y={y + 33} font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">Nos tarifs débutent à 890€ pour un site vitrine complet…</text>}
+        <!-- Chevron -->
+        <path d={open ? `M298 ${y+14} L306 ${y+14+6} L314 ${y+14}` : `M298 ${y+14} L306 ${y+14+6} L314 ${y+14}`}
+          stroke={open ? 'var(--yk-accent)' : 'var(--yk-text-dim)'}
+          stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+          transform={open ? `rotate(180,306,${y+17})` : ''}/>
+      </>
+    ))}
+
+    <!-- Badge flottant -->
+    <g class="pi-float2">
+      <rect x="330" y="80" width="62" height="56" rx="12" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+      <text x="361" y="110" text-anchor="middle" font-size="26" font-weight="900" fill="var(--yk-accent)" font-family="system-ui">?</text>
+      <text x="361" y="128" text-anchor="middle" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">Toujours</text>
+      <text x="361" y="138" text-anchor="middle" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">là pour vous</text>
+    </g>
+
+    <!-- Bulle réponse -->
+    <g class="pi-float3">
+      <rect x="330" y="180" width="60" height="28" rx="10" fill="var(--yk-accent)" opacity=".9"/>
+      <path d="M340 208 L336 216 L350 208" fill="var(--yk-accent)" opacity=".9"/>
+      <path d="M341 193 L349 200 L355 193" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <text x="360" y="200" text-anchor="middle" font-size="8" fill="white" font-weight="700" font-family="system-ui">✓</text>
+    </g>
+  </svg>
+)}
+
+<!-- ═══════════════════════════════════════════════
+     CONTACT — Carte & canaux de communication
+═══════════════════════════════════════════════ -->
+{type === 'contact' && (
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true">
+    <!-- Fond carte stylisée -->
+    <rect x="20" y="20" width="240" height="220" rx="16" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1.5"/>
+    <!-- Grille cartographique -->
+    {[40,70,100,130,160,190,220].map(yy => (
+      <line x1="20" y1={yy} x2="260" y2={yy} stroke="var(--yk-border)" stroke-width="0.5"/>
+    ))}
+    {[50,90,130,170,210,250].map(xx => (
+      <line x1={xx} y1="20" x2={xx} y2="240" stroke="var(--yk-border)" stroke-width="0.5"/>
+    ))}
+    <!-- Routes stylisées -->
+    <path d="M40 180 Q100 160 140 130 Q180 100 220 120" stroke="var(--yk-border-2)" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M60 240 Q110 200 140 130" stroke="var(--yk-border-2)" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M40 90 Q90 95 140 130 Q190 165 240 155" stroke="var(--yk-border-2)" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+    <!-- Point de localisation Gerzat/Clermont -->
+    <circle cx="140" cy="130" r="22" fill="color-mix(in srgb,var(--yk-accent) 10%,transparent)" class="pi-ping"/>
+    <circle cx="140" cy="130" r="14" fill="color-mix(in srgb,var(--yk-accent) 18%,transparent)"/>
+    <circle cx="140" cy="130" r="8" fill="var(--yk-accent)"/>
+    <!-- Épingle -->
+    <path d="M140 118 Q154 118 154 132 Q154 146 140 158 Q126 146 126 132 Q126 118 140 118Z" fill="var(--yk-accent)" opacity=".15"/>
+
+    <!-- Label Gerzat -->
+    <rect x="90" y="97" width="70" height="18" rx="6" fill="white" stroke="var(--yk-border)" stroke-width="1"/>
+    <text x="125" y="110" text-anchor="middle" font-size="8" font-weight="700" fill="var(--yk-accent)" font-family="system-ui">Gerzat</text>
+
+    <!-- Canaux de contact (droite) -->
+    <!-- Téléphone -->
+    <g class="pi-float">
+      <rect x="272" y="22" width="110" height="52" rx="12" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+      <rect x="282" y="34" width="16" height="16" rx="5" fill="color-mix(in srgb,var(--yk-accent) 12%,transparent)"/>
+      <path d="M285 38 Q285 36 288 36 Q290 36 290 38 L290 43 Q290 45 288 45 Q285 43 284 41 Q283 40 285 39Z" stroke="var(--yk-accent)" stroke-width="1" fill="none"/>
+      <text x="304" y="42" font-size="8" fill="var(--yk-text)" font-weight="700" font-family="system-ui">Téléphone</text>
+      <text x="304" y="53" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">06 35 06 10 66</text>
+      <text x="304" y="64" font-size="7" fill="var(--yk-accent)" font-family="system-ui">Réponse en 1h</text>
+    </g>
+
+    <!-- Email -->
+    <g class="pi-float2">
+      <rect x="272" y="88" width="110" height="52" rx="12" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+      <rect x="282" y="100" width="16" height="12" rx="3" fill="color-mix(in srgb,var(--yk-accent) 12%,transparent)" stroke="var(--yk-accent)" stroke-width="0.75"/>
+      <path d="M282 100 L290 107 L298 100" stroke="var(--yk-accent)" stroke-width="0.75" fill="none"/>
+      <text x="304" y="108" font-size="8" fill="var(--yk-text)" font-weight="700" font-family="system-ui">Email</text>
+      <text x="304" y="119" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">contact@yk-groupe</text>
+      <text x="304" y="130" font-size="7" fill="var(--yk-accent)" font-family="system-ui">Réponse sous 24h</text>
+    </g>
+
+    <!-- RDV -->
+    <g class="pi-float3">
+      <rect x="272" y="154" width="110" height="52" rx="12" fill="var(--yk-accent)"/>
+      <text x="327" y="176" text-anchor="middle" font-size="8" fill="white" font-weight="700" font-family="system-ui">Rendez-vous</text>
+      <text x="327" y="188" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.75)" font-family="system-ui">Agenda en ligne</text>
+      <rect x="300" y="196" width="54" height="4" rx="2" fill="rgba(255,255,255,.25)"/>
+      <rect x="300" y="196" width="28" height="4" rx="2" fill="white"/>
+      <!-- Calendrier icon -->
+      <rect x="282" y="164" width="16" height="14" rx="3" fill="rgba(255,255,255,.2)"/>
+      <line x1="282" y1="169" x2="298" y2="169" stroke="rgba(255,255,255,.4)" stroke-width="0.75"/>
+      <line x1="286" y1="164" x2="286" y2="161" stroke="rgba(255,255,255,.5)" stroke-width="1" stroke-linecap="round"/>
+      <line x1="294" y1="164" x2="294" y2="161" stroke="rgba(255,255,255,.5)" stroke-width="1" stroke-linecap="round"/>
+    </g>
+  </svg>
+)}
+
+<!-- ═══════════════════════════════════════════════
+     CRÉATION WEB — Code → Navigateur
+═══════════════════════════════════════════════ -->
+{type === 'creation-web' && (
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true">
+    <!-- Éditeur de code (gauche) -->
+    <rect x="10" y="14" width="170" height="232" rx="12" fill="#0F172A" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <!-- Barre titre éditeur -->
+    <rect x="10" y="14" width="170" height="30" rx="12" fill="#1E293B"/>
+    <rect x="10" y="30" width="170" height="14" fill="#1E293B"/>
+    <circle cx="28" cy="29" r="4" fill="#FF5F57"/>
+    <circle cx="42" cy="29" r="4" fill="#FFBD2E"/>
+    <circle cx="56" cy="29" r="4" fill="#27C840"/>
+    <!-- Lignes de code -->
+    {[
+      { y: 60,  color: '#60A5FA', w: 30,  text: '<html>' },
+      { y: 78,  color: '#94A3B8', w: 20,  text: '  <head>' },
+      { y: 96,  color: '#F472B6', w: 90,  text: '    <title>YK Groupe</title>' },
+      { y: 114, color: '#94A3B8', w: 20,  text: '  </head>' },
+      { y: 132, color: '#94A3B8', w: 20,  text: '  <body>' },
+      { y: 150, color: '#4ADE80', w: 80,  text: '    <!-- ⚡ Premium -->' },
+      { y: 168, color: '#FB923C', w: 60,  text: '    <main>' },
+      { y: 186, color: '#C084FC', w: 70,  text: '      <Hero />' },
+      { y: 204, color: '#FB923C', w: 60,  text: '    </main>' },
+      { y: 222, color: '#94A3B8', w: 20,  text: '  </body>' },
+    ].map(({ y, color, text }) => (
+      <text x="24" y={y} font-size="8" fill={color} font-family="ui-monospace,monospace" font-weight="500">{text}</text>
+    ))}
+    <!-- Curseur clignotant -->
+    <rect x="24" y="226" width="1.5" height="10" fill="#60A5FA" class="pi-pulse"/>
+
+    <!-- Flèche centrale -->
+    <g class="pi-float">
+      <circle cx="200" cy="130" r="18" fill="var(--yk-accent)"/>
+      <path d="M193 130 L207 130 M202 123 L209 130 L202 137" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+
+    <!-- Résultat navigateur (droite) -->
+    <rect x="222" y="14" width="168" height="232" rx="12" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+    <!-- Chrome -->
+    <rect x="222" y="14" width="168" height="28" rx="12" fill="var(--yk-surface-2)"/>
+    <rect x="222" y="28" width="168" height="14" fill="var(--yk-surface-2)"/>
+    <circle cx="237" cy="28" r="4" fill="#FF5F57" opacity=".6"/>
+    <circle cx="249" cy="28" r="4" fill="#FFBD2E" opacity=".6"/>
+    <circle cx="261" cy="28" r="4" fill="#27C840" opacity=".6"/>
+    <rect x="272" y="22" width="90" height="12" rx="6" fill="var(--yk-border)"/>
+    <!-- Page hero (mini) -->
+    <rect x="232" y="52" width="148" height="40" rx="6" fill="color-mix(in srgb,var(--yk-accent) 12%,transparent)"/>
+    <rect x="242" y="61" width="80" height="8" rx="3" fill="var(--yk-accent)" opacity=".5"/>
+    <rect x="242" y="74" width="60" height="5" rx="2" fill="var(--yk-border-2)"/>
+    <!-- Services mini-grid -->
+    <rect x="232" y="102" width="44" height="35" rx="6" fill="var(--yk-border)" opacity=".6"/>
+    <rect x="284" y="102" width="44" height="35" rx="6" fill="var(--yk-border)" opacity=".6"/>
+    <rect x="336" y="102" width="44" height="35" rx="6" fill="var(--yk-border)" opacity=".6"/>
+    <!-- Section text -->
+    <rect x="232" y="147" width="148" height="6" rx="2" fill="var(--yk-border)"/>
+    <rect x="232" y="158" width="120" height="5" rx="2" fill="var(--yk-border)" opacity=".6"/>
+    <rect x="232" y="168" width="130" height="5" rx="2" fill="var(--yk-border)" opacity=".4"/>
+    <!-- Score Lighthouse -->
+    <rect x="242" y="184" width="28" height="28" rx="8" fill="color-mix(in srgb,var(--yk-accent) 10%,transparent)" stroke="color-mix(in srgb,var(--yk-accent) 25%,transparent)" stroke-width="1"/>
+    <text x="256" y="202" text-anchor="middle" font-size="10" font-weight="900" fill="var(--yk-accent)" font-family="system-ui">100</text>
+    <rect x="276" y="184" width="28" height="28" rx="8" fill="rgba(74,222,128,0.10)" stroke="rgba(74,222,128,0.25)" stroke-width="1"/>
+    <text x="290" y="202" text-anchor="middle" font-size="10" font-weight="900" fill="#16a34a" font-family="system-ui">100</text>
+    <rect x="310" y="184" width="28" height="28" rx="8" fill="rgba(251,191,36,0.10)" stroke="rgba(251,191,36,0.25)" stroke-width="1"/>
+    <text x="324" y="202" text-anchor="middle" font-size="10" font-weight="900" fill="#92400E" font-family="system-ui">100</text>
+    <!-- CTA -->
+    <rect x="242" y="222" width="128" height="16" rx="8" fill="var(--yk-accent)"/>
+    <text x="306" y="233" text-anchor="middle" font-size="7" fill="white" font-weight="700" font-family="system-ui">Demander un devis →</text>
+  </svg>
+)}
+
+<!-- ═══════════════════════════════════════════════
+     SITE VITRINE — Mockup navigateur premium
+═══════════════════════════════════════════════ -->
+{type === 'site-vitrine' && (
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true">
+    <!-- Navigateur principal -->
+    <rect x="20" y="10" width="280" height="210" rx="14" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1.5"/>
+    <rect x="20" y="10" width="280" height="36" rx="14" fill="var(--yk-surface-2)"/>
+    <rect x="20" y="30" width="280" height="16" fill="var(--yk-surface-2)"/>
+    <circle cx="40" cy="28" r="5" fill="#FF5F57" opacity=".7"/>
+    <circle cx="55" cy="28" r="5" fill="#FFBD2E" opacity=".7"/>
+    <circle cx="70" cy="28" r="5" fill="#27C840" opacity=".7"/>
+    <rect x="84" y="21" width="130" height="14" rx="7" fill="var(--yk-border)"/>
+    <!-- Header mini -->
+    <rect x="20" y="46" width="280" height="24" fill="var(--yk-text)"/>
+    <rect x="30" y="53" width="40" height="10" rx="3" fill="var(--yk-border-2)" opacity=".4"/>
+    <rect x="200" y="53" width="36" height="10" rx="5" fill="var(--yk-accent)"/>
+    <!-- Hero section -->
+    <rect x="20" y="70" width="280" height="60" fill="color-mix(in srgb,var(--yk-accent) 8%,transparent)"/>
+    <rect x="32" y="80" width="100" height="10" rx="4" fill="var(--yk-accent)" opacity=".6"/>
+    <rect x="32" y="95" width="140" height="7" rx="3" fill="var(--yk-border-2)"/>
+    <rect x="32" y="107" width="60" height="14" rx="7" fill="var(--yk-accent)"/>
+    <!-- Services grid -->
+    <rect x="30" y="142" width="74" height="45" rx="8" fill="var(--yk-surface-2)" stroke="var(--yk-border)" stroke-width="1"/>
+    <rect x="113" y="142" width="74" height="45" rx="8" fill="var(--yk-surface-2)" stroke="var(--yk-border)" stroke-width="1"/>
+    <rect x="196" y="142" width="74" height="45" rx="8" fill="var(--yk-surface-2)" stroke="var(--yk-border)" stroke-width="1"/>
+    {[42, 125, 208].map(x => (
+      <>
+        <circle cx={x+15} cy="158" r="8" fill="color-mix(in srgb,var(--yk-accent) 12%,transparent)" stroke="color-mix(in srgb,var(--yk-accent) 25%,transparent)" stroke-width="0.75"/>
+        <rect x={x+5} y="172" width="40" height="5" rx="2" fill="var(--yk-border)"/>
+        <rect x={x+5} y="181" width="28" height="4" rx="2" fill="var(--yk-border)" opacity=".6"/>
+      </>
+    ))}
+    <!-- Footer -->
+    <rect x="20" y="196" width="280" height="24" rx="14" fill="var(--yk-surface-3)" stroke="var(--yk-border)" stroke-width="0.5"/>
+    <rect x="30" y="204" width="50" height="8" rx="3" fill="var(--yk-border)"/>
+    <rect x="200" y="204" width="30" height="8" rx="3" fill="var(--yk-border)" opacity=".6"/>
+    <rect x="240" y="204" width="30" height="8" rx="3" fill="var(--yk-border)" opacity=".6"/>
+
+    <!-- Badges flottants droite -->
+    <g class="pi-float">
+      <rect x="312" y="30" width="80" height="40" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+      <text x="352" y="50" text-anchor="middle" font-size="16" font-weight="900" fill="var(--yk-accent)" font-family="system-ui">100</text>
+      <text x="352" y="63" text-anchor="middle" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">Lighthouse ✓</text>
+    </g>
+    <g class="pi-float2">
+      <rect x="312" y="86" width="80" height="40" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+      <text x="352" y="106" text-anchor="middle" font-size="16" font-weight="900" fill="#16a34a" font-family="system-ui">3-4</text>
+      <text x="352" y="119" text-anchor="middle" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">semaines</text>
+    </g>
+    <g class="pi-float3">
+      <rect x="312" y="142" width="80" height="40" rx="10" fill="var(--yk-accent)"/>
+      <text x="352" y="162" text-anchor="middle" font-size="16" font-weight="900" fill="white" font-family="system-ui">890€</text>
+      <text x="352" y="175" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.75)" font-family="system-ui">à partir de</text>
+    </g>
+  </svg>
+)}
+
+<!-- ═══════════════════════════════════════════════
+     SITE E-COMMERCE — Boutique & produits
+═══════════════════════════════════════════════ -->
+{type === 'site-ecommerce' && (
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true">
+    <!-- 3 fiches produit -->
+    {[10, 134, 258].map((x, i) => (
+      <>
+        <rect x={x} y="10" width="112" height="148" rx="12" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+        <rect x={x} y="10" width="112" height="80" rx="12"
+          fill={['color-mix(in srgb,var(--yk-accent) 10%,transparent)', 'rgba(167,139,250,0.10)', 'rgba(74,222,128,0.10)'][i]}/>
+        <rect x={x} y="76" width="112" height="14" fill={['color-mix(in srgb,var(--yk-accent) 10%,transparent)', 'rgba(167,139,250,0.10)', 'rgba(74,222,128,0.10)'][i]}/>
+        <!-- Icon produit -->
+        <circle cx={x+56} cy="46" r="20" fill={['rgba(0,71,255,0.12)', 'rgba(167,139,250,0.15)', 'rgba(74,222,128,0.12)'][i]} stroke={['var(--yk-accent)', '#A78BFA', '#4ade80'][i]} stroke-width="1"/>
+        <!-- Nom produit -->
+        <rect x={x+12} y="100" width="88" height="8" rx="3" fill="var(--yk-border)"/>
+        <rect x={x+12} y="114" width="60" height="6" rx="2" fill="var(--yk-border)" opacity=".6"/>
+        <!-- Prix -->
+        <text x={x+12} y="136" font-size="14" font-weight="900" fill={['var(--yk-accent)', '#A78BFA', '#4ade80'][i]} font-family="system-ui">{['49€', '89€', '129€'][i]}</text>
+        <!-- Bouton panier -->
+        <rect x={x+12} y="143" width="88" height="10" rx="5" fill={['var(--yk-accent)', '#A78BFA', '#4ade80'][i]} opacity=".85"/>
+        <text x={x+56} y="151" text-anchor="middle" font-size="6" fill="white" font-weight="700" font-family="system-ui">Ajouter au panier</text>
+      </>
+    ))}
+
+    <!-- Barre catégories -->
+    <rect x="10" y="168" width="360" height="24" rx="8" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+    {['Mode', 'Maison', 'Tech', 'Sport', 'Beauté'].map((cat, i) => (
+      <text x={30 + i * 74} y="184" font-size="8" fill={i===0 ? 'var(--yk-accent)' : 'var(--yk-text-muted)'} font-weight={i===0 ? '700' : '500'} font-family="system-ui">{cat}</text>
+    ))}
+
+    <!-- Panier flottant -->
+    <g class="pi-float">
+      <rect x="290" y="196" width="80" height="54" rx="12" fill="var(--yk-accent)"/>
+      <!-- Icône panier -->
+      <path d="M304 214 L306 208 L322 208 L320 214" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="304" y="214" width="16" height="12" rx="3" stroke="white" stroke-width="1.5" fill="none"/>
+      <circle cx="330" cy="208" r="7" fill="white"/>
+      <text x="330" y="212" text-anchor="middle" font-size="8" font-weight="900" fill="var(--yk-accent)" font-family="system-ui">3</text>
+      <text x="330" y="230" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.8)" font-family="system-ui">247€</text>
+      <rect x="300" y="237" width="64" height="8" rx="4" fill="rgba(255,255,255,.25)"/>
+      <text x="332" y="244" text-anchor="middle" font-size="6" fill="white" font-family="system-ui">Sécurisé SSL ✓</text>
+    </g>
+
+    <!-- Badge sécurité -->
+    <g class="pi-float2">
+      <rect x="10" y="202" width="88" height="48" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+      <circle cx="30" cy="222" r="8" fill="rgba(74,222,128,0.15)"/>
+      <path d="M27 222 L29.5 224.5 L34 219" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <text x="44" y="219" font-size="8" fill="var(--yk-text)" font-weight="700" font-family="system-ui">PCI-DSS</text>
+      <text x="44" y="230" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">100% sécurisé</text>
+      <text x="30" y="244" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">Paiement sécurisé</text>
+    </g>
+  </svg>
+)}
+
+<!-- ═══════════════════════════════════════════════
+     HÉBERGEMENT — Infrastructure serveur
+═══════════════════════════════════════════════ -->
+{type === 'hebergement' && (
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true">
+    <!-- Rack serveur principal -->
+    <rect x="60" y="10" width="180" height="220" rx="12" fill="#0F172A" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <!-- Unités de rack (6) -->
+    {[0,1,2,3,4,5].map(i => (
+      <>
+        <rect x="70" y={20 + i*34} width="160" height="28" rx="6" fill="#1E293B" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <!-- LED verte -->
+        <circle cx="82" cy={34 + i*34} r="3.5" fill="#4ade80" class="pi-pulse" style={`animation-delay:${i*0.3}s`}/>
+        <!-- Barres d'activité -->
+        <rect x="92" y={28 + i*34} width={50 + Math.round((i*17)%50)} height="4" rx="2" fill="rgba(96,165,250,0.4)"/>
+        <rect x="92" y={36 + i*34} width={30 + Math.round((i*13)%40)} height="3" rx="2" fill="rgba(74,222,128,0.3)"/>
+        <!-- Port -->
+        <rect x="208" y={27 + i*34} width="14" height="14" rx="3" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+      </>
+    ))}
+    <!-- Logo serveur -->
+    <text x="150" y="218" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.2)" font-family="ui-monospace,monospace">YK-SRV-01</text>
+
+    <!-- Nuage cloud (droite) -->
+    <g class="pi-float">
+      <ellipse cx="320" cy="60" rx="50" ry="30" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1.5"/>
+      <ellipse cx="295" cy="70" rx="30" ry="20" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1.5"/>
+      <ellipse cx="345" cy="70" rx="30" ry="20" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1.5"/>
+      <rect x="271" y="68" width="98" height="22" fill="var(--yk-surface)"/>
+      <text x="320" y="75" text-anchor="middle" font-size="9" fill="var(--yk-accent)" font-weight="700" font-family="system-ui">Cloudflare</text>
+      <text x="320" y="86" text-anchor="middle" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">CDN Mondial</text>
+    </g>
+
+    <!-- Connexion rack → cloud -->
+    <path d="M240 65 Q265 65 270 65" stroke="var(--yk-accent)" stroke-width="1.5" stroke-dasharray="4 3" stroke-linecap="round" fill="none"/>
+
+    <!-- Métriques (bas droite) -->
+    <g class="pi-float2">
+      <rect x="270" y="120" width="120" height="50" rx="12" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+      <text x="280" y="140" font-size="8" fill="var(--yk-text-muted)" font-family="system-ui">Uptime garanti</text>
+      <text x="280" y="158" font-size="22" font-weight="900" fill="#16a34a" font-family="system-ui">99.9%</text>
+    </g>
+    <g class="pi-float3">
+      <rect x="270" y="184" width="120" height="50" rx="12" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+      <text x="280" y="204" font-size="8" fill="var(--yk-text-muted)" font-family="system-ui">Temps de réponse</text>
+      <text x="280" y="222" font-size="22" font-weight="900" fill="var(--yk-accent)" font-family="system-ui">&lt;200ms</text>
+    </g>
+
+    <!-- Connexion bas -->
+    <path d="M240 170 Q256 170 270 170" stroke="var(--yk-accent)" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+    <path d="M240 210 Q256 210 270 210" stroke="var(--yk-accent)" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+  </svg>
+)}
+
+<!-- ═══════════════════════════════════════════════
+     STRATÉGIE DIGITALE — Cible & canaux
+═══════════════════════════════════════════════ -->
+{type === 'strategie-digitale' && (
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true">
+    <!-- Cible centrale -->
+    <circle cx="190" cy="130" r="90" stroke="var(--yk-border)" stroke-width="1" fill="none"/>
+    <circle cx="190" cy="130" r="65" stroke="color-mix(in srgb,var(--yk-accent) 18%,transparent)" stroke-width="1" fill="none"/>
+    <circle cx="190" cy="130" r="40" stroke="color-mix(in srgb,var(--yk-accent) 30%,transparent)" stroke-width="1.5" fill="color-mix(in srgb,var(--yk-accent) 5%,transparent)"/>
+    <circle cx="190" cy="130" r="18" fill="color-mix(in srgb,var(--yk-accent) 15%,transparent)" stroke="var(--yk-accent)" stroke-width="2"/>
+    <circle cx="190" cy="130" r="6" fill="var(--yk-accent)"/>
+    <!-- Croix de visée -->
+    <line x1="190" y1="40" x2="190" y2="108" stroke="var(--yk-accent)" stroke-width="1" stroke-dasharray="4 3" opacity=".4"/>
+    <line x1="190" y1="152" x2="190" y2="220" stroke="var(--yk-accent)" stroke-width="1" stroke-dasharray="4 3" opacity=".4"/>
+    <line x1="100" y1="130" x2="168" y2="130" stroke="var(--yk-accent)" stroke-width="1" stroke-dasharray="4 3" opacity=".4"/>
+    <line x1="212" y1="130" x2="280" y2="130" stroke="var(--yk-accent)" stroke-width="1" stroke-dasharray="4 3" opacity=".4"/>
+
+    <!-- Canal SEO (haut) -->
+    <g class="pi-float">
+      <rect x="148" y="10" width="84" height="42" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+      <text x="190" y="30" text-anchor="middle" font-size="9" font-weight="700" fill="var(--yk-text)" font-family="system-ui">SEO</text>
+      <text x="190" y="42" text-anchor="middle" font-size="7" fill="#16a34a" font-weight="600" font-family="system-ui">+340% trafic</text>
+    </g>
+
+    <!-- Canal Google Ads (droite) -->
+    <g class="pi-float2">
+      <rect x="302" y="109" width="90" height="42" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+      <text x="347" y="129" text-anchor="middle" font-size="9" font-weight="700" fill="var(--yk-text)" font-family="system-ui">Google Ads</text>
+      <text x="347" y="141" text-anchor="middle" font-size="7" fill="var(--yk-accent)" font-weight="600" font-family="system-ui">×2.4 ROI</text>
+    </g>
+
+    <!-- Canal Social (bas) -->
+    <g class="pi-float3">
+      <rect x="148" y="210" width="84" height="42" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+      <text x="190" y="230" text-anchor="middle" font-size="9" font-weight="700" fill="var(--yk-text)" font-family="system-ui">Social</text>
+      <text x="190" y="242" text-anchor="middle" font-size="7" fill="#A78BFA" font-weight="600" font-family="system-ui">+62% engagement</text>
+    </g>
+
+    <!-- Badge résultat (gauche) -->
+    <rect x="8" y="109" width="88" height="42" rx="10" fill="var(--yk-accent)"/>
+    <text x="52" y="128" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.8)" font-family="system-ui">Objectif</text>
+    <text x="52" y="142" text-anchor="middle" font-size="13" font-weight="900" fill="white" font-family="system-ui">Top 3 Google</text>
+  </svg>
+)}
+
+<!-- ═══════════════════════════════════════════════
+     SEO — SERP Google stylisé
+═══════════════════════════════════════════════ -->
+{type === 'seo' && (
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true">
+    <!-- Barre de recherche Google -->
+    <rect x="10" y="10" width="330" height="36" rx="18" fill="var(--yk-surface)" stroke="var(--yk-border-2)" stroke-width="1.5"/>
+    <circle cx="38" cy="28" r="8" stroke="var(--yk-text-dim)" stroke-width="1.5" fill="none"/>
+    <line x1="44" y1="34" x2="50" y2="40" stroke="var(--yk-text-dim)" stroke-width="2" stroke-linecap="round"/>
+    <text x="62" y="32" font-size="9" fill="var(--yk-text-2)" font-family="system-ui">agence web Clermont-Ferrand</text>
+    <!-- Google couleurs -->
+    <text x="350" y="22" font-size="12" font-weight="900" fill="#4285F4" font-family="system-ui">G</text>
+    <text x="360" y="22" font-size="12" font-weight="900" fill="#EA4335" font-family="system-ui">o</text>
+    <text x="370" y="22" font-size="12" font-weight="900" fill="#FBBC05" font-family="system-ui">o</text>
+    <text x="380" y="22" font-size="12" font-weight="900" fill="#4285F4" font-family="system-ui">g</text>
+
+    <!-- Résultat #1 — YK Groupe (mis en avant) -->
+    <rect x="10" y="56" width="330" height="68" rx="10" fill="color-mix(in srgb,var(--yk-accent) 6%,transparent)" stroke="color-mix(in srgb,var(--yk-accent) 25%,transparent)" stroke-width="1.5"/>
+    <!-- Badge #1 -->
+    <rect x="18" y="64" width="22" height="14" rx="4" fill="var(--yk-accent)"/>
+    <text x="29" y="75" text-anchor="middle" font-size="8" fill="white" font-weight="900" font-family="system-ui">#1</text>
+    <text x="50" y="74" font-size="8" fill="var(--yk-text-dim)" font-family="system-ui">yk-groupe.com › agence-web</text>
+    <text x="18" y="92" font-size="11" fill="var(--yk-accent)" font-weight="700" font-family="system-ui">Agence Web Clermont-Ferrand — YK Groupe</text>
+    <text x="18" y="107" font-size="8" fill="var(--yk-text-muted)" font-family="system-ui">Agence digitale à Gerzat · 150+ clients · Devis gratuit sous 24h</text>
+    <!-- Étoiles -->
+    {[0,1,2,3,4].map(i => (
+      <text x={18 + i*12} y="120" font-size="9" fill="#f59e0b" font-family="system-ui">★</text>
+    ))}
+    <text x="80" y="120" font-size="8" fill="var(--yk-text-dim)" font-family="system-ui">5.0 (47 avis)</text>
+
+    <!-- Résultat #2 (concurrent 1) -->
+    <rect x="10" y="134" width="330" height="52" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+    <rect x="18" y="142" width="22" height="14" rx="4" fill="var(--yk-border-2)"/>
+    <text x="29" y="153" text-anchor="middle" font-size="8" fill="var(--yk-text-muted)" font-weight="700" font-family="system-ui">#2</text>
+    <text x="50" y="152" font-size="8" fill="var(--yk-text-dim)" font-family="system-ui">concurrent-agence.fr</text>
+    <text x="18" y="170" font-size="10" fill="var(--yk-text-2)" font-family="system-ui">Agence web locale — Clermont-Ferrand</text>
+    <text x="18" y="181" font-size="8" fill="var(--yk-text-muted)" font-family="system-ui">Design sur mesure, délais 6-8 semaines…</text>
+
+    <!-- Résultat #3 (concurrent 2 - flou) -->
+    <rect x="10" y="196" width="330" height="52" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1" opacity=".5"/>
+    <rect x="18" y="204" width="22" height="14" rx="4" fill="var(--yk-border)" opacity=".5"/>
+    <text x="29" y="215" text-anchor="middle" font-size="8" fill="var(--yk-text-dim)" font-weight="700" font-family="system-ui">#3</text>
+    <rect x="50" y="206" width="120" height="8" rx="3" fill="var(--yk-border)" opacity=".5"/>
+    <rect x="18" y="222" width="200" height="7" rx="3" fill="var(--yk-border)" opacity=".4"/>
+    <rect x="18" y="233" width="160" height="5" rx="2" fill="var(--yk-border)" opacity=".3"/>
+
+    <!-- Badge flottant -->
+    <g class="pi-float">
+      <rect x="348" y="56" width="44" height="44" rx="10" fill="var(--yk-accent)"/>
+      <text x="370" y="78" text-anchor="middle" font-size="18" font-weight="900" fill="white" font-family="system-ui">#1</text>
+      <text x="370" y="92" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.8)" font-family="system-ui">Google</text>
+    </g>
+  </svg>
+)}
+
+<!-- ═══════════════════════════════════════════════
+     GOOGLE ADS — Dashboard campagne
+═══════════════════════════════════════════════ -->
+{type === 'google-ads' && (
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true">
+    <!-- Carte principale dashboard -->
+    <rect x="10" y="10" width="240" height="240" rx="14" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1.5"/>
+    <!-- Titre -->
+    <text x="24" y="34" font-size="9" fill="var(--yk-text)" font-weight="700" font-family="system-ui">Campagne Search</text>
+    <rect x="180" y="22" width="58" height="16" rx="6" fill="rgba(74,222,128,0.12)" stroke="rgba(74,222,128,0.35)" stroke-width="1"/>
+    <text x="209" y="33" text-anchor="middle" font-size="7" fill="#16a34a" font-weight="700" font-family="system-ui">● Actif</text>
+
+    <!-- Graphique barres (clic-par-clic) -->
+    <rect x="24" y="50" width="212" height="90" rx="8" fill="var(--yk-surface-2)"/>
+    <!-- Axes -->
+    <line x1="44" y1="130" x2="226" y2="130" stroke="var(--yk-border)" stroke-width="0.75"/>
+    <line x1="44" y1="60" x2="44" y2="130" stroke="var(--yk-border)" stroke-width="0.75"/>
+    <!-- Barres avec valeurs croissantes -->
+    {[22,35,28,42,38,55,48,62,58,70,65,82].map((h, i) => (
+      <>
+        <rect x={48 + i*14} y={130-h} width="10" height={h} rx="2"
+          fill={i < 8 ? 'color-mix(in srgb,var(--yk-accent) 35%,transparent)' : 'var(--yk-accent)'}
+          class="pi-bar" style={`animation-delay:${i*0.06}s`}/>
+      </>
+    ))}
+
+    <!-- Métriques -->
+    <rect x="24" y="152" width="96" height="42" rx="8" fill="var(--yk-surface-2)"/>
+    <text x="34" y="168" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">CTR</text>
+    <text x="34" y="185" font-size="16" font-weight="900" fill="var(--yk-accent)" font-family="system-ui">8.4%</text>
+
+    <rect x="130" y="152" width="96" height="42" rx="8" fill="var(--yk-surface-2)"/>
+    <text x="140" y="168" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">CPC moyen</text>
+    <text x="140" y="185" font-size="16" font-weight="900" fill="#16a34a" font-family="system-ui">1.84€</text>
+
+    <!-- Conversions -->
+    <rect x="24" y="204" width="212" height="36" rx="8" fill="color-mix(in srgb,var(--yk-accent) 8%,transparent)" stroke="color-mix(in srgb,var(--yk-accent) 20%,transparent)" stroke-width="1"/>
+    <text x="34" y="220" font-size="8" fill="var(--yk-text)" font-weight="600" font-family="system-ui">Conversions ce mois</text>
+    <text x="196" y="228" text-anchor="end" font-size="16" font-weight="900" fill="var(--yk-accent)" font-family="system-ui">47</text>
+    <text x="34" y="232" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">↑ +23% vs mois précédent</text>
+
+    <!-- Badges droite -->
+    <g class="pi-float">
+      <rect x="264" y="10" width="128" height="52" rx="12" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+      <text x="280" y="30" font-size="8" fill="var(--yk-text-muted)" font-family="system-ui">ROI campagne</text>
+      <text x="280" y="52" font-size="24" font-weight="900" fill="var(--yk-accent)" font-family="system-ui">×2.4</text>
+    </g>
+    <g class="pi-float2">
+      <rect x="264" y="76" width="128" height="52" rx="12" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+      <text x="280" y="96" font-size="8" fill="var(--yk-text-muted)" font-family="system-ui">Activation</text>
+      <text x="280" y="118" font-size="24" font-weight="900" fill="#16a34a" font-family="system-ui">&lt;48h</text>
+    </g>
+    <g class="pi-float3">
+      <rect x="264" y="142" width="128" height="52" rx="12" fill="var(--yk-accent)"/>
+      <text x="280" y="162" font-size="8" fill="rgba(255,255,255,.8)" font-family="system-ui">Budget maîtrisé</text>
+      <text x="280" y="184" font-size="22" font-weight="900" fill="white" font-family="system-ui">0€ fixe</text>
+    </g>
+  </svg>
+)}
+
+<!-- ═══════════════════════════════════════════════
+     RÉSEAUX SOCIAUX — Constellation sociale
+═══════════════════════════════════════════════ -->
+{type === 'reseaux-sociaux' && (
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true">
+    <!-- Lignes de connexion entre plateformes -->
+    <line x1="120" y1="80" x2="200" y2="130" stroke="var(--yk-border-2)" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="280" y1="80" x2="200" y2="130" stroke="var(--yk-border-2)" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="200" y1="190" x2="200" y2="130" stroke="var(--yk-border-2)" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="120" y1="80" x2="280" y2="80" stroke="var(--yk-border)" stroke-width="0.75" stroke-dasharray="3 4"/>
+
+    <!-- Nœud central -->
+    <circle cx="200" cy="130" r="28" fill="color-mix(in srgb,var(--yk-accent) 10%,transparent)" stroke="var(--yk-accent)" stroke-width="1.5"/>
+    <text x="200" y="126" text-anchor="middle" font-size="8" fill="var(--yk-accent)" font-weight="700" font-family="system-ui">YK</text>
+    <text x="200" y="138" text-anchor="middle" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">Groupe</text>
+
+    <!-- Instagram (haut gauche) -->
+    <g class="pi-float">
+      <circle cx="120" cy="80" r="38" fill="white" stroke="var(--yk-border)" stroke-width="1"/>
+      <!-- Dégradé Instagram simulé -->
+      <circle cx="120" cy="80" r="34" fill="url(#ig-grad)" opacity=".08"/>
+      <!-- Icon Instagram simplifié -->
+      <rect x="106" y="66" width="28" height="28" rx="7" stroke="url(#ig-grad)" stroke-width="2" fill="none"/>
+      <circle cx="120" cy="80" r="8" stroke="url(#ig-grad)" stroke-width="1.5" fill="none"/>
+      <circle cx="129" cy="71" r="2" fill="#E1306C"/>
+      <text x="120" y="100" text-anchor="middle" font-size="7" fill="var(--yk-text-2)" font-weight="700" font-family="system-ui">Instagram</text>
+      <!-- Metric -->
+      <text x="120" y="111" text-anchor="middle" font-size="7" fill="#E1306C" font-family="system-ui">+62% reach</text>
+    </g>
+    <defs>
+      <linearGradient id="ig-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#833AB4"/>
+        <stop offset="50%" stop-color="#E1306C"/>
+        <stop offset="100%" stop-color="#F77737"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Facebook (haut droite) -->
+    <g class="pi-float2">
+      <circle cx="280" cy="80" r="38" fill="white" stroke="var(--yk-border)" stroke-width="1"/>
+      <!-- Icon Facebook simplifié -->
+      <text x="280" y="88" text-anchor="middle" font-size="26" font-weight="900" fill="#1877F2" font-family="system-ui">f</text>
+      <text x="280" y="100" text-anchor="middle" font-size="7" fill="var(--yk-text-2)" font-weight="700" font-family="system-ui">Facebook</text>
+      <text x="280" y="111" text-anchor="middle" font-size="7" fill="#1877F2" font-family="system-ui">×3 visibilité</text>
+    </g>
+
+    <!-- LinkedIn (bas centre) -->
+    <g class="pi-float3">
+      <circle cx="200" cy="200" r="38" fill="white" stroke="var(--yk-border)" stroke-width="1"/>
+      <!-- Icon LinkedIn simplifié -->
+      <rect x="186" y="186" width="28" height="28" rx="6" fill="#0A66C2"/>
+      <text x="200" y="205" text-anchor="middle" font-size="14" font-weight="900" fill="white" font-family="system-ui">in</text>
+      <text x="200" y="224" text-anchor="middle" font-size="7" fill="var(--yk-text-2)" font-weight="700" font-family="system-ui">LinkedIn</text>
+      <text x="200" y="235" text-anchor="middle" font-size="7" fill="#0A66C2" font-family="system-ui">B2B leads</text>
+    </g>
+
+    <!-- Métriques flottantes -->
+    <g class="pi-float">
+      <rect x="10" y="10" width="80" height="36" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+      <text x="20" y="28" font-size="8" fill="var(--yk-text-muted)" font-family="system-ui">Posts/sem</text>
+      <text x="20" y="40" font-size="12" font-weight="900" fill="var(--yk-accent)" font-family="system-ui">3-5</text>
+    </g>
+    <g class="pi-float2">
+      <rect x="310" y="10" width="80" height="36" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+      <text x="320" y="28" font-size="8" fill="var(--yk-text-muted)" font-family="system-ui">Engagement</text>
+      <text x="320" y="40" font-size="12" font-weight="900" fill="#E1306C" font-family="system-ui">+62%</text>
+    </g>
+  </svg>
+)}
