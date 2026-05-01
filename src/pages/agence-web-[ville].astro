@@ -3,6 +3,7 @@ export const prerender = true;
 
 import PageLayout from '@layouts/PageLayout.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
 import { villes } from '@/data/villes';
 import type { VilleData } from '@/data/villes';
 
@@ -33,6 +34,7 @@ const { name, frontmatter, subtitle, services, arguments_ } = ville;
     { value: `Basés à 63`, label: '' },
   ]}
 >
+  <PageIllustration slot="illustration" type="agence-web" />
   <!-- KPIs locaux -->
   <section class="relative overflow-hidden bg-yk-bg py-12">
     <div class="yk-container">

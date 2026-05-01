@@ -1,5 +1,5 @@
 ---
-type PageType = 'notre-histoire' | 'nos-realisations' | 'faq' | 'contact' | 'creation-web' | 'site-vitrine' | 'site-ecommerce' | 'hebergement' | 'strategie-digitale' | 'seo' | 'google-ads' | 'reseaux-sociaux';
+type PageType = 'notre-histoire' | 'nos-realisations' | 'faq' | 'contact' | 'creation-web' | 'site-vitrine' | 'site-ecommerce' | 'hebergement' | 'strategie-digitale' | 'seo' | 'google-ads' | 'reseaux-sociaux' | 'agence-web';
 
 interface Props { type: PageType }
 const { type } = Astro.props;
@@ -840,5 +840,117 @@ const { type } = Astro.props;
       <text x="320" y="28" font-size="8" fill="var(--yk-text-muted)" font-family="system-ui">Engagement</text>
       <text x="320" y="40" font-size="12" font-weight="900" fill="#E1306C" font-family="system-ui">+62%</text>
     </g>
+  </svg>
+)}
+
+<!-- ═══════════════════════════════════════════════
+     AGENCE WEB [VILLE] — Carte locale + SERP
+═══════════════════════════════════════════════ -->
+{type === 'agence-web' && (
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true">
+    <!-- ── Fond carte stylisé (grille + rues) ── -->
+    <rect x="10" y="10" width="240" height="240" rx="14" fill="var(--yk-surface-2)" stroke="var(--yk-border)" stroke-width="1.5"/>
+    <!-- Rues horizontales -->
+    <line x1="10" y1="65"  x2="250" y2="65"  stroke="var(--yk-border-2)" stroke-width="0.75"/>
+    <line x1="10" y1="108" x2="250" y2="108" stroke="var(--yk-border-2)" stroke-width="0.75"/>
+    <line x1="10" y1="152" x2="250" y2="152" stroke="var(--yk-border-2)" stroke-width="0.75"/>
+    <line x1="10" y1="195" x2="250" y2="195" stroke="var(--yk-border-2)" stroke-width="0.75"/>
+    <!-- Rues verticales -->
+    <line x1="68"  y1="10" x2="68"  y2="250" stroke="var(--yk-border-2)" stroke-width="0.75"/>
+    <line x1="130" y1="10" x2="130" y2="250" stroke="var(--yk-border-2)" stroke-width="0.75"/>
+    <line x1="192" y1="10" x2="192" y2="250" stroke="var(--yk-border-2)" stroke-width="0.75"/>
+    <!-- Îlots / quartiers -->
+    <rect x="20"  y="75"  width="38" height="24" rx="4" fill="color-mix(in srgb,var(--yk-accent) 6%,transparent)"/>
+    <rect x="80"  y="115" width="40" height="28" rx="4" fill="color-mix(in srgb,var(--yk-accent) 6%,transparent)"/>
+    <rect x="142" y="75"  width="40" height="28" rx="4" fill="color-mix(in srgb,var(--yk-accent) 6%,transparent)"/>
+    <rect x="20"  y="162" width="38" height="24" rx="4" fill="color-mix(in srgb,var(--yk-accent) 6%,transparent)"/>
+    <rect x="142" y="162" width="40" height="24" rx="4" fill="color-mix(in srgb,var(--yk-accent) 6%,transparent)"/>
+
+    <!-- ── Épingle carte principale (YK Groupe) ── -->
+    <g class="pi-float">
+      <!-- Ombre épingle -->
+      <ellipse cx="130" cy="152" rx="12" ry="4" fill="rgba(0,0,0,0.12)"/>
+      <!-- Corps épingle -->
+      <path d="M130 25 C113 25 100 38 100 54 C100 75 130 100 130 100 C130 100 160 75 160 54 C160 38 147 25 130 25 Z"
+        fill="var(--yk-accent)" stroke="color-mix(in srgb,var(--yk-accent) 60%,black)" stroke-width="1.5"/>
+      <!-- Cercle blanc intérieur -->
+      <circle cx="130" cy="54" r="14" fill="white"/>
+      <!-- Lettre YK -->
+      <text x="130" y="51" text-anchor="middle" font-size="8" font-weight="900" fill="var(--yk-accent)" font-family="system-ui">YK</text>
+      <text x="130" y="61" text-anchor="middle" font-size="6" fill="var(--yk-accent)" font-family="system-ui">web</text>
+    </g>
+    <!-- Ring ping autour de l'épingle -->
+    <circle cx="130" cy="54" r="28" stroke="var(--yk-accent)" stroke-width="1" fill="none" class="pi-ping" opacity=".4"/>
+    <circle cx="130" cy="54" r="28" stroke="var(--yk-accent)" stroke-width="0.75" fill="none" class="pi-ping pi-stagger-3" opacity=".25"/>
+
+    <!-- ── Mini épingles secondaires (autres villes) ── -->
+    <g class="pi-float2 pi-stagger-1">
+      <circle cx="68"  cy="108" r="6" fill="color-mix(in srgb,var(--yk-accent) 50%,transparent)" stroke="var(--yk-accent)" stroke-width="1"/>
+      <line x1="68" y1="114" x2="68" y2="118" stroke="var(--yk-accent)" stroke-width="1.5"/>
+    </g>
+    <g class="pi-float3 pi-stagger-2">
+      <circle cx="192" cy="108" r="5" fill="color-mix(in srgb,var(--yk-accent) 40%,transparent)" stroke="var(--yk-accent)" stroke-width="1"/>
+      <line x1="192" y1="113" x2="192" y2="117" stroke="var(--yk-accent)" stroke-width="1.5"/>
+    </g>
+    <g class="pi-float pi-stagger-3">
+      <circle cx="68"  cy="195" r="5" fill="color-mix(in srgb,var(--yk-accent) 35%,transparent)" stroke="var(--yk-accent)" stroke-width="1"/>
+      <line x1="68" y1="200" x2="68" y2="204" stroke="var(--yk-accent)" stroke-width="1.5"/>
+    </g>
+    <g class="pi-float2 pi-stagger-4">
+      <circle cx="192" cy="195" r="5" fill="color-mix(in srgb,var(--yk-accent) 35%,transparent)" stroke="var(--yk-accent)" stroke-width="1"/>
+      <line x1="192" y1="200" x2="192" y2="204" stroke="var(--yk-accent)" stroke-width="1.5"/>
+    </g>
+
+    <!-- ── Panel SERP droite ── -->
+    <!-- Fond panel -->
+    <rect x="262" y="10" width="130" height="240" rx="12" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
+    <!-- Titre panel -->
+    <text x="327" y="30" text-anchor="middle" font-size="8" font-weight="700" fill="var(--yk-text-muted)" font-family="system-ui">SERP Google</text>
+
+    <!-- Résultat #1 — YK (mis en avant) -->
+    <rect x="270" y="38" width="114" height="56" rx="8" fill="color-mix(in srgb,var(--yk-accent) 10%,transparent)" stroke="color-mix(in srgb,var(--yk-accent) 30%,transparent)" stroke-width="1" class="pi-glow"/>
+    <!-- Badge #1 -->
+    <rect x="274" y="42" width="18" height="12" rx="3" fill="var(--yk-accent)"/>
+    <text x="283" y="51" text-anchor="middle" font-size="7" font-weight="900" fill="white" font-family="system-ui">#1</text>
+    <!-- URL YK -->
+    <text x="298" y="52" font-size="6.5" fill="var(--yk-accent)" font-weight="700" font-family="system-ui">yk-groupe.com</text>
+    <!-- Titre résultat -->
+    <text x="274" y="66" font-size="7" font-weight="600" fill="var(--yk-text)" font-family="system-ui">Agence Web · Auvergne</text>
+    <!-- Étoiles avis -->
+    <text x="274" y="79" font-size="8" fill="#FBBF24" font-family="system-ui">★★★★★</text>
+    <text x="318" y="79" font-size="6" fill="var(--yk-text-muted)" font-family="system-ui">5.0 (47)</text>
+    <!-- Lien vers site -->
+    <text x="274" y="89" font-size="6" fill="var(--yk-text-dim)" font-family="system-ui">yk-groupe.com ›</text>
+
+    <!-- Résultat #2 (grisé) -->
+    <rect x="270" y="100" width="114" height="40" rx="8" fill="var(--yk-surface-2)" stroke="var(--yk-border)" stroke-width="1"/>
+    <rect x="274" y="104" width="18" height="12" rx="3" fill="var(--yk-surface-3)"/>
+    <text x="283" y="113" text-anchor="middle" font-size="7" font-weight="700" fill="var(--yk-text-muted)" font-family="system-ui">#2</text>
+    <text x="298" y="113" font-size="6" fill="var(--yk-text-dim)" font-family="system-ui">concurrent.fr</text>
+    <text x="274" y="126" font-size="6.5" fill="var(--yk-text-muted)" font-family="system-ui">Agence digitale locale</text>
+    <text x="274" y="136" font-size="6" fill="var(--yk-text-dim)" font-family="system-ui">★★★☆☆ 3.2 (12)</text>
+
+    <!-- Résultat #3 (plus grisé) -->
+    <rect x="270" y="146" width="114" height="36" rx="8" fill="var(--yk-surface-2)" stroke="var(--yk-border)" stroke-width="0.75" opacity=".7"/>
+    <rect x="274" y="150" width="18" height="12" rx="3" fill="var(--yk-surface-3)" opacity=".6"/>
+    <text x="283" y="159" text-anchor="middle" font-size="7" font-weight="700" fill="var(--yk-text-dim)" font-family="system-ui">#3</text>
+    <text x="298" y="159" font-size="6" fill="var(--yk-text-dim)" font-family="system-ui">autre-agence.fr</text>
+    <text x="274" y="172" font-size="6" fill="var(--yk-text-dim)" font-family="system-ui">Création site internet...</text>
+
+    <!-- ── Barres métriques SEO (bas panel) ── -->
+    <rect x="270" y="192" width="114" height="50" rx="8" fill="var(--yk-surface-2)"/>
+    <text x="280" y="206" font-size="6.5" font-weight="700" fill="var(--yk-text-muted)" font-family="system-ui">Score local SEO</text>
+    <!-- Barre 1: Visibilité -->
+    <text x="280" y="219" font-size="6" fill="var(--yk-text-dim)" font-family="system-ui">Visibilité</text>
+    <rect x="318" y="212" width="58" height="5" rx="2" fill="var(--yk-border)"/>
+    <rect x="318" y="212" width="52" height="5" rx="2" fill="var(--yk-accent)" class="pi-bar" style="animation-delay:0.3s"/>
+    <!-- Barre 2: Avis -->
+    <text x="280" y="231" font-size="6" fill="var(--yk-text-dim)" font-family="system-ui">Avis Google</text>
+    <rect x="318" y="224" width="58" height="5" rx="2" fill="var(--yk-border)"/>
+    <rect x="318" y="224" width="58" height="5" rx="2" fill="#FBBF24" class="pi-bar" style="animation-delay:0.5s"/>
+    <!-- Barre 3: Vitesse -->
+    <text x="280" y="243" font-size="6" fill="var(--yk-text-dim)" font-family="system-ui">Vitesse</text>
+    <rect x="318" y="236" width="58" height="5" rx="2" fill="var(--yk-border)"/>
+    <rect x="318" y="236" width="55" height="5" rx="2" fill="#4ade80" class="pi-bar" style="animation-delay:0.7s"/>
   </svg>
 )}

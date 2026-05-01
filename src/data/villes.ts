@@ -4,7 +4,7 @@ export interface ServiceItem {
   title: string;
   description: string;
   href: string;
-  label: string;
+  label?: string;
 }
 
 export interface ArgumentItem {
@@ -785,6 +785,1488 @@ export const villes: VilleData[] = [
         title: 'ROI mesurable',
         detail:
           'Positions Google suivies, trafic analysé, leads comptabilisés. Vous savez exactement ce que votre investissement digital vous rapporte, mois après mois.',
+      },
+    ],
+  },
+
+  // ── Nouvelles villes ────────────────────────────────────────────
+
+  {
+    slug: 'gerzat',
+    name: 'Gerzat',
+    frontmatter: {
+      title: 'Agence web à Gerzat — YK Groupe',
+      description:
+        'YK Groupe, agence web basée à Gerzat (63360). Création de site internet, SEO et Google Ads pour les TPE/PME du Puy-de-Dôme. Devis gratuit sous 24h.',
+      canonical: 'https://yk-groupe.com/agence-web-gerzat/',
+      ogImage: '/og/default.jpg',
+      keywords: ['agence web Gerzat', 'création site Gerzat', 'SEO Gerzat', 'agence digitale 63360'],
+      schema: {
+        type: 'Service',
+        breadcrumb: [
+          { name: 'Accueil', url: '/' },
+          { name: 'Agence web Gerzat', url: '/agence-web-gerzat/' },
+        ],
+        service: {
+          name: 'Agence web à Gerzat',
+          description: 'Création de site internet, SEO local et Google Ads pour les TPE/PME de Gerzat et du Puy-de-Dôme.',
+          areaServed: ['Gerzat', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+        },
+        faq: [
+          {
+            question: 'YK Groupe est-il vraiment basé à Gerzat ?',
+            answer:
+              'Oui, notre agence est installée à Gerzat (63360), au cœur du bassin clermontois. Nous pouvons nous déplacer chez vous pour le premier rendez-vous.',
+          },
+          {
+            question: 'Quel est le délai pour créer un site internet à Gerzat ?',
+            answer:
+              'Un site vitrine est livré en 3 à 5 semaines. Un site e-commerce complexe nécessite 6 à 10 semaines. Vous recevez un devis précis sous 24h.',
+          },
+          {
+            question: 'Proposez-vous le référencement SEO pour les entreprises de Gerzat ?',
+            answer:
+              'Absolument. Notre équipe SEO optimise votre visibilité sur Gerzat, Clermont-Ferrand et l\'ensemble du Puy-de-Dôme. Résultats mesurables dès 3 mois.',
+          },
+          {
+            question: 'Comment démarrer un projet web avec YK Groupe à Gerzat ?',
+            answer:
+              'Contactez-nous via le formulaire ou par téléphone. Nous répondons sous 24h avec une proposition personnalisée adaptée à votre secteur et votre budget.',
+          },
+        ],
+      },
+    },
+    subtitle:
+      'Votre agence web à Gerzat — expertise locale, résultats prouvés. Nous créons des sites performants et pilotez votre visibilité Google pour les entreprises du 63.',
+    servicesSubheading: 'entreprises de Gerzat',
+    servicesDesc:
+      'Basés à Gerzat, nous connaissons le tissu économique local. Création de site, SEO, Google Ads : des solutions digitales sur-mesure pour vos clients du secteur.',
+    argumentsDesc:
+      'Choisir YK Groupe c\'est faire confiance à l\'agence locale. Nous intervenons rapidement, connaissons vos concurrents et livrons des sites qui convertissent.',
+    ctaCardStrong: 'Votre voisin digital à Gerzat',
+    ctaCardBody:
+      'À deux pas de chez vous, notre équipe conçoit des sites internet qui génèrent des contacts qualifiés pour votre activité.',
+    services: [
+      {
+        title: 'Création de site internet',
+        description:
+          'Site vitrine ou e-commerce, livré en 3 à 5 semaines, optimisé mobile, Lighthouse 100/100.',
+        href: '/creation-de-site-internet/',
+      },
+      {
+        title: 'Référencement SEO local',
+        description:
+          'Positionnement top 3 Google sur "votre métier + Gerzat / Clermont-Ferrand". Audit SEO offert.',
+        href: '/strategie-digitale/referencement-seo/',
+      },
+      {
+        title: 'Google Ads & visibilité',
+        description:
+          'Campagnes Search gérées au ROI. Budget maîtrisé, leads qualifiés dès la première semaine.',
+        href: '/strategie-digitale/google-ads/',
+      },
+    ],
+    arguments_: [
+      {
+        title: 'Agence installée à Gerzat',
+        detail:
+          'Nous sommes vos voisins. Rendez-vous sur place possible, réactivité maximale, connaissance du marché local.',
+      },
+      {
+        title: 'Sites livrés en 3 semaines',
+        detail:
+          'Processus rodé sur 150+ projets. Pas de surprise ni de dépassement : devis fixe, délai tenu.',
+      },
+      {
+        title: 'SEO qui génère des leads',
+        detail:
+          'Nos clients remontent en top 3 Google en moins de 4 mois sur leurs mots-clés stratégiques locaux.',
+      },
+      {
+        title: 'Support réactif en 63',
+        detail:
+          'Modification urgente ? Panne hébergement ? Notre équipe Gerzat répond sous 2h en heures ouvrées.',
+      },
+    ],
+  },
+
+  {
+    slug: 'clermont-ferrand',
+    name: 'Clermont-Ferrand',
+    frontmatter: {
+      title: 'Agence web Clermont-Ferrand — YK Groupe',
+      description:
+        'Agence web à Clermont-Ferrand : création de site, SEO, Google Ads. YK Groupe accompagne les TPE/PME auvergnates vers le top Google. Devis gratuit sous 24h.',
+      canonical: 'https://yk-groupe.com/agence-web-clermont-ferrand/',
+      ogImage: '/og/default.jpg',
+      keywords: [
+        'agence web Clermont-Ferrand',
+        'création site Clermont-Ferrand',
+        'SEO Clermont-Ferrand',
+        'agence digitale 63000',
+      ],
+      schema: {
+        type: 'Service',
+        breadcrumb: [
+          { name: 'Accueil', url: '/' },
+          { name: 'Agence web Clermont-Ferrand', url: '/agence-web-clermont-ferrand/' },
+        ],
+        service: {
+          name: 'Agence web à Clermont-Ferrand',
+          description: 'Création de site internet, SEO local et Google Ads pour les TPE/PME de Clermont-Ferrand et d\'Auvergne.',
+          areaServed: ['Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+        },
+        faq: [
+          {
+            question: 'Pourquoi choisir YK Groupe comme agence web à Clermont-Ferrand ?',
+            answer:
+              'Basée à Gerzat, notre agence intervient quotidiennement à Clermont-Ferrand. 150+ clients locaux, Lighthouse 100/100, devis gratuit sous 24h — résultats prouvés.',
+          },
+          {
+            question: 'Quel budget prévoir pour un site internet à Clermont-Ferrand ?',
+            answer:
+              'Un site vitrine professionnel démarre à partir de 1 500 €. Un e-commerce débute à 2 500 €. Chaque projet fait l\'objet d\'un devis personnalisé gratuit.',
+          },
+          {
+            question: 'Combien de temps pour apparaître sur Google à Clermont-Ferrand ?',
+            answer:
+              'Avec notre SEO local, les premiers résultats sont visibles en 4 à 8 semaines. Top 3 sur les mots-clés ciblés en 3 à 6 mois selon la concurrence.',
+          },
+          {
+            question: 'Intervenez-vous pour des clients à Clermont-Ferrand uniquement ?',
+            answer:
+              'Non, nous couvrons tout le Puy-de-Dôme et l\'Auvergne. Clermont-Ferrand est notre principale zone d\'intervention, mais nous travaillons avec des clients dans toute la région.',
+          },
+        ],
+      },
+    },
+    subtitle:
+      'L\'agence web de référence en Auvergne, à votre service à Clermont-Ferrand. Sites performants, SEO local, Google Ads — votre croissance digitale commence ici.',
+    servicesSubheading: 'entreprises clermontoises',
+    servicesDesc:
+      'Clermont-Ferrand est notre terrain de jeu. De la Zac du Brezet aux Carmes, nous connaissons votre marché et vos concurrents locaux. Votre site va les dépasser.',
+    argumentsDesc:
+      'Choisir YK Groupe à Clermont-Ferrand c\'est bénéficier de l\'expertise d\'une agence locale engagée, avec des résultats mesurables et un interlocuteur dédié.',
+    ctaCardStrong: 'Top agence web à Clermont-Ferrand',
+    ctaCardBody:
+      '150+ clients auvergnats nous font confiance. Rejoignez-les et faites passer votre activité au niveau supérieur grâce à un site internet qui performe vraiment.',
+    services: [
+      {
+        title: 'Création de site internet',
+        description:
+          'Site vitrine ou boutique en ligne, responsive, Lighthouse 100/100, livré clé en main en 3 à 5 semaines.',
+        href: '/creation-de-site-internet/',
+      },
+      {
+        title: 'SEO Clermont-Ferrand',
+        description:
+          'Audit SEO offert, stratégie mots-clés locaux, optimisation technique — top 3 Google garanti contractuellement.',
+        href: '/strategie-digitale/referencement-seo/',
+      },
+      {
+        title: 'Google Ads Clermont-Ferrand',
+        description:
+          'Campagnes publicitaires pilotées au ROI. Pas de budget gaspillé — uniquement des leads qualifiés pour votre secteur.',
+        href: '/strategie-digitale/google-ads/',
+      },
+    ],
+    arguments_: [
+      {
+        title: 'Expert du marché clermontois',
+        detail:
+          'Nous connaissons vos concurrents locaux, vos clients cibles et les spécificités du marché de Clermont-Ferrand. Une longueur d\'avance dès le départ.',
+      },
+      {
+        title: 'Lighthouse 100/100 garanti',
+        detail:
+          'Chaque site livré score 100 en Performance, Accessibilité, SEO et Best Practices Lighthouse. C\'est notre standard, pas une option.',
+      },
+      {
+        title: 'Résultats SEO en 3 mois',
+        detail:
+          'Nos stratégies SEO locales placent vos pages en top 3 Google sur "votre métier + Clermont-Ferrand" en moins de 6 mois.',
+      },
+      {
+        title: 'Devis gratuit sous 24h',
+        detail:
+          'Envoyez votre demande ce soir, recevez un devis complet et personnalisé demain matin. Pas d\'engagement, pas de frais cachés.',
+      },
+    ],
+  },
+
+  {
+    slug: 'beaumont',
+    name: 'Beaumont',
+    frontmatter: {
+      title: 'Agence web à Beaumont (63) — YK Groupe',
+      description:
+        'Agence web à Beaumont : création de site internet, SEO local et Google Ads pour les entreprises du Puy-de-Dôme. YK Groupe, résultats prouvés. Devis gratuit.',
+      canonical: 'https://yk-groupe.com/agence-web-beaumont/',
+      ogImage: '/og/default.jpg',
+      keywords: ['agence web Beaumont', 'création site Beaumont 63', 'SEO Beaumont Puy-de-Dôme'],
+      schema: {
+        type: 'Service',
+        breadcrumb: [
+          { name: 'Accueil', url: '/' },
+          { name: 'Agence web Beaumont', url: '/agence-web-beaumont/' },
+        ],
+        service: {
+          name: 'Agence web à Beaumont',
+          description: 'Création de site internet, SEO local et Google Ads pour les entreprises de Beaumont et du Puy-de-Dôme.',
+          areaServed: ['Beaumont', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+        },
+        faq: [
+          {
+            question: 'YK Groupe intervient-il à Beaumont dans le Puy-de-Dôme ?',
+            answer:
+              'Oui, nous accompagnons les entreprises de Beaumont (63110) et des communes voisines. Rendez-vous sur place ou en visioconférence selon votre préférence.',
+          },
+          {
+            question: 'Quel type de site internet pouvez-vous créer pour mon entreprise à Beaumont ?',
+            answer:
+              'Vitrine, e-commerce, portfolio ou landing page — nous créons tous types de sites, adaptés à votre secteur et optimisés pour Google.',
+          },
+          {
+            question: 'Combien coûte un site vitrine pour une PME à Beaumont ?',
+            answer:
+              'Nos sites vitrines professionnels démarrent à 1 500 €, tout compris (design, développement, SEO de base, hébergement). Devis gratuit sous 24h.',
+          },
+          {
+            question: 'Comment améliorer le référencement de mon site à Beaumont ?',
+            answer:
+              'Nous réalisons un audit SEO complet de votre site existant, puis mettons en œuvre une stratégie locale ciblée sur Beaumont, Clermont-Ferrand et le 63.',
+          },
+        ],
+      },
+    },
+    subtitle:
+      'YK Groupe vous accompagne à Beaumont pour votre projet digital. Site internet rapide, SEO local efficace et Google Ads rentable — expertise Auvergne à votre service.',
+    servicesSubheading: 'entreprises de Beaumont',
+    servicesDesc:
+      'Commune résidentielle et commerciale au sud de Clermont-Ferrand, Beaumont mérite une stratégie digitale locale. Nous la concevons pour vous, clé en main.',
+    argumentsDesc:
+      'Notre agence de Gerzat intervient à Beaumont et dans tout le Puy-de-Dôme. Proximité, réactivité et expertise technique au même tarif qu\'à Clermont-Ferrand.',
+    ctaCardStrong: 'Votre site internet à Beaumont, prêt en 3 semaines',
+    ctaCardBody:
+      'Devis gratuit sous 24h, accompagnement personnalisé, résultats visibles rapidement. Commencez maintenant.',
+    services: [
+      {
+        title: 'Création de site internet',
+        description: 'Site vitrine ou e-commerce livré en 3 à 5 semaines, optimisé mobile et SEO.',
+        href: '/creation-de-site-internet/',
+      },
+      {
+        title: 'Référencement SEO local',
+        description: 'Visibilité Google sur Beaumont, Clermont-Ferrand et le Puy-de-Dôme. Résultats mesurables.',
+        href: '/strategie-digitale/referencement-seo/',
+      },
+      {
+        title: 'Campagnes Google Ads',
+        description: 'Publicité ciblée sur votre zone de chalandise. Budget maîtrisé, ROI maximum.',
+        href: '/strategie-digitale/google-ads/',
+      },
+    ],
+    arguments_: [
+      {
+        title: 'Proximité Beaumont / Clermont',
+        detail:
+          'Notre agence est à quelques minutes de Beaumont. Intervention rapide, réunions sur place possibles.',
+      },
+      {
+        title: 'Sites mobile-first ultra-rapides',
+        detail:
+          'Chaque site livré charge en moins d\'une seconde sur mobile. Performance = meilleur classement Google.',
+      },
+      {
+        title: 'SEO local ciblé 63',
+        detail:
+          'Mots-clés "votre métier + Beaumont / Clermont-Ferrand" optimisés pour dominer la concurrence locale.',
+      },
+      {
+        title: '150+ clients satisfaits en Auvergne',
+        detail:
+          'Notre référence locale parle d\'elle-même. Rejoignez le réseau d\'entreprises qui nous font confiance dans le Puy-de-Dôme.',
+      },
+    ],
+  },
+
+  {
+    slug: 'ceyrat',
+    name: 'Ceyrat',
+    frontmatter: {
+      title: 'Agence web à Ceyrat (63) — YK Groupe',
+      description:
+        'Agence web à Ceyrat : création site internet, SEO et Google Ads pour TPE/PME du Puy-de-Dôme. Expertise locale, Lighthouse 100/100. Devis gratuit sous 24h.',
+      canonical: 'https://yk-groupe.com/agence-web-ceyrat/',
+      ogImage: '/og/default.jpg',
+      keywords: ['agence web Ceyrat', 'création site Ceyrat 63', 'SEO Ceyrat', 'agence digitale Ceyrat'],
+      schema: {
+        type: 'Service',
+        breadcrumb: [
+          { name: 'Accueil', url: '/' },
+          { name: 'Agence web Ceyrat', url: '/agence-web-ceyrat/' },
+        ],
+        service: {
+          name: 'Agence web à Ceyrat',
+          description: 'Création de site internet, SEO local et Google Ads pour les entreprises de Ceyrat et du Puy-de-Dôme.',
+          areaServed: ['Ceyrat', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+        },
+        faq: [
+          {
+            question: 'Pouvez-vous créer un site internet pour mon entreprise à Ceyrat ?',
+            answer:
+              'Bien sûr ! Nous intervenons à Ceyrat (63122) et dans toutes les communes du Puy-de-Dôme. Devis gratuit sous 24h, livraison en 3 à 5 semaines.',
+          },
+          {
+            question: 'Quel est le coût d\'un site e-commerce pour une boutique à Ceyrat ?',
+            answer:
+              'Un site e-commerce professionnel démarre à 2 500 € chez YK Groupe. Paiement en ligne, gestion des stocks, livraison — tout est inclus dans notre offre sur-mesure.',
+          },
+          {
+            question: 'Le SEO est-il efficace pour les entreprises situées à Ceyrat ?',
+            answer:
+              'Absolument. Le SEO local vous positionne sur "votre activité + Ceyrat / Clermont-Ferrand". Vos clients vous trouvent avant vos concurrents.',
+          },
+          {
+            question: 'Proposez-vous un suivi après la mise en ligne du site à Ceyrat ?',
+            answer:
+              'Oui, nous assurons la maintenance, les mises à jour de sécurité et le suivi mensuel des performances SEO. Votre site reste performant dans la durée.',
+          },
+        ],
+      },
+    },
+    subtitle:
+      'Agence web à portée de Ceyrat : sites internet rapides, SEO local et publicité Google pour propulser votre activité sur la première page des résultats.',
+    servicesSubheading: 'entreprises de Ceyrat',
+    servicesDesc:
+      'Ceyrat est une commune dynamique du sud clermontois. Nous créons des sites internet qui mettent en valeur votre savoir-faire auprès de vos clients locaux et au-delà.',
+    argumentsDesc:
+      'Réactivité, expertise technique et connaissance du marché local : c\'est ce que YK Groupe apporte aux entreprises de Ceyrat et du Puy-de-Dôme.',
+    ctaCardStrong: 'Votre agence web partenaire à Ceyrat',
+    ctaCardBody:
+      'Création de site, SEO ou Google Ads — nous bâtissons votre présence digitale locale avec rigueur et transparence.',
+    services: [
+      {
+        title: 'Site internet professionnel',
+        description: 'Design soigné, chargement ultra-rapide, référencement intégré. Livré en 3 semaines.',
+        href: '/creation-de-site-internet/',
+      },
+      {
+        title: 'SEO local Ceyrat & 63',
+        description: 'Audit gratuit, stratégie sur-mesure, top Google sur vos mots-clés locaux.',
+        href: '/strategie-digitale/referencement-seo/',
+      },
+      {
+        title: 'Google Ads rentable',
+        description: 'Campagnes pilotées au résultat, budget optimisé, leads qualifiés pour votre secteur.',
+        href: '/strategie-digitale/google-ads/',
+      },
+    ],
+    arguments_: [
+      {
+        title: 'Intervention rapide dans le 63',
+        detail:
+          'Basés à Gerzat, nous sommes à moins de 20 minutes de Ceyrat. Rendez-vous sur place ou en visioconférence, à votre convenance.',
+      },
+      {
+        title: 'Performance Lighthouse garantie',
+        detail:
+          '100/100 en Performance, SEO, Accessibilité et Best Practices sur chaque site livré. Aucun compromis sur la qualité.',
+      },
+      {
+        title: 'Stratégie SEO locale sur-mesure',
+        detail:
+          'Mots-clés Ceyrat et alentours, fiches Google Business Profile optimisées, backlinks locaux — une stratégie complète.',
+      },
+      {
+        title: 'Transparence totale',
+        detail:
+          'Devis fixe, pas de surcoût caché, reporting mensuel accessible. Vous savez toujours où en est votre projet.',
+      },
+    ],
+  },
+
+  {
+    slug: 'royat',
+    name: 'Royat',
+    frontmatter: {
+      title: 'Agence web à Royat (63) — YK Groupe',
+      description:
+        'Agence web à Royat : création de site internet haut de gamme, SEO local et Google Ads. YK Groupe accompagne les professionnels de Royat et du 63. Devis gratuit.',
+      canonical: 'https://yk-groupe.com/agence-web-royat/',
+      ogImage: '/og/default.jpg',
+      keywords: ['agence web Royat', 'création site Royat 63', 'SEO Royat', 'site internet Royat'],
+      schema: {
+        type: 'Service',
+        breadcrumb: [
+          { name: 'Accueil', url: '/' },
+          { name: 'Agence web Royat', url: '/agence-web-royat/' },
+        ],
+        service: {
+          name: 'Agence web à Royat',
+          description: 'Création de site internet pour hôtels, spas et établissements thermaux à Royat. SEO tourisme et Google Ads saisonnier.',
+          areaServed: ['Royat', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+        },
+        faq: [
+          {
+            question: 'Pouvez-vous créer un site internet pour un établissement thermal ou spa à Royat ?',
+            answer:
+              'Oui, nous avons une expertise dans les secteurs bien-être, hôtellerie et tourisme. Nous créons des sites élégants avec réservation en ligne pour les établissements de Royat.',
+          },
+          {
+            question: 'Quel est le délai de création d\'un site internet à Royat ?',
+            answer:
+              'Comptez 3 à 5 semaines pour un site vitrine, 6 à 10 semaines pour un e-commerce ou un site avec réservation en ligne. Devis précis sous 24h.',
+          },
+          {
+            question: 'Le SEO est-il utile pour une activité touristique à Royat ?',
+            answer:
+              'Indispensable. Le SEO local et le SEO saisonnier permettent d\'attirer des visiteurs à la recherche de cures, spas et hébergements à Royat tout au long de l\'année.',
+          },
+          {
+            question: 'Proposez-vous des sites multilingues pour les touristes étrangers à Royat ?',
+            answer:
+              'Oui, nous pouvons intégrer une version anglaise ou bilingue de votre site pour attirer une clientèle internationale curiste ou touristique.',
+          },
+        ],
+      },
+    },
+    subtitle:
+      'Royat, ville thermale et touristique du Puy-de-Dôme, mérite une vitrine digitale à la hauteur. YK Groupe crée des sites haut de gamme pour vos établissements locaux.',
+    servicesSubheading: 'professionnels de Royat',
+    servicesDesc:
+      'De l\'établissement thermal à l\'hôtel boutique, nous concevons des sites internet élégants et performants pour mettre en valeur l\'offre touristique et bien-être de Royat.',
+    argumentsDesc:
+      'Expertise sectorielle (tourisme, bien-être, restauration), SEO local et international, site avec réservation en ligne — YK Groupe est l\'agence web adaptée aux activités de Royat.',
+    ctaCardStrong: 'Un site à la hauteur de Royat',
+    ctaCardBody:
+      'Ville thermale de prestige, vos clients méritent un site internet élégant et performant. Nous le créons pour vous en 3 semaines.',
+    services: [
+      {
+        title: 'Site vitrine premium',
+        description:
+          'Design soigné, photos optimisées, réservation en ligne. Idéal pour hôtels, spas et établissements thermaux de Royat.',
+        href: '/creation-de-site-internet/site-vitrine/',
+      },
+      {
+        title: 'SEO tourisme & bien-être',
+        description:
+          'Positionnement sur les requêtes "cure Royat", "spa Clermont", "hôtel Puy-de-Dôme". Trafic qualifié garanti.',
+        href: '/strategie-digitale/referencement-seo/',
+      },
+      {
+        title: 'Google Ads saisonnier',
+        description:
+          'Campagnes adaptées aux saisons thermales. Vous remplissez votre planning avant même la saison.',
+        href: '/strategie-digitale/google-ads/',
+      },
+    ],
+    arguments_: [
+      {
+        title: 'Spécialiste tourisme & bien-être',
+        detail:
+          'Nous connaissons les attentes des clients de Royat : réservation en ligne, galerie photo soignée, avis Google valorisés.',
+      },
+      {
+        title: 'Site responsive haut de gamme',
+        detail:
+          'Un design premium qui reflète la qualité de vos prestations. Vos visiteurs sont convaincus avant même de vous appeler.',
+      },
+      {
+        title: 'SEO saisonnier maîtrisé',
+        detail:
+          'Optimisation du calendrier SEO pour maximiser votre visibilité avant les grandes saisons thermales et estivales.',
+      },
+      {
+        title: 'Proximité géographique',
+        detail:
+          'À 15 minutes de Royat, notre équipe peut vous rencontrer sur place pour un brief complet de votre projet.',
+      },
+    ],
+  },
+
+  {
+    slug: 'pont-du-chateau',
+    name: 'Pont-du-Château',
+    frontmatter: {
+      title: 'Agence web Pont-du-Château (63) — YK Groupe',
+      description:
+        'Agence web à Pont-du-Château : création site internet, SEO et Google Ads pour TPE/PME du 63. Expertise locale Auvergne, devis gratuit sous 24h.',
+      canonical: 'https://yk-groupe.com/agence-web-pont-du-chateau/',
+      ogImage: '/og/default.jpg',
+      keywords: ['agence web Pont-du-Château', 'création site 63430', 'SEO Pont-du-Château'],
+      schema: {
+        type: 'Service',
+        breadcrumb: [
+          { name: 'Accueil', url: '/' },
+          { name: 'Agence web Pont-du-Château', url: '/agence-web-pont-du-chateau/' },
+        ],
+        service: {
+          name: 'Agence web à Pont-du-Château',
+          description: 'Création de site internet, SEO local et Google Ads pour les entreprises de Pont-du-Château et du Puy-de-Dôme.',
+          areaServed: ['Pont-du-Château', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+        },
+        faq: [
+          {
+            question: 'Intervenez-vous à Pont-du-Château pour la création de sites internet ?',
+            answer:
+              'Oui, nous accompagnons les entreprises de Pont-du-Château (63430) et de l\'agglomération clermontoise. Rendez-vous sur place ou en visio.',
+          },
+          {
+            question: 'Quel est le prix d\'un site internet pour une PME à Pont-du-Château ?',
+            answer:
+              'Nos offres démarrent à 1 500 € pour un site vitrine professionnel. Chaque projet fait l\'objet d\'un devis personnalisé gratuit, sans engagement.',
+          },
+          {
+            question: 'Pouvez-vous améliorer le référencement de mon site existant à Pont-du-Château ?',
+            answer:
+              'Absolument. Nous réalisons un audit SEO complet et mettons en œuvre les corrections et optimisations pour améliorer votre positionnement Google.',
+          },
+          {
+            question: 'Proposez-vous la gestion des réseaux sociaux pour les entreprises de Pont-du-Château ?',
+            answer:
+              'Oui, notre service de community management couvre Facebook, Instagram et LinkedIn. Nous créons les contenus et gérons votre présence sociale.',
+          },
+        ],
+      },
+    },
+    subtitle:
+      'Pont-du-Château, commune dynamique de l\'est clermontois — YK Groupe crée votre site internet et pilote votre stratégie digitale pour attirer plus de clients locaux.',
+    servicesSubheading: 'entreprises de Pont-du-Château',
+    servicesDesc:
+      'PME industrielles, commerces, artisans — nous créons des sites internet adaptés à chaque secteur d\'activité présent à Pont-du-Château et dans l\'agglomération.',
+    argumentsDesc:
+      'Notre agence Auvergne livre des sites performants, mesurables et évolutifs. Pont-du-Château bénéficie des mêmes standards qualité que nos clients clermontois.',
+    ctaCardStrong: 'Votre agence web à proximité de Pont-du-Château',
+    ctaCardBody:
+      'Création de site ou SEO, nous répondons sous 24h. Votre projet digital démarre quand vous le décidez.',
+    services: [
+      {
+        title: 'Création de site internet',
+        description: 'Site vitrine ou e-commerce, optimisé mobile et performance. Livraison en 3 à 5 semaines.',
+        href: '/creation-de-site-internet/',
+      },
+      {
+        title: 'SEO local & technique',
+        description:
+          'Audit offert, stratégie mots-clés locaux, top Google sur Pont-du-Château et alentours.',
+        href: '/strategie-digitale/referencement-seo/',
+      },
+      {
+        title: 'Réseaux sociaux',
+        description:
+          'Community management, création de contenus, publicité sociale — votre marque partout où sont vos clients.',
+        href: '/strategie-digitale/reseaux-sociaux/',
+      },
+    ],
+    arguments_: [
+      {
+        title: 'Connaissance du marché local',
+        detail:
+          'Nous connaissons le tissu économique de Pont-du-Château : PME industrielles, commerces de centre-ville, artisans. Une stratégie adaptée à chaque profil.',
+      },
+      {
+        title: 'Sites à Lighthouse 100',
+        detail:
+          'Performance maximale garantie. Votre site charge instantanément, Google le récompense avec de meilleures positions.',
+      },
+      {
+        title: 'SEO qui performe en 63',
+        detail:
+          'Stratégie locale avec mots-clés "votre activité + Pont-du-Château / Clermont-Ferrand". Résultats visibles en moins de 3 mois.',
+      },
+      {
+        title: 'Accompagnement dans la durée',
+        detail:
+          'Maintenance, évolutions, nouveaux contenus — nous restons partenaires de votre croissance digitale au fil des mois.',
+      },
+    ],
+  },
+
+  {
+    slug: 'lempdes',
+    name: 'Lempdes',
+    frontmatter: {
+      title: 'Agence web à Lempdes (63) — YK Groupe',
+      description:
+        'Agence web à Lempdes : création site internet, SEO local et Google Ads pour les entreprises du Puy-de-Dôme. Devis gratuit sous 24h, expertise Auvergne.',
+      canonical: 'https://yk-groupe.com/agence-web-lempdes/',
+      ogImage: '/og/default.jpg',
+      keywords: ['agence web Lempdes', 'création site Lempdes 63', 'SEO Lempdes', 'site internet 63370'],
+      schema: {
+        type: 'Service',
+        breadcrumb: [
+          { name: 'Accueil', url: '/' },
+          { name: 'Agence web Lempdes', url: '/agence-web-lempdes/' },
+        ],
+        service: {
+          name: 'Agence web à Lempdes',
+          description: 'Création de site internet, SEO local et Google Ads pour les entreprises de Lempdes et de l\'agglomération clermontoise.',
+          areaServed: ['Lempdes', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+        },
+        faq: [
+          {
+            question: 'Créez-vous des sites internet pour les entreprises de Lempdes ?',
+            answer:
+              'Oui, nous travaillons avec de nombreuses entreprises de Lempdes (63370) et de l\'agglomération clermontoise. Devis gratuit sous 24h.',
+          },
+          {
+            question: 'Quel type de site internet me conseillez-vous pour mon activité à Lempdes ?',
+            answer:
+              'Tout dépend de votre secteur et de vos objectifs. Après un brief gratuit, nous vous recommandons la solution la plus adaptée : vitrine, e-commerce ou landing page.',
+          },
+          {
+            question: 'Combien de temps dure la création d\'un site à Lempdes ?',
+            answer:
+              'Un site vitrine est livré en 3 à 5 semaines. Un site e-commerce ou sur-mesure nécessite 6 à 10 semaines. Vous êtes informé à chaque étape.',
+          },
+          {
+            question: 'Proposez-vous un accompagnement SEO pour les commerces de Lempdes ?',
+            answer:
+              'Oui. Notre stratégie SEO locale cible les recherches "votre activité + Lempdes / Clermont-Ferrand" pour vous apporter des clients qualifiés chaque mois.',
+          },
+        ],
+      },
+    },
+    subtitle:
+      'YK Groupe accompagne les entreprises de Lempdes dans leur transformation digitale. Site internet performant, SEO local, Google Ads — votre croissance en ligne démarre ici.',
+    servicesSubheading: 'entreprises de Lempdes',
+    servicesDesc:
+      'Lempdes, commune de l\'est de l\'agglomération clermontoise — nous créons des sites web qui attirent vos clients locaux et les convertissent en contacts qualifiés.',
+    argumentsDesc:
+      'YK Groupe apporte à Lempdes la même qualité d\'exécution qu\'à Clermont-Ferrand : sites ultra-rapides, SEO efficace et accompagnement personnalisé.',
+    ctaCardStrong: 'Votre partenaire digital à Lempdes',
+    ctaCardBody:
+      'Créons ensemble votre présence en ligne. Devis gratuit sous 24h, livraison rapide, résultats mesurables.',
+    services: [
+      {
+        title: 'Création de site internet',
+        description:
+          'Site vitrine ou boutique en ligne, responsive, Lighthouse 100/100. Livraison clé en main.',
+        href: '/creation-de-site-internet/',
+      },
+      {
+        title: 'Référencement SEO',
+        description:
+          'Top Google sur "votre métier + Lempdes / Clermont". Audit gratuit, stratégie sur-mesure.',
+        href: '/strategie-digitale/referencement-seo/',
+      },
+      {
+        title: 'Google Ads local',
+        description:
+          'Publicité ciblée sur votre zone de chalandise. Leads qualifiés, budget maîtrisé.',
+        href: '/strategie-digitale/google-ads/',
+      },
+    ],
+    arguments_: [
+      {
+        title: 'Réactivité agence locale',
+        detail:
+          'À quelques kilomètres de Lempdes, nous intervenons rapidement. Rendez-vous sur place ou en visio selon votre préférence.',
+      },
+      {
+        title: 'Site livré en 3 semaines',
+        detail:
+          'Notre processus éprouvé sur 150+ projets garantit une livraison rapide et sans surprises. Devis fixe tenu.',
+      },
+      {
+        title: 'SEO locale qui convertit',
+        detail:
+          'Nos clients Lempdes et environs reçoivent des contacts qualifiés dès les premiers mois. Résultats documentés et partagés.',
+      },
+      {
+        title: 'Support dédié post-lancement',
+        detail:
+          'Votre site est lancé, mais notre accompagnement continue. Mises à jour, évolutions, support technique — inclus dans nos forfaits.',
+      },
+    ],
+  },
+
+  {
+    slug: 'aulnat',
+    name: 'Aulnat',
+    frontmatter: {
+      title: 'Agence web à Aulnat (63) — YK Groupe',
+      description:
+        'Agence web à Aulnat : site internet, SEO et Google Ads pour les professionnels du 63. Proximité Clermont-Ferrand. Devis gratuit sous 24h.',
+      canonical: 'https://yk-groupe.com/agence-web-aulnat/',
+      ogImage: '/og/default.jpg',
+      keywords: ['agence web Aulnat', 'création site Aulnat 63', 'SEO Aulnat', 'agence digitale 63510'],
+      schema: {
+        type: 'Service',
+        breadcrumb: [
+          { name: 'Accueil', url: '/' },
+          { name: 'Agence web Aulnat', url: '/agence-web-aulnat/' },
+        ],
+        service: {
+          name: 'Agence web à Aulnat',
+          description: 'Création de site internet, SEO local et Google Ads pour les professionnels d\'Aulnat et de l\'agglomération clermontoise.',
+          areaServed: ['Aulnat', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+        },
+        faq: [
+          {
+            question: 'Pouvez-vous créer un site internet pour une entreprise basée à Aulnat ?',
+            answer:
+              'Oui, nous accompagnons les entreprises d\'Aulnat (63510), notamment celles liées aux activités de la zone aéroportuaire et de l\'agglomération clermontoise.',
+          },
+          {
+            question: 'Quels secteurs d\'activité servez-vous à Aulnat ?',
+            answer:
+              'Transport, logistique, commerce, artisanat, services — nous créons des sites internet adaptés à tous les secteurs présents à Aulnat et dans le 63.',
+          },
+          {
+            question: 'Le SEO est-il pertinent pour les entreprises d\'Aulnat ?',
+            answer:
+              'Absolument. Un bon référencement local vous positionne en tête de Google pour vos mots-clés métier sur Aulnat, Clermont-Ferrand et le Puy-de-Dôme.',
+          },
+          {
+            question: 'Combien coûte un site internet professionnel à Aulnat ?',
+            answer:
+              'Nos sites vitrines démarrent à 1 500 €. Devis personnalisé gratuit sous 24h pour tout projet, quelle que soit sa taille.',
+          },
+        ],
+      },
+    },
+    subtitle:
+      'Agence web à Aulnat et dans l\'agglomération clermontoise. Sites internet performants, SEO local et Google Ads pour développer votre clientèle dans le Puy-de-Dôme.',
+    servicesSubheading: 'entreprises d\'Aulnat',
+    servicesDesc:
+      'Zone d\'activités, commerces, artisans et prestataires de services — nous concevons des sites internet qui génèrent des contacts qualifiés pour les entreprises d\'Aulnat.',
+    argumentsDesc:
+      'YK Groupe couvre toute l\'agglomération clermontoise. Les entreprises d\'Aulnat bénéficient des mêmes standards de qualité que nos clients clermont-ferrandais.',
+    ctaCardStrong: 'Développez votre activité à Aulnat avec un site performant',
+    ctaCardBody:
+      'Devis gratuit sous 24h. Création, SEO ou publicité Google — votre projet démarre dès demain.',
+    services: [
+      {
+        title: 'Création de site internet',
+        description: 'Site vitrine ou e-commerce, optimisé mobile et Lighthouse 100/100. Livré en 3 semaines.',
+        href: '/creation-de-site-internet/',
+      },
+      {
+        title: 'SEO local Aulnat & 63',
+        description: 'Positionnement Google sur vos mots-clés métier locaux. Audit gratuit inclus.',
+        href: '/strategie-digitale/referencement-seo/',
+      },
+      {
+        title: 'Google Ads rentable',
+        description: 'Campagnes search géolocalisées. Leads qualifiés, zéro budget gaspillé.',
+        href: '/strategie-digitale/google-ads/',
+      },
+    ],
+    arguments_: [
+      {
+        title: 'Expertise agglomération clermontoise',
+        detail:
+          'Nous connaissons les zones d\'activités d\'Aulnat et leurs spécificités concurrentielles. Une stratégie adaptée à votre marché local.',
+      },
+      {
+        title: 'Performance technique maximale',
+        detail:
+          'Lighthouse 100/100 sur chaque livraison. Google récompense les sites rapides avec de meilleures positions organiques.',
+      },
+      {
+        title: 'SEO local efficace',
+        detail:
+          'Top 3 Google sur "votre activité + Aulnat / Clermont-Ferrand". Résultats visibles en 3 à 6 mois.',
+      },
+      {
+        title: 'Devis fixe, délais tenus',
+        detail:
+          'Pas de surprise sur le prix, pas de dépassement de délai. Notre processus est rodé sur 150+ projets livrés.',
+      },
+    ],
+  },
+
+  {
+    slug: 'cebazat',
+    name: 'Cébazat',
+    frontmatter: {
+      title: 'Agence web à Cébazat (63) — YK Groupe',
+      description:
+        'Agence web à Cébazat : création site internet, SEO et Google Ads pour TPE/PME du Puy-de-Dôme. Agence locale Auvergne, Lighthouse 100/100. Devis gratuit.',
+      canonical: 'https://yk-groupe.com/agence-web-cebazat/',
+      ogImage: '/og/default.jpg',
+      keywords: ['agence web Cébazat', 'création site Cébazat 63', 'SEO Cébazat', 'site internet 63118'],
+      schema: {
+        type: 'Service',
+        breadcrumb: [
+          { name: 'Accueil', url: '/' },
+          { name: 'Agence web Cébazat', url: '/agence-web-cebazat/' },
+        ],
+        service: {
+          name: 'Agence web à Cébazat',
+          description: 'Création de site internet, SEO local et Google Ads pour les entreprises de Cébazat et du nord de l\'agglomération clermontoise.',
+          areaServed: ['Cébazat', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+        },
+        faq: [
+          {
+            question: 'Créez-vous des sites internet pour les entreprises de Cébazat ?',
+            answer:
+              'Oui, nous accompagnons les entreprises de Cébazat (63118) et du nord de l\'agglomération clermontoise. Devis gratuit sous 24h.',
+          },
+          {
+            question: 'Quel est le délai de création d\'un site vitrine à Cébazat ?',
+            answer:
+              'Comptez 3 à 5 semaines pour un site vitrine professionnel complet, avec design sur-mesure et SEO de base intégré.',
+          },
+          {
+            question: 'Pouvez-vous aider à développer la notoriété locale d\'une entreprise à Cébazat ?',
+            answer:
+              'Oui : SEO local, Google Business Profile, réseaux sociaux et Google Ads — une stratégie 360° pour votre notoriété à Cébazat et dans le 63.',
+          },
+          {
+            question: 'Mon site actuel est-il optimisé pour Google ? Pouvez-vous l\'auditer ?',
+            answer:
+              'Nous proposons un audit SEO gratuit de votre site existant. Rapport détaillé avec les axes d\'amélioration prioritaires pour Cébazat et alentours.',
+          },
+        ],
+      },
+    },
+    subtitle:
+      'YK Groupe crée votre site internet et pilote votre stratégie SEO à Cébazat. Expertise locale nord-agglomération, résultats mesurables, proximité garantie.',
+    servicesSubheading: 'entreprises de Cébazat',
+    servicesDesc:
+      'Cébazat, au nord de Clermont-Ferrand — un tissu économique actif qui mérite une visibilité digitale à la hauteur. Nous créons les sites qui font la différence.',
+    argumentsDesc:
+      'Notre agence de Gerzat est votre voisine. Nous intervenons rapidement à Cébazat avec la même excellence que pour nos clients clermont-ferrandais.',
+    ctaCardStrong: 'Votre site internet à Cébazat, prêt en 3 semaines',
+    ctaCardBody:
+      'Devis gratuit sous 24h. Votre site optimisé, rapide et bien référencé vous attend.',
+    services: [
+      {
+        title: 'Site internet professionnel',
+        description:
+          'Vitrine ou e-commerce, mobile-first, Lighthouse 100/100, livré clé en main.',
+        href: '/creation-de-site-internet/',
+      },
+      {
+        title: 'SEO local nord-agglomération',
+        description:
+          'Audit SEO gratuit, stratégie Cébazat / Clermont-Ferrand, top Google sur vos requêtes clés.',
+        href: '/strategie-digitale/referencement-seo/',
+      },
+      {
+        title: 'Google Ads ciblé',
+        description:
+          'Campagnes géolocalisées sur votre zone de chalandise. ROI maîtrisé dès le lancement.',
+        href: '/strategie-digitale/google-ads/',
+      },
+    ],
+    arguments_: [
+      {
+        title: 'Agence voisine de Cébazat',
+        detail:
+          'Basés à Gerzat, nous sommes à moins de 10 minutes. Réunion sur place, disponibilité et réactivité maximales.',
+      },
+      {
+        title: 'Sites ultra-rapides et accessibles',
+        detail:
+          'LCP < 1 seconde, Core Web Vitals verts, WCAG 2.1 AA — des standards qui favorisent votre référencement naturel.',
+      },
+      {
+        title: 'Visibilité Google locale garantie',
+        detail:
+          'Mots-clés "votre activité + Cébazat / Clermont-Ferrand" optimisés. Vos concurrents ne savent pas encore ce qui les attend.',
+      },
+      {
+        title: 'Support inclus 12 mois',
+        detail:
+          'Mises à jour de sécurité, petites modifications, suivi SEO mensuel — inclus dans nos offres la première année.',
+      },
+    ],
+  },
+
+  {
+    slug: 'mozac',
+    name: 'Mozac',
+    frontmatter: {
+      title: 'Agence web à Mozac (63) — YK Groupe',
+      description:
+        'Agence web à Mozac : site internet, SEO et Google Ads pour les entreprises de Mozac et Riom. Expertise Puy-de-Dôme. Devis gratuit sous 24h.',
+      canonical: 'https://yk-groupe.com/agence-web-mozac/',
+      ogImage: '/og/default.jpg',
+      keywords: ['agence web Mozac', 'création site Mozac 63', 'SEO Mozac', 'agence web 63200'],
+      schema: {
+        type: 'Service',
+        breadcrumb: [
+          { name: 'Accueil', url: '/' },
+          { name: 'Agence web Mozac', url: '/agence-web-mozac/' },
+        ],
+        service: {
+          name: 'Agence web à Mozac',
+          description: 'Création de site internet, SEO local et Google Ads pour les entreprises de Mozac, Riom et du Puy-de-Dôme.',
+          areaServed: ['Mozac', 'Riom', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+        },
+        faq: [
+          {
+            question: 'Intervenez-vous à Mozac pour la création de sites internet ?',
+            answer:
+              'Oui, nous accompagnons les entreprises de Mozac (63200) et du bassin riomois. Devis gratuit sous 24h, intervention sur place ou en visio.',
+          },
+          {
+            question: 'Quel est le tarif d\'un site internet pour une TPE à Mozac ?',
+            answer:
+              'Nos sites vitrines professionnels démarrent à 1 500 € tout compris. Devis personnalisé gratuit adapté à votre activité et vos objectifs.',
+          },
+          {
+            question: 'Le référencement SEO est-il utile pour une petite entreprise à Mozac ?',
+            answer:
+              'Oui. Le SEO local vous place en tête de Google sur "votre activité + Mozac / Riom / Clermont-Ferrand". Vos clients vous trouvent facilement.',
+          },
+          {
+            question: 'Proposez-vous la refonte de site internet pour des entreprises de Mozac ?',
+            answer:
+              'Absolument. Nous analysons votre site actuel, identifions les points d\'amélioration et proposons une refonte complète ou partielle selon vos besoins.',
+          },
+        ],
+      },
+    },
+    subtitle:
+      'Mozac, aux portes de Riom — YK Groupe crée votre site internet et développe votre visibilité digitale dans le Puy-de-Dôme. Expertise locale, résultats mesurables.',
+    servicesSubheading: 'entreprises de Mozac',
+    servicesDesc:
+      'Entre Riom et Clermont-Ferrand, Mozac bénéficie d\'une position stratégique. Nous créons des sites internet qui captent les recherches locales sur tout le bassin.',
+    argumentsDesc:
+      'YK Groupe intervient à Mozac et dans le bassin riomois avec la même rigueur qu\'à Clermont-Ferrand. Expertise SEO locale, sites performants, accompagnement durable.',
+    ctaCardStrong: 'Votre partenaire digital à Mozac',
+    ctaCardBody:
+      'Création de site, SEO ou Google Ads — démarrons votre projet digital ensemble. Devis gratuit sous 24h.',
+    services: [
+      {
+        title: 'Création de site internet',
+        description:
+          'Site vitrine ou boutique, mobile-first, Lighthouse 100/100. Livraison en 3 à 5 semaines.',
+        href: '/creation-de-site-internet/',
+      },
+      {
+        title: 'SEO local Mozac & Riom',
+        description:
+          'Positionnement top Google sur Mozac, Riom et Clermont-Ferrand. Audit SEO gratuit.',
+        href: '/strategie-digitale/referencement-seo/',
+      },
+      {
+        title: 'Google Ads local',
+        description:
+          'Campagnes géolocalisées sur votre zone. Budget optimisé, leads qualifiés chaque semaine.',
+        href: '/strategie-digitale/google-ads/',
+      },
+    ],
+    arguments_: [
+      {
+        title: 'Couverture Mozac, Riom et 63',
+        detail:
+          'Nous optimisons votre visibilité sur Mozac, Riom, Clermont-Ferrand et tout le Puy-de-Dôme. Un seul partenaire pour toute la région.',
+      },
+      {
+        title: 'Sites rapides et bien référencés',
+        detail:
+          'Performance Lighthouse 100, Core Web Vitals verts — chaque critère technique joue en faveur de votre référencement naturel.',
+      },
+      {
+        title: 'SEO local avec résultats',
+        detail:
+          'Nos clients du bassin riomois constatent des progressions Google en moins de 4 mois. Résultats documentés et partagés.',
+      },
+      {
+        title: 'Accompagnement dans la durée',
+        detail:
+          'Maintenance, nouveaux contenus, rapports SEO mensuels — nous restons à vos côtés après la mise en ligne.',
+      },
+    ],
+  },
+
+  {
+    slug: 'ambert',
+    name: 'Ambert',
+    frontmatter: {
+      title: 'Agence web à Ambert (63) — YK Groupe',
+      description:
+        'Agence web à Ambert : création de site internet, SEO local et Google Ads pour les entreprises du Livradois-Forez. Expertise Auvergne, devis gratuit sous 24h.',
+      canonical: 'https://yk-groupe.com/agence-web-ambert/',
+      ogImage: '/og/default.jpg',
+      keywords: ['agence web Ambert', 'création site Ambert 63', 'SEO Ambert', 'agence digitale Livradois'],
+      schema: {
+        type: 'Service',
+        breadcrumb: [
+          { name: 'Accueil', url: '/' },
+          { name: 'Agence web Ambert', url: '/agence-web-ambert/' },
+        ],
+        service: {
+          name: 'Agence web à Ambert',
+          description: 'Création de site internet, SEO local et Google Ads pour les entreprises d\'Ambert et du Livradois-Forez.',
+          areaServed: ['Ambert', 'Livradois-Forez', 'Puy-de-Dôme', 'Auvergne'],
+        },
+        faq: [
+          {
+            question: 'Créez-vous des sites internet pour des entreprises à Ambert dans le 63 ?',
+            answer:
+              'Oui, nous accompagnons les entreprises d\'Ambert (63600) et du Livradois-Forez. Travail à distance ou déplacement sur place selon votre préférence.',
+          },
+          {
+            question: 'Est-ce que le SEO local fonctionne pour une petite ville comme Ambert ?',
+            answer:
+              'Oui, d\'autant plus que la concurrence y est moindre. Un bon SEO local vous place rapidement en tête de Google sur vos mots-clés à Ambert et en Livradois.',
+          },
+          {
+            question: 'Pouvez-vous travailler à distance pour un client d\'Ambert ?',
+            answer:
+              'Absolument. Nous travaillons avec des clients dans tout le Puy-de-Dôme à distance. Visioconférence, partage d\'écran, validation en ligne — le processus est fluide.',
+          },
+          {
+            question: 'Quel budget prévoir pour un site internet à Ambert ?',
+            answer:
+              'Nos offres démarrent à 1 500 € pour un site vitrine complet. Devis personnalisé gratuit sous 24h, sans engagement.',
+          },
+        ],
+      },
+    },
+    subtitle:
+      'YK Groupe accompagne les entreprises d\'Ambert et du Livradois-Forez dans leur développement digital. Site internet, SEO et Google Ads, travail à distance ou sur place.',
+    servicesSubheading: 'entreprises d\'Ambert',
+    servicesDesc:
+      'Ambert et le Livradois — une région riche en savoir-faire artisanaux et industriels. Nous les mettons en valeur avec des sites web performants et un SEO local efficace.',
+    argumentsDesc:
+      'Dans le Livradois comme en plaine, YK Groupe offre des solutions digitales de qualité. Distance n\'est pas un obstacle quand le travail est bien organisé.',
+    ctaCardStrong: 'Votre site internet depuis Ambert',
+    ctaCardBody:
+      'Tout se passe en ligne, simplement. Devis gratuit sous 24h, projet livré en 3 semaines, résultats Google dès 3 mois.',
+    services: [
+      {
+        title: 'Création de site internet',
+        description:
+          'Site vitrine ou e-commerce, livré clé en main, optimisé SEO et mobile. Devis sous 24h.',
+        href: '/creation-de-site-internet/',
+      },
+      {
+        title: 'SEO local Ambert & Livradois',
+        description:
+          'Positionnement top Google sur "votre activité + Ambert". Faible concurrence = résultats rapides.',
+        href: '/strategie-digitale/referencement-seo/',
+      },
+      {
+        title: 'Google Ads géolocalisé',
+        description:
+          'Publicité ciblée sur Ambert et le Livradois-Forez. Budget maîtrisé, clients qualifiés.',
+        href: '/strategie-digitale/google-ads/',
+      },
+    ],
+    arguments_: [
+      {
+        title: 'Travail à distance rodé',
+        detail:
+          'Visio, partage d\'écran, livraisons en ligne — notre processus est pensé pour les clients éloignés. Aucun déplacement nécessaire.',
+      },
+      {
+        title: 'SEO local très accessible',
+        detail:
+          'Sur Ambert, la concurrence digitale est faible. Vos pages montent rapidement en top Google, pour un coût inférieur aux grandes villes.',
+      },
+      {
+        title: 'Site livré en 3 semaines',
+        detail:
+          'Notre méthode garantit une livraison rapide, quel que soit la localisation du client. Délais tenus, qualité constante.',
+      },
+      {
+        title: 'Valorisation du savoir-faire local',
+        detail:
+          'Artisans, producteurs, commerçants du Livradois — nous créons des sites qui racontent votre histoire et valorisent votre terroir.',
+      },
+    ],
+  },
+
+  {
+    slug: 'brioude',
+    name: 'Brioude',
+    frontmatter: {
+      title: 'Agence web à Brioude (43) — YK Groupe',
+      description:
+        'Agence web à Brioude : site internet, SEO et Google Ads pour les entreprises de Haute-Loire. Expertise Auvergne, travail à distance. Devis gratuit.',
+      canonical: 'https://yk-groupe.com/agence-web-brioude/',
+      ogImage: '/og/default.jpg',
+      keywords: ['agence web Brioude', 'création site Brioude 43', 'SEO Brioude', 'agence digitale Haute-Loire'],
+      schema: {
+        type: 'Service',
+        breadcrumb: [
+          { name: 'Accueil', url: '/' },
+          { name: 'Agence web Brioude', url: '/agence-web-brioude/' },
+        ],
+        service: {
+          name: 'Agence web à Brioude',
+          description: 'Création de site internet, SEO local et Google Ads pour les entreprises de Brioude et de Haute-Loire.',
+          areaServed: ['Brioude', 'Haute-Loire', 'Auvergne'],
+        },
+        faq: [
+          {
+            question: 'YK Groupe intervient-il à Brioude en Haute-Loire ?',
+            answer:
+              'Oui, nous étendons notre accompagnement aux entreprises de Brioude (43100) et de Haute-Loire. Travail à distance efficace ou déplacement sur demande.',
+          },
+          {
+            question: 'Quel type de site internet créez-vous pour les entreprises de Brioude ?',
+            answer:
+              'Site vitrine, e-commerce, site avec prise de rendez-vous, catalogue en ligne — nous créons tous types de sites adaptés à votre secteur à Brioude.',
+          },
+          {
+            question: 'Le SEO est-il compétitif à Brioude ?',
+            answer:
+              'La concurrence digitale est plus faible à Brioude qu\'à Clermont-Ferrand. C\'est une opportunité : vous pouvez rapidement dominer Google sur vos mots-clés locaux.',
+          },
+          {
+            question: 'Proposez-vous Google Ads pour des entreprises de Brioude ?',
+            answer:
+              'Oui. Nous créons et gérons vos campagnes Google Ads ciblées sur Brioude, la Haute-Loire et la région Auvergne pour générer des leads qualifiés.',
+          },
+        ],
+      },
+    },
+    subtitle:
+      'YK Groupe accompagne les entreprises de Brioude et de Haute-Loire dans leur développement digital. Sites performants, SEO local et publicité Google, à distance.',
+    servicesSubheading: 'entreprises de Brioude',
+    servicesDesc:
+      'Capitale du bassin brioude, ville commerçante et touristique — votre présence digitale doit être à la hauteur de votre territoire. Nous la créons pour vous.',
+    argumentsDesc:
+      'En Haute-Loire comme dans le Puy-de-Dôme, YK Groupe livre des sites performants et des stratégies SEO locales qui génèrent des résultats mesurables.',
+    ctaCardStrong: 'Votre partenaire digital à Brioude',
+    ctaCardBody:
+      'Tout en ligne, sans déplacement obligatoire. Devis gratuit sous 24h, résultats Google dès 3 mois.',
+    services: [
+      {
+        title: 'Création de site internet',
+        description:
+          'Site vitrine ou e-commerce, responsive, Lighthouse 100/100. Livraison clé en main sous 5 semaines.',
+        href: '/creation-de-site-internet/',
+      },
+      {
+        title: 'SEO local Brioude',
+        description:
+          'Top Google sur "votre activité + Brioude / Haute-Loire". Opportunité faible concurrence à saisir.',
+        href: '/strategie-digitale/referencement-seo/',
+      },
+      {
+        title: 'Google Ads Haute-Loire',
+        description:
+          'Publicité géolocalisée sur Brioude et alentours. Leads qualifiés, budget maîtrisé.',
+        href: '/strategie-digitale/google-ads/',
+      },
+    ],
+    arguments_: [
+      {
+        title: 'Faible concurrence digitale locale',
+        detail:
+          'À Brioude, peu d\'entreprises ont investi le digital. C\'est le moment idéal pour prendre une longueur d\'avance avec un site SEO-optimisé.',
+      },
+      {
+        title: 'Expertise Auvergne-Rhône-Alpes',
+        detail:
+          'Nous intervenons dans le Puy-de-Dôme et la Haute-Loire. Un seul interlocuteur pour toute votre stratégie digitale régionale.',
+      },
+      {
+        title: 'Travail à distance sans friction',
+        detail:
+          'Notre processus en ligne est fluide et transparent. Devis, maquettes, validation, livraison — tout se passe simplement depuis votre bureau.',
+      },
+      {
+        title: 'ROI mesurable rapidement',
+        detail:
+          'Positions Google suivies, trafic documenté, leads comptabilisés. Vous voyez exactement le retour de votre investissement digital.',
+      },
+    ],
+  },
+
+  {
+    slug: 'la-bourboule',
+    name: 'La Bourboule',
+    frontmatter: {
+      title: 'Agence web La Bourboule (63) — YK Groupe',
+      description:
+        'Agence web à La Bourboule : création site internet hôtels, spas et commerce thermal. SEO local et Google Ads pour les professionnels du 63. Devis gratuit.',
+      canonical: 'https://yk-groupe.com/agence-web-la-bourboule/',
+      ogImage: '/og/default.jpg',
+      keywords: ['agence web La Bourboule', 'création site La Bourboule', 'SEO thermal Auvergne', 'site hôtel 63'],
+      schema: {
+        type: 'Service',
+        breadcrumb: [
+          { name: 'Accueil', url: '/' },
+          { name: 'Agence web La Bourboule', url: '/agence-web-la-bourboule/' },
+        ],
+        service: {
+          name: 'Agence web à La Bourboule',
+          description: 'Création de site internet pour hôtels, spas et établissements thermaux à La Bourboule. SEO tourisme et Google Ads saisonnier.',
+          areaServed: ['La Bourboule', 'Mont-Dore', 'Puy-de-Dôme', 'Auvergne'],
+        },
+        faq: [
+          {
+            question: 'Créez-vous des sites internet pour les établissements thermaux de La Bourboule ?',
+            answer:
+              'Oui, nous avons une expertise dans le secteur thermal, hôtelier et bien-être. Sites avec réservation en ligne, galerie, avis Google — tout est prévu.',
+          },
+          {
+            question: 'Pouvez-vous aider un hôtel de La Bourboule à attirer plus de curistes en ligne ?',
+            answer:
+              'Absolument. SEO sur "cure La Bourboule", "hôtel cure Auvergne" + Google Ads saisonnier — une stratégie digitale complète pour remplir votre planning.',
+          },
+          {
+            question: 'Proposez-vous des sites multilingues pour les clients étrangers à La Bourboule ?',
+            answer:
+              'Oui, nous intégrons des versions bilingues (français/anglais) pour attirer une clientèle internationale curiste ou touristique.',
+          },
+          {
+            question: 'Quel budget pour un site internet d\'hôtel à La Bourboule ?',
+            answer:
+              'Un site hôtelier avec réservation en ligne démarre à 2 500 €. Devis personnalisé gratuit sous 24h selon vos besoins spécifiques.',
+          },
+        ],
+      },
+    },
+    subtitle:
+      'La Bourboule, ville thermale d\'Auvergne — YK Groupe crée des sites web qui attirent curistes et touristes. Réservation en ligne, SEO saisonnier, Google Ads ciblé.',
+    servicesSubheading: 'établissements de La Bourboule',
+    servicesDesc:
+      'Hôtels, résidences thermales, restaurants, commerces de La Bourboule — nous créons des sites élégants et fonctionnels pour capter la clientèle touristique en ligne.',
+    argumentsDesc:
+      'Expertise sectorielle tourisme thermal, SEO saisonnier et réservation en ligne : YK Groupe est le partenaire digital des professionnels de La Bourboule.',
+    ctaCardStrong: 'Remplissez votre planning grâce au digital',
+    ctaCardBody:
+      'Un site avec réservation en ligne + SEO saisonnier = plus de curistes et de touristes chaque saison. Commençons votre projet.',
+    services: [
+      {
+        title: 'Site hôtelier & thermal',
+        description:
+          'Design premium, réservation en ligne, galerie photo optimisée. Idéal pour hôtels et résidences de cure à La Bourboule.',
+        href: '/creation-de-site-internet/site-vitrine/',
+      },
+      {
+        title: 'SEO tourisme & cure',
+        description:
+          'Positionnement sur "cure La Bourboule", "hôtel thermal Auvergne". Trafic qualifié toute l\'année.',
+        href: '/strategie-digitale/referencement-seo/',
+      },
+      {
+        title: 'Google Ads saisonnier',
+        description:
+          'Campagnes ciblées sur les saisons thermales. Remplissez vos disponibilités avant même l\'ouverture.',
+        href: '/strategie-digitale/google-ads/',
+      },
+    ],
+    arguments_: [
+      {
+        title: 'Spécialiste tourisme thermal',
+        detail:
+          'Réservation en ligne, calendrier disponibilités, galerie photos — nous savons ce qu\'attendent les curistes et comment les convaincre.',
+      },
+      {
+        title: 'SEO saisonnier maîtrisé',
+        detail:
+          'Calendrier éditorial aligné sur les saisons thermales. Votre site est visible au bon moment, pour les bonnes requêtes.',
+      },
+      {
+        title: 'Multilingue disponible',
+        detail:
+          'Version anglaise intégrée pour capter la clientèle étrangère. Plus de portée, plus de réservations.',
+      },
+      {
+        title: 'Photos optimisées AVIF',
+        detail:
+          'Vos photos de La Bourboule au format moderne AVIF : qualité maximale, chargement ultra-rapide sur mobile.',
+      },
+    ],
+  },
+
+  {
+    slug: 'saint-flour',
+    name: 'Saint-Flour',
+    frontmatter: {
+      title: 'Agence web Saint-Flour (15) — YK Groupe',
+      description:
+        'Agence web à Saint-Flour : site internet, SEO et Google Ads pour les entreprises du Cantal. Expertise Auvergne, travail à distance. Devis gratuit.',
+      canonical: 'https://yk-groupe.com/agence-web-saint-flour/',
+      ogImage: '/og/default.jpg',
+      keywords: ['agence web Saint-Flour', 'création site Saint-Flour 15', 'SEO Saint-Flour Cantal'],
+      schema: {
+        type: 'Service',
+        breadcrumb: [
+          { name: 'Accueil', url: '/' },
+          { name: 'Agence web Saint-Flour', url: '/agence-web-saint-flour/' },
+        ],
+        service: {
+          name: 'Agence web à Saint-Flour',
+          description: 'Création de site internet, SEO local et e-commerce pour les entreprises de Saint-Flour et du Cantal.',
+          areaServed: ['Saint-Flour', 'Cantal', 'Auvergne'],
+        },
+        faq: [
+          {
+            question: 'Intervenez-vous à Saint-Flour dans le Cantal ?',
+            answer:
+              'Oui, nous accompagnons les entreprises de Saint-Flour (15100) et du Cantal à distance. Visioconférence, partage d\'écran, validation en ligne — tout est fluide.',
+          },
+          {
+            question: 'Le SEO est-il pertinent pour une ville comme Saint-Flour ?',
+            answer:
+              'Très pertinent. La faible concurrence digitale à Saint-Flour vous permet de dominer rapidement Google sur vos mots-clés métier locaux.',
+          },
+          {
+            question: 'Proposez-vous des sites e-commerce pour les producteurs du Cantal ?',
+            answer:
+              'Absolument. Vente en ligne de fromages, charcuteries, artisanat local — nous créons des boutiques en ligne adaptées aux producteurs cantaliens.',
+          },
+          {
+            question: 'Quel est le tarif d\'un site vitrine pour une entreprise à Saint-Flour ?',
+            answer:
+              'Nos sites vitrines démarrent à 1 500 €. Devis personnalisé gratuit sous 24h, adapté à votre activité et votre budget.',
+          },
+        ],
+      },
+    },
+    subtitle:
+      'YK Groupe accompagne les entreprises de Saint-Flour et du Cantal dans leur développement digital. Sites web, SEO local et e-commerce, entièrement à distance.',
+    servicesSubheading: 'entreprises de Saint-Flour',
+    servicesDesc:
+      'Capital du Cantal, ville historique et commerçante — votre présence digitale doit être aussi forte que votre réputation locale. Nous la créons pour vous.',
+    argumentsDesc:
+      'Dans le Cantal comme en Auvergne, YK Groupe livre des sites performants et des stratégies digitales qui génèrent des résultats. À distance, sans friction.',
+    ctaCardStrong: 'Votre partenaire digital à Saint-Flour',
+    ctaCardBody:
+      'Tout en ligne, simplement. Devis gratuit sous 24h, site livré en 3 semaines, résultats Google rapidement.',
+    services: [
+      {
+        title: 'Création de site internet',
+        description:
+          'Site vitrine ou boutique en ligne, Lighthouse 100/100. Livraison clé en main depuis Gerzat.',
+        href: '/creation-de-site-internet/',
+      },
+      {
+        title: 'SEO local Saint-Flour & 15',
+        description:
+          'Faible concurrence = résultats rapides. Top Google sur vos requêtes locales dans le Cantal.',
+        href: '/strategie-digitale/referencement-seo/',
+      },
+      {
+        title: 'E-commerce producteurs',
+        description:
+          'Boutique en ligne pour vendre vos produits cantaliens partout en France. Simple à gérer.',
+        href: '/creation-de-site-internet/site-e-commerce/',
+      },
+    ],
+    arguments_: [
+      {
+        title: 'Opportunité faible concurrence',
+        detail:
+          'À Saint-Flour, peu d\'acteurs ont un site digital performant. Saisissez l\'avantage maintenant avec un site optimisé SEO.',
+      },
+      {
+        title: 'E-commerce produits locaux',
+        detail:
+          'Fromage du Cantal, charcuterie, artisanat — nous créons des boutiques en ligne qui valorisent vos produits du terroir à l\'échelle nationale.',
+      },
+      {
+        title: 'Travail 100% à distance',
+        detail:
+          'Visio, outils collaboratifs, livraisons en ligne — pas besoin de se déplacer. Efficacité maximale depuis votre bureau.',
+      },
+      {
+        title: 'Résultats documentés',
+        detail:
+          'Positions Google suivies, trafic analysé, conversions mesurées. Vous voyez exactement ce que votre investissement génère.',
+      },
+    ],
+  },
+
+  {
+    slug: 'billom',
+    name: 'Billom',
+    frontmatter: {
+      title: 'Agence web à Billom (63) — YK Groupe',
+      description:
+        'Agence web à Billom : création site internet, SEO local et Google Ads pour TPE/PME du Puy-de-Dôme. Expertise Auvergne, devis gratuit sous 24h.',
+      canonical: 'https://yk-groupe.com/agence-web-billom/',
+      ogImage: '/og/default.jpg',
+      keywords: ['agence web Billom', 'création site Billom 63', 'SEO Billom', 'agence digitale 63160'],
+      schema: {
+        type: 'Service',
+        breadcrumb: [
+          { name: 'Accueil', url: '/' },
+          { name: 'Agence web Billom', url: '/agence-web-billom/' },
+        ],
+        service: {
+          name: 'Agence web à Billom',
+          description: 'Création de site internet, SEO local et Google Ads pour les TPE/PME de Billom et du Billomois.',
+          areaServed: ['Billom', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+        },
+        faq: [
+          {
+            question: 'Créez-vous des sites internet pour les entreprises de Billom ?',
+            answer:
+              'Oui, nous accompagnons les entreprises de Billom (63160) et du Billomois. Devis gratuit sous 24h, intervention à distance ou sur place.',
+          },
+          {
+            question: 'Le SEO est-il pertinent pour une petite ville comme Billom ?',
+            answer:
+              'Très pertinent. La faible concurrence digitale à Billom permet une montée rapide en tête de Google sur vos mots-clés locaux, pour un budget accessible.',
+          },
+          {
+            question: 'Pouvez-vous créer un site internet pour un producteur ou un artisan à Billom ?',
+            answer:
+              'Absolument. Artisans, agriculteurs, commerçants, prestataires de services — nous créons des sites adaptés à chaque profil d\'activité à Billom.',
+          },
+          {
+            question: 'Quel est le tarif pour un site vitrine à Billom ?',
+            answer:
+              'Nos sites vitrines professionnels démarrent à 1 500 € tout compris. Devis personnalisé gratuit sous 24h, sans engagement.',
+          },
+        ],
+      },
+    },
+    subtitle:
+      'Billom, ville médiévale du Puy-de-Dôme — YK Groupe crée votre site internet et développe votre visibilité Google pour attirer plus de clients locaux et régionaux.',
+    servicesSubheading: 'entreprises de Billom',
+    servicesDesc:
+      'Commerce, artisanat, agriculture, tourisme — Billom est une ville diverse. Nous créons des sites web qui mettent en valeur votre activité et attirent vos clients idéaux.',
+    argumentsDesc:
+      'YK Groupe intervient dans tout le Puy-de-Dôme, y compris à Billom. Même rigueur, même qualité, même engagement que pour nos clients de Clermont-Ferrand.',
+    ctaCardStrong: 'Votre site internet à Billom, prêt en 3 semaines',
+    ctaCardBody:
+      'Devis gratuit sous 24h, livraison rapide, résultats mesurables. Votre développement digital commence maintenant.',
+    services: [
+      {
+        title: 'Création de site internet',
+        description:
+          'Site vitrine ou boutique en ligne, responsive, optimisé SEO et Lighthouse 100/100.',
+        href: '/creation-de-site-internet/',
+      },
+      {
+        title: 'SEO local Billom & 63',
+        description:
+          'Faible concurrence locale = résultats rapides. Top Google sur "votre activité + Billom".',
+        href: '/strategie-digitale/referencement-seo/',
+      },
+      {
+        title: 'Google Ads local',
+        description:
+          'Publicité ciblée sur Billom et le Billomois. Budget optimisé, leads qualifiés.',
+        href: '/strategie-digitale/google-ads/',
+      },
+    ],
+    arguments_: [
+      {
+        title: 'Opportunité SEO à saisir',
+        detail:
+          'À Billom, peu d\'entreprises ont un site digital performant. Soyez le premier de votre secteur en tête de Google.',
+      },
+      {
+        title: 'Sites rapides et accessibles',
+        detail:
+          'LCP < 1 seconde, Core Web Vitals verts, mobile-first — des standards qui favorisent votre référencement naturel.',
+      },
+      {
+        title: 'Valorisation de votre terroir',
+        detail:
+          'Artisans, producteurs, commerçants — nous créons des sites qui racontent votre histoire et valorisent le Billomois.',
+      },
+      {
+        title: 'Accompagnement post-lancement',
+        detail:
+          'Maintenance, mises à jour, suivi SEO mensuel — nous restons votre partenaire digital bien après la mise en ligne.',
       },
     ],
   },
