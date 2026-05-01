@@ -29,10 +29,19 @@ const faqs = [
 ];
 ---
 
-<section class="bg-yk-surface py-24 lg:py-32" aria-labelledby="faq-heading">
-  <div class="yk-container">
+<section class="relative overflow-hidden bg-yk-surface py-24 lg:py-32" aria-labelledby="faq-heading">
+  <!-- Ambient orb décoratif centré -->
+  <div
+    class="pointer-events-none absolute left-1/2 top-0 h-96 w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+    style="background:radial-gradient(circle,rgba(var(--yk-accent-rgb),.13) 0%,transparent 70%);filter:blur(80px);"
+    aria-hidden="true"
+  ></div>
+  <!-- Ligne shimmer top -->
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+
+  <div class="yk-container relative z-10">
     <div class="mx-auto max-w-3xl">
-      <div class="text-center">
+      <div class="text-center" data-reveal>
         <p class="yk-section-label mb-4">Questions fréquentes</p>
         <h2
           id="faq-heading"
@@ -45,13 +54,23 @@ const faqs = [
       <div class="mt-14 space-y-3">
         {
           faqs.map((faq, idx) => (
-            <details class="yk-faq-item group rounded-xl border border-yk-border bg-yk-surface-2 transition-colors hover:border-yk-border-2" data-reveal data-reveal-delay={String((idx % 4) + 1) as "1" | "2" | "3" | "4"}>
+            <details
+              class="yk-faq-item group rounded-xl border border-yk-border bg-yk-surface-2 transition-all duration-300 hover:border-yk-border-2"
+              data-reveal
+              data-reveal-delay={String((idx % 4) + 1) as "1" | "2" | "3" | "4"}
+            >
+              {/* Barre accent gauche — visible quand ouvert */}
+              <span
+                class="yk-faq-bar pointer-events-none absolute left-0 top-[10%] h-[80%] w-[3px] rounded-r-full opacity-0 transition-opacity duration-300"
+                style="background: var(--yk-accent);"
+                aria-hidden="true"
+              ></span>
               <summary class="flex cursor-pointer list-none items-center justify-between gap-6 p-6 md:p-8">
-                <span class="text-base font-semibold leading-snug text-yk-text md:text-lg">
+                <span class="text-base font-semibold leading-snug text-yk-text transition-colors duration-200 md:text-lg">
                   {faq.question}
                 </span>
                 <span
-                  class="yk-faq-icon flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-yk-border-2 text-yk-text-muted transition-all group-open:rotate-45"
+                  class="yk-faq-icon flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border border-yk-border-2 text-yk-text-muted transition-all duration-300 group-open:rotate-45"
                   aria-hidden="true"
                 >
                   <svg
@@ -68,7 +87,12 @@ const faqs = [
                   </svg>
                 </span>
               </summary>
-              <div class="px-6 pb-6 md:px-8 md:pb-8">
+              <div class="px-6 pb-7 md:px-8 md:pb-8">
+                <div
+                  class="mb-5 h-px w-full"
+                  style="background: linear-gradient(to right, color-mix(in srgb, var(--yk-accent) 28%, transparent), transparent);"
+                  aria-hidden="true"
+                ></div>
                 <p class="text-sm leading-relaxed text-yk-text-muted md:text-base">{faq.answer}</p>
               </div>
             </details>
@@ -76,12 +100,13 @@ const faqs = [
         }
       </div>
 
-      <div class="mt-12 text-center">
+      <div class="mt-12 text-center" data-reveal>
         <a
           href="/faq/"
-          class="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-yk-accent transition-colors hover:text-yk-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+          class="group inline-flex items-center gap-2 rounded-lg border border-yk-border px-5 py-2.5 text-sm font-semibold text-yk-accent transition-all duration-200 hover:border-yk-border-2 hover:bg-yk-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
         >
-          Voir toutes les questions <span aria-hidden="true">→</span>
+          Voir toutes les questions
+          <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
         </a>
       </div>
     </div>
@@ -89,11 +114,22 @@ const faqs = [
 </section>
 
 <style>
+  .yk-faq-item {
+    position: relative;
+  }
   .yk-faq-item[open] {
-    border-color: color-mix(in srgb, var(--yk-accent) 40%, transparent);
+    border-color: color-mix(in srgb, var(--yk-accent) 35%, transparent);
+    background: color-mix(in srgb, var(--yk-accent) 3%, var(--yk-surface-2));
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--yk-accent) 10%, transparent),
+      0 8px 32px color-mix(in srgb, var(--yk-accent) 6%, transparent);
+  }
+  .yk-faq-item[open] .yk-faq-bar {
+    opacity: 1;
   }
   .yk-faq-item[open] .yk-faq-icon {
-    border-color: color-mix(in srgb, var(--yk-accent) 50%, transparent);
+    border-color: color-mix(in srgb, var(--yk-accent) 55%, transparent);
     color: var(--yk-accent);
+    background: color-mix(in srgb, var(--yk-accent) 10%, transparent);
   }
 </style>

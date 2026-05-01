@@ -34,9 +34,13 @@ const footerCols = [
 ];
 ---
 
-<footer class="relative overflow-hidden border-t border-white/10 bg-yk-bg pt-20 pb-10" role="contentinfo" data-theme="dark">
-  <!-- ░ Ambient orb footer top-left -->
-  <div class="pointer-events-none absolute -top-32 -left-24 h-72 w-72 rounded-full" style="background:radial-gradient(circle,rgba(0,224,255,0.06) 0%,transparent 70%);filter:blur(60px);" aria-hidden="true"></div>
+<footer class="relative overflow-hidden bg-yk-bg pt-20 pb-10" role="contentinfo" data-theme="dark">
+  <!-- Shimmer separator top -->
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+  <!-- ░ Ambient orb footer top-left (cyan) -->
+  <div class="pointer-events-none absolute -top-32 -left-24 h-80 w-80 rounded-full" style="background:radial-gradient(circle,rgba(0,224,255,0.07) 0%,transparent 70%);filter:blur(64px);" aria-hidden="true"></div>
+  <!-- ░ Ambient orb footer bottom-right (violet) -->
+  <div class="pointer-events-none absolute -bottom-20 -right-20 h-64 w-64 rounded-full" style="background:radial-gradient(circle,rgba(167,139,250,0.06) 0%,transparent 70%);filter:blur(56px);" aria-hidden="true"></div>
   <div class="yk-container">
     <!-- Top : Brand + 3 colonnes -->
     <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-[2fr_1fr_1fr_1fr]">
@@ -129,7 +133,8 @@ const footerCols = [
 
     <!-- Bottom : copyright + légal -->
     <div
-      class="mt-16 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-8 text-xs text-white/60 sm:flex-row sm:items-center"
+      class="mt-16 flex flex-col items-start justify-between gap-3 pt-8 text-xs text-white/60 sm:flex-row sm:items-center"
+      style="border-top: 1px solid; border-image: linear-gradient(to right, transparent, rgba(255,255,255,0.12) 30%, rgba(var(--yk-accent-rgb),0.18) 50%, rgba(255,255,255,0.12) 70%, transparent) 1;"
       data-reveal
     >
       <span>YK Groupe © {currentYear} — Gerzat, Clermont-Ferrand</span>
