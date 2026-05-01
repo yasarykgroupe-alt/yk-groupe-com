@@ -1,11 +1,7 @@
-/**
- * Utilitaires de sécurité : CSRF origin check, rate limiting, hashing.
- */
+import { logger } from '@lib/logger';
 
 // ─── CSRF : vérification de l'origine ────────────────────────────────────────
 
-// Origines autorisées par défaut. Les previews Cloudflare Pages (`*.pages.dev`)
-// sont autorisées dynamiquement dans le matcher ci-dessous.
 const DEFAULT_ALLOWED_ORIGINS = [
   'https://yk-groupe.com',
   'https://www.yk-groupe.com',
@@ -15,9 +11,6 @@ const DEFAULT_ALLOWED_ORIGINS = [
 ];
 
 function parseAllowedOrigins(allowedOriginsEnv: string | undefined): string[] {
-  // Toujours combiner DEFAULT_ALLOWED_ORIGINS + env var (au lieu de remplacer).
-  // Évite que les domaines officiels (yk-groupe.com, www., v2.) soient
-  // accidentellement désactivés par une mauvaise valeur env.
   const fromEnv = allowedOriginsEnv
     ? allowedOriginsEnv.split(',').map((o) => o.trim()).filter((o) => o.length > 0)
     : [];
@@ -45,20 +38,44 @@ export function checkOrigin(
   const allowed = parseAllowedOrigins(allowedOriginsEnv);
 
   const origin = request.headers.get('origin');
-  if (origin) return originMatches(origin, allowed);
+  if (origin) {
+    const ok = originMatches(origin, allowed);
+    if (!ok) {
+      logger.warn('csrf_origin_blocked', {
+        origin,
+        path: new URL(request.url).pathname,
+        method: request.method,
+      });
+    }
+    return ok;
+  }
 
-  // Fallback Referer si Origin absent (certains user-agents l'omettent sur same-origin)
   const referer = request.headers.get('referer');
   if (referer) {
     try {
       const refererOrigin = new URL(referer).origin;
-      return originMatches(refererOrigin, allowed);
+      const ok = originMatches(refererOrigin, allowed);
+      if (!ok) {
+        logger.warn('csrf_referer_blocked', {
+          refererOrigin,
+          path: new URL(request.url).pathname,
+          method: request.method,
+        });
+      }
+      return ok;
     } catch {
+      logger.warn('csrf_referer_invalid', {
+        referer,
+        path: new URL(request.url).pathname,
+      });
       return false;
     }
   }
 
-  // Ni Origin ni Referer → on bloque (politique stricte pour routes admin)
+  logger.warn('csrf_no_origin', {
+    path: new URL(request.url).pathname,
+    method: request.method,
+  });
   return false;
 }
 
@@ -73,17 +90,20 @@ export interface RateLimitOptions {
 }
 
 export async function checkRateLimit(opts: RateLimitOptions): Promise<boolean> {
-  if (!opts.kv) return true; // KV non configuré → on laisse passer
+  if (!opts.kv) return true;
   const rlKey = `rl:${opts.key}:${opts.ip}`;
   try {
     const current = await opts.kv.get(rlKey);
     const count = current ? parseInt(current, 10) : 0;
-    if (count >= opts.limit) return false;
+    if (count >= opts.limit) {
+      logger.warn('rate_limit_exceeded', { key: opts.key, ip: opts.ip, count, limit: opts.limit });
+      return false;
+    }
     await opts.kv.put(rlKey, String(count + 1), { expirationTtl: opts.windowSeconds });
     return true;
   } catch (e) {
-    console.error('[rate-limit] KV indisponible:', e);
-    return true; // erreur KV → fail-open, ne pas bloquer l'utilisateur
+    logger.error('rate_limit_kv_error', { key: opts.key, error: e instanceof Error ? e.message : String(e) });
+    return true; // fail-open
   }
 }
 

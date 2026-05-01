@@ -70,7 +70,9 @@ interface CloudflareRuntimeEnv {
 type Runtime = import('@astrojs/cloudflare').Runtime<CloudflareRuntimeEnv>;
 
 declare namespace App {
-  interface Locals extends Runtime {}
+  interface Locals extends Runtime {
+    requestId: string;
+  }
 }
 
 // ─── Build-time env vars (import.meta.env) ───────────────────────────────────
