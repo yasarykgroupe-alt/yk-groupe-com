@@ -135,7 +135,11 @@ const frontmatter: SeoFrontmatter = {
 >
   <PageIllustration slot="illustration" type="faq" />
   <!-- FAQ par catégories -->
-  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="faq-heading">
+  <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="faq-heading">
+    <!-- Shimmer top -->
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <!-- Ambient orb top-right (violet) -->
+    <div class="pointer-events-none absolute -top-20 right-0 h-64 w-64 rounded-full hidden lg:block" style="background:radial-gradient(circle,rgba(167,139,250,0.06) 0%,transparent 70%);filter:blur(48px);" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mx-auto mb-14 max-w-3xl" data-reveal>
         <p class="yk-section-label mb-4">Tout savoir avant de se lancer</p>
@@ -195,7 +199,7 @@ const frontmatter: SeoFrontmatter = {
                 {
                   cat.items.map((faq) => (
                     <details
-                      class="faq-item group rounded-xl border border-yk-border bg-yk-surface"
+                      class="faq-item group rounded-xl border border-yk-border bg-yk-surface transition-all duration-300"
                       name={`faq-${cat.id}`}
                     >
                       <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5">
@@ -233,7 +237,7 @@ const frontmatter: SeoFrontmatter = {
         <p class="text-sm text-yk-text-muted">Votre question n'est pas dans la liste ?</p>
         <a
           href="/contact/"
-          class="mt-4 inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-yk-accent transition-colors hover:bg-yk-accent/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+          class="mt-4 inline-flex items-center gap-2 rounded-xl border border-yk-accent/30 bg-yk-accent/10 px-5 py-2.5 text-sm font-semibold text-yk-accent transition-all hover:-translate-y-0.5 hover:border-yk-accent/60 hover:bg-yk-accent/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
         >
           Posez-la nous directement
           <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -260,7 +264,7 @@ const frontmatter: SeoFrontmatter = {
           ].map((link, idx) => (
             <a
               href={link.href}
-              class="faq-link yk-card-glow flex items-center justify-between rounded-xl border border-yk-border bg-yk-surface-2 p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+              class="faq-link yk-card-glow flex items-center justify-between rounded-xl border border-yk-border bg-yk-surface-2 p-5 transition-all hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
               data-reveal
               data-reveal-delay={String((idx % 3) + 1) as "1" | "2" | "3"}
             >

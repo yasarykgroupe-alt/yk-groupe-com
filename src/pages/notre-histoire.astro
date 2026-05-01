@@ -146,7 +146,7 @@ const milestones = [
               { num: "4 ans", label: "d'expertise digitale", sub: "web, SEO, Ads" },
             ].map((stat, idx) => (
               <div
-                class="yk-card-glow rounded-xl border border-yk-border bg-yk-surface p-6"
+                class="yk-stat-card yk-card-glow rounded-xl border border-yk-border bg-yk-surface p-6"
                 data-reveal
                 data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
               >
@@ -179,7 +179,7 @@ const milestones = [
         {
           values.map((v, idx) => (
             <div
-              class="yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-7"
+              class="yk-feature-card yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-7"
               data-reveal
               data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
             >
@@ -374,16 +374,16 @@ const milestones = [
     <div class="yk-container">
       <p class="mb-4 text-sm font-semibold text-yk-text-muted">Découvrez nos expertises :</p>
       <div class="flex flex-wrap gap-3">
-        <a href="/creation-de-site-internet/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
+        <a href="/creation-de-site-internet/" class="yk-internal-link">
           Création de site internet →
         </a>
-        <a href="/strategie-digitale/referencement-seo/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
+        <a href="/strategie-digitale/referencement-seo/" class="yk-internal-link">
           Référencement SEO →
         </a>
-        <a href="/strategie-digitale/google-ads/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
+        <a href="/strategie-digitale/google-ads/" class="yk-internal-link">
           Google Ads →
         </a>
-        <a href="/nos-realisations/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
+        <a href="/nos-realisations/" class="yk-internal-link">
           Nos réalisations →
         </a>
       </div>
