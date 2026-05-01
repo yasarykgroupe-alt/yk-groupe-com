@@ -3,7 +3,6 @@
  * Services — 3 cards de services principaux avec lien vers les sous-pages.
  * Thème Nuit — fond sombre, accents cyan.
  */
-import YkMark from '@components/ui/YkMark.astro';
 import SectionCorners from '@components/ui/SectionCorners.astro';
 
 const services = [
@@ -44,8 +43,6 @@ const services = [
   <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
   <!-- ░ Coins décoratifs -->
   <SectionCorners opacity={18} />
-  <!-- ░ Signature watermark -->
-  <YkMark class="pointer-events-none select-none absolute bottom-8 left-10 hidden lg:block w-28 h-auto opacity-[0.05] rotate-[5deg]" style="color:var(--yk-accent);" />
   <!-- Décoration SVG géométrique fond droit -->
   <div class="pointer-events-none absolute right-0 top-0 h-full w-1/2 opacity-40" aria-hidden="true">
     <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg" class="absolute right-0 top-1/2 -translate-y-1/2 w-[500px]">

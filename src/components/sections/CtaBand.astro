@@ -1,5 +1,4 @@
 ---
-import YkMark from '@components/ui/YkMark.astro';
 import SectionCorners from '@components/ui/SectionCorners.astro';
 
 interface Props {
@@ -37,8 +36,6 @@ const {
       <span class="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 h-72 w-72 rounded-full yk-aurora"
         aria-hidden="true"
         style="background:radial-gradient(circle,rgba(0,224,255,0.10) 0%,rgba(167,139,250,0.08) 50%,transparent 70%);filter:blur(24px);"></span>
-      <!-- ░ Signature YK° watermark très discrète -->
-      <YkMark class="pointer-events-none select-none absolute -bottom-4 -right-4 w-52 h-auto opacity-[0.045] text-white rotate-[-8deg]" />
       <!-- ░ Coins décoratifs viseur (blancs sur fond sombre) -->
       <SectionCorners opacity={15} size={22} />
 

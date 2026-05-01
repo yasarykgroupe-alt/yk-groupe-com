@@ -1,7 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import type { SeoFrontmatter } from '@lib/seo';
-import YkMark from '@components/ui/YkMark.astro';
 import SectionCorners from '@components/ui/SectionCorners.astro';
 
 interface Props {
@@ -35,8 +34,6 @@ const breadcrumb = frontmatter.schema.breadcrumb ?? [];
     <div class="pointer-events-none absolute right-[30%] bottom-[15%] hidden lg:block" aria-hidden="true">
       <div class="h-1 w-1 rotate-45 yk-particle-c" style="background:rgba(var(--yk-accent-rgb),0.20);"></div>
     </div>
-    <!-- ░ Signature YK° watermark (desktop, très discret) -->
-    <YkMark class="pointer-events-none select-none absolute bottom-5 right-6 hidden lg:block w-32 h-auto rotate-[6deg] opacity-[0.055]" style="color:var(--yk-accent);" />
     <!-- ░ Coins décoratifs viseur -->
     <SectionCorners />
 
