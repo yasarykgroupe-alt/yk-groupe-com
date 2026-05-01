@@ -49,11 +49,17 @@ function formatDate(d: Date): string {
 
 {hasPosts && (
   <section
-    class="py-16 lg:py-24"
+    class="relative overflow-hidden py-16 lg:py-24"
     style="background: var(--yk-gradient-alt);"
     aria-labelledby="blog-teaser-title"
   >
-    <div class="yk-container">
+    <!-- Shimmer separator top -->
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <!-- Ambient orb top-right -->
+    <div class="pointer-events-none absolute -top-16 right-0 h-64 w-96 rounded-full hidden lg:block"
+      style="background:radial-gradient(circle,rgba(var(--yk-accent-rgb),.08) 0%,transparent 70%);filter:blur(56px);"
+      aria-hidden="true"></div>
+    <div class="yk-container relative z-10">
 
       <!-- En-tête de section -->
       <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -85,7 +91,7 @@ function formatDate(d: Date): string {
           const cat = getCatStyle(post.data.category);
           return (
             <li data-reveal data-reveal-delay={String(i + 1)}>
-              <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface transition-all duration-200 hover:border-yk-accent/40 hover:-translate-y-1 hover:shadow-lg">
+              <article class="yk-blog-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface transition-all duration-300 hover:border-yk-accent/40 hover:-translate-y-1" style="hover-shadow:0 16px 40px rgba(var(--yk-accent-rgb),.08);">
 
                 <!-- Image ou placeholder -->
                 {post.data.image ? (
@@ -204,3 +210,24 @@ function formatDate(d: Date): string {
     </div>
   </section>
 )}
+
+<style>
+  .yk-blog-card:hover {
+    box-shadow: 0 16px 40px rgba(var(--yk-accent-rgb), 0.09),
+                0 0 0 1px color-mix(in srgb, var(--yk-accent) 18%, transparent);
+  }
+  .yk-blog-card::before {
+    content: '';
+    position: absolute;
+    inset-x: 0;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, var(--yk-accent) 50%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+  }
+  .yk-blog-card:hover::before {
+    opacity: 1;
+  }
+</style>

@@ -44,8 +44,14 @@ const results: Record<string, string> = {
 const projects = propProjects ?? fallbackProjects;
 ---
 
-<section class="bg-yk-bg py-24 lg:py-32" aria-labelledby="portfolio-heading">
-  <div class="yk-container">
+<section class="relative overflow-hidden bg-yk-bg py-24 lg:py-32" aria-labelledby="portfolio-heading">
+  <!-- Shimmer top -->
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+  <!-- Ambient orb bottom-left (violet) -->
+  <div class="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full hidden lg:block"
+    style="background:radial-gradient(circle,rgba(167,139,250,0.07) 0%,transparent 70%);filter:blur(64px);"
+    aria-hidden="true"></div>
+  <div class="yk-container relative z-10">
     <!-- Header -->
     <div class="mx-auto max-w-2xl text-center">
       <p class="yk-section-label mb-4">Ils nous font confiance</p>
