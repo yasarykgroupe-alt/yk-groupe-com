@@ -102,7 +102,7 @@ const milestones = [
   <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28">
     <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
     <div class="yk-container">
-      <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
+      <div class="grid gap-10 md:grid-cols-2 md:items-center md:gap-14 lg:gap-20">
         <div data-reveal>
           <p class="yk-section-label mb-4">Notre mission</p>
           <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
@@ -177,7 +177,7 @@ const milestones = [
         </h2>
       </div>
 
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {
           values.map((v, idx) => (
             <div
@@ -257,7 +257,7 @@ const milestones = [
                 data-reveal-delay={String((i % 4) + 1) as "1" | "2" | "3" | "4"}
               >
                 <!-- Contenu -->
-                <div class={`relative flex-1 lg:max-w-[calc(50%-2.5rem)] ${i % 2 === 0 ? 'lg:pr-10 lg:text-right' : 'lg:pl-10'}`}>
+                <div class={`relative flex-1 max-w-full lg:max-w-[calc(50%-2.5rem)] ${i % 2 === 0 ? 'lg:pr-10 lg:text-right' : 'lg:pl-10'}`}>
                   <!-- Année flottante en arrière-plan -->
                   <span
                     class={`pointer-events-none absolute select-none font-black leading-none text-yk-text/[0.04] ${i % 2 === 0 ? 'right-8 lg:right-10' : 'left-0 lg:left-10'}`}
@@ -327,13 +327,13 @@ const milestones = [
   <section class="relative overflow-hidden bg-yk-bg py-20 lg:py-28">
     <div class="pointer-events-none absolute -bottom-24 -right-16 h-[400px] w-[400px] rounded-full opacity-[0.05]" style="background: radial-gradient(circle, #A78BFA, transparent 70%); filter: blur(70px);" aria-hidden="true"></div>
     <div class="yk-container">
-      <div class="grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">
+      <div class="grid gap-10 md:grid-cols-2 md:items-center md:gap-14 lg:gap-20">
         <!-- Photo -->
         <div class="relative overflow-hidden rounded-2xl shadow-card" data-reveal>
           <Image
             src={founderImage}
             alt="Yasar KESKIN — fondateur de YK Groupe, agence digitale à Gerzat, Clermont-Ferrand"
-            widths={[600, 900, 1200]}
+            widths={[400, 600, 900, 1200]}
             sizes="(max-width: 1024px) 100vw, 50vw"
             width={1200}
             height={636}

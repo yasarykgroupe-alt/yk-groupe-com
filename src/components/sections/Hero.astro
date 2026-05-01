@@ -4,7 +4,7 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
 ---
 
 <section
-  class="relative overflow-hidden min-h-[calc(100dvh-68px)] flex items-center py-10 sm:py-14"
+  class="relative overflow-hidden min-h-[calc(100svh-68px)] sm:min-h-[calc(100dvh-68px)] flex items-center py-8 sm:py-12 lg:py-16"
   style="background: linear-gradient(135deg, #07080D 0%, #0D1524 60%, #07080D 100%);"
   data-theme="dark"
 >
@@ -61,7 +61,7 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
 
         <!-- H1 -->
         <h1
-          class="text-hero-sm font-extrabold leading-[1.05] tracking-tight text-white md:text-hero-md lg:text-hero-lg"
+          class="text-hero-sm font-extrabold leading-[1.05] tracking-tight text-white sm:text-hero-xl md:text-hero-md lg:text-hero-lg"
           style="animation: hero-fade-in 0.7s ease 0.1s both;"
         >
           Agence web <span class="whitespace-nowrap">Clermont-Ferrand</span> qui génère
@@ -84,7 +84,7 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
         </p>
 
         <!-- CTAs -->
-        <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4" style="animation: hero-fade-in 0.7s ease 0.3s both;">
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4" style="animation: hero-fade-in 0.7s ease 0.3s both;">
           <Button href="/contact/" variant="primary" class="whitespace-nowrap">
             Demander un devis gratuit
             <span aria-hidden="true">→</span>

@@ -23,7 +23,7 @@ const trust = trustItems ?? defaultTrust;
 ---
 
 <BaseLayout {frontmatter}>
-  <section class="relative overflow-hidden border-b border-yk-border bg-yk-bg pb-14 pt-10 lg:pb-20 lg:pt-14" aria-labelledby="page-title">
+  <section class="relative overflow-hidden border-b border-yk-border bg-yk-bg pb-12 pt-8 sm:pb-14 sm:pt-10 md:pb-16 md:pt-12 lg:pb-20 lg:pt-14" aria-labelledby="page-title">
     <!-- ░ Shimmer top -->
     <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
     <!-- ░ Shimmer bottom -->
@@ -86,7 +86,7 @@ const trust = trustItems ?? defaultTrust;
           <!-- H1 -->
           <h1
             id="page-title"
-            class="text-3xl font-extrabold leading-[1.08] tracking-tight text-yk-text md:text-5xl lg:text-[52px]"
+            class="text-3xl font-extrabold leading-[1.08] tracking-tight text-yk-text sm:text-4xl md:text-5xl lg:text-[52px]"
             set:html={title}
           />
 

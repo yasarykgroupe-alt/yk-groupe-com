@@ -55,8 +55,9 @@ export default {
       },
       fontSize: {
         'hero-sm': ['28px', { lineHeight: '1.05', letterSpacing: '-0.5px' }],
+        'hero-xl': ['36px', { lineHeight: '1.04', letterSpacing: '-0.8px' }],
         'hero-md': ['42px', { lineHeight: '1.02', letterSpacing: '-1.2px' }],
-        'hero-lg': ['48px', { lineHeight: '1.03', letterSpacing: '-1.5px' }],
+        'hero-lg': ['52px', { lineHeight: '1.02', letterSpacing: '-1.8px' }],
       },
       spacing: {
         18: '4.5rem',
