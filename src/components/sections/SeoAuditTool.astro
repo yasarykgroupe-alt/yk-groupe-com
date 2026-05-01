@@ -4,13 +4,20 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
 <section
   id="audit-seo"
-  class="bg-yk-surface-2 py-20 lg:py-28"
+  class="relative overflow-hidden bg-yk-bg py-20 lg:py-28"
   aria-labelledby="audit-seo-heading"
 >
-  <div class="yk-container">
+  <!-- Lueur d'accent subtile en fond -->
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 h-64 opacity-50"
+    aria-hidden="true"
+    style="background: radial-gradient(ellipse 70% 100% at 50% 0%, rgba(var(--yk-accent-rgb), 0.07), transparent 80%);"
+  ></div>
+
+  <div class="yk-container relative z-10">
 
     <!-- En-tête -->
-    <div class="mx-auto mb-12 max-w-3xl text-center" data-reveal>
+    <div class="mx-auto mb-12 max-w-2xl text-center" data-reveal>
       <p class="yk-section-label mb-4">Outil gratuit</p>
       <h2
         id="audit-seo-heading"
@@ -20,68 +27,76 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         <span class="yk-gradient-text">de votre site web</span>
       </h2>
       <p class="mt-5 text-base leading-relaxed text-yk-text-muted">
-        Saisissez l'URL de votre site et recevez en 30 secondes un rapport
-        Lighthouse complet : performance, SEO, accessibilité, bonnes pratiques.
-        Basé sur Google PageSpeed Insights — la même technologie qu'utilise Google
-        pour classer les sites.
+        Entrez votre URL, recevez en 30 secondes un rapport Google Lighthouse
+        complet — performance, SEO, accessibilité, bonnes pratiques.
       </p>
     </div>
 
     <!-- Formulaire -->
     <div class="mx-auto max-w-2xl" data-reveal data-reveal-delay="1">
-      <form
-        id="audit-form"
-        class="flex flex-col gap-3 sm:flex-row"
-        novalidate
-      >
-        <label for="audit-url" class="sr-only">URL du site à auditer</label>
-        <input
-          id="audit-url"
-          name="url"
-          type="url"
-          required
-          autocomplete="url"
-          inputmode="url"
-          placeholder="https://votre-site.com"
-          pattern="https?://.+"
-          class="flex-1 rounded-xl border border-yk-border bg-yk-surface px-5 py-4 text-base text-yk-text shadow-sm placeholder:text-yk-text-dim transition-colors focus:border-yk-accent focus:outline-2 focus:outline-offset-2 focus:outline-yk-accent"
-        />
-        <button
-          id="audit-submit"
-          type="submit"
-          class="inline-flex items-center justify-center gap-2 rounded-xl bg-yk-accent px-6 py-4 text-base font-bold text-white shadow-sm transition-all hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          <span class="audit-btn-label">Lancer l'audit</span>
-          <svg
-            class="audit-btn-spinner hidden h-5 w-5 animate-spin"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
+      <div class="rounded-2xl border border-yk-border bg-yk-surface p-6 shadow-sm sm:p-8">
+        <form id="audit-form" class="flex flex-col gap-3 sm:flex-row" novalidate>
+          <label for="audit-url" class="sr-only">URL du site à auditer</label>
+          <input
+            id="audit-url"
+            name="url"
+            type="url"
+            required
+            autocomplete="url"
+            inputmode="url"
+            placeholder="https://votre-site.com"
+            pattern="https?://.+"
+            class="flex-1 rounded-xl border border-yk-border bg-yk-surface-2 px-5 py-3.5 text-base text-yk-text placeholder:text-yk-text-dim transition-colors focus:border-yk-accent focus:bg-yk-surface focus:outline-2 focus:outline-offset-2 focus:outline-yk-accent"
+          />
+          <button
+            id="audit-submit"
+            type="submit"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-yk-accent px-6 py-3.5 text-base font-bold text-white shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-opacity="0.3"/>
-            <path d="M22 12a10 10 0 0 1-10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-        </button>
-      </form>
+            <span class="audit-btn-label">Lancer l'audit</span>
+            <svg class="audit-btn-spinner hidden h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-opacity="0.3"/>
+              <path d="M22 12a10 10 0 0 1-10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </form>
 
-      {turnstileSiteKey && (
-        <>
-          <div
-            id="audit-turnstile"
-            class="cf-turnstile mx-auto mt-4"
-            data-sitekey={turnstileSiteKey}
-            data-callback="auditTurnstileSet"
-            data-error-callback="auditTurnstileReset"
-            data-expired-callback="auditTurnstileReset"
-            data-theme="light"
-            data-size="flexible"
-          ></div>
-          <script is:inline defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
-        </>
-      )}
+        {turnstileSiteKey && (
+          <>
+            <div
+              id="audit-turnstile"
+              class="cf-turnstile mt-4"
+              data-sitekey={turnstileSiteKey}
+              data-callback="auditTurnstileSet"
+              data-error-callback="auditTurnstileReset"
+              data-expired-callback="auditTurnstileReset"
+              data-theme="light"
+              data-size="flexible"
+            ></div>
+            <script is:inline defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
+          </>
+        )}
 
+        <!-- Badges "ce qu'on mesure" -->
+        <div class="mt-5 flex flex-wrap gap-2 border-t border-yk-border pt-5">
+          {[
+            'Performance mobile',
+            'Référencement SEO',
+            'Accessibilité',
+            'Bonnes pratiques',
+            'Google Lighthouse',
+          ].map((label) => (
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-yk-border bg-yk-surface-2 px-3 py-1 text-xs font-medium text-yk-text-muted">
+              <span class="h-1.5 w-1.5 rounded-full" style="background:var(--yk-accent);opacity:0.7" aria-hidden="true"></span>
+              {label}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Info timing -->
       <p class="mt-3 text-center text-xs text-yk-text-muted">
-        Analyse en 15–30 s &nbsp;·&nbsp; Résultats mis en cache 24 h &nbsp;·&nbsp; Propulsé par Google Lighthouse
+        Analyse en 15–30 s · Résultats mis en cache 24 h · Mobile-first indexing
       </p>
     </div>
 
@@ -91,94 +106,93 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       role="alert"
       hidden
       class="mx-auto mt-6 max-w-2xl rounded-xl border px-5 py-4 text-sm font-medium"
-      style="border-color: var(--yk-error-border); background: var(--yk-error-bg); color: var(--yk-error);"
+      style="border-color:var(--yk-error-border);background:var(--yk-error-bg);color:var(--yk-error);"
     ></div>
 
-    <!-- Résultat (masqué par défaut) -->
-    <div id="audit-result" hidden class="mx-auto mt-10 max-w-4xl space-y-4">
+    <!-- ── Résultats ── -->
+    <div id="audit-result" hidden class="mx-auto mt-10 max-w-4xl">
 
-      <!-- URL auditée -->
-      <div class="flex items-center gap-2 rounded-xl border border-yk-border bg-yk-surface px-4 py-3 shadow-sm">
-        <svg class="h-4 w-4 flex-shrink-0 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-        </svg>
-        <p class="truncate text-sm font-medium text-yk-text-2" id="audit-final-url"></p>
+      <!-- Bandeau URL -->
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-yk-border bg-yk-surface px-4 py-3 shadow-sm">
+        <div class="flex min-w-0 items-center gap-2">
+          <svg class="h-4 w-4 flex-shrink-0 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+          </svg>
+          <span id="audit-final-url" class="truncate text-sm font-medium text-yk-text-2"></span>
+        </div>
+        <span class="shrink-0 rounded-full border border-yk-border bg-yk-surface-2 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-yk-text-muted">
+          Mobile · Lighthouse
+        </span>
       </div>
 
-      <!-- Scores -->
-      <div class="rounded-2xl border border-yk-border bg-yk-surface p-6 shadow-sm sm:p-8">
-        <p class="text-xs font-bold uppercase tracking-widest text-yk-text-muted">Score global Lighthouse</p>
+      <!-- Grille scores : cercle global + 4 sous-scores -->
+      <div class="grid gap-4 sm:grid-cols-5">
 
-        <div class="mt-6 flex flex-col items-center gap-8 sm:flex-row sm:items-center sm:gap-10">
-
-          <!-- Cercle score global -->
-          <div class="relative h-36 w-36 flex-shrink-0 sm:h-44 sm:w-44">
+        <!-- Score global -->
+        <div class="flex flex-col items-center justify-center gap-3 rounded-2xl border border-yk-border bg-yk-surface p-6 shadow-sm sm:col-span-2">
+          <div class="relative h-44 w-44">
             <svg class="h-full w-full -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
-              <!-- Track (fond du cercle) -->
-              <circle cx="50" cy="50" r="42" fill="none" stroke="var(--yk-border)" stroke-width="8"/>
-              <!-- Arc animé -->
+              <circle cx="50" cy="50" r="42" fill="none" stroke="var(--yk-border)" stroke-width="7"/>
               <circle
                 id="audit-overall-arc"
                 cx="50" cy="50" r="42" fill="none"
-                stroke="currentColor" stroke-width="8" stroke-linecap="round"
+                stroke="currentColor" stroke-width="7" stroke-linecap="round"
                 stroke-dasharray="263.9" stroke-dashoffset="263.9"
                 class="transition-[stroke-dashoffset,color] duration-700 ease-out"
-                style="color: var(--yk-success);"
+                style="color:var(--yk-success);"
               />
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-center">
-              <span id="audit-overall-value" class="text-4xl font-black text-yk-text sm:text-5xl">—</span>
-              <span class="text-xs font-bold uppercase tracking-widest text-yk-text-muted">/ 100</span>
+              <span id="audit-overall-value" class="text-5xl font-black tabular-nums text-yk-text">—</span>
+              <span class="mt-0.5 text-xs font-bold uppercase tracking-widest text-yk-text-muted">/ 100</span>
+            </div>
+          </div>
+          <p class="text-sm font-bold text-yk-text-2">Score global</p>
+        </div>
+
+        <!-- 4 sous-scores (2 × 2) -->
+        <div class="grid grid-cols-2 gap-4 sm:col-span-3">
+
+          <div class="audit-subscore group rounded-xl border border-yk-border bg-yk-surface p-4 shadow-sm" data-cat="performance">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-yk-text-muted">Performance</p>
+            <p class="audit-subscore-value mt-2 text-4xl font-black tabular-nums text-yk-text">—</p>
+            <div class="mt-3 h-1.5 overflow-hidden rounded-full" style="background:var(--yk-border);">
+              <div class="audit-subscore-bar h-full w-0 rounded-full transition-[width,background-color] duration-700 ease-out"></div>
             </div>
           </div>
 
-          <!-- Sous-scores -->
-          <div class="flex w-full flex-col gap-4">
-            <div class="audit-subscore" data-cat="performance">
-              <div class="flex items-baseline justify-between text-sm">
-                <span class="font-semibold text-yk-text">Performance</span>
-                <span class="audit-subscore-value text-sm font-bold tabular-nums text-yk-text-2">—</span>
-              </div>
-              <div class="mt-1.5 h-2.5 overflow-hidden rounded-full bg-yk-surface-2" style="outline: 1px solid var(--yk-border);">
-                <div class="audit-subscore-bar h-full w-0 rounded-full transition-[width,background-color] duration-700 ease-out"></div>
-              </div>
-            </div>
-            <div class="audit-subscore" data-cat="seo">
-              <div class="flex items-baseline justify-between text-sm">
-                <span class="font-semibold text-yk-text">SEO</span>
-                <span class="audit-subscore-value text-sm font-bold tabular-nums text-yk-text-2">—</span>
-              </div>
-              <div class="mt-1.5 h-2.5 overflow-hidden rounded-full bg-yk-surface-2" style="outline: 1px solid var(--yk-border);">
-                <div class="audit-subscore-bar h-full w-0 rounded-full transition-[width,background-color] duration-700 ease-out"></div>
-              </div>
-            </div>
-            <div class="audit-subscore" data-cat="accessibility">
-              <div class="flex items-baseline justify-between text-sm">
-                <span class="font-semibold text-yk-text">Accessibilité</span>
-                <span class="audit-subscore-value text-sm font-bold tabular-nums text-yk-text-2">—</span>
-              </div>
-              <div class="mt-1.5 h-2.5 overflow-hidden rounded-full bg-yk-surface-2" style="outline: 1px solid var(--yk-border);">
-                <div class="audit-subscore-bar h-full w-0 rounded-full transition-[width,background-color] duration-700 ease-out"></div>
-              </div>
-            </div>
-            <div class="audit-subscore" data-cat="bestPractices">
-              <div class="flex items-baseline justify-between text-sm">
-                <span class="font-semibold text-yk-text">Bonnes pratiques</span>
-                <span class="audit-subscore-value text-sm font-bold tabular-nums text-yk-text-2">—</span>
-              </div>
-              <div class="mt-1.5 h-2.5 overflow-hidden rounded-full bg-yk-surface-2" style="outline: 1px solid var(--yk-border);">
-                <div class="audit-subscore-bar h-full w-0 rounded-full transition-[width,background-color] duration-700 ease-out"></div>
-              </div>
+          <div class="audit-subscore group rounded-xl border border-yk-border bg-yk-surface p-4 shadow-sm" data-cat="seo">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-yk-text-muted">SEO</p>
+            <p class="audit-subscore-value mt-2 text-4xl font-black tabular-nums text-yk-text">—</p>
+            <div class="mt-3 h-1.5 overflow-hidden rounded-full" style="background:var(--yk-border);">
+              <div class="audit-subscore-bar h-full w-0 rounded-full transition-[width,background-color] duration-700 ease-out"></div>
             </div>
           </div>
+
+          <div class="audit-subscore group rounded-xl border border-yk-border bg-yk-surface p-4 shadow-sm" data-cat="accessibility">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-yk-text-muted">Accessibilité</p>
+            <p class="audit-subscore-value mt-2 text-4xl font-black tabular-nums text-yk-text">—</p>
+            <div class="mt-3 h-1.5 overflow-hidden rounded-full" style="background:var(--yk-border);">
+              <div class="audit-subscore-bar h-full w-0 rounded-full transition-[width,background-color] duration-700 ease-out"></div>
+            </div>
+          </div>
+
+          <div class="audit-subscore group rounded-xl border border-yk-border bg-yk-surface p-4 shadow-sm" data-cat="bestPractices">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-yk-text-muted">Bonnes pratiques</p>
+            <p class="audit-subscore-value mt-2 text-4xl font-black tabular-nums text-yk-text">—</p>
+            <div class="mt-3 h-1.5 overflow-hidden rounded-full" style="background:var(--yk-border);">
+              <div class="audit-subscore-bar h-full w-0 rounded-full transition-[width,background-color] duration-700 ease-out"></div>
+            </div>
+          </div>
+
         </div>
-      </div>
+      </div><!-- /grille scores -->
 
       <!-- Recommandations -->
-      <div id="audit-recos" class="hidden rounded-2xl border border-yk-border bg-yk-surface p-6 shadow-sm sm:p-8">
-        <div class="mb-4 flex items-center gap-2">
-          <svg class="h-4 w-4 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+      <div id="audit-recos" class="mt-4 hidden rounded-2xl border border-yk-border bg-yk-surface p-6 shadow-sm sm:p-8">
+        <div class="mb-5 flex items-center gap-2">
+          <svg class="h-4 w-4 flex-shrink-0 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
           </svg>
           <h3 class="text-sm font-bold uppercase tracking-widest text-yk-text-muted">
             Pistes d'amélioration prioritaires
@@ -188,16 +202,16 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       </div>
 
       <!-- CTA -->
-      <div class="flex flex-col items-center justify-between gap-4 rounded-2xl border border-yk-border bg-yk-surface p-6 shadow-sm sm:flex-row sm:gap-6">
+      <div class="mt-4 flex flex-col items-start justify-between gap-4 rounded-2xl border border-yk-border bg-yk-surface p-6 shadow-sm sm:flex-row sm:items-center">
         <div>
-          <p class="font-semibold text-yk-text">Envie d'améliorer ces résultats ?</p>
-          <p class="mt-0.5 text-sm text-yk-text-muted">Notre équipe analyse votre site et propose un plan d'action concret.</p>
+          <p class="font-bold text-yk-text">Envie d'améliorer ces résultats ?</p>
+          <p class="mt-1 text-sm text-yk-text-muted">Notre équipe analyse votre site et propose un plan d'action concret, sans engagement.</p>
         </div>
         <a
           href="/contact/"
           class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-yk-accent px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90"
         >
-          Discuter de votre stratégie
+          Discuter avec l'équipe
           <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
           </svg>
@@ -222,30 +236,25 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     }>;
   }
 
-  // Turnstile callbacks (global)
+  // Turnstile callbacks globaux
   let auditTurnstileToken = '';
-  (window as unknown as Record<string, unknown>).auditTurnstileSet = (token: string) => {
-    auditTurnstileToken = token;
-  };
-  (window as unknown as Record<string, unknown>).auditTurnstileReset = () => {
-    auditTurnstileToken = '';
-  };
+  (window as unknown as Record<string, unknown>).auditTurnstileSet = (t: string) => { auditTurnstileToken = t; };
+  (window as unknown as Record<string, unknown>).auditTurnstileReset = () => { auditTurnstileToken = ''; };
 
-  const form        = document.getElementById('audit-form') as HTMLFormElement | null;
-  const input       = document.getElementById('audit-url') as HTMLInputElement | null;
-  const submitBtn   = document.getElementById('audit-submit') as HTMLButtonElement | null;
-  const errorBox    = document.getElementById('audit-error');
-  const resultBox   = document.getElementById('audit-result');
-  const finalUrlEl  = document.getElementById('audit-final-url');
-  const overallVal  = document.getElementById('audit-overall-value');
-  const overallArc  = document.getElementById('audit-overall-arc') as SVGCircleElement | null;
-  const recosBox    = document.getElementById('audit-recos');
-  const recosList   = document.getElementById('audit-recos-list');
+  const form       = document.getElementById('audit-form')         as HTMLFormElement | null;
+  const input      = document.getElementById('audit-url')          as HTMLInputElement | null;
+  const submitBtn  = document.getElementById('audit-submit')        as HTMLButtonElement | null;
+  const errorBox   = document.getElementById('audit-error');
+  const resultBox  = document.getElementById('audit-result');
+  const finalUrlEl = document.getElementById('audit-final-url');
+  const overallVal = document.getElementById('audit-overall-value');
+  const overallArc = document.getElementById('audit-overall-arc')   as SVGCircleElement | null;
+  const recosBox   = document.getElementById('audit-recos');
+  const recosList  = document.getElementById('audit-recos-list');
 
-  if (form && input && submitBtn && errorBox && resultBox && finalUrlEl
-      && overallVal && overallArc && recosBox && recosList) {
+  if (form && input && submitBtn && errorBox && resultBox
+      && finalUrlEl && overallVal && overallArc && recosBox && recosList) {
 
-    // Couleur selon le score Lighthouse
     function colorFor(score: number): string {
       if (score >= 90) return 'var(--yk-success)';
       if (score >= 50) return 'var(--yk-warning)';
@@ -256,10 +265,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       submitBtn!.disabled = on;
       const label   = submitBtn!.querySelector('.audit-btn-label');
       const spinner = submitBtn!.querySelector('.audit-btn-spinner');
-      if (label && spinner) {
-        label.textContent = on ? 'Analyse en cours…' : "Lancer l'audit";
-        spinner.classList.toggle('hidden', !on);
-      }
+      if (label) label.textContent = on ? 'Analyse en cours…' : "Lancer l'audit";
+      spinner?.classList.toggle('hidden', !on);
     }
 
     function showError(msg: string): void {
@@ -268,31 +275,27 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       resultBox!.hidden = true;
     }
 
-    function escHtml(s: string): string {
-      return s
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#x27;');
+    function esc(s: string): string {
+      return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+              .replace(/"/g,'&quot;').replace(/'/g,'&#x27;');
     }
 
-    const IMPACT_LABEL: Record<string, string> = {
-      high:   'Critique',
-      medium: 'Important',
-      low:    'Mineur',
-    };
+    const IMPACT_LABEL: Record<string, string> = { high: 'Critique', medium: 'Important', low: 'Mineur' };
+
+    function impactStyle(impact: string): { bg: string; color: string } {
+      if (impact === 'high')   return { bg: 'var(--yk-error-bg)',   color: 'var(--yk-error)'   };
+      if (impact === 'medium') return { bg: 'var(--yk-warning-bg)', color: 'var(--yk-warning)' };
+      return { bg: 'var(--yk-surface-2)', color: 'var(--yk-text-muted)' };
+    }
 
     function renderResult(data: AuditResponse): void {
-      // URL auditée
       finalUrlEl!.textContent = data.finalUrl;
 
-      // Score global — arc SVG (r=42, circumference=263.9)
+      // Score global — arc SVG (r=42, C=263.9)
       const overall = Math.max(0, Math.min(100, data.overall));
       overallVal!.textContent = String(overall);
-      const color = colorFor(overall);
-      overallArc!.style.color = color;
-      overallArc!.style.strokeDashoffset = String(263.9 - (overall / 100) * 263.9);
+      overallArc!.style.color = colorFor(overall);
+      overallArc!.style.strokeDashoffset = String(+(263.9 - (overall / 100) * 263.9).toFixed(2));
 
       // Sous-scores
       const subs: Record<string, number> = {
@@ -301,16 +304,16 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         accessibility: data.scores.accessibility,
         bestPractices: data.scores.bestPractices,
       };
+
       document.querySelectorAll<HTMLElement>('.audit-subscore').forEach((el) => {
         const cat   = el.dataset.cat as keyof typeof subs;
         const score = subs[cat] ?? 0;
-        const valEl = el.querySelector('.audit-subscore-value');
+        const color = colorFor(score);
+        const valEl = el.querySelector<HTMLElement>('.audit-subscore-value');
         const barEl = el.querySelector<HTMLElement>('.audit-subscore-bar');
-        if (valEl) valEl.textContent = `${score} / 100`;
-        if (barEl) {
-          barEl.style.width = `${score}%`;
-          barEl.style.backgroundColor = colorFor(score);
-        }
+        if (valEl) { valEl.textContent = String(score); valEl.style.color = color; }
+        if (barEl) { barEl.style.width = `${score}%`; barEl.style.backgroundColor = color; }
+        el.style.borderColor = `color-mix(in srgb, ${color} 25%, var(--yk-border))`;
       });
 
       // Recommandations
@@ -319,25 +322,14 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       } else {
         recosBox!.classList.remove('hidden');
         recosList!.innerHTML = data.recommendations.map((r) => {
-          const impactColor =
-            r.impact === 'high'   ? 'var(--yk-error)'   :
-            r.impact === 'medium' ? 'var(--yk-warning)'  :
-                                    'var(--yk-text-muted)';
-          const impactBg =
-            r.impact === 'high'   ? 'var(--yk-error-bg)'   :
-            r.impact === 'medium' ? 'var(--yk-warning-bg)'  :
-                                    'var(--yk-surface-2)';
+          const { bg, color } = impactStyle(r.impact);
           return `
-            <li class="rounded-xl border border-yk-border bg-yk-surface-2 p-4">
-              <div class="flex items-start gap-3">
-                <span
-                  class="mt-0.5 flex-shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest"
-                  style="background:${impactBg};color:${impactColor};"
-                >${escHtml(IMPACT_LABEL[r.impact] ?? r.impact)}</span>
-                <div class="flex-1 min-w-0">
-                  <p class="text-sm font-bold text-yk-text">${escHtml(r.title)}</p>
-                  ${r.description ? `<p class="mt-1 text-sm leading-relaxed text-yk-text-muted">${escHtml(r.description)}</p>` : ''}
-                </div>
+            <li class="flex items-start gap-3 rounded-xl border border-yk-border bg-yk-surface-2 p-4">
+              <span class="mt-0.5 shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest"
+                style="background:${bg};color:${color};">${esc(IMPACT_LABEL[r.impact] ?? r.impact)}</span>
+              <div class="min-w-0 flex-1">
+                <p class="text-sm font-bold text-yk-text">${esc(r.title)}</p>
+                ${r.description ? `<p class="mt-1 text-sm leading-relaxed text-yk-text-muted">${esc(r.description)}</p>` : ''}
               </div>
             </li>`;
         }).join('');
@@ -345,7 +337,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
       errorBox!.hidden = true;
       resultBox!.hidden = false;
-      resultBox!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => resultBox!.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
     }
 
     form.addEventListener('submit', async (e) => {
@@ -357,12 +349,11 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       setLoading(true);
 
       try {
-        const res = await fetch('/api/audit', {
+        const res  = await fetch('/api/audit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ url, turnstile: auditTurnstileToken || undefined }),
         });
-
         const data = await res.json() as AuditResponse | { error: string };
 
         if (!res.ok || 'error' in data) {
@@ -372,7 +363,6 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
         renderResult(data);
 
-        // Réinitialiser Turnstile pour permettre un nouvel audit
         const tsEl  = document.getElementById('audit-turnstile');
         const tsApi = (window as unknown as { turnstile?: { reset: (el: Element) => void } }).turnstile;
         if (tsApi && tsEl) tsApi.reset(tsEl);
