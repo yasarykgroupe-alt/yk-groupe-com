@@ -47,6 +47,13 @@ const row2 = [...clients.slice(6, 12), ...clients.slice(6, 12)];
     <p class="text-sm text-yk-text-muted">
       150+ entreprises d'Auvergne font confiance à YK Groupe
     </p>
+    <div class="mt-4 flex flex-wrap justify-center gap-2">
+      {['Artisans', 'Commerce', 'Santé', 'BTP', 'Restauration', '+ 11 autres secteurs'].map((s) => (
+        <span class="rounded-full border border-yk-border px-2.5 py-0.5 text-[11px] font-medium text-yk-text-dim">
+          {s}
+        </span>
+      ))}
+    </div>
   </div>
 
   <!-- Tickers animés — masqués si prefers-reduced-motion -->

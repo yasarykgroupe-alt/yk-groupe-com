@@ -33,12 +33,21 @@ const fallbackProjects: ProjectItem[] = [
 ];
 
 const results: Record<string, string> = {
-  'Garage des Volcans': 'Top 3 Google en 3 mois',
-  'Façade & Toiture Auvergne': '+280% de demandes de devis',
-  'Cabinet Kiné du Puy': '200+ avis Google positifs',
-  'Habitat & Construction 63': '×4 leads qualifiés en 6 mois',
-  'Boutique du Centre': '50+ commandes/mois dès le lancement',
-  'Peinture Décor Riom': 'Agenda complet 2 mois après mise en ligne',
+  'Garage des Volcans': '↗ Top 3 Google en 3 mois',
+  'Façade & Toiture Auvergne': '↗ +280% devis en 6 mois',
+  'Cabinet Kiné du Puy': '↗ 200+ avis Google',
+  'Habitat & Construction 63': '↗ ×4 leads en 6 mois',
+  'Boutique du Centre': '↗ 50+ commandes/mois',
+  'Peinture Décor Riom': '↗ Agenda plein en 2 mois',
+};
+
+const techStack: Record<string, string> = {
+  'Garage des Volcans': 'WordPress · SEO Local',
+  'Façade & Toiture Auvergne': 'WordPress · SEO · Ads',
+  'Cabinet Kiné du Puy': 'Astro · Google Business',
+  'Habitat & Construction 63': 'WordPress · SEO',
+  'Boutique du Centre': 'WooCommerce · SEO Produit',
+  'Peinture Décor Riom': 'WordPress · Google Ads',
 };
 
 const projects = propProjects ?? fallbackProjects;
@@ -65,6 +74,13 @@ const projects = propProjects ?? fallbackProjects;
         Sites internet pour TPE/PME, boutiques e-commerce, stratégies SEO à Clermont-Ferrand.
         Rejoignez nos 150+ clients satisfaits.
       </p>
+      <div class="mt-6 flex flex-wrap justify-center gap-2">
+        {['6 projets récents', 'Résultats mesurables', 'TPE & PME d\'Auvergne'].map((badge) => (
+          <span class="inline-flex items-center gap-1 rounded-full border border-yk-border px-3 py-1 text-xs font-medium text-yk-text-muted">
+            <span style="color: var(--yk-accent);">✓</span> {badge}
+          </span>
+        ))}
+      </div>
     </div>
 
     <!-- Grid projets -->
@@ -130,6 +146,11 @@ const projects = propProjects ?? fallbackProjects;
               <h3 class="mt-1.5 text-lg font-extrabold leading-tight tracking-tight text-white">
                 {project.title}
               </h3>
+              {techStack[project.title] && (
+                <p class="mt-2 text-[10px] font-medium tracking-wide text-white/45">
+                  {techStack[project.title]}
+                </p>
+              )}
             </div>
           </a>
         ))
@@ -140,9 +161,10 @@ const projects = propProjects ?? fallbackProjects;
     <div class="mt-14 text-center">
       <a
         href="/nos-realisations/"
-        class="inline-flex items-center gap-2 rounded text-sm font-semibold text-yk-text-muted transition-colors hover:text-yk-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+        class="group inline-flex items-center gap-2.5 rounded-xl border border-yk-border bg-yk-surface px-6 py-3 text-sm font-semibold text-yk-text-2 transition-all duration-200 hover:border-yk-border-2 hover:bg-yk-surface-2 hover:text-yk-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
       >
-        Voir toutes nos réalisations <span aria-hidden="true">→</span>
+        Voir toutes nos réalisations
+        <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
       </a>
     </div>
   </div>

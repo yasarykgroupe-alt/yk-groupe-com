@@ -149,6 +149,26 @@ const services = [
         ))
       }
     </div>
+
+    <!-- Inclus dans chaque projet -->
+    <div class="mt-12 rounded-2xl border border-yk-border bg-yk-surface p-6 md:p-8" data-reveal>
+      <p class="mb-4 text-[11px] font-bold uppercase tracking-widest text-yk-text-dim">Inclus dans chaque projet</p>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
+        {[
+          'Audit initial gratuit',
+          'SEO on-page inclus',
+          'Mobile-first',
+          'SSL + sécurité',
+          'Formation incluse',
+          'Support 30 jours',
+        ].map((item) => (
+          <div class="flex items-center gap-2 text-xs font-medium text-yk-text-muted">
+            <span class="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[9px] font-black" style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent);">✓</span>
+            {item}
+          </div>
+        ))}
+      </div>
+    </div>
   </div>
 </section>
 

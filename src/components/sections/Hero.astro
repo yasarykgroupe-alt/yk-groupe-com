@@ -239,10 +239,25 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
           <rect x="18" y="226" width="274" height="14" rx="5"
             fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" stroke-width="0.5"/>
           <text x="28" y="236.5" font-size="7" fill="rgba(255,255,255,0.33)" font-family="system-ui,sans-serif" font-weight="700" letter-spacing="1">OVERALL</text>
-          <text x="186" y="236.5" text-anchor="middle" font-size="11" font-weight="900" fill="url(#h-grad)" font-family="system-ui,sans-serif">99.5 / 100</text>
+          <text x="186" y="236.5" text-anchor="middle" font-size="11" font-weight="900" fill="url(#h-grad)" font-family="system-ui,sans-serif">100 / 100</text>
           <!-- Checkmark -->
           <circle cx="284" cy="233" r="4.5" fill="rgba(74,222,128,0.18)"/>
           <path d="M281.8 233 L283.8 235 L287.2 230" stroke="#4ade80" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- ── Curseur animé dans navigateur ── -->
+          <rect x="90" y="103" width="1.5" height="10" rx="0.75" fill="rgba(0,224,255,0.7)" class="h-cursor"/>
+
+          <!-- ── Chip D : Sites livrés (amber) ── -->
+          <g class="hero-chip-d">
+            <rect x="322" y="148" width="130" height="50" rx="12"
+              fill="rgba(7,8,13,0.92)" stroke="rgba(251,191,36,0.32)" stroke-width="1"/>
+            <circle cx="342" cy="173" r="6" fill="rgba(251,191,36,0.15)"/>
+            <path d="M339 173 L341.5 175.5 L346 170" stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="354" y="168" font-size="7.5" fill="rgba(255,255,255,0.42)" font-family="system-ui,sans-serif" font-weight="600">SITES LIVRÉS</text>
+            <text x="354" y="182" font-size="13" font-weight="900" fill="#FBBF24" font-family="system-ui,sans-serif">150+ ★</text>
+          </g>
+          <!-- Ligne pointillée chip D → navigateur -->
+          <line x1="322" y1="173" x2="310" y2="200" stroke="rgba(251,191,36,0.22)" stroke-width="0.75" stroke-dasharray="4 3"/>
 
           <!-- ── Chip A : LCP (cyan) ── -->
           <g class="hero-chip-a">
@@ -303,9 +318,14 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
   .hero-chip-a { animation: hero-chip-float 5s ease-in-out infinite; }
   .hero-chip-b { animation: hero-chip-float 6.5s ease-in-out 1.8s infinite reverse; }
   .hero-chip-c { animation: hero-chip-float 7s ease-in-out 0.6s infinite; }
+  .hero-chip-d { animation: hero-chip-float 5.5s ease-in-out 1.1s infinite reverse; }
+
+  /* ── Curseur clignotant navigateur ── */
+  @keyframes h-cursor-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  .h-cursor { animation: h-cursor-blink 1.1s step-end infinite 2s; }
 
   @media (prefers-reduced-motion: reduce) {
-    .h-bar, .hero-chip-a, .hero-chip-b, .hero-chip-c { animation: none; }
+    .h-bar, .hero-chip-a, .hero-chip-b, .hero-chip-c, .hero-chip-d, .h-cursor { animation: none; }
     .h-bar { transform: scaleX(1); }
   }
 </style>

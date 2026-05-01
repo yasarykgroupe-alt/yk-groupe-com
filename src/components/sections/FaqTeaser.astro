@@ -49,6 +49,15 @@ const faqs = [
         >
           Vous vous demandez…
         </h2>
+        <div class="mt-5 flex flex-wrap justify-center gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-yk-border px-3 py-1 text-xs font-medium text-yk-text-muted">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+            Réponse sous 24h
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-yk-border px-3 py-1 text-xs font-medium text-yk-text-muted">
+            <span style="color: var(--yk-accent);">✓</span> Devis gratuit & sans engagement
+          </span>
+        </div>
       </div>
 
       <div class="mt-14 space-y-3">
@@ -66,9 +75,14 @@ const faqs = [
                 aria-hidden="true"
               ></span>
               <summary class="flex cursor-pointer list-none items-center justify-between gap-6 p-6 md:p-8">
-                <span class="text-base font-semibold leading-snug text-yk-text transition-colors duration-200 md:text-lg">
-                  {faq.question}
-                </span>
+                <div class="flex items-start gap-3.5 min-w-0">
+                  <span class="mt-0.5 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: color-mix(in srgb, var(--yk-accent) 50%, transparent);">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span class="text-base font-semibold leading-snug text-yk-text transition-colors duration-200 md:text-lg">
+                    {faq.question}
+                  </span>
+                </div>
                 <span
                   class="yk-faq-icon flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border border-yk-border-2 text-yk-text-muted transition-all duration-300 group-open:rotate-45"
                   aria-hidden="true"

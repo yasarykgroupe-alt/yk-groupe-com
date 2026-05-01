@@ -87,6 +87,10 @@ const points = [
           <div class="mt-2 border-t border-yk-border pt-2 text-[10px] text-yk-text-dim">
             ⚡ Réponse <strong class="font-semibold text-yk-text">sous 24h</strong>
           </div>
+          <!-- Fondée en -->
+          <div class="mt-1.5 text-[10px] text-yk-text-dim">
+            📍 Gerzat · <strong class="font-semibold text-yk-text">depuis 2022</strong>
+          </div>
         </div>
       </div>
 
@@ -120,7 +124,17 @@ const points = [
           }
         </ul>
 
-        <div class="mt-10">
+        <div class="mt-8 border-t border-yk-border pt-8">
+          <p class="mb-3 text-[11px] font-bold uppercase tracking-widest text-yk-text-dim">Technologies partenaires</p>
+          <div class="flex flex-wrap gap-2">
+            {['Astro 5', 'WordPress', 'WooCommerce', 'Cloudflare', 'Google Partner'].map((tech) => (
+              <span class="rounded-lg border border-yk-border px-2.5 py-1 text-[11px] font-semibold text-yk-text-muted">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div class="mt-8">
           <Button href="/notre-histoire/" variant="outline" size="sm">
             Découvrir notre histoire <span aria-hidden="true">→</span>
           </Button>

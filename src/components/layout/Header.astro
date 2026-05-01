@@ -3,6 +3,7 @@ interface NavChild {
   label: string;
   href:  string;
   desc:  string;
+  icon:  string;
 }
 interface NavItem {
   label:    string;
@@ -16,23 +17,23 @@ const navItems: NavItem[] = [
     label: 'Création web',
     href:  '/creation-de-site-internet/',
     children: [
-      { label: 'Site vitrine',   href: '/creation-de-site-internet/site-vitrine/',   desc: 'Design sur mesure, livré en 3-4 semaines.' },
-      { label: 'Site e-commerce', href: '/creation-de-site-internet/site-e-commerce/', desc: 'Boutique WooCommerce performante et sécurisée.' },
-      { label: 'Hébergement web', href: '/creation-de-site-internet/hebergement-web/', desc: 'Serveurs rapides, SSL, sauvegardes auto.' },
+      { label: 'Site vitrine',    href: '/creation-de-site-internet/site-vitrine/',   desc: 'Design sur mesure, livré en 3-4 semaines.', icon: '◻' },
+      { label: 'Site e-commerce', href: '/creation-de-site-internet/site-e-commerce/', desc: 'Boutique WooCommerce performante et sécurisée.', icon: '◈' },
+      { label: 'Hébergement web', href: '/creation-de-site-internet/hebergement-web/', desc: 'Serveurs rapides, SSL, sauvegardes auto.', icon: '◉' },
     ],
   },
   {
     label: 'Stratégie digitale',
     href:  '/strategie-digitale/',
     children: [
-      { label: 'Référencement SEO', href: '/strategie-digitale/referencement-seo/', desc: 'Top 3 Google — SEO local Auvergne.' },
-      { label: 'Google Ads',        href: '/strategie-digitale/google-ads/',        desc: 'Campagnes Search, Display, Shopping.' },
-      { label: 'Réseaux sociaux',   href: '/strategie-digitale/reseaux-sociaux/',   desc: 'Instagram, Facebook, LinkedIn — gestion complète.' },
+      { label: 'Référencement SEO', href: '/strategie-digitale/referencement-seo/', desc: 'Top 3 Google — SEO local Auvergne.', icon: '◎' },
+      { label: 'Google Ads',        href: '/strategie-digitale/google-ads/',        desc: 'Campagnes Search, Display, Shopping.', icon: '◇' },
+      { label: 'Réseaux sociaux',   href: '/strategie-digitale/reseaux-sociaux/',   desc: 'Instagram, Facebook, LinkedIn — gestion complète.', icon: '◈' },
     ],
   },
   { label: 'Réalisations', href: '/nos-realisations/' },
   { label: 'FAQ',          href: '/faq/' },
-  { label: 'Blog',         href: '/blog/' },
+  { label: 'Blog ✦',       href: '/blog/' },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -108,17 +109,20 @@ const currentPath = Astro.url.pathname;
                       <a
                         href={child.href}
                         class:list={[
-                          'flex flex-col gap-0.5 rounded-xl px-4 py-3 transition-colors',
+                          'flex items-start gap-3 rounded-xl px-4 py-3 transition-colors',
                           childActive
                             ? 'bg-yk-accent/10'
                             : 'hover:bg-yk-surface-2',
                         ]}
                         role="menuitem"
                       >
-                        <span class="text-sm font-semibold text-yk-text">
-                          {child.label}
-                        </span>
-                        <span class="text-xs text-yk-text-muted">{child.desc}</span>
+                        <span class="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md text-sm font-bold" style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent);" aria-hidden="true">{child.icon}</span>
+                        <div class="flex flex-col gap-0.5">
+                          <span class="text-sm font-semibold text-yk-text">
+                            {child.label}
+                          </span>
+                          <span class="text-xs text-yk-text-muted">{child.desc}</span>
+                        </div>
                       </a>
                     );
                   })}
@@ -167,6 +171,14 @@ const currentPath = Astro.url.pathname;
         })
       }
 
+      <a
+        href="tel:+33635061066"
+        class="ml-2 hidden items-center gap-1.5 text-[12px] font-semibold text-yk-text-muted transition-colors hover:text-yk-accent xl:flex"
+        aria-label="Appeler YK Groupe"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
+        06 35 06 10 66
+      </a>
       <a
         href="/contact/"
         class="yk-btn-primary ml-2 !rounded-xl !px-4 !py-2 !text-[13px] !font-semibold"
@@ -365,14 +377,16 @@ const currentPath = Astro.url.pathname;
     });
   });
 
-  /* ── Ombre progressive au scroll ── */
+  /* ── Ombre + backdrop-blur au scroll ── */
   const header = document.getElementById('site-header');
   if (header) {
     const onScroll = () => {
       if (window.scrollY > 8) {
-        header.classList.add('shadow-[0_2px_16px_rgba(0,0,0,0.08)]');
+        header.classList.add('shadow-[0_2px_16px_rgba(0,0,0,0.08)]', 'backdrop-blur-sm', 'bg-white/95');
+        header.classList.remove('bg-white');
       } else {
-        header.classList.remove('shadow-[0_2px_16px_rgba(0,0,0,0.08)]');
+        header.classList.remove('shadow-[0_2px_16px_rgba(0,0,0,0.08)]', 'backdrop-blur-sm', 'bg-white/95');
+        header.classList.add('bg-white');
       }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
