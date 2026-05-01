@@ -107,8 +107,8 @@ const steps = [
                 aria-hidden="true"
               />
             )}
-            {/* Séparateur bas sur sm/md (grille 2 cols) — visible uniquement quand il y a un voisin sous la même ligne */}
-            {idx < steps.length - 1 && (
+            {/* Séparateur bas sur sm/md (grille 2 cols) — uniquement ligne du haut */}
+            {idx < steps.length - 2 && (
               <span
                 class="yk-connector-h pointer-events-none absolute bottom-0 left-[10%] h-0.5 w-[80%] hidden sm:block lg:hidden"
                 aria-hidden="true"
