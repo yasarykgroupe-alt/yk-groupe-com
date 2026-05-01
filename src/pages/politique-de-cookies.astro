@@ -5,8 +5,8 @@ import PageLayout from '@layouts/PageLayout.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
 const frontmatter: SeoFrontmatter = {
-  title: 'Politique de cookies | YK Groupe',
-  description: 'Politique de cookies et de confidentialité du site yk-groupe.com — YK Groupe, agence digitale à Gerzat, Clermont-Ferrand.',
+  title: 'Politique de cookies — RGPD | YK Groupe Gerzat',
+  description: 'Politique de cookies du site YK Groupe (Gerzat, Clermont-Ferrand) : aucun cookie tracking, analytics RGPD-friendly, protection anti-spam Cloudflare Turnstile.',
   ogImage: '/og/default.jpg',
   schema: {
     type: 'WebPage',
@@ -110,6 +110,17 @@ const frontmatter: SeoFrontmatter = {
           Dernière mise à jour : avril 2026
         </p>
       </article>
+
+      <!-- Maillage interne -->
+      <div class="mx-auto mt-12 max-w-3xl">
+        <p class="mb-4 text-xs font-bold uppercase tracking-[2px] text-yk-text-muted">En savoir plus sur YK Groupe</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/mentions-legales/" class="yk-internal-link">Mentions légales <span aria-hidden="true">→</span></a>
+          <a href="/contact/" class="yk-internal-link">Nous contacter <span aria-hidden="true">→</span></a>
+          <a href="/creation-de-site-internet/" class="yk-internal-link">Création de site internet <span aria-hidden="true">→</span></a>
+          <a href="/" class="yk-internal-link">Accueil <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
     </div>
   </section>
 </PageLayout>

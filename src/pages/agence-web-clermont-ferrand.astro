@@ -1,0 +1,315 @@
+---
+export const prerender = true;
+
+import PageLayout from '@layouts/PageLayout.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+import { villes } from '@/data/villes';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Agence web Clermont-Ferrand — Sites & SEO | YK Groupe',
+  description:
+    'Agence web à Clermont-Ferrand : création site internet, SEO local et Google Ads pour TPE/PME du Puy-de-Dôme. 150+ clients en Auvergne. Devis gratuit sous 24h.',
+  ogImage: '/og/home.jpg',
+  keywords: [
+    'agence web Clermont-Ferrand',
+    'création site internet Clermont-Ferrand',
+    'agence SEO Clermont-Ferrand',
+    'agence digitale Auvergne',
+    'agence web Puy-de-Dôme',
+    'agence web Gerzat',
+    'référencement SEO Clermont-Ferrand',
+    'Google Ads Clermont-Ferrand',
+  ],
+  schema: {
+    type: 'Service',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Agence web Clermont-Ferrand', url: '/agence-web-clermont-ferrand/' },
+    ],
+    service: {
+      name: 'Agence web Clermont-Ferrand — YK Groupe',
+      description:
+        'Création de site internet, référencement SEO et Google Ads pour les TPE et PME de Clermont-Ferrand et du Puy-de-Dôme. Résultats mesurables, devis gratuit sous 24h.',
+      areaServed: ['Clermont-Ferrand', 'Gerzat', 'Puy-de-Dôme', 'Auvergne'],
+    },
+    faq: [
+      {
+        question: "Pourquoi choisir une agence web locale à Clermont-Ferrand ?",
+        answer:
+          "Une agence locale connaît votre marché, vos concurrents et les habitudes de recherche des consommateurs du Puy-de-Dôme. YK Groupe est basée à Gerzat, à 5 minutes de Clermont-Ferrand, et intervient directement chez vous. Résultat : un site et une stratégie SEO calibrés pour le marché auvergnat.",
+      },
+      {
+        question: "Quel est le tarif d'un site internet à Clermont-Ferrand ?",
+        answer:
+          "Nos sites vitrine débutent à partir de 1 200 € et les sites e-commerce à partir de 2 500 €. Chaque devis est gratuit, remis sous 24h et sans engagement. Le tarif final dépend de la complexité du projet, du nombre de pages et des fonctionnalités souhaitées.",
+      },
+      {
+        question: "Intervenez-vous dans toute l'agglomération clermontoise ?",
+        answer:
+          "Oui. Nous accompagnons des entreprises à Clermont-Ferrand, Aubière, Cournon-d'Auvergne, Chamalières, Beaumont, Ceyrat, Riom, Issoire, Royat, Pont-du-Château, Gerzat, Lempdes, Aulnat, Cébazat, Mozac et dans toute l'Auvergne.",
+      },
+      {
+        question: "Combien de temps pour créer un site internet à Clermont-Ferrand ?",
+        answer:
+          "Un site vitrine professionnel est livré en 3 à 4 semaines. Un site e-commerce prend 4 à 6 semaines. Nous nous engageons sur des délais précis dès la signature du devis.",
+      },
+    ],
+  },
+  noindex: false,
+};
+
+const services = [
+  {
+    title: 'Création de site vitrine',
+    description: 'Design sur mesure, mobile-first, Lighthouse 100/100. Livré en 3-4 semaines.',
+    href: '/creation-de-site-internet/site-vitrine/',
+    icon: 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
+  },
+  {
+    title: 'Site e-commerce',
+    description: 'Boutique WooCommerce clé en main, paiement sécurisé, gestion stock.',
+    href: '/creation-de-site-internet/site-e-commerce/',
+    icon: 'M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z',
+  },
+  {
+    title: 'Référencement SEO',
+    description: 'Top 3 Google sur vos mots-clés locaux à Clermont-Ferrand en 3-6 mois.',
+    href: '/strategie-digitale/referencement-seo/',
+    icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z',
+  },
+  {
+    title: 'Google Ads',
+    description: 'Campagnes search pilotées au ROI. Leads qualifiés dès J+1.',
+    href: '/strategie-digitale/google-ads/',
+    icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6',
+  },
+  {
+    title: 'Réseaux sociaux',
+    description: 'Community management Instagram, Facebook et LinkedIn.',
+    href: '/strategie-digitale/reseaux-sociaux/',
+    icon: 'M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z',
+  },
+  {
+    title: 'Hébergement web',
+    description: 'Hébergement sécurisé, SSL, sauvegardes quotidiennes, support réactif.',
+    href: '/creation-de-site-internet/hebergement-web/',
+    icon: 'M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01',
+  },
+];
+
+// Villes à exclure de la liste (on est déjà sur Clermont-Ferrand)
+const villesAutres = villes.filter((v) => v.slug !== 'clermont-ferrand');
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Agence web locale"
+  title="Agence web <span class='yk-gradient-text'>Clermont-Ferrand</span>"
+  subtitle="Création de site internet, SEO et Google Ads pour les entreprises du Puy-de-Dôme. Basés à Gerzat, nous connaissons votre marché local. Devis gratuit sous 24h."
+  trustItems={[
+    { value: '150+ clients', label: ' en Auvergne' },
+    { value: 'Devis sous 24h', label: '' },
+    { value: 'Basés à Gerzat', label: '' },
+  ]}
+>
+
+  <!-- ── Chiffres clés ── -->
+  <section class="border-b border-yk-border bg-yk-surface py-10">
+    <div class="yk-container">
+      <dl class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {[
+          { value: '150+', label: 'clients accompagnés', color: 'var(--yk-accent)' },
+          { value: '4 ans', label: "d'expertise digitale", color: 'var(--yk-stat-violet)' },
+          { value: '100%', label: 'Lighthouse score', color: 'var(--yk-stat-green)' },
+          { value: '24h', label: 'délai de réponse', color: 'var(--yk-stat-amber)' },
+        ].map((s, i) => (
+          <div class="yk-stat-card yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center" data-reveal data-reveal-delay={String(i + 1) as "1" | "2" | "3" | "4"}>
+            <dt class="text-2xl font-black sm:text-3xl" style={`color: ${s.color};`}>{s.value}</dt>
+            <dd class="mt-1 text-xs text-yk-text-muted">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- ── Services ── -->
+  <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="services-heading">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -right-32 top-0 h-[400px] w-[400px] rounded-full opacity-[0.04]" style="background: radial-gradient(circle, var(--yk-accent), transparent 70%); filter: blur(70px);" aria-hidden="true"></div>
+    <div class="yk-container">
+      <div class="mb-12 text-center" data-reveal>
+        <p class="yk-section-label mb-4">Nos expertises à Clermont-Ferrand</p>
+        <h2
+          id="services-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+        >
+          Des services digitaux complets<br />
+          <span class="yk-gradient-text">pour les entreprises du Puy-de-Dôme</span>
+        </h2>
+        <p class="mt-5 mx-auto max-w-2xl text-sm leading-relaxed text-yk-text-muted">
+          De la création de votre site internet à votre stratégie SEO, en passant par Google Ads et les réseaux sociaux — YK Groupe est votre partenaire digital de proximité à Clermont-Ferrand.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {services.map((s, idx) => (
+          <a
+            href={s.href}
+            class="yk-feature-card yk-card-glow group relative overflow-hidden rounded-2xl border border-yk-border bg-yk-surface p-7 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+            data-reveal
+            data-reveal-delay={String((idx % 3) + 1) as "1" | "2" | "3"}
+          >
+            <div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl" style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--yk-accent) 25%, transparent);">
+              <svg class="h-5 w-5 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d={s.icon} />
+              </svg>
+            </div>
+            <h3 class="mb-2 text-base font-bold text-yk-text">{s.title}</h3>
+            <p class="text-sm leading-relaxed text-yk-text-muted">{s.description}</p>
+            <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold transition-colors duration-200 group-hover:gap-2" style="color: var(--yk-accent);">
+              En savoir plus <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Pourquoi nous ── -->
+  <section class="relative overflow-hidden bg-yk-bg py-20 lg:py-28" aria-labelledby="why-heading">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="yk-container">
+      <div class="grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">
+        <div data-reveal>
+          <p class="yk-section-label mb-4">Pourquoi choisir YK Groupe ?</p>
+          <h2 id="why-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+            L'agence web locale qui connaît<br />
+            <span class="yk-gradient-text">le marché auvergnat</span>
+          </h2>
+          <div class="mt-6 space-y-5 text-sm leading-relaxed text-yk-text-muted">
+            <p>
+              Contrairement aux grandes agences parisiennes, <strong class="text-yk-text">YK Groupe</strong> est ancrée dans le tissu économique de <strong class="text-yk-text">Clermont-Ferrand</strong> et du <strong class="text-yk-text">Puy-de-Dôme</strong>. Nous connaissons vos concurrents locaux, les habitudes de recherche de vos clients et les mots-clés qui génèrent vraiment des appels dans votre secteur.
+            </p>
+            <p>
+              Basée à <strong class="text-yk-text">Gerzat</strong>, à 5 minutes du centre-ville, notre équipe se déplace chez vous pour les rendez-vous importants. Réponse garantie sous 24h, devis gratuit, zéro engagement.
+            </p>
+            <p>
+              Depuis 2022, nous avons livré plus de <strong class="text-yk-text">150 projets</strong> pour des artisans, professions libérales, commerces et PME de toute l'Auvergne — avec des résultats mesurables : positions Google, leads qualifiés, chiffre d'affaires.
+            </p>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="/contact/" class="yk-btn-primary">Devis gratuit en 24h →</a>
+            <a href="/nos-realisations/" class="yk-btn-outline">Voir nos réalisations</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4" data-reveal data-reveal-delay="1">
+          {[
+            { title: 'Connaissance locale', desc: 'Marché auvergnat, concurrents, mots-clés locaux — on connaît votre terrain.', icon: '📍' },
+            { title: 'Résultats mesurables', desc: 'Positions Google, trafic, leads : on vous fournit des rapports mensuels transparents.', icon: '📈' },
+            { title: 'Réactivité', desc: 'Réponse sous 24h, déplacements possibles à Clermont-Ferrand et dans le 63.', icon: '⚡' },
+            { title: 'Lighthouse 100/100', desc: 'Chaque site livré est audité et optimisé pour atteindre le score maximum.', icon: '🏆' },
+          ].map((item) => (
+            <div class="yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-5">
+              <span class="mb-3 block text-2xl" aria-hidden="true">{item.icon}</span>
+              <h3 class="mb-1.5 text-sm font-bold text-yk-text">{item.title}</h3>
+              <p class="text-xs leading-relaxed text-yk-text-muted">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Nos pages locales en Auvergne ── -->
+  <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="local-heading">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="yk-container">
+      <div class="mb-12 text-center" data-reveal>
+        <p class="yk-section-label mb-4">Zone d'intervention</p>
+        <h2 id="local-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+          Agence web dans tout le Puy-de-Dôme<br />
+          <span class="yk-gradient-text">et l'Auvergne</span>
+        </h2>
+        <p class="mt-5 mx-auto max-w-2xl text-sm leading-relaxed text-yk-text-muted">
+          Nous intervenons dans {villes.length} communes du Puy-de-Dôme et d'Auvergne pour la création de site internet, le référencement SEO et Google Ads.
+        </p>
+      </div>
+
+      <ul class="grid grid-cols-2 gap-1 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5" data-reveal>
+        {villesAutres.map((ville) => (
+          <li>
+            <a
+              href={`/agence-web-${ville.slug}/`}
+              class="group flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-yk-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+            >
+              <span class="flex-shrink-0 text-yk-text-dim transition-colors group-hover:text-yk-accent" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </span>
+              <span class="font-medium text-yk-text-muted transition-colors group-hover:text-yk-accent">{ville.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section class="bg-yk-bg py-20 lg:py-28" aria-labelledby="faq-heading">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="yk-container">
+      <div class="mb-12 text-center" data-reveal>
+        <p class="yk-section-label mb-4">Questions fréquentes</p>
+        <h2 id="faq-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+          Agence web à Clermont-Ferrand —<br />
+          <span class="yk-gradient-text">vos questions, nos réponses</span>
+        </h2>
+      </div>
+
+      <div class="mx-auto max-w-3xl space-y-4" data-reveal>
+        {frontmatter.schema.faq?.map((item, idx) => (
+          <details class="group rounded-xl border border-yk-border bg-yk-surface transition-all duration-300 open:border-yk-accent/30 open:bg-yk-accent/[0.02]" name="hub-faq">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 px-5 py-5">
+              <div class="flex items-start gap-3">
+                <span class="mt-0.5 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: var(--yk-accent);">{String(idx + 1).padStart(2, '0')}</span>
+                <span class="text-sm font-semibold leading-snug text-yk-text md:text-base">{item.question}</span>
+              </div>
+              <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-yk-border text-yk-text-muted transition-all group-open:border-yk-accent/40 group-open:bg-yk-accent/10 group-open:text-yk-accent" aria-hidden="true">
+                <svg class="h-3.5 w-3.5 transition-transform group-open:rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                </svg>
+              </span>
+            </summary>
+            <div class="px-5 pb-5 pt-1">
+              <p class="text-sm leading-relaxed text-yk-text-muted">{item.answer}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Maillage interne ── -->
+  <section class="bg-yk-surface py-12">
+    <div class="yk-container">
+      <p class="mb-5 text-xs font-bold uppercase tracking-[2px] text-yk-text-muted">Nos pages & services</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/creation-de-site-internet/" class="yk-internal-link">Création de site internet <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/" class="yk-internal-link">Stratégie digitale <span aria-hidden="true">→</span></a>
+        <a href="/nos-realisations/" class="yk-internal-link">Nos réalisations <span aria-hidden="true">→</span></a>
+        <a href="/notre-histoire/" class="yk-internal-link">Notre histoire <span aria-hidden="true">→</span></a>
+        <a href="/faq/" class="yk-internal-link">FAQ <span aria-hidden="true">→</span></a>
+        <a href="/contact/" class="yk-internal-link">Demander un devis <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Prêt à dominer Google à Clermont-Ferrand&nbsp;?"
+    ctaLabel="Devis gratuit en 24h"
+    ctaHref="/contact/"
+  />
+</PageLayout>

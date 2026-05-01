@@ -6,8 +6,8 @@ import type { SeoFrontmatter } from '@lib/seo';
 import { villes } from '@/data/villes';
 
 const frontmatter: SeoFrontmatter = {
-  title: 'Plan du site — YK Groupe, agence web Clermont-Ferrand',
-  description: 'Retrouvez toutes les pages du site YK Groupe : création de site internet, SEO, Google Ads, nos réalisations et nos pages locales par ville en Auvergne.',
+  title: 'Plan du site — Agence web Clermont-Ferrand | YK Groupe',
+  description: 'Toutes les pages YK Groupe : création site internet, SEO, Google Ads, réalisations et 22 pages locales en Auvergne (Clermont-Ferrand, Riom, Issoire, Gerzat).',
   ogImage: '/og/default.jpg',
   schema: {
     type: 'WebPage',
@@ -24,6 +24,7 @@ const sections = [
     icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>`,
     pages: [
       { label: 'Accueil', href: '/', desc: 'Présentation de l\'agence et de nos services' },
+      { label: 'Agence web Clermont-Ferrand', href: '/agence-web-clermont-ferrand/', desc: 'Hub local — toutes nos prestations à Clermont-Ferrand' },
       { label: 'Notre histoire', href: '/notre-histoire/', desc: 'L\'équipe YK Groupe, notre histoire depuis 2022' },
       { label: 'Nos réalisations', href: '/nos-realisations/', desc: 'Portfolio de nos projets livrés en Auvergne' },
       { label: 'Blog', href: '/blog/', desc: 'Articles, conseils et actualités digitales' },
@@ -68,9 +69,16 @@ const sections = [
   <!-- Intro -->
   <section class="bg-yk-surface-2 py-16 lg:py-20">
     <div class="yk-container">
-      <p class="mb-12 max-w-2xl text-sm leading-relaxed text-yk-text-muted" data-reveal>
-        Retrouvez ici l'ensemble des pages publiques du site YK Groupe, organisées par thème pour faciliter votre navigation.
-      </p>
+      <div class="mb-12 max-w-2xl" data-reveal>
+        <p class="text-sm leading-relaxed text-yk-text-muted">
+          Retrouvez ici l'ensemble des pages publiques du site <strong class="text-yk-text">YK Groupe</strong>, organisées par thème pour faciliter votre navigation. Agence web basée à <strong class="text-yk-text">Gerzat</strong>, nous accompagnons les entreprises de <strong class="text-yk-text">Clermont-Ferrand</strong>, Riom, Issoire, Aubière et de tout le <strong class="text-yk-text">Puy-de-Dôme</strong> en création de site internet, référencement SEO et Google Ads.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {['Création web', 'Référencement SEO', 'Google Ads', 'Réseaux sociaux', '22 villes en Auvergne'].map((tag) => (
+            <span class="rounded-full border border-yk-border px-3 py-1 text-[11px] font-semibold text-yk-text-muted">{tag}</span>
+          ))}
+        </div>
+      </div>
 
       <!-- Sections principales -->
       <div class="grid gap-8 md:grid-cols-2">

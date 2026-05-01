@@ -233,6 +233,13 @@
     border-color: color-mix(in srgb, var(--yk-accent) 50%, transparent);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--yk-accent) 18%, transparent);
   }
+  .yk-form-input:invalid:not(:placeholder-shown) {
+    border-color: var(--yk-error);
+    box-shadow: 0 0 0 3px var(--yk-error-bg);
+  }
+  .yk-form-input:valid:not(:placeholder-shown) {
+    border-color: color-mix(in srgb, #4ade80 40%, transparent);
+  }
   .yk-form-select {
     @apply w-full appearance-none rounded-lg border bg-yk-surface-2 px-4 py-3 text-sm text-yk-text transition-colors;
     border-color: var(--yk-border);

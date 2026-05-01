@@ -171,12 +171,35 @@ const frontmatter: SeoFrontmatter = {
             </a>
           ))}
         </nav>
+
+        <!-- Barre de recherche FAQ -->
+        <div class="mt-8 relative">
+          <label for="faq-search" class="sr-only">Rechercher dans la FAQ</label>
+          <div class="relative">
+            <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-yk-text-dim" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input
+              id="faq-search"
+              type="search"
+              placeholder="Rechercher une question (tarif, délai, SEO…)"
+              class="yk-form-input !pl-11 !pr-10"
+              aria-label="Rechercher dans la FAQ"
+              autocomplete="off"
+            />
+            <span id="faq-results-badge" class="absolute right-4 top-1/2 -translate-y-1/2 hidden rounded-full px-2 py-0.5 text-[10px] font-bold" style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent);"></span>
+          </div>
+        </div>
+        <p id="faq-no-result" class="mt-4 hidden text-sm text-yk-text-muted">
+          Aucune question trouvée.{' '}
+          <a href="/contact/" class="font-semibold text-yk-accent hover:underline">Posez-la nous directement →</a>
+        </p>
       </div>
 
       <div class="mx-auto max-w-3xl space-y-12">
         {
           faqCategories.map((cat, catIdx) => (
-            <div data-reveal data-reveal-delay={String((catIdx % 3) + 1) as "1" | "2" | "3"}>
+            <div data-faq-group data-reveal data-reveal-delay={String((catIdx % 3) + 1) as "1" | "2" | "3"}>
               <!-- En-tête de catégorie -->
               <div class="mb-5 flex items-center gap-3" id={`faq-cat-${cat.id}`}>
                 <div class="flex h-9 w-9 items-center justify-center rounded-xl" style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--yk-accent) 25%, transparent);">
@@ -319,6 +342,60 @@ const frontmatter: SeoFrontmatter = {
     background: color-mix(in srgb, var(--yk-accent) 10%, transparent);
     color: var(--yk-accent);
   }
+  .faq-item[data-hidden] { display: none; }
+  .faq-group[data-hidden] { display: none; }
+  mark.faq-highlight {
+    background: color-mix(in srgb, var(--yk-accent) 20%, transparent);
+    color: inherit;
+    border-radius: 2px;
+    padding: 0 1px;
+  }
 </style>
+
+<script>
+  const input = document.getElementById('faq-search') as HTMLInputElement | null;
+  const badge = document.getElementById('faq-results-badge');
+  const noResult = document.getElementById('faq-no-result');
+  const groups = document.querySelectorAll<HTMLElement>('[data-faq-group]');
+  const allItems = document.querySelectorAll<HTMLElement>('.faq-item');
+
+  if (!input) throw new Error('faq-search not found');
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+
+    if (!q) {
+      allItems.forEach((el) => el.removeAttribute('data-hidden'));
+      groups.forEach((g) => g.removeAttribute('data-hidden'));
+      badge?.classList.add('hidden');
+      noResult?.classList.add('hidden');
+      return;
+    }
+
+    let visible = 0;
+    allItems.forEach((item) => {
+      const text = item.textContent?.toLowerCase() ?? '';
+      if (text.includes(q)) {
+        item.removeAttribute('data-hidden');
+        visible++;
+      } else {
+        item.setAttribute('data-hidden', '');
+      }
+    });
+
+    groups.forEach((g) => {
+      const anyVisible = Array.from(g.querySelectorAll<HTMLElement>('.faq-item')).some(
+        (el) => !el.hasAttribute('data-hidden'),
+      );
+      anyVisible ? g.removeAttribute('data-hidden') : g.setAttribute('data-hidden', '');
+    });
+
+    if (badge) {
+      badge.textContent = `${visible} résultat${visible !== 1 ? 's' : ''}`;
+      badge.classList.toggle('hidden', visible === 0);
+    }
+    noResult?.classList.toggle('hidden', visible > 0);
+  });
+</script>
 
 
