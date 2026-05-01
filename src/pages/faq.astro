@@ -366,7 +366,7 @@ const frontmatter: SeoFrontmatter = {
 
     if (!q) {
       allItems.forEach((el) => el.removeAttribute('data-hidden'));
-      groups.forEach((g) => g.removeAttribute('data-hidden'));
+      groups.forEach((g) => { g.removeAttribute('data-hidden'); g.removeAttribute('aria-hidden'); });
       badge?.classList.add('hidden');
       noResult?.classList.add('hidden');
       return;
@@ -387,7 +387,13 @@ const frontmatter: SeoFrontmatter = {
       const anyVisible = Array.from(g.querySelectorAll<HTMLElement>('.faq-item')).some(
         (el) => !el.hasAttribute('data-hidden'),
       );
-      anyVisible ? g.removeAttribute('data-hidden') : g.setAttribute('data-hidden', '');
+      if (anyVisible) {
+        g.removeAttribute('data-hidden');
+        g.removeAttribute('aria-hidden');
+      } else {
+        g.setAttribute('data-hidden', '');
+        g.setAttribute('aria-hidden', 'true');
+      }
     });
 
     if (badge) {

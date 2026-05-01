@@ -335,6 +335,7 @@ const SERVICES = [
     tabRdv?.setAttribute('aria-selected', String(!isMsg));
     if (panelMsg) panelMsg.style.display = isMsg ? 'block' : 'none';
     if (panelRdv) panelRdv.style.display = isMsg ? 'none' : 'block';
+    (isMsg ? panelMsg : panelRdv)?.focus();
   }
 
   tabMsg?.addEventListener('click', () => switchTab('message'));
