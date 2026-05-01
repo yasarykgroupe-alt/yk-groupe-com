@@ -76,10 +76,10 @@ const frontmatter: SeoFrontmatter = {
 };
 
 const stats = [
-  { metric: '99,9%', label: "Taux d'uptime garanti" },
-  { metric: '< 200ms', label: 'TTFB en France' },
-  { metric: '24h/24', label: 'Monitoring automatisé' },
-  { metric: '30 j.', label: 'Rétention des sauvegardes' },
+  { metric: '99,9%', label: "Taux d'uptime garanti", color: '#2BE090' },
+  { metric: '< 200ms', label: 'TTFB en France', color: 'var(--yk-accent)' },
+  { metric: '24h/24', label: 'Monitoring automatisé', color: '#A78BFA' },
+  { metric: '30 j.', label: 'Rétention des sauvegardes', color: '#FBBF24' },
 ];
 
 const features = [
@@ -135,7 +135,7 @@ const features = [
               data-reveal
               data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
             >
-              <p class="text-2xl font-black text-yk-accent sm:text-3xl">{s.metric}</p>
+              <p class="text-2xl font-black sm:text-3xl" style={`color: ${s.color};`}>{s.metric}</p>
               <p class="mt-1 text-sm text-yk-text-muted">{s.label}</p>
             </div>
           ))
@@ -166,10 +166,14 @@ const features = [
         {
           features.map((f, idx) => (
             <div
-              class="yk-feature-card rounded-xl border border-yk-border bg-yk-surface p-6"
+              class="yk-feature-card yk-card-glow relative overflow-hidden rounded-2xl border border-yk-border bg-yk-surface p-6"
               data-reveal
               data-reveal-delay={String((idx % 3) + 1) as "1" | "2" | "3"}
             >
+              <!-- Numéro décoratif -->
+              <span class="pointer-events-none absolute bottom-3 right-4 select-none text-6xl font-black leading-none tabular-nums" style="color: color-mix(in srgb, var(--yk-accent) 5%, transparent);" aria-hidden="true">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
               <div
                 class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl"
                 style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent); border: 1px solid color-mix(in srgb, var(--yk-accent) 22%, transparent);"
@@ -195,36 +199,38 @@ const features = [
 
   <!-- FAQ -->
   <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="faq-heading">
-    <div class="pointer-events-none absolute -right-32 top-0 h-[400px] w-[400px] rounded-full opacity-[0.05]" style="background: radial-gradient(circle, var(--yk-accent), transparent 70%); filter: blur(50px);" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mx-auto max-w-3xl">
-        <p class="yk-section-label mb-4">Questions fréquentes</p>
-        <h2
-          id="faq-heading"
-          class="mb-10 text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
-        >
-          Tout ce que vous voulez<br />
-          <span class="text-yk-text-muted">savoir sur l'hébergement</span>
-        </h2>
+        <div class="mb-10" data-reveal>
+          <p class="yk-section-label mb-4">Vos questions</p>
+          <h2
+            id="faq-heading"
+            class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+          >
+            Tout ce que vous voulez<br />
+            <span class="yk-gradient-text">savoir sur l'hébergement</span>
+          </h2>
+        </div>
 
         <div class="yk-page-faq space-y-3">
           {
-            frontmatter.schema.faq?.map((item) => (
-              <details class="group rounded-xl border border-yk-border bg-yk-surface transition-all duration-300">
-                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-yk-text marker:content-none">
-                  {item.question}
-                  <svg
-                    class="h-4 w-4 flex-shrink-0 text-yk-accent transition-transform group-open:rotate-45"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    aria-hidden="true"
-                  >
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                  </svg>
+            frontmatter.schema.faq?.map((item, idx) => (
+              <details class="faq-local group rounded-xl border border-yk-border bg-yk-surface transition-all duration-300">
+                <summary class="flex cursor-pointer items-start justify-between gap-4 p-5 marker:content-none">
+                  <div class="flex items-start gap-3 min-w-0">
+                    <span class="mt-0.5 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: color-mix(in srgb, var(--yk-accent) 50%, transparent);">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span class="text-sm font-semibold leading-snug text-yk-text">{item.question}</span>
+                  </div>
+                  <span class="faq-local-icon flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-yk-border text-yk-text-muted transition-all" aria-hidden="true">
+                    <svg class="h-3.5 w-3.5 transition-transform group-open:rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                    </svg>
+                  </span>
                 </summary>
-                <p class="px-5 pb-5 text-sm leading-relaxed text-yk-text-muted">{item.answer}</p>
+                <p class="px-5 pb-5 pt-1 text-sm leading-relaxed text-yk-text-muted">{item.answer}</p>
               </details>
             ))
           }
@@ -252,3 +258,15 @@ const features = [
     ctaHref="/contact/"
   />
 </PageLayout>
+
+<style>
+  .faq-local[open] {
+    border-color: color-mix(in srgb, var(--yk-accent) 30%, transparent);
+    background: color-mix(in srgb, var(--yk-accent) 2%, var(--yk-surface));
+  }
+  .faq-local[open] .faq-local-icon {
+    border-color: color-mix(in srgb, var(--yk-accent) 40%, transparent);
+    background: color-mix(in srgb, var(--yk-accent) 10%, transparent);
+    color: var(--yk-accent);
+  }
+</style>

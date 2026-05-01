@@ -85,7 +85,11 @@ const projectsView = projects.map((p) => ({
   imgSrc: typeof p.img === 'string' ? p.img : p.img.src,
 }));
 
-// Secteurs uniques pour les filtres
+// Secteurs uniques pour les filtres avec compteurs
+const sectorCounts = projectsView.reduce<Record<string, number>>((acc, p) => {
+  acc[p.sector] = (acc[p.sector] ?? 0) + 1;
+  return acc;
+}, {});
 const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)))];
 ---
 
@@ -102,13 +106,13 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
       <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {
           [
-            { num: '150+', label: 'projets livrés' },
-            { num: '6', label: 'secteurs d\'activité' },
-            { num: '4 ans', label: 'd\'expérience' },
-            { num: '100%', label: 'en Auvergne' },
+            { num: '150+', label: 'projets livrés', color: 'var(--yk-accent)' },
+            { num: '12', label: "secteurs d'activité", color: '#A78BFA' },
+            { num: '4 ans', label: "d'expertise digitale", color: '#FBBF24' },
+            { num: '100%', label: 'satisfaction client', color: '#2BE090' },
           ].map((s, idx) => (
             <div class="yk-stat-card yk-card-glow rounded-xl border border-yk-border bg-yk-surface p-5 text-center" data-reveal data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}>
-              <p class="text-2xl font-black text-yk-accent sm:text-3xl">{s.num}</p>
+              <p class="text-2xl font-black sm:text-3xl" style={`color: ${s.color};`}>{s.num}</p>
               <p class="mt-0.5 text-xs text-yk-text-muted">{s.label}</p>
             </div>
           ))
@@ -141,11 +145,14 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
         {
           sectors.map((sector) => (
             <button
-              class="filter-btn rounded-full border px-4 py-2 text-sm font-medium transition-all active:scale-95 hover:border-yk-border-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+              class="filter-btn group inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
               data-filter={sector}
               aria-pressed={sector === 'Tous' ? 'true' : 'false'}
             >
               {sector}
+              <span class="filter-count inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[10px] font-bold tabular-nums transition-all">
+                {sector === 'Tous' ? projectsView.length : (sectorCounts[sector] ?? 0)}
+              </span>
             </button>
           ))
         }
@@ -155,11 +162,16 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
         {
           projectsView.map((p, idx) => (
             <article
-              class="yk-card-glow group overflow-hidden rounded-2xl border border-yk-border bg-yk-surface"
+              class="yk-feature-card yk-card-glow group relative flex flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface transition-all duration-300"
               data-sector={p.sector}
               data-reveal
               data-reveal-delay={String((idx % 3) + 1) as "1" | "2" | "3"}
             >
+              <!-- Numéro décoratif -->
+              <span class="pointer-events-none absolute right-4 top-3 select-none text-5xl font-black leading-none tabular-nums" style="color: color-mix(in srgb, var(--yk-accent) 7%, transparent);" aria-hidden="true">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+
               <!-- Visuel projet -->
               <div class="relative h-52 overflow-hidden">
                 <img
@@ -171,20 +183,18 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
                   loading="lazy"
                   decoding="async"
                 />
-                <!-- Overlay hover avec résultat -->
-                <div class="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <p class="p-4 text-xs font-semibold leading-snug text-white/90">
-                    {p.result}
-                  </p>
-                </div>
+                <!-- Badge secteur toujours visible -->
+                <span class="absolute left-3 top-3 rounded-full border border-white/10 px-2.5 py-0.5 text-[10px] font-bold backdrop-blur-sm" style="background: color-mix(in srgb, var(--yk-accent) 80%, #000); color: #fff;">
+                  {p.sector}
+                </span>
               </div>
 
               <!-- Info -->
-              <div class="p-6">
+              <div class="flex flex-1 flex-col p-6">
                 <div class="flex items-start justify-between gap-3">
                   <div>
                     <h3 class="font-bold text-yk-text">{p.client}</h3>
-                    <p class="text-xs text-yk-text-muted">{p.sector} · {p.location}</p>
+                    <p class="text-xs text-yk-text-muted">📍 {p.location}</p>
                   </div>
                   {p.website_url && (
                     <a
@@ -199,17 +209,21 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
                   )}
                 </div>
 
-                <div class="mt-4 flex flex-wrap gap-1.5">
+                <div class="mt-3 flex flex-wrap gap-1.5">
                   {p.services.map((s) => (
-                    <span class="rounded-full bg-yk-accent/10 px-2.5 py-0.5 text-xs font-medium text-yk-accent">
+                    <span class="rounded-full px-2.5 py-0.5 text-xs font-medium" style="background: color-mix(in srgb, var(--yk-accent) 10%, transparent); color: var(--yk-accent);">
                       {s}
                     </span>
                   ))}
                 </div>
 
-                <div class="mt-4 rounded-lg border border-yk-border bg-yk-surface-2 p-3">
-                  <p class="text-xs font-semibold text-yk-text-muted">Résultat client</p>
-                  <p class="mt-1 text-sm font-medium text-yk-text-2">{p.result}</p>
+                <!-- Résultat toujours visible -->
+                <div class="mt-4 flex items-start gap-2.5 rounded-xl border border-yk-border bg-yk-surface-2 p-3">
+                  <span class="mt-0.5 flex-shrink-0 text-base" aria-hidden="true">↗</span>
+                  <div>
+                    <p class="text-[10px] font-bold uppercase tracking-wide text-yk-text-dim">Résultat</p>
+                    <p class="mt-0.5 text-sm font-semibold leading-snug text-yk-text">{p.result}</p>
+                  </div>
                 </div>
               </div>
             </article>
@@ -248,24 +262,24 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
             { text: "On recommande YK Groupe à toutes les entreprises d'Auvergne qui veulent être visibles sur Google. Des résultats concrets et une équipe à l'écoute.", name: 'Client satisfait', role: 'Constructeur, Clermont-Ferrand', stars: 5 },
           ].map((t, idx) => (
             <blockquote
-              class="yk-feature-card yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-6"
+              class="yk-feature-card yk-card-glow relative overflow-hidden rounded-xl border border-yk-border bg-yk-surface-2 p-6"
               data-reveal
               data-reveal-delay={String(idx + 1) as "1" | "2" | "3"}
             >
+              <!-- Guillemet décoratif -->
+              <span class="pointer-events-none absolute right-4 top-2 select-none text-7xl font-black leading-none" style="color: color-mix(in srgb, var(--yk-accent) 7%, transparent); font-family: Georgia, serif;" aria-hidden="true">"</span>
+
               <!-- Étoiles -->
-              <div class="mb-3 flex gap-0.5" aria-label={`${t.stars} étoiles sur 5`}>
+              <div class="mb-4 flex gap-0.5" aria-label={`${t.stars} étoiles sur 5`}>
                 {Array.from({ length: t.stars }).map(() => (
-                  <svg class="h-4 w-4 text-yk-accent" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <svg class="h-4 w-4" fill="#FBBF24" viewBox="0 0 20 20" aria-hidden="true">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                   </svg>
                 ))}
               </div>
-              <svg class="mb-3 h-5 w-5 text-yk-accent/40" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-              </svg>
-              <p class="text-sm leading-relaxed text-yk-text-2">{t.text}</p>
+              <p class="text-sm leading-relaxed text-yk-text-2">"{t.text}"</p>
               <footer class="mt-5 flex items-center gap-3">
-                <div class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full font-bold text-sm" style="background: color-mix(in srgb, var(--yk-accent) 15%, transparent); color: var(--yk-accent);">
+                <div class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold" style="background: color-mix(in srgb, var(--yk-accent) 15%, transparent); color: var(--yk-accent);">
                   {t.name.charAt(0)}
                 </div>
                 <div>
@@ -283,20 +297,13 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
   <!-- Liens internes -->
   <section class="bg-yk-surface-2 py-12">
     <div class="yk-container">
-      <p class="mb-4 text-sm font-semibold text-yk-text-muted">Nos prestations à Clermont-Ferrand et en Auvergne :</p>
+      <p class="mb-5 text-xs font-bold uppercase tracking-[2px] text-yk-text-dim">Nos prestations en Auvergne</p>
       <div class="flex flex-wrap gap-3">
-        <a href="/creation-de-site-internet/site-vitrine/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Création site vitrine →
-        </a>
-        <a href="/creation-de-site-internet/site-e-commerce/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Site e-commerce →
-        </a>
-        <a href="/strategie-digitale/referencement-seo/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Référencement SEO →
-        </a>
-        <a href="/strategie-digitale/google-ads/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Google Ads →
-        </a>
+        <a href="/creation-de-site-internet/site-vitrine/" class="yk-internal-link">Création site vitrine <span aria-hidden="true">→</span></a>
+        <a href="/creation-de-site-internet/site-e-commerce/" class="yk-internal-link">Site e-commerce <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/referencement-seo/" class="yk-internal-link">Référencement SEO <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/google-ads/" class="yk-internal-link">Google Ads <span aria-hidden="true">→</span></a>
+        <a href="/contact/" class="yk-internal-link">Démarrer un projet <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -314,11 +321,22 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
     color: var(--yk-text-muted);
     background: transparent;
   }
+  .filter-btn .filter-count {
+    background: var(--yk-surface);
+    color: var(--yk-text-dim);
+    border: 1px solid var(--yk-border);
+  }
   .filter-btn[aria-pressed="true"],
   .filter-btn.is-active {
     border-color: color-mix(in srgb, var(--yk-accent) 50%, transparent);
     background: color-mix(in srgb, var(--yk-accent) 12%, transparent);
     color: var(--yk-accent);
+  }
+  .filter-btn[aria-pressed="true"] .filter-count,
+  .filter-btn.is-active .filter-count {
+    background: color-mix(in srgb, var(--yk-accent) 20%, transparent);
+    color: var(--yk-accent);
+    border-color: color-mix(in srgb, var(--yk-accent) 30%, transparent);
   }
   .filter-btn:hover:not([aria-pressed="true"]):not(.is-active) {
     border-color: var(--yk-border-2);
