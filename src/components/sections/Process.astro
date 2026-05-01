@@ -36,6 +36,17 @@ const steps = [
 ];
 ---
 
+<style>
+  @keyframes proc-travel {
+    0%   { cx: 112; opacity: 0; }
+    5%   { opacity: 0.85; }
+    95%  { opacity: 0.85; }
+    100% { cx: 788; opacity: 0; }
+  }
+  .proc-dot { animation: proc-travel 4s cubic-bezier(0.4, 0, 0.6, 1) 2s infinite; }
+  @media (prefers-reduced-motion: reduce) { .proc-dot { animation: none; cx: 450; } }
+</style>
+
 <section class="bg-yk-bg py-24 lg:py-32" aria-labelledby="process-heading">
   <div class="yk-container">
     <!-- Header -->
@@ -54,8 +65,27 @@ const steps = [
       </p>
     </div>
 
+    <!-- Illustration SVG flux animé (desktop) -->
+    <div class="mt-14 mb-2 hidden lg:block" aria-hidden="true">
+      <svg viewBox="0 0 900 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full">
+        <!-- Ligne de connexion centrale -->
+        <line x1="112" y1="24" x2="788" y2="24" stroke="color-mix(in srgb, var(--yk-accent) 18%, transparent)" stroke-width="1" stroke-dasharray="6 4"/>
+        <!-- Flèche animée qui parcourt la ligne -->
+        <circle class="proc-dot" r="5" cy="24" fill="var(--yk-accent)" opacity="0.85"/>
+        <!-- Nœuds aux 4 positions -->
+        <circle cx="112" cy="24" r="10" fill="color-mix(in srgb, var(--yk-accent) 12%, transparent)" stroke="color-mix(in srgb, var(--yk-accent) 35%, transparent)" stroke-width="1.5"/>
+        <circle cx="112" cy="24" r="5" fill="var(--yk-accent)"/>
+        <circle cx="337" cy="24" r="10" fill="color-mix(in srgb, var(--yk-accent) 12%, transparent)" stroke="color-mix(in srgb, var(--yk-accent) 35%, transparent)" stroke-width="1.5"/>
+        <circle cx="337" cy="24" r="5" fill="var(--yk-accent)" opacity="0.7"/>
+        <circle cx="562" cy="24" r="10" fill="color-mix(in srgb, var(--yk-accent) 12%, transparent)" stroke="color-mix(in srgb, var(--yk-accent) 35%, transparent)" stroke-width="1.5"/>
+        <circle cx="562" cy="24" r="5" fill="var(--yk-accent)" opacity="0.7"/>
+        <circle cx="788" cy="24" r="10" fill="color-mix(in srgb, var(--yk-accent) 12%, transparent)" stroke="color-mix(in srgb, var(--yk-accent) 35%, transparent)" stroke-width="1.5"/>
+        <circle cx="788" cy="24" r="5" fill="var(--yk-accent)" opacity="0.7"/>
+      </svg>
+    </div>
+
     <!-- Grid 4 cards -->
-    <div class="mt-16 grid gap-px bg-yk-border md:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-0 grid gap-px bg-yk-border md:grid-cols-2 lg:grid-cols-4">
       {
         steps.map((step, idx) => (
           <div

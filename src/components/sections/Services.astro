@@ -35,8 +35,26 @@ const services = [
 ];
 ---
 
-<section class="bg-yk-bg py-24 lg:py-32" aria-labelledby="services-heading">
-  <div class="yk-container">
+<section class="relative bg-yk-bg py-24 lg:py-32 overflow-hidden" aria-labelledby="services-heading">
+  <!-- Décoration SVG géométrique fond droit -->
+  <div class="pointer-events-none absolute right-0 top-0 h-full w-1/2 opacity-40" aria-hidden="true">
+    <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg" class="absolute right-0 top-1/2 -translate-y-1/2 w-[500px]">
+      <circle cx="500" cy="300" r="280" stroke="color-mix(in srgb, var(--yk-accent) 6%, transparent)" stroke-width="1"/>
+      <circle cx="500" cy="300" r="200" stroke="color-mix(in srgb, var(--yk-accent) 8%, transparent)" stroke-width="1"/>
+      <circle cx="500" cy="300" r="120" stroke="color-mix(in srgb, var(--yk-accent) 10%, transparent)" stroke-width="1"/>
+      <circle cx="500" cy="300" r="50" fill="color-mix(in srgb, var(--yk-accent) 4%, transparent)" stroke="color-mix(in srgb, var(--yk-accent) 14%, transparent)" stroke-width="1"/>
+      <!-- Points cardinaux -->
+      <circle cx="500" cy="20" r="4" fill="color-mix(in srgb, var(--yk-accent) 25%, transparent)"/>
+      <circle cx="780" cy="300" r="4" fill="color-mix(in srgb, var(--yk-accent) 25%, transparent)"/>
+      <circle cx="500" cy="580" r="4" fill="color-mix(in srgb, var(--yk-accent) 25%, transparent)"/>
+      <circle cx="220" cy="300" r="4" fill="color-mix(in srgb, var(--yk-accent) 25%, transparent)"/>
+      <!-- Lignes croisées -->
+      <line x1="220" y1="300" x2="780" y2="300" stroke="color-mix(in srgb, var(--yk-accent) 5%, transparent)" stroke-width="0.5" stroke-dasharray="6 5"/>
+      <line x1="500" y1="20" x2="500" y2="580" stroke="color-mix(in srgb, var(--yk-accent) 5%, transparent)" stroke-width="0.5" stroke-dasharray="6 5"/>
+    </svg>
+  </div>
+
+  <div class="yk-container relative z-10">
     <!-- Header -->
     <div class="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
       <div data-reveal>
