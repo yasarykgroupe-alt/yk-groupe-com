@@ -8,7 +8,10 @@ Allow: /
 Disallow: /v9ex67b/
 Disallow: /api/
 
+# Sitemap généré par @astrojs/sitemap
 Sitemap: https://yk-groupe.com/sitemap-index.xml
+
+Crawl-delay: 1
 `;
 
   return new Response(content, {

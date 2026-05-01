@@ -79,9 +79,9 @@ const frontmatter: SeoFrontmatter = {
 
 const stats = [
   { metric: '4–6 sem.', label: 'Du brief à la mise en ligne', color: 'var(--yk-accent)' },
-  { metric: '100%', label: 'Sécurisé PCI-DSS', color: '#A78BFA' },
-  { metric: 'Illimité', label: 'Produits dans le catalogue', color: '#FBBF24' },
-  { metric: '< 1s', label: 'Temps de chargement pages', color: '#2BE090' },
+  { metric: '100%', label: 'Sécurisé PCI-DSS', color: 'var(--yk-stat-violet)' },
+  { metric: 'Illimité', label: 'Produits dans le catalogue', color: 'var(--yk-stat-amber)' },
+  { metric: '< 1s', label: 'Temps de chargement pages', color: 'var(--yk-stat-green)' },
 ];
 
 const features = [
@@ -365,7 +365,7 @@ const included = [
               <details class="faq-local group rounded-xl border border-yk-border bg-yk-surface transition-all duration-300">
                 <summary class="flex cursor-pointer items-start justify-between gap-4 p-5 marker:content-none">
                   <div class="flex min-w-0 items-start gap-3">
-                    <span class="mt-0.5 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: color-mix(in srgb, var(--yk-accent) 50%, transparent);">
+                    <span class="mt-0.5 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: var(--yk-accent);">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     <span class="text-sm font-semibold leading-snug text-yk-text">{item.question}</span>
@@ -425,4 +425,5 @@ const included = [
     color: var(--yk-accent);
   }
 </style>
+
 

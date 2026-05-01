@@ -70,6 +70,11 @@
   --yk-success-bg:     rgba(22, 163, 74, 0.08);
   --yk-warning:        #b45309;
   --yk-warning-bg:     rgba(180, 83, 9, 0.08);
+
+  /* Couleurs KPI stats — assombries pour ratio ≥ 4.5:1 sur fonds clairs (#F0F2F8, #FFFFFF) */
+  --yk-stat-violet: #5B21B6; /* violet-800 — 7.7:1 sur #F0F2F8 */
+  --yk-stat-amber:  #92400E; /* amber-800  — 6.5:1 sur #F0F2F8 */
+  --yk-stat-green:  #065F46; /* emerald-800 — 6.5:1 sur #F0F2F8 */
 }
 
 [data-theme="dark"] {
@@ -124,6 +129,11 @@
   --yk-success-bg:     rgba(74, 222, 128, 0.10);
   --yk-warning:        #fbbf24;
   --yk-warning-bg:     rgba(251, 191, 36, 0.10);
+
+  /* Couleurs KPI stats — versions lumineuses pour fonds sombres (Nuit) */
+  --yk-stat-violet: #A78BFA; /* violet-400 — lisible sur #101119 */
+  --yk-stat-amber:  #FBBF24; /* amber-400  — lisible sur #101119 */
+  --yk-stat-green:  #2BE090; /* vert menthe — lisible sur #101119 */
 }
 
 /* ══════════════════════════════════════════════════════════

@@ -1,4 +1,4 @@
----
+﻿---
 /**
  * FaqTeaser — 3-4 questions clés sur l'accueil avec CTA vers /faq/.
  * Utilise <details> natif HTML (0 JS, accessibilité parfaite).
@@ -76,7 +76,7 @@ const faqs = [
               ></span>
               <summary class="flex cursor-pointer list-none items-start justify-between gap-4 p-5 sm:gap-6 sm:p-6 md:p-8">
                 <div class="flex items-start gap-3.5 min-w-0">
-                  <span class="mt-1 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: color-mix(in srgb, var(--yk-accent) 50%, transparent);">
+                  <span class="mt-1 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: var(--yk-accent);">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <div class="min-w-0">
@@ -156,3 +156,4 @@ const faqs = [
     display: none;
   }
 </style>
+

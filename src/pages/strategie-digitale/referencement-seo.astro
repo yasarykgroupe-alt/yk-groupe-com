@@ -79,9 +79,9 @@ const frontmatter: SeoFrontmatter = {
 
 const stats = [
   { metric: 'Top 3', label: 'sur "agence web Clermont-Ferrand"', timeframe: 'en 4 mois', color: 'var(--yk-accent)' },
-  { metric: '+340%', label: 'de trafic organique', timeframe: 'après 6 mois en moyenne', color: '#A78BFA' },
-  { metric: '× 3', label: 'de visibilité Google Maps locale', timeframe: 'grâce au SEO local', color: '#FBBF24' },
-  { metric: '0€', label: 'de coût par clic SEO organique', timeframe: 'vs Google Ads payant', color: '#2BE090' },
+  { metric: '+340%', label: 'de trafic organique', timeframe: 'après 6 mois en moyenne', color: 'var(--yk-stat-violet)' },
+  { metric: '× 3', label: 'de visibilité Google Maps locale', timeframe: 'grâce au SEO local', color: 'var(--yk-stat-amber)' },
+  { metric: '0€', label: 'de coût par clic SEO organique', timeframe: 'vs Google Ads payant', color: 'var(--yk-stat-green)' },
 ];
 
 const pillars = [
@@ -211,8 +211,8 @@ const process = [
       <div class="grid gap-4 sm:grid-cols-3">
         {[
           { client: 'Garage des Volcans', city: 'Clermont-Ferrand', sector: 'Automobile', before: '8e page Google', after: 'Top 2 Google', stat: '+340% trafic', delay: '4 mois', color: '#00E0FF' },
-          { client: 'Cabinet Kiné du Puy', city: 'Aubière', sector: 'Santé', before: '0 avis Google', after: '200+ avis', stat: '×4 RDV/mois', delay: '6 mois', color: '#A78BFA' },
-          { client: 'Peinture Décor Riom', city: 'Riom', sector: 'Artisan', before: 'Agenda vide', after: 'Complet 2 mois', stat: '+280% devis', delay: '2 mois', color: '#FBBF24' },
+          { client: 'Cabinet Kiné du Puy', city: 'Aubière', sector: 'Santé', before: '0 avis Google', after: '200+ avis', stat: '×4 RDV/mois', delay: '6 mois', color: 'var(--yk-stat-violet)' },
+          { client: 'Peinture Décor Riom', city: 'Riom', sector: 'Artisan', before: 'Agenda vide', after: 'Complet 2 mois', stat: '+280% devis', delay: '2 mois', color: 'var(--yk-stat-amber)' },
         ].map((c, idx) => (
           <div class="yk-card-glow group relative overflow-hidden rounded-2xl border border-yk-border bg-yk-surface p-6" data-reveal data-reveal-delay={String(idx + 1) as "1" | "2" | "3"}>
             <span class="pointer-events-none absolute inset-x-0 top-0 h-px opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={`background: linear-gradient(90deg, transparent, ${c.color}, transparent);`} aria-hidden="true"></span>
@@ -330,7 +330,7 @@ const process = [
               <details class="faq-local group rounded-xl border border-yk-border bg-yk-surface transition-all duration-300">
                 <summary class="flex cursor-pointer items-start justify-between gap-4 p-5 marker:content-none">
                   <div class="flex min-w-0 items-start gap-3">
-                    <span class="mt-0.5 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: color-mix(in srgb, var(--yk-accent) 50%, transparent);">
+                    <span class="mt-0.5 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: var(--yk-accent);">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     <span class="text-sm font-semibold leading-snug text-yk-text">{item.question}</span>
@@ -390,4 +390,5 @@ const process = [
     color: var(--yk-accent);
   }
 </style>
+
 

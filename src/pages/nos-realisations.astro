@@ -125,9 +125,9 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
         {
           [
             { num: '150+', label: 'projets livrés', color: 'var(--yk-accent)' },
-            { num: '12', label: "secteurs d'activité", color: '#A78BFA' },
-            { num: '4 ans', label: "d'expertise digitale", color: '#FBBF24' },
-            { num: '100%', label: 'satisfaction client', color: '#2BE090' },
+            { num: '12', label: "secteurs d'activité", color: 'var(--yk-stat-violet)' },
+            { num: '4 ans', label: "d'expertise digitale", color: 'var(--yk-stat-amber)' },
+            { num: '100%', label: 'satisfaction client', color: 'var(--yk-stat-green)' },
           ].map((s, idx) => (
             <div class="yk-stat-card yk-card-glow rounded-xl border border-yk-border bg-yk-surface p-5 text-center" data-reveal data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}>
               <p class="text-2xl font-black sm:text-3xl" style={`color: ${s.color};`}>{s.num}</p>

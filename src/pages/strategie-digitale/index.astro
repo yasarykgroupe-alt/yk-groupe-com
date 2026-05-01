@@ -93,10 +93,10 @@ const services = [
 ];
 
 const kpis = [
-  { value: '+340%', label: 'de trafic organique moyen', detail: 'pour nos clients SEO après 6 mois', color: '#2BE090' },
+  { value: '+340%', label: 'de trafic organique moyen', detail: 'pour nos clients SEO après 6 mois', color: 'var(--yk-stat-green)' },
   { value: '× 3', label: 'de visibilité Google Maps', detail: 'grâce au SEO local Clermont-Ferrand', color: 'var(--yk-accent)' },
-  { value: '< 2€', label: 'coût par clic moyen', detail: 'sur nos campagnes Google Ads locales', color: '#FBBF24' },
-  { value: '150+', label: 'clients accompagnés', detail: 'en Auvergne depuis 2022', color: '#A78BFA' },
+  { value: '< 2€', label: 'coût par clic moyen', detail: 'sur nos campagnes Google Ads locales', color: 'var(--yk-stat-amber)' },
+  { value: '150+', label: 'clients accompagnés', detail: 'en Auvergne depuis 2022', color: 'var(--yk-stat-violet)' },
 ];
 ---
 
@@ -270,7 +270,7 @@ const kpis = [
               <details class="faq-local group rounded-xl border border-yk-border bg-yk-surface transition-all duration-300">
                 <summary class="flex cursor-pointer items-start justify-between gap-4 p-5 marker:content-none">
                   <div class="flex items-start gap-3 min-w-0">
-                    <span class="mt-0.5 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: color-mix(in srgb, var(--yk-accent) 50%, transparent);">
+                    <span class="mt-0.5 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: var(--yk-accent);">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     <span class="text-sm font-semibold leading-snug text-yk-text">{item.question}</span>
@@ -312,4 +312,5 @@ const kpis = [
     color: var(--yk-accent);
   }
 </style>
+
 

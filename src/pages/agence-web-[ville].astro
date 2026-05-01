@@ -39,9 +39,9 @@ const { name, frontmatter, subtitle, services, arguments_ } = ville;
       <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
           { value: '150+', label: 'clients accompagnés', color: 'var(--yk-accent)' },
-          { value: '4 ans', label: "d'expertise digitale", color: '#A78BFA' },
-          { value: '< 24h', label: 'délai de réponse', color: '#FBBF24' },
-          { value: '100%', label: 'satisfaction client', color: '#2BE090' },
+          { value: '4 ans', label: "d'expertise digitale", color: 'var(--yk-stat-violet)' },
+          { value: '< 24h', label: 'délai de réponse', color: 'var(--yk-stat-amber)' },
+          { value: '100%', label: 'satisfaction client', color: 'var(--yk-stat-green)' },
         ].map((kpi, idx) => (
           <div
             class="yk-stat-card yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-4 text-center"
@@ -174,7 +174,7 @@ const { name, frontmatter, subtitle, services, arguments_ } = ville;
             <details class="faq-local group rounded-xl border border-yk-border bg-yk-surface transition-all duration-300">
               <summary class="flex cursor-pointer items-start justify-between gap-4 p-5 marker:content-none">
                 <div class="flex items-start gap-3 min-w-0">
-                  <span class="mt-0.5 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: color-mix(in srgb, var(--yk-accent) 50%, transparent);">
+                  <span class="mt-0.5 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: var(--yk-accent);">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <span class="text-sm font-semibold leading-snug text-yk-text">{item.question}</span>
