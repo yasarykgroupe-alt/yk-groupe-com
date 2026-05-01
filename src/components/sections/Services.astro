@@ -6,16 +6,16 @@
 
 const services = [
   {
-    icon: '🌐',
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
     title: 'Site Vitrine',
     description:
-      'Sites vitrine WordPress ou Astro professionnels, rapides, optimisés SEO dès la livraison et conçus pour convertir à Clermont-Ferrand.',
+      'Sites vitrine professionnels, rapides, optimisés SEO dès la livraison et conçus pour convertir à Clermont-Ferrand.',
     href: '/creation-de-site-internet/site-vitrine/',
     cta: 'En savoir plus',
     num: '01',
   },
   {
-    icon: '🛒',
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.98 1.61H19.4a2 2 0 001.98-1.72L23 6H6"/></svg>`,
     title: 'Site E-Commerce',
     description:
       'Boutiques e-commerce WooCommerce performantes, sécurisées et pensées pour maximiser vos conversions en Auvergne.',
@@ -24,10 +24,10 @@ const services = [
     num: '02',
   },
   {
-    icon: '📈',
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`,
     title: 'Référencement SEO & Google Ads',
     description:
-      "Visibilité Google durable avec le référencement SEO local à Clermont-Ferrand et campagnes Google Ads ciblées sur votre zone.",
+      "Visibilité Google durable avec le SEO local à Clermont-Ferrand et campagnes Google Ads ciblées sur votre zone.",
     href: '/strategie-digitale/referencement-seo/',
     cta: 'Booster ma visibilité',
     num: '03',
@@ -63,7 +63,8 @@ const services = [
             href={service.href}
             data-reveal
             data-reveal-delay={String(idx + 1) as "1" | "2" | "3"}
-            class="group relative block overflow-hidden bg-yk-surface p-6 transition-all hover:bg-yk-surface-2 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-yk-accent md:p-10 lg:p-12"
+            class="group relative block overflow-hidden bg-yk-surface p-6 transition-all duration-300 hover:bg-yk-surface-2 hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-yk-accent md:p-10 lg:p-12"
+            style="box-shadow: 0 0 0 0 transparent; transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.2s ease;"
           >
             {/* Barre accent top au hover */}
             <span
@@ -72,14 +73,12 @@ const services = [
               style="background: linear-gradient(90deg, transparent, var(--yk-accent), transparent);"
             />
 
-            {/* Icône */}
+            {/* Icône SVG */}
             <div
-              class="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl text-2xl transition-transform duration-300 group-hover:scale-110 md:mb-8 md:h-14 md:w-14"
-              aria-hidden="true"
-              style="background: color-mix(in srgb, var(--yk-accent) 10%, transparent); border: 1px solid color-mix(in srgb, var(--yk-accent) 20%, transparent);"
-            >
-              {service.icon}
-            </div>
+              class="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 md:mb-8 md:h-14 md:w-14"
+              style="color: var(--yk-accent); background: color-mix(in srgb, var(--yk-accent) 10%, transparent); border: 1px solid color-mix(in srgb, var(--yk-accent) 20%, transparent);"
+              set:html={service.icon}
+            />
 
             {/* Titre */}
             <h3 class="mb-3 text-lg font-bold leading-tight text-yk-text md:mb-4 md:text-2xl">
@@ -115,5 +114,8 @@ const services = [
     line-height: 1;
     color: color-mix(in srgb, var(--yk-text) 5%, transparent);
     display: block;
+  }
+  .group:hover {
+    box-shadow: 0 12px 40px color-mix(in srgb, var(--yk-accent) 12%, transparent);
   }
 </style>

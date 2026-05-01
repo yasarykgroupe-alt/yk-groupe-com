@@ -39,10 +39,11 @@ const currentPath = Astro.url.pathname;
 ---
 
 <header
-  class="sticky top-0 z-50 border-b border-yk-border bg-yk-bg"
+  id="site-header"
+  class="sticky top-0 z-50 border-b border-yk-border bg-yk-bg/90 backdrop-blur-md transition-shadow duration-300"
   role="banner"
 >
-  <div class="yk-container flex h-16 items-center justify-between gap-3">
+  <div class="yk-container flex h-[68px] items-center justify-between gap-3">
 
     <!-- ── Logo ── -->
     <a href="/" aria-label="Accueil — YK Groupe" class="flex-shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yk-accent rounded-md">
@@ -362,6 +363,19 @@ const currentPath = Astro.url.pathname;
       }
     });
   });
+
+  /* ── Ombre progressive au scroll ── */
+  const header = document.getElementById('site-header');
+  if (header) {
+    const onScroll = () => {
+      if (window.scrollY > 8) {
+        header.classList.add('shadow-[0_1px_24px_rgba(10,14,39,0.10)]');
+      } else {
+        header.classList.remove('shadow-[0_1px_24px_rgba(10,14,39,0.10)]');
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
 
   /* ── Fermer au clic extérieur ── */
   document.addEventListener('click', (e) => {

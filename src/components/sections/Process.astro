@@ -10,24 +10,28 @@ const steps = [
     title: 'Devis gratuit',
     description:
       'Partagez votre projet en quelques minutes. Nous analysons vos besoins et vous répondons sous 24h, sans engagement.',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>`,
   },
   {
     label: 'ÉTAPE 02',
     title: 'Stratégie',
     description:
       "Nous définissons ensemble les objectifs, les axes prioritaires et le plan d'action adapté à votre budget.",
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M6 20V10M12 20V4M18 20v-6"/></svg>`,
   },
   {
     label: 'ÉTAPE 03',
     title: 'Réalisation',
     description:
       'Notre équipe crée votre solution digitale avec des points de validation réguliers pour ajustements.',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
   },
   {
     label: 'ÉTAPE 04',
     title: 'Lancement & Suivi',
     description:
       'Mise en ligne, formation et accompagnement continu pour maximiser vos résultats dans la durée.',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`,
   },
 ];
 ---
@@ -82,18 +86,18 @@ const steps = [
               />
             )}
 
-            {/* Numéro d'étape avec indicateur visuel circulaire */}
-            <div class="mb-5 flex items-center gap-3">
+            {/* Icône + label étape */}
+            <div class="mb-6 flex items-start gap-4">
               <span
-                class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-xs font-black"
-                style="background: linear-gradient(135deg, var(--yk-accent), color-mix(in srgb, var(--yk-accent) 70%, #A78BFA)); color: var(--yk-bg);"
+                class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-105"
+                style="background: linear-gradient(135deg, var(--yk-accent), color-mix(in srgb, var(--yk-accent) 70%, #A78BFA)); color: var(--yk-bg); box-shadow: 0 4px 16px color-mix(in srgb, var(--yk-accent) 35%, transparent);"
                 aria-hidden="true"
-              >
-                {idx + 1}
-              </span>
-              <p class="text-[11px] font-bold uppercase tracking-[2px] text-yk-accent">
-                {step.label}
-              </p>
+                set:html={step.icon}
+              />
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-[2px] text-yk-accent">{step.label}</p>
+                <p class="mt-1 text-[11px] text-yk-text-dim">Étape {idx + 1} sur {steps.length}</p>
+              </div>
             </div>
             <h3 class="mb-3 text-xl font-bold leading-tight text-yk-text">{step.title}</h3>
             <p class="text-sm leading-relaxed text-yk-text-muted">{step.description}</p>
