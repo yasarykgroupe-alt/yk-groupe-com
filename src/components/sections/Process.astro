@@ -46,6 +46,11 @@ const steps = [
   }
   .proc-dot { animation: proc-travel 4s cubic-bezier(0.4, 0, 0.6, 1) 2s infinite; }
   @media (prefers-reduced-motion: reduce) { .proc-dot { animation: none; cx: 450; } }
+
+  .yk-process-card:hover {
+    box-shadow: 0 12px 40px rgba(var(--yk-accent-rgb), 0.10),
+                inset 0 1px 0 rgba(var(--yk-accent-rgb), 0.06);
+  }
 </style>
 
 <section class="relative overflow-hidden bg-yk-bg py-24 lg:py-32" aria-labelledby="process-heading">
@@ -96,7 +101,7 @@ const steps = [
       {
         steps.map((step, idx) => (
           <div
-            class="group relative bg-yk-surface p-6 transition-all hover:bg-yk-surface-2 hover:-translate-y-0.5 md:p-10"
+            class="yk-process-card group relative bg-yk-surface p-6 transition-all duration-300 hover:bg-yk-surface-2 hover:-translate-y-1 md:p-10"
             data-reveal
             data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
           >
