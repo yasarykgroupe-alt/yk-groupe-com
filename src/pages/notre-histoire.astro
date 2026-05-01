@@ -64,24 +64,28 @@ const milestones = [
     event: 'Fondation de YK Groupe à Gerzat',
     detail:
       "Yasar KESKIN crée l'agence avec une conviction : les TPE/PME d'Auvergne méritent des sites aussi performants que les grandes entreprises.",
+    stat: '1er client',
   },
   {
     year: '2023',
     event: '50+ clients accompagnés',
     detail:
-      "La confiance s'étend à Clermont-Ferrand, Riom, Issoire, Aubière et Cournon-d'Auvergne. Les premiers résultats SEO commencent à transformer des investissements en chiffre d'affaires.",
+      "La confiance s'étend à Clermont-Ferrand, Riom, Issoire, Aubière et Cournon-d'Auvergne. Les premiers résultats SEO transforment des investissements en chiffre d'affaires.",
+    stat: 'Top 3 Google',
   },
   {
     year: '2024',
     event: 'Expansion des services digitaux',
     detail:
       "Lancement des offres Google Ads et community management. L'agence accompagne ses clients sur l'ensemble de leur présence numérique.",
+    stat: 'Google Ads certifié',
   },
   {
     year: '2025',
     event: '150+ clients — refonte full code',
     detail:
       'Pour rester à la pointe, YK Groupe adopte les technologies les plus performantes du marché (Astro, TypeScript) et livre des sites Lighthouse 100/100.',
+    stat: 'Lighthouse 100/100',
   },
 ];
 ---
@@ -89,14 +93,14 @@ const milestones = [
 <PageLayout
   {frontmatter}
   badge="Notre histoire"
-  title="L'agence digitale de proximité<br /><span class='text-yk-accent'>pour l'Auvergne</span>"
+  title="L'agence digitale de proximité<br /><span class='yk-gradient-text'>pour l'Auvergne</span>"
   subtitle="Fondée en 2022 à Gerzat, YK Groupe accompagne les TPE et PME d'Auvergne dans leur transformation numérique : sites web, SEO, Google Ads et réseaux sociaux."
 >
   <!-- Intro / Mission -->
   <section class="bg-yk-surface-2 py-20 lg:py-28">
     <div class="yk-container">
       <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
-        <div>
+        <div data-reveal>
           <p class="yk-section-label mb-4">Notre mission</p>
           <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
             Impactez. Connectez.<br />
@@ -140,7 +144,7 @@ const milestones = [
               { num: "4 ans", label: "d'expertise digitale", sub: "web, SEO, Ads" },
             ].map((stat, idx) => (
               <div
-                class="rounded-xl border border-yk-border bg-yk-surface p-6 transition-all hover:border-yk-border-2 hover:-translate-y-0.5"
+                class="yk-card-glow rounded-xl border border-yk-border bg-yk-surface p-6"
                 data-reveal
                 data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
               >
@@ -158,13 +162,14 @@ const milestones = [
   <!-- Valeurs -->
   <section class="bg-yk-bg py-20 lg:py-28" aria-labelledby="values-heading">
     <div class="yk-container">
-      <div class="mb-14 text-center">
+      <div class="mb-14 text-center" data-reveal>
         <p class="yk-section-label mb-4">Ce qui nous guide</p>
         <h2
           id="values-heading"
           class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
-          Nos valeurs
+          Nos valeurs —{' '}
+          <span class="yk-gradient-text">ce qui fait la différence</span>
         </h2>
       </div>
 
@@ -172,98 +177,33 @@ const milestones = [
         {
           values.map((v, idx) => (
             <div
-              class="rounded-xl border border-yk-border bg-yk-surface-2 p-7 transition-all hover:border-yk-border-2 hover:-translate-y-0.5"
+              class="yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-7"
               data-reveal
               data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
             >
-              <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl" style="border: 1px solid color-mix(in srgb, var(--yk-accent) 20%, transparent); background: color-mix(in srgb, var(--yk-accent) 10%, transparent);">
+              <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl" style="border: 1px solid color-mix(in srgb, var(--yk-accent) 25%, transparent); background: color-mix(in srgb, var(--yk-accent) 12%, transparent);">
                 {v.icon === 'map-pin' && (
-                  <svg
-                    class="h-5 w-5 text-yk-accent"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    aria-hidden="true"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                    />
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                    />
+                  <svg class="h-5 w-5 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
                 )}
                 {v.icon === 'zap' && (
-                  <svg
-                    class="h-5 w-5 text-yk-accent"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    aria-hidden="true"
-                  >
-                    <polygon
-                      points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
+                  <svg class="h-5 w-5 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
                 )}
                 {v.icon === 'eye' && (
-                  <svg
-                    class="h-5 w-5 text-yk-accent"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    aria-hidden="true"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
-                    />
+                  <svg class="h-5 w-5 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                     <circle cx="12" cy="12" r="3" />
                   </svg>
                 )}
                 {v.icon === 'chart' && (
-                  <svg
-                    class="h-5 w-5 text-yk-accent"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    aria-hidden="true"
-                  >
-                    <line
-                      x1="18"
-                      y1="20"
-                      x2="18"
-                      y2="10"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <line
-                      x1="12"
-                      y1="20"
-                      x2="12"
-                      y2="4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <line
-                      x1="6"
-                      y1="20"
-                      x2="6"
-                      y2="14"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
+                  <svg class="h-5 w-5 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="18" y1="20" x2="18" y2="10" stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="12" y1="20" x2="12" y2="4" stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="6" y1="20" x2="6" y2="14" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
                 )}
               </div>
@@ -276,57 +216,79 @@ const milestones = [
     </div>
   </section>
 
-  <!-- Timeline -->
+  <!-- Timeline redesignée -->
   <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="timeline-heading">
     <div class="yk-container">
-      <div class="mb-14">
+      <div class="mb-14" data-reveal>
         <p class="yk-section-label mb-4">Notre parcours</p>
         <h2
           id="timeline-heading"
           class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
-          4 ans de croissance continue
+          4 ans de croissance continue<br />
+          <span class="yk-gradient-text">en Auvergne</span>
         </h2>
       </div>
 
-      <div class="relative space-y-0">
-        {
-          milestones.map((m, i) => (
-            <div class="relative flex gap-5 pb-12 last:pb-0 sm:gap-8" data-reveal data-reveal-delay={String((i % 4) + 1) as "1" | "2" | "3" | "4"}>
-              <!-- Ligne verticale -->
-              {i < milestones.length - 1 && (
-                <span
-                  class="yk-connector absolute left-5 top-10 h-full w-0.5"
-                  aria-hidden="true"
-                />
-              )}
+      <div class="relative">
+        <!-- Ligne verticale centrale (desktop) -->
+        <span class="yk-connector absolute left-1/2 top-0 hidden h-full w-0.5 -translate-x-1/2 lg:block" aria-hidden="true" />
 
-              <!-- Dot -->
-              <div class="relative flex-shrink-0">
-                <div class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-yk-accent bg-yk-surface">
-                  <div class="h-2 w-2 rounded-full bg-yk-accent" />
+        <div class="space-y-8 lg:space-y-0">
+          {
+            milestones.map((m, i) => (
+              <div
+                class={`relative flex gap-6 lg:gap-0 lg:items-start pb-10 last:pb-0 ${i % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}
+                data-reveal
+                data-reveal-delay={String((i % 4) + 1) as "1" | "2" | "3" | "4"}
+              >
+                <!-- Contenu -->
+                <div class={`relative flex-1 lg:max-w-[calc(50%-2.5rem)] ${i % 2 === 0 ? 'lg:pr-10 lg:text-right' : 'lg:pl-10'}`}>
+                  <!-- Année flottante en arrière-plan -->
+                  <span
+                    class={`pointer-events-none absolute select-none font-black leading-none text-yk-text/[0.04] ${i % 2 === 0 ? 'right-8 lg:right-10' : 'left-0 lg:left-10'}`}
+                    style="font-size: clamp(4rem, 10vw, 7rem); top: -0.5rem;"
+                    aria-hidden="true"
+                  >{m.year}</span>
+
+                  <div class="relative rounded-2xl border border-yk-border bg-yk-surface p-6 transition-all hover:border-yk-border-2 hover:shadow-card">
+                    <!-- Badge année -->
+                    <span class="yk-hero-badge mb-4 inline-flex">{m.year}</span>
+                    <h3 class="text-lg font-bold text-yk-text">{m.event}</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-yk-text-muted">{m.detail}</p>
+                    <!-- Résultat clé -->
+                    <div class="mt-4 inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold" style="background: color-mix(in srgb, var(--yk-accent) 10%, transparent); color: var(--yk-accent);">
+                      <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
+                      </svg>
+                      {m.stat}
+                    </div>
+                  </div>
                 </div>
-              </div>
 
-              <!-- Content -->
-              <div class="pb-2">
-                <span class="text-xs font-bold text-yk-accent">{m.year}</span>
-                <h3 class="mt-1 text-lg font-bold text-yk-text">{m.event}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-yk-text-muted">{m.detail}</p>
+                <!-- Dot central -->
+                <div class="flex-shrink-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:top-6">
+                  <div class="flex h-11 w-11 items-center justify-center rounded-full border-2 border-yk-accent bg-yk-surface-2 shadow-sm">
+                    <div class="h-3 w-3 rounded-full bg-yk-accent animate-pulse-slow" />
+                  </div>
+                </div>
+
+                <!-- Espace vide de l'autre côté (desktop) -->
+                <div class="hidden flex-1 lg:block" aria-hidden="true" />
               </div>
-            </div>
-          ))
-        }
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Founder -->
+  <!-- Fondateur -->
   <section class="bg-yk-bg py-20 lg:py-28">
     <div class="yk-container">
       <div class="grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">
-        <!-- Photo du fondateur -->
-        <div class="overflow-hidden rounded-2xl shadow-card">
+        <!-- Photo -->
+        <div class="relative overflow-hidden rounded-2xl shadow-card" data-reveal>
           <Image
             src={founderImage}
             alt="Yasar KESKIN — fondateur de YK Groupe, agence digitale à Gerzat, Clermont-Ferrand"
@@ -338,15 +300,28 @@ const milestones = [
             loading="lazy"
             decoding="async"
           />
+          <!-- Badges flottants -->
+          <div class="absolute bottom-4 left-4 flex flex-wrap gap-2">
+            <span class="rounded-lg px-3 py-1.5 text-xs font-bold backdrop-blur-sm" style="background: color-mix(in srgb, var(--yk-accent) 20%, rgba(0,0,0,0.6)); color: var(--yk-accent); border: 1px solid color-mix(in srgb, var(--yk-accent) 30%, transparent);">
+              10+ ans d'expérience
+            </span>
+            <span class="rounded-lg px-3 py-1.5 text-xs font-bold backdrop-blur-sm" style="background: color-mix(in srgb, var(--yk-accent) 20%, rgba(0,0,0,0.6)); color: var(--yk-accent); border: 1px solid color-mix(in srgb, var(--yk-accent) 30%, transparent);">
+              Certifié Google Ads
+            </span>
+            <span class="rounded-lg px-3 py-1.5 text-xs font-bold backdrop-blur-sm" style="background: color-mix(in srgb, var(--yk-accent) 20%, rgba(0,0,0,0.6)); color: var(--yk-accent); border: 1px solid color-mix(in srgb, var(--yk-accent) 30%, transparent);">
+              150+ clients
+            </span>
+          </div>
         </div>
 
         <!-- Texte -->
-        <div>
+        <div data-reveal data-reveal-delay="1">
           <p class="yk-section-label mb-4">Le fondateur</p>
           <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
             Yasar KESKIN
           </h2>
           <p class="mt-2 text-sm text-yk-text-muted">Fondateur & Directeur — YK Groupe, Gerzat</p>
+
           <div class="mt-6 space-y-4 text-sm leading-relaxed text-yk-text-muted">
             <p>
               Passionné par le web depuis plus de 10 ans, Yasar a créé YK Groupe avec une vision
@@ -365,11 +340,22 @@ const milestones = [
             </p>
           </div>
 
+          <!-- Expertises en tags -->
+          <div class="mt-6 flex flex-wrap gap-2">
+            {
+              ['Développement web', 'SEO local', 'Google Ads', 'UX Design', 'Astro / TypeScript'].map((tag) => (
+                <span class="rounded-full border border-yk-border bg-yk-surface-2 px-3 py-1 text-xs font-medium text-yk-text-2">
+                  {tag}
+                </span>
+              ))
+            }
+          </div>
+
           <div class="mt-8 flex flex-wrap gap-4">
             <a href="/nos-realisations/" class="yk-btn-primary text-sm">
               Voir nos réalisations
               <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </a>
             <a href="/contact/" class="yk-btn-outline text-sm">

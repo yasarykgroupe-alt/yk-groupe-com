@@ -24,9 +24,49 @@ const { name, frontmatter, subtitle, services, arguments_ } = ville;
 <PageLayout
   {frontmatter}
   badge="Agence web locale"
-  title={`Agence web à ${name}<br /><span class='text-yk-accent'>Création de site & SEO</span>`}
+  title={`Agence web à ${name}<br /><span class='yk-gradient-text'>Création de site & SEO</span>`}
   {subtitle}
 >
+  <!-- Trust strip local -->
+  <section class="border-b border-yk-border bg-yk-surface py-6">
+    <div class="yk-container">
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        {
+          [
+            { icon: 'clock', label: 'Livraison', value: '3-4 semaines' },
+            { icon: 'star', label: 'Lighthouse', value: '100/100' },
+            { icon: 'check', label: 'Devis', value: 'sous 24h' },
+            { icon: 'users', label: 'Clients', value: '150+ en Auvergne' },
+          ].map((s) => (
+            <div class="yk-trust-item">
+              {s.icon === 'clock' && (
+                <svg class="h-4 w-4 flex-shrink-0 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              )}
+              {s.icon === 'star' && (
+                <svg class="h-4 w-4 flex-shrink-0 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              )}
+              {s.icon === 'check' && (
+                <svg class="h-4 w-4 flex-shrink-0 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              )}
+              {s.icon === 'users' && (
+                <svg class="h-4 w-4 flex-shrink-0 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              )}
+              <span><strong>{s.value}</strong> {s.label}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <!-- Hero CTA -->
   <section class="bg-yk-surface-2 py-10">
     <div class="yk-container flex flex-col items-start gap-4 sm:flex-row sm:items-center">
@@ -41,14 +81,14 @@ const { name, frontmatter, subtitle, services, arguments_ } = ville;
   <!-- Services -->
   <section class="bg-yk-bg py-20 lg:py-28" aria-labelledby="services-heading">
     <div class="yk-container">
-      <div class="mb-14">
+      <div class="mb-14" data-reveal>
         <p class="yk-section-label mb-4">Ce qu'on propose</p>
         <h2
           id="services-heading"
           class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
           Nos services pour les<br />
-          <span class="text-yk-text-muted">{ville.servicesSubheading}</span>
+          <span class="yk-gradient-text">{ville.servicesSubheading}</span>
         </h2>
         <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
           {ville.servicesDesc}
@@ -56,17 +96,24 @@ const { name, frontmatter, subtitle, services, arguments_ } = ville;
       </div>
       <div class="grid gap-6 md:grid-cols-3">
         {
-          services.map((s) => (
-            <div class="flex flex-col rounded-xl border border-yk-border bg-yk-surface-2 p-6">
+          services.map((s, idx) => (
+            <div
+              class="yk-card-glow flex flex-col rounded-xl border border-yk-border bg-yk-surface-2 p-6"
+              data-reveal
+              data-reveal-delay={String(idx + 1) as "1" | "2" | "3"}
+            >
               <div class="mb-4 h-1.5 w-12 rounded-full bg-yk-accent" />
               <h3 class="mb-3 text-base font-bold text-yk-text">{s.title}</h3>
               <p class="flex-1 text-sm leading-relaxed text-yk-text-muted">{s.description}</p>
               <a
                 href={s.href}
-                class="mt-5 text-sm font-semibold text-yk-accent transition-colors hover:text-yk-text focus-visible:outline-2 focus-visible:outline-yk-accent rounded"
+                class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-yk-accent transition-colors hover:opacity-80 focus-visible:outline-2 focus-visible:outline-yk-accent rounded"
                 aria-label={s.label}
               >
-                Découvrir →
+                Découvrir
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
               </a>
             </div>
           ))
@@ -78,14 +125,14 @@ const { name, frontmatter, subtitle, services, arguments_ } = ville;
   <!-- Arguments locaux -->
   <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="arguments-heading">
     <div class="yk-container">
-      <div class="mb-14">
+      <div class="mb-14" data-reveal>
         <p class="yk-section-label mb-4">Pourquoi nous choisir</p>
         <h2
           id="arguments-heading"
           class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
           Pourquoi choisir YK Groupe<br />
-          <span class="text-yk-text-muted">à {name}&nbsp;?</span>
+          <span class="yk-gradient-text">à {name}&nbsp;?</span>
         </h2>
         <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
           {ville.argumentsDesc}
@@ -93,8 +140,13 @@ const { name, frontmatter, subtitle, services, arguments_ } = ville;
       </div>
       <div class="grid gap-6 sm:grid-cols-2">
         {
-          arguments_.map((a) => (
-            <div class="rounded-xl border border-yk-border bg-yk-surface p-6">
+          arguments_.map((a, idx) => (
+            <div
+              class="yk-card-glow rounded-xl border border-yk-border bg-yk-surface p-6"
+              data-reveal
+              data-reveal-delay={String((idx % 4) + 1) as "1" | "2" | "3" | "4"}
+            >
+              <div class="mb-3 h-1 w-8 rounded-full bg-yk-accent/60" aria-hidden="true" />
               <h3 class="mb-2 text-base font-bold text-yk-text">{a.title}</h3>
               <p class="text-sm leading-relaxed text-yk-text-muted">{a.detail}</p>
             </div>
@@ -129,30 +181,33 @@ const { name, frontmatter, subtitle, services, arguments_ } = ville;
   <section class="bg-yk-bg py-20 lg:py-28" aria-labelledby="faq-heading">
     <div class="yk-container">
       <div class="mx-auto max-w-3xl">
-        <p class="yk-section-label mb-4">Vos questions</p>
-        <h2
-          id="faq-heading"
-          class="mb-10 text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
-        >
-          Questions fréquentes<br />
-          <span class="text-yk-text-muted">agence web à {name}</span>
-        </h2>
+        <div class="mb-10" data-reveal>
+          <p class="yk-section-label mb-4">Vos questions</p>
+          <h2
+            id="faq-heading"
+            class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+          >
+            Questions fréquentes<br />
+            <span class="yk-gradient-text">agence web à {name}</span>
+          </h2>
+        </div>
         <div class="space-y-3">
           {
             frontmatter.schema.faq?.map((item) => (
-              <details class="group rounded-xl border border-yk-border bg-yk-surface-2">
+              <details class="faq-local group rounded-xl border border-yk-border bg-yk-surface-2">
                 <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-yk-text marker:content-none">
                   {item.question}
-                  <svg
-                    class="h-4 w-4 flex-shrink-0 text-yk-accent transition-transform group-open:rotate-45"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    aria-hidden="true"
-                  >
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                  </svg>
+                  <span class="faq-local-icon flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-yk-border text-yk-text-muted transition-all" aria-hidden="true">
+                    <svg
+                      class="h-3.5 w-3.5 transition-transform group-open:rotate-45"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                    </svg>
+                  </span>
                 </summary>
                 <p class="px-5 pb-5 text-sm leading-relaxed text-yk-text-muted">{item.answer}</p>
               </details>
@@ -172,25 +227,25 @@ const { name, frontmatter, subtitle, services, arguments_ } = ville;
       <div class="flex flex-wrap gap-3">
         <a
           href="/creation-de-site-internet/"
-          class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-soft transition-colors hover:border-yk-border-strong hover:text-yk-text"
+          class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text"
         >
           Création de site internet →
         </a>
         <a
           href="/strategie-digitale/referencement-seo/"
-          class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-soft transition-colors hover:border-yk-border-strong hover:text-yk-text"
+          class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text"
         >
           Référencement SEO →
         </a>
         <a
           href="/nos-realisations/"
-          class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-soft transition-colors hover:border-yk-border-strong hover:text-yk-text"
+          class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text"
         >
           Nos réalisations →
         </a>
         <a
           href="/contact/"
-          class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-soft transition-colors hover:border-yk-border-strong hover:text-yk-text"
+          class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text"
         >
           Demander un devis →
         </a>
@@ -199,8 +254,19 @@ const { name, frontmatter, subtitle, services, arguments_ } = ville;
   </section>
 
   <CtaBand
-    title={`Votre projet web à ${name} — réponse sous 24h`}
+    title={`Votre projet web à ${name} — réponse sous 24h`}
     ctaLabel="Devis gratuit sans engagement"
     ctaHref="/contact/"
   />
 </PageLayout>
+
+<style>
+  .faq-local[open] {
+    border-color: color-mix(in srgb, var(--yk-accent) 30%, transparent);
+  }
+  .faq-local[open] .faq-local-icon {
+    border-color: color-mix(in srgb, var(--yk-accent) 40%, transparent);
+    background: color-mix(in srgb, var(--yk-accent) 10%, transparent);
+    color: var(--yk-accent);
+  }
+</style>

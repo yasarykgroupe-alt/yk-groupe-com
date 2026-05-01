@@ -302,6 +302,8 @@ html:not([data-theme="dark"]) .yk-logo-white {
 [data-reveal-delay="2"] { transition-delay: 0.2s; }
 [data-reveal-delay="3"] { transition-delay: 0.3s; }
 [data-reveal-delay="4"] { transition-delay: 0.4s; }
+[data-reveal-delay="5"] { transition-delay: 0.5s; }
+[data-reveal-delay="6"] { transition-delay: 0.6s; }
 
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(24px); }
@@ -335,6 +337,43 @@ html:not([data-theme="dark"]) .yk-logo-white {
   from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+
+/* ══════════════════════════════════════════════════════════
+   UTILITAIRES VISUELS
+   ══════════════════════════════════════════════════════════ */
+
+/* Texte en dégradé accent — sur <span> enfant d'un H2 */
+.yk-gradient-text {
+  background: linear-gradient(135deg, var(--yk-accent) 0%, color-mix(in srgb, var(--yk-accent) 60%, #ffffff) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Lueur accent sur la bordure au hover — pour les cartes de grille */
+.yk-card-glow {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.yk-card-glow:hover {
+  border-color: color-mix(in srgb, var(--yk-accent) 40%, transparent) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--yk-accent) 20%, transparent),
+              0 8px 24px color-mix(in srgb, var(--yk-accent) 10%, transparent);
+  transform: translateY(-3px);
+}
+
+/* Badge de confiance (trust strip) */
+.yk-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--yk-accent) 20%, var(--yk-border));
+  background: color-mix(in srgb, var(--yk-accent) 6%, transparent);
+  font-size: 0.8125rem;
+  color: var(--yk-text-muted);
+}
+.yk-trust-item strong { color: var(--yk-text); font-weight: 700; }
 
 /* ══════════════════════════════════════════════════════════
    ACCESSIBILITÉ — prefers-reduced-motion

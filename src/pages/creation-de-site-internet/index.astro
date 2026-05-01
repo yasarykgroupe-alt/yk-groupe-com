@@ -125,16 +125,18 @@ const whyUs = [
           class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
           Choisissez la solution adaptée<br />
-          <span class="text-yk-text-muted">à votre activité</span>
+          <span class="yk-gradient-text">à votre activité en Auvergne</span>
         </h2>
       </div>
 
       <div class="grid gap-6 lg:grid-cols-3">
         {
-          services.map((s) => (
+          services.map((s, idx) => (
             <a
               href={s.href}
-              class="group relative flex flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface p-6 transition-all hover:border-yk-border-2 hover:shadow-card"
+              class="yk-card-glow group relative flex flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface p-6"
+              data-reveal
+              data-reveal-delay={String(idx + 1) as "1" | "2" | "3"}
             >
               <span class="pointer-events-none absolute right-6 top-6 select-none text-6xl font-black text-yk-text/[0.04]" aria-hidden="true">
                 {s.num}
@@ -208,8 +210,13 @@ const whyUs = [
 
           <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {
-              whyUs.map((item) => (
-                <div class="rounded-xl border border-yk-border bg-yk-surface-2 p-5">
+              whyUs.map((item, idx) => (
+                <div
+                  class="yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-5"
+                  data-reveal
+                  data-reveal-delay={String((idx % 4) + 1) as "1" | "2" | "3" | "4"}
+                >
+                  <div class="mb-2 h-1 w-8 rounded-full bg-yk-accent/50" aria-hidden="true" />
                   <p class="text-sm font-bold text-yk-text">{item.label}</p>
                   <p class="mt-1 text-xs leading-relaxed text-yk-text-muted">{item.detail}</p>
                 </div>

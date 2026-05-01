@@ -110,8 +110,12 @@ const kpis = [
     <div class="yk-container">
       <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {
-          kpis.map((k) => (
-            <div class="rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center">
+          kpis.map((k, idx) => (
+            <div
+              class="yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center"
+              data-reveal
+              data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
+            >
               <p class="text-3xl font-black text-yk-accent">{k.value}</p>
               <p class="mt-1 text-sm font-semibold text-yk-text">{k.label}</p>
               <p class="mt-0.5 text-xs text-yk-text-muted">{k.detail}</p>
@@ -132,16 +136,18 @@ const kpis = [
           class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
           Tous les leviers pour<br />
-          <span class="text-yk-text-muted">dominer votre marché local</span>
+          <span class="yk-gradient-text">dominer votre marché local</span>
         </h2>
       </div>
 
       <div class="grid gap-6 lg:grid-cols-3">
         {
-          services.map((s) => (
+          services.map((s, idx) => (
             <a
               href={s.href}
-              class="group relative flex flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface p-6  transition-all hover:border-yk-border-2 hover:shadow-card"
+              class="yk-card-glow group relative flex flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface p-6"
+              data-reveal
+              data-reveal-delay={String(idx + 1) as "1" | "2" | "3"}
             >
               <span class="pointer-events-none absolute right-6 top-6 select-none text-6xl font-black text-yk-text/[0.04]" aria-hidden="true">
                 {s.num}
