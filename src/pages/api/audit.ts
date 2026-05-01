@@ -219,24 +219,50 @@ export const POST: APIRoute = async ({ request, locals }) => {
   try {
     const res = await fetch(
       `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?${psiParams}`,
-      { signal: AbortSignal.timeout(28_000) }
+      { signal: AbortSignal.timeout(25_000) }
     );
     if (!res.ok) {
       const txt = await res.text().catch(() => '');
-      console.error('[api/audit] PSI HTTP', res.status, txt.slice(0, 200));
+      // Extraire le message d'erreur PSI si possible
+      let psiMsg = '';
+      try { psiMsg = (JSON.parse(txt) as { error?: { message?: string } }).error?.message ?? ''; } catch { /* ignore */ }
+      console.error('[api/audit] PSI HTTP', res.status, txt.slice(0, 400));
+
+      if (res.status === 429) {
+        return json(
+          { error: 'Quota Google PageSpeed dépassé. Ajoutez une PAGESPEED_API_KEY dans les variables d\'environnement Cloudflare Pages, ou réessayez dans quelques minutes.' },
+          503
+        );
+      }
+      if (res.status === 400) {
+        return json(
+          { error: `URL invalide ou inaccessible pour PageSpeed Insights${psiMsg ? ` : ${psiMsg}` : '. Vérifiez que le site est public.'}` },
+          422
+        );
+      }
       return json(
-        { error: 'Audit indisponible : le site cible est peut-être inaccessible ou répond trop lentement.' },
+        { error: psiMsg || 'Audit indisponible : PageSpeed Insights n\'a pas pu accéder au site cible. Vérifiez que l\'URL est publique et accessible.' },
         503
       );
     }
-    const data = (await res.json()) as { lighthouseResult?: LighthouseResult };
+    const data = (await res.json()) as { lighthouseResult?: LighthouseResult; error?: { message?: string } };
+    if (data.error) {
+      console.error('[api/audit] PSI error in body', data.error);
+      return json({ error: data.error.message ?? 'Erreur PageSpeed Insights' }, 502);
+    }
     if (!data.lighthouseResult) {
-      return json({ error: 'Réponse PageSpeed Insights inattendue' }, 502);
+      return json({ error: 'Réponse PageSpeed Insights inattendue — réessayez dans quelques instants.' }, 502);
     }
     lhr = data.lighthouseResult;
   } catch (e) {
+    const isTimeout = e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError');
     console.error('[api/audit] fetch failed', e);
-    return json({ error: 'Audit échoué (timeout ou erreur réseau)' }, 503);
+    return json(
+      { error: isTimeout
+          ? 'L\'analyse a dépassé 25 secondes. Le site cible est peut-être trop lent ou inaccessible depuis Google.'
+          : 'Erreur réseau lors de l\'appel à PageSpeed Insights. Réessayez dans quelques instants.' },
+      503
+    );
   }
 
   const result = parseLighthouse(lhr, normalizedUrl);
