@@ -19,6 +19,6 @@
       "@types/*": ["src/types/*"]
     }
   },
-  "include": [".astro/types.d.ts", "**/*"],
+  "include": [".astro/types.d.ts", "src/**/*", "scripts/**/*", "*.config.*", "*.d.ts"],
   "exclude": ["dist", "node_modules"]
 }
