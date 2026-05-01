@@ -255,14 +255,23 @@
     align-items: center;
     gap: 0.5rem;
     border-radius: 9999px;
-    padding: 0.375rem 1rem;
-    font-size: 0.75rem;
+    white-space: nowrap;
+    /* xs : taille réduite pour tenir sur 320px */
+    padding: 0.25rem 0.75rem;
+    font-size: 0.65rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.4px;
     border: 1px solid rgba(var(--yk-accent-rgb), 0.32);
     background: rgba(var(--yk-accent-rgb), 0.10);
     color: var(--yk-accent);
+  }
+  @media (min-width: 640px) {
+    .yk-hero-badge {
+      padding: 0.375rem 1rem;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+    }
   }
 }
 
