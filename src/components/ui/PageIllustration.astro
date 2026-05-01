@@ -1,17 +1,5 @@
 ---
-export type PageType =
-  | 'notre-histoire'
-  | 'nos-realisations'
-  | 'faq'
-  | 'contact'
-  | 'creation-web'
-  | 'site-vitrine'
-  | 'site-ecommerce'
-  | 'hebergement'
-  | 'strategie-digitale'
-  | 'seo'
-  | 'google-ads'
-  | 'reseaux-sociaux';
+type PageType = 'notre-histoire' | 'nos-realisations' | 'faq' | 'contact' | 'creation-web' | 'site-vitrine' | 'site-ecommerce' | 'hebergement' | 'strategie-digitale' | 'seo' | 'google-ads' | 'reseaux-sociaux';
 
 interface Props { type: PageType }
 const { type } = Astro.props;
