@@ -2,6 +2,7 @@
 export const prerender = true;
 import PageLayout from '@layouts/PageLayout.astro';
 import PageIllustration from '@components/ui/PageIllustration.astro';
+import PricingSection from '@components/sections/PricingSection.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
@@ -306,6 +307,15 @@ const process = [
       </div>
     </div>
   </section>
+
+  <!-- Plans tarifaires dynamiques -->
+  <PricingSection
+    service="google-ads"
+    heading="Nos formules<br /><span class='text-yk-text-muted'>Google Ads</span>"
+    subheading="Frais de gestion uniquement — votre budget publicitaire Google est en plus. Sans engagement, résiliable à tout moment."
+    note="Tarifs hors taxes. Budget Google Ads (payé directement à Google) non inclus. Engagement mensuel résiliable."
+    id="tarifs"
+  />
 
   <CtaBand
     title="Lancez vos campagnes Google Ads à Clermont-Ferrand&nbsp;?"

@@ -117,6 +117,68 @@ const SCHEMA = [
   `UPDATE realisations
    SET cover_image = REPLACE(cover_image, '/images/', 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/')
    WHERE cover_image LIKE '/images/%'`,
+  /* ── Tarifs / Pricing ─────────────────────────────────────────────────────
+     pricing_plans  : offre par service (prix modifiable depuis le dashboard)
+     pricing_features: liste des inclus par plan (cascade delete)              */
+  `CREATE TABLE IF NOT EXISTS pricing_plans (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    service      TEXT    NOT NULL,
+    plan_name    TEXT    NOT NULL,
+    ideal_for    TEXT    NOT NULL,
+    price        TEXT    NOT NULL DEFAULT 'Sur devis',
+    price_detail TEXT,
+    is_highlight INTEGER NOT NULL DEFAULT 0,
+    sort_order   INTEGER NOT NULL DEFAULT 0,
+    is_published INTEGER NOT NULL DEFAULT 1,
+    created_at   TEXT    NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(service, plan_name)
+  )`,
+  `CREATE TABLE IF NOT EXISTS pricing_features (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    plan_id      INTEGER NOT NULL,
+    feature_text TEXT    NOT NULL,
+    sort_order   INTEGER NOT NULL DEFAULT 0,
+    UNIQUE(plan_id, feature_text),
+    FOREIGN KEY(plan_id) REFERENCES pricing_plans(id) ON DELETE CASCADE
+  )`,
+  `INSERT OR IGNORE INTO pricing_plans (id,service,plan_name,ideal_for,price,price_detail,is_highlight,sort_order) VALUES
+    (1,'hebergement','Essentiel',"Sites vitrine jusqu''à 20 pages",'Sur devis',NULL,0,1),
+    (2,'hebergement','Pro','Sites vitrine et e-commerce actifs','Sur devis',NULL,1,2),
+    (3,'hebergement','Business',"E-commerce et sites à fort trafic",'Sur devis',NULL,0,3),
+    (4,'site-vitrine','Essentiel',"Site clé en main, jusqu''à 5 pages",'Dès 990 €','projet unique',0,1),
+    (5,'site-vitrine','Pro',"Site complet, jusqu''à 12 pages",'Dès 1 900 €','projet unique',1,2),
+    (6,'site-vitrine','Sur mesure','Projet complexe, fonctionnalités avancées','Sur devis',NULL,0,3),
+    (7,'site-ecommerce','Boutique',"Catalogue jusqu''à 50 produits",'Dès 2 900 €','projet unique',0,1),
+    (8,'site-ecommerce','E-commerce Pro','Catalogue étendu + marketing','Dès 4 900 €','projet unique',1,2),
+    (9,'site-ecommerce','Sur mesure','Marketplace, B2B, intégrations','Sur devis',NULL,0,3),
+    (10,'referencement-seo','Essentiel','Audit + optimisation on-page','Dès 290 €/mois','sans engagement',0,1),
+    (11,'referencement-seo','Pro','Positionnement top 10 garanti','Dès 490 €/mois','sans engagement',1,2),
+    (12,'referencement-seo','Autorité','Top 3 sur mots-clés ciblés','Dès 890 €/mois','sans engagement',0,3),
+    (13,'google-ads','Starter','Budget pub 200–500 €/mois','290 €/mois','gestion campagne',0,1),
+    (14,'google-ads','Business','Budget pub 500–2 000 €/mois','490 €/mois','gestion campagne',1,2),
+    (15,'google-ads','Performance','Budget 2 000 €+/mois','Sur devis',NULL,0,3),
+    (16,'reseaux-sociaux','Starter','1 réseau social, 8 posts/mois','290 €/mois','sans engagement',0,1),
+    (17,'reseaux-sociaux','Pro','2 réseaux sociaux, 16 posts/mois','490 €/mois','sans engagement',1,2),
+    (18,'reseaux-sociaux','Agence','3 réseaux sociaux, 24 posts/mois','890 €/mois','sans engagement',0,3)`,
+  `INSERT OR IGNORE INTO pricing_features (plan_id,feature_text,sort_order) VALUES
+    (1,"5 Go d''espace disque",1),(1,'SSL inclus',2),(1,'Sauvegardes hebdomadaires',3),(1,'Support email',4),(1,'1 compte email professionnel',5),
+    (2,"20 Go d''espace disque",1),(2,'SSL premium',2),(2,'Sauvegardes quotidiennes',3),(2,'Support prioritaire',4),(2,'5 comptes email',5),(2,'Monitoring uptime 24h/24',6),(2,'Mises à jour incluses',7),
+    (3,"50 Go d''espace disque",1),(3,'SSL premium EV',2),(3,'Sauvegardes temps réel',3),(3,'Support téléphonique',4),(3,'Emails illimités',5),(3,'CDN global',6),(3,'Rapports mensuels',7),
+    (4,'Design responsive mobile-first',1),(4,'SEO on-page inclus',2),(4,'Formulaire de contact',3),(4,'3 révisions incluses',4),(4,'Mise en ligne incluse',5),
+    (5,'Tout du plan Essentiel',1),(5,'Blog intégré',2),(5,'Google Analytics configuré',3),(5,'Google My Business optimisé',4),(5,'SSL + hébergement 1 an offert',5),(5,'5 révisions incluses',6),
+    (6,'Architecture personnalisée',1),(6,'Espace membre / espace client',2),(6,"Intégrations e-commerce",3),(6,'Intégrations API tierces',4),(6,'Support dédié post-livraison',5),
+    (7,'WooCommerce configuré',1),(7,'Paiement CB + Stripe',2),(7,'Gestion des stocks',3),(7,'Fiches produits optimisées SEO',4),(7,'Tunnel de commande optimisé',5),
+    (8,'Tout du plan Boutique',1),(8,"Jusqu''à 500 produits",2),(8,'Filtres et recherche avancée',3),(8,'Email marketing intégré',4),(8,'Tableau de bord analytique',5),
+    (9,'Architecture sur mesure',1),(9,'Gestion multi-boutiques',2),(9,'API ERP / CRM',3),(9,'Abonnements et paiements récurrents',4),(9,'Support prioritaire',5),
+    (10,'Audit SEO complet',1),(10,'5 mots-clés ciblés',2),(10,'Optimisation on-page',3),(10,'Rapport mensuel',4),(10,'1 contenu optimisé/mois',5),
+    (11,'Tout du plan Essentiel',1),(11,'15 mots-clés ciblés',2),(11,'Link building',3),(11,'4 contenus optimisés/mois',4),(11,'Google My Business inclus',5),(11,'Suivi positions hebdomadaire',6),
+    (12,'Tout du plan Pro',1),(12,'30 mots-clés ciblés',2),(12,'Stratégie de contenu complète',3),(12,'8 contenus/mois',4),(12,'Relations presse digitale',5),(12,'Call mensuel stratégique',6),
+    (13,'Campagne Search Google',1),(13,'2 groupes d''annonces',2),(13,'Rapport mensuel',3),(13,'Optimisation hebdomadaire',4),(13,'Suivi des conversions',5),
+    (14,'Tout du plan Starter',1),(14,'Campagnes Display + Remarketing',2),(14,'5 groupes d''annonces',3),(14,'Optimisation bi-hebdomadaire',4),(14,'A/B testing annonces',5),
+    (15,'Tout du plan Business',1),(15,'Shopping / YouTube / DemandGen',2),(15,'Stratégie full-funnel',3),(15,'Rapport temps réel',4),(15,'Account manager dédié',5),
+    (16,'Community management',1),(16,'8 publications/mois',2),(16,'Création visuels',3),(16,'Réponse aux commentaires',4),(16,'Rapport mensuel',5),
+    (17,'Tout du plan Starter',1),(17,'Stories / Reels inclus',2),(17,'Stratégie éditoriale',3),(17,'16 publications/mois',4),(17,'Campagnes organiques',5),
+    (18,'Tout du plan Pro',1),(18,'Campagnes payantes incluses',2),(18,'Partenariats influenceurs locaux',3),(18,'24 publications/mois',4),(18,'Shooting photo mensuel',5),(18,'Rapport analytique détaillé',6)`,
 ];
 
 export const POST: APIRoute = async ({ request, locals, cookies }) => {

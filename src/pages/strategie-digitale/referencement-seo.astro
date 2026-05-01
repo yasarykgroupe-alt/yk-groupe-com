@@ -2,6 +2,7 @@
 export const prerender = true;
 import PageLayout from '@layouts/PageLayout.astro';
 import PageIllustration from '@components/ui/PageIllustration.astro';
+import PricingSection from '@components/sections/PricingSection.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
@@ -304,6 +305,15 @@ const process = [
       </div>
     </div>
   </section>
+
+  <!-- Plans tarifaires dynamiques -->
+  <PricingSection
+    service="referencement-seo"
+    heading="Nos formules<br /><span class='text-yk-text-muted'>référencement SEO</span>"
+    subheading="Sans engagement. Résultats mesurables dès le 2e mois. Rapports de positions inclus dans chaque plan."
+    note="Tarifs hors taxes. Budget netlinking non inclus dans Essentiel. Résiliation sans frais à tout moment."
+    id="tarifs"
+  />
 
   <CtaBand
     title="Audit SEO gratuit pour votre site à Clermont-Ferrand&nbsp;?"

@@ -2,6 +2,7 @@
 export const prerender = true;
 import PageLayout from '@layouts/PageLayout.astro';
 import PageIllustration from '@components/ui/PageIllustration.astro';
+import PricingSection from '@components/sections/PricingSection.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
@@ -388,6 +389,15 @@ const included = [
       </div>
     </div>
   </section>
+
+  <!-- Plans tarifaires dynamiques -->
+  <PricingSection
+    service="site-ecommerce"
+    heading="Votre boutique en ligne<br /><span class='text-yk-text-muted'>à prix transparent</span>"
+    subheading="De la boutique simple à la marketplace complexe — tarifs indicatifs, devis gratuit sous 24h selon votre catalogue."
+    note="Tarifs hors taxes. Budget pub non inclus. Hébergement inclus la première année sur les plans Pro et Sur mesure."
+    id="tarifs"
+  />
 
   <CtaBand
     title="Lancez votre boutique en ligne en Auvergne&nbsp;?"

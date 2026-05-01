@@ -2,6 +2,7 @@
 export const prerender = true;
 import PageLayout from '@layouts/PageLayout.astro';
 import PageIllustration from '@components/ui/PageIllustration.astro';
+import PricingSection from '@components/sections/PricingSection.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
@@ -255,6 +256,15 @@ const services = [
       </div>
     </div>
   </section>
+
+  <!-- Plans tarifaires dynamiques -->
+  <PricingSection
+    service="reseaux-sociaux"
+    heading="Nos formules<br /><span class='text-yk-text-muted'>réseaux sociaux</span>"
+    subheading="Community management, création de contenu, campagnes sponsorisées — on s'occupe de tout. Sans engagement."
+    note="Tarifs hors taxes. Budget de boost sponsorisé non inclus. Résiliation sans frais à tout moment."
+    id="tarifs"
+  />
 
   <CtaBand
     title="Déléguez vos réseaux sociaux à des professionnels&nbsp;?"

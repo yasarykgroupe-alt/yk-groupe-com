@@ -2,29 +2,9 @@
 export const prerender = true;
 import PageLayout from '@layouts/PageLayout.astro';
 import PageIllustration from '@components/ui/PageIllustration.astro';
+import PricingSection from '@components/sections/PricingSection.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
-
-const plans = [
-  {
-    name: 'Essentiel',
-    ideal: "Sites vitrine jusqu'à 20 pages",
-    highlight: false,
-    features: ["5 Go d'espace disque", 'SSL inclus', 'Sauvegardes hebdomadaires', 'Support email', '1 compte email professionnel'],
-  },
-  {
-    name: 'Pro',
-    ideal: 'Sites vitrine et e-commerce actifs',
-    highlight: true,
-    features: ["20 Go d'espace disque", 'SSL premium', 'Sauvegardes quotidiennes', 'Support prioritaire', '5 comptes email', 'Monitoring uptime', 'Mises à jour incluses'],
-  },
-  {
-    name: 'Business',
-    ideal: "E-commerce et sites à fort trafic",
-    highlight: false,
-    features: ["50 Go d'espace disque", 'SSL premium EV', 'Sauvegardes temps réel', 'Support téléphonique', 'Emails illimités', 'CDN global', 'Rapports mensuels'],
-  },
-];
 
 const frontmatter: SeoFrontmatter = {
   title: 'Hébergement web professionnel Clermont-Ferrand | YK',
@@ -59,11 +39,11 @@ const frontmatter: SeoFrontmatter = {
       ],
       hasOfferCatalog: {
         name: "Plans d'hébergement web",
-        plans: plans.map((plan) => ({
-          name: plan.name,
-          description: plan.ideal,
-          features: plan.features,
-        })),
+        plans: [
+          { name: 'Essentiel', description: "Sites vitrine jusqu'à 20 pages", features: ["5 Go d'espace disque", 'SSL inclus', 'Sauvegardes hebdomadaires'] },
+          { name: 'Pro', description: 'Sites vitrine et e-commerce actifs', features: ["20 Go d'espace disque", 'SSL premium', 'Sauvegardes quotidiennes'] },
+          { name: 'Business', description: "E-commerce et sites à fort trafic", features: ["50 Go d'espace disque", 'SSL premium EV', 'CDN global'] },
+        ],
       },
     },
     faq: [
@@ -185,85 +165,14 @@ const features = [
     </div>
   </section>
 
-  <!-- Plans -->
-  <section class="bg-yk-bg py-20 lg:py-28" aria-labelledby="plans-heading">
-    <div class="yk-container">
-      <div class="mb-14 text-center">
-        <p class="yk-section-label mb-4">Nos formules</p>
-        <h2
-          id="plans-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
-        >
-          Un hébergement adapté<br />
-          <span class="text-yk-text-muted">à chaque projet</span>
-        </h2>
-        <p class="mx-auto mt-4 max-w-xl text-sm text-yk-text-muted">
-          Tous nos plans incluent un accompagnement humain. Pas de ticket automatisé — vous parlez
-          directement à notre équipe à Gerzat.
-        </p>
-      </div>
-
-      <div class="grid gap-6 lg:grid-cols-3">
-        {
-          plans.map((plan) => (
-            <div
-              class:list={[
-                'relative rounded-2xl border p-8',
-                plan.highlight
-                  ? 'border-yk-accent/40 bg-yk-surface-2 shadow-btn-blue'
-                  : 'border-yk-border bg-yk-surface-2',
-              ]}
-            >
-              {plan.highlight && (
-                <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-yk-accent px-4 py-1 text-xs font-bold text-yk-bg">
-                  Populaire
-                </span>
-              )}
-
-              <h3 class="text-xl font-bold text-yk-text">{plan.name}</h3>
-              <p class="mt-1 text-xs text-yk-text-muted">{plan.ideal}</p>
-
-              <div class="my-6 border-t border-yk-border" />
-
-              <ul class="space-y-3">
-                {plan.features.map((f) => (
-                  <li class="flex items-center gap-2.5 text-sm text-yk-text-2">
-                    <svg
-                      class="h-4 w-4 flex-shrink-0 text-yk-accent"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      stroke-width="2.5"
-                      aria-hidden="true"
-                    >
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
-                    </svg>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-
-              <a
-                href="/contact/"
-                class:list={[
-                  'mt-8 block rounded-lg px-6 py-3.5 text-center text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent min-h-[44px]',
-                  plan.highlight
-                    ? 'bg-yk-accent text-yk-bg hover:opacity-90'
-                    : 'border border-yk-border text-yk-text-2 hover:border-yk-accent/40 hover:text-yk-text',
-                ]}
-              >
-                Demander un devis
-              </a>
-            </div>
-          ))
-        }
-      </div>
-
-      <p class="mt-8 text-center text-xs text-yk-text-muted">
-        Tarifs sur devis selon votre projet. Engagement mensuel ou annuel. Résiliation sans frais.
-      </p>
-    </div>
-  </section>
+  <!-- Plans tarifaires dynamiques -->
+  <PricingSection
+    service="hebergement"
+    heading="Un hébergement adapté<br /><span class='text-yk-text-muted'>à chaque projet</span>"
+    subheading="Tous nos plans incluent un accompagnement humain. Pas de ticket automatisé — vous parlez directement à notre équipe à Gerzat."
+    note="Tarifs sur devis selon votre projet. Engagement mensuel ou annuel. Résiliation sans frais."
+    id="plans"
+  />
 
   <!-- FAQ -->
   <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="faq-heading">
