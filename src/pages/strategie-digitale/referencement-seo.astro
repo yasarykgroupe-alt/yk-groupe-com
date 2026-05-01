@@ -86,21 +86,25 @@ const stats = [
 
 const pillars = [
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>`,
     title: 'SEO technique',
     detail: 'Vitesse de chargement (Core Web Vitals), structure HTML sémantique, sitemap, robots.txt, Schema.org — les fondations qui font aimer votre site par Google.',
     items: ['Audit technique complet', 'Core Web Vitals (LCP < 1s)', 'Schema.org LocalBusiness', 'Sitemap XML optimisé'],
   },
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>`,
     title: 'SEO on-page',
     detail: 'Balises title et meta, structure H1/H2/H3, densité de mots-clés, maillage interne, optimisation des URLs — chaque page devient un aimant à trafic qualifié.',
     items: ['Optimisation balises meta', 'Structure de mots-clés', 'Cocon sémantique', 'Maillage interne stratégique'],
   },
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
     title: 'SEO local',
     detail: "Google Business Profile optimisé, citations locales, avis clients, Schema.org LocalBusiness avec géolocalisation — dominez les recherches locales à Clermont-Ferrand et en Auvergne.",
     items: ['Google Business Profile', 'Citations locales', 'Avis clients stratégie', 'Cible communes Auvergne'],
   },
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
     title: 'Contenu SEO',
     detail: "Rédaction d'articles, pages services et fiches locales optimisées pour vos mots-clés cibles. Un contenu de qualité qui positionne et convertit.",
     items: ['Articles de blog SEO', 'Pages services optimisées', 'Fiches locales (63)', 'Contenu à longue traîne'],
@@ -129,7 +133,7 @@ const process = [
         {
           stats.map((r, idx) => (
             <div
-              class="rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center transition-all hover:border-yk-border-2 hover:-translate-y-0.5"
+              class="yk-stat-card rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center"
               data-reveal
               data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
             >
@@ -164,10 +168,15 @@ const process = [
         {
           pillars.map((p, idx) => (
             <div
-              class="rounded-xl border border-yk-border bg-yk-surface p-6 transition-all hover:border-yk-border-2 hover:-translate-y-0.5"
+              class="yk-feature-card rounded-xl border border-yk-border bg-yk-surface p-6"
               data-reveal
               data-reveal-delay={String((idx % 2) + 1) as "1" | "2"}
             >
+              <div
+                class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl"
+                style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent); border: 1px solid color-mix(in srgb, var(--yk-accent) 22%, transparent);"
+                set:html={p.icon}
+              />
               <h3 class="text-lg font-bold text-yk-text">{p.title}</h3>
               <p class="mt-3 text-sm leading-relaxed text-yk-text-muted">{p.detail}</p>
               <ul class="mt-5 space-y-2">
@@ -231,7 +240,7 @@ const process = [
           {
             process.map((p) => (
               <div class="flex gap-5 rounded-xl border border-yk-border bg-yk-surface-2 p-5">
-                <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-yk-accent/10 text-xs font-bold text-yk-accent">
+                <span class="yk-step-badge flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-xs">
                   {p.step}
                 </span>
                 <div>
@@ -259,10 +268,10 @@ const process = [
           <span class="text-yk-text-muted">savoir sur le SEO local</span>
         </h2>
 
-        <div class="space-y-3">
+        <div class="yk-page-faq space-y-3">
           {
             frontmatter.schema.faq?.map((item) => (
-              <details class="group rounded-xl border border-yk-border bg-yk-surface">
+              <details class="group rounded-xl border border-yk-border bg-yk-surface transition-all duration-300">
                 <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-yk-text marker:content-none">
                   {item.question}
                   <svg
@@ -290,18 +299,10 @@ const process = [
     <div class="yk-container">
       <p class="mb-4 text-sm font-semibold text-yk-text-muted">Complémentez votre SEO avec :</p>
       <div class="flex flex-wrap gap-3">
-        <a href="/strategie-digitale/google-ads/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Google Ads →
-        </a>
-        <a href="/strategie-digitale/reseaux-sociaux/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Réseaux sociaux →
-        </a>
-        <a href="/creation-de-site-internet/site-vitrine/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Créer votre site vitrine →
-        </a>
-        <a href="/faq/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          FAQ SEO →
-        </a>
+        <a href="/strategie-digitale/google-ads/" class="yk-internal-link">Google Ads <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/reseaux-sociaux/" class="yk-internal-link">Réseaux sociaux <span aria-hidden="true">→</span></a>
+        <a href="/creation-de-site-internet/site-vitrine/" class="yk-internal-link">Créer votre site vitrine <span aria-hidden="true">→</span></a>
+        <a href="/faq/" class="yk-internal-link">FAQ SEO <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
