@@ -74,14 +74,19 @@ const faqs = [
                 style="background: var(--yk-accent);"
                 aria-hidden="true"
               ></span>
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 p-6 md:p-8">
+              <summary class="flex cursor-pointer list-none items-start justify-between gap-6 p-6 md:p-8">
                 <div class="flex items-start gap-3.5 min-w-0">
-                  <span class="mt-0.5 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: color-mix(in srgb, var(--yk-accent) 50%, transparent);">
+                  <span class="mt-1 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: color-mix(in srgb, var(--yk-accent) 50%, transparent);">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <span class="text-base font-semibold leading-snug text-yk-text transition-colors duration-200 md:text-lg">
-                    {faq.question}
-                  </span>
+                  <div class="min-w-0">
+                    <span class="block text-base font-semibold leading-snug text-yk-text transition-colors duration-200 md:text-lg">
+                      {faq.question}
+                    </span>
+                    <span class="yk-faq-preview mt-1.5 block overflow-hidden text-ellipsis whitespace-nowrap text-xs text-yk-text-dim" style="max-width: 42ch;">
+                      {faq.answer.slice(0, 80)}…
+                    </span>
+                  </div>
                 </div>
                 <span
                   class="yk-faq-icon flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border border-yk-border-2 text-yk-text-muted transition-all duration-300 group-open:rotate-45"
@@ -145,5 +150,9 @@ const faqs = [
     border-color: color-mix(in srgb, var(--yk-accent) 55%, transparent);
     color: var(--yk-accent);
     background: color-mix(in srgb, var(--yk-accent) 10%, transparent);
+  }
+  /* Masquer le preview quand ouvert */
+  .yk-faq-item[open] .yk-faq-preview {
+    display: none;
   }
 </style>

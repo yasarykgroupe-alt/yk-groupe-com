@@ -549,6 +549,40 @@
   transform: translateX(2px);
 }
 
+/* ── Heading accent gradient utilitaire ──────────────────── */
+.yk-heading-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(135deg, var(--yk-accent) 0%, #A78BFA 60%, #FBBF24 100%);
+}
+
+/* ── Badge numéro décoratif (réutilisable) ───────────────── */
+.yk-number-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--yk-accent), color-mix(in srgb, var(--yk-accent) 55%, #A78BFA));
+  color: var(--yk-bg);
+  box-shadow: 0 4px 12px rgba(var(--yk-accent-rgb), 0.28);
+}
+
+/* ── Trust item hover ────────────────────────────────────── */
+.yk-trust-item {
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.yk-trust-item:hover {
+  border-color: color-mix(in srgb, var(--yk-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--yk-accent) 10%, transparent);
+  transform: translateY(-1px);
+}
+
 /* ══════════════════════════════════════════════════════════
    ACCESSIBILITÉ — prefers-reduced-motion
    ══════════════════════════════════════════════════════════ */

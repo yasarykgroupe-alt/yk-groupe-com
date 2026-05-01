@@ -130,9 +130,14 @@ const projects = propProjects ?? fallbackProjects;
               aria-hidden="true"
             />
 
-            {/* Badge résultat — apparaît au hover */}
+            {/* Numéro de projet décoratif (desktop) */}
+            <span class="pointer-events-none absolute left-4 top-4 z-20 hidden select-none text-[10px] font-black tracking-[2px] text-white/25 sm:block" aria-hidden="true">
+              {String(idx + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+            </span>
+
+            {/* Badge résultat — toujours visible sur mobile, hover sur desktop */}
             {results[project.title] && (
-              <span class="absolute right-4 top-4 z-20 translate-y-1 rounded-full px-3 py-1.5 text-[10px] font-bold opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+              <span class="absolute right-4 top-4 z-20 rounded-full px-3 py-1.5 text-[10px] font-bold backdrop-blur-sm transition-all duration-300 sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100"
                 style="background: rgba(var(--yk-accent-rgb), 0.92); color: var(--yk-bg);">
                 {results[project.title]}
               </span>

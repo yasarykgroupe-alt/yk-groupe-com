@@ -150,6 +150,17 @@ const row2 = [...clients.slice(6, 12), ...clients.slice(6, 12)];
     will-change: transform;
   }
 
+  /* Pause au survol de la rangée */
+  .logo-ticker-row:hover .logo-ticker-ltr,
+  .logo-ticker-row:hover .logo-ticker-rtl {
+    animation-play-state: paused;
+  }
+  /* Pause si la section entière est survolée (accessible) */
+  .logo-ticker-wrapper:hover .logo-ticker-ltr,
+  .logo-ticker-wrapper:hover .logo-ticker-rtl {
+    animation-play-state: paused;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .logo-ticker-wrapper { display: none; }
     .logo-static-grid { display: block !important; }

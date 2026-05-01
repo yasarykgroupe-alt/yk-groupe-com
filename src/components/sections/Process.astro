@@ -48,12 +48,29 @@ const steps = [
     95%  { opacity: 0.85; }
     100% { cx: 788; opacity: 0; }
   }
-  .proc-dot { animation: proc-travel 4s cubic-bezier(0.4, 0, 0.6, 1) 2s infinite; }
-  @media (prefers-reduced-motion: reduce) { .proc-dot { animation: none; cx: 450; } }
+  .proc-dot { animation: proc-travel 4s cubic-bezier(0.4, 0, 0.6, 1) 1.5s infinite; }
+  @media (prefers-reduced-motion: reduce) { .proc-dot { animation: none; cx: 450; opacity: 0.85; } }
 
   .yk-process-card:hover {
     box-shadow: 0 12px 40px rgba(var(--yk-accent-rgb), 0.10),
                 inset 0 1px 0 rgba(var(--yk-accent-rgb), 0.06);
+  }
+
+  /* Numéro déco géant en fond de carte */
+  .yk-step-deco-num {
+    position: absolute;
+    bottom: -0.25rem;
+    right: 0.75rem;
+    font-size: 7rem;
+    font-weight: 900;
+    line-height: 1;
+    color: color-mix(in srgb, var(--yk-accent) 5%, transparent);
+    pointer-events: none;
+    user-select: none;
+    transition: color 0.3s ease;
+  }
+  .yk-process-card:hover .yk-step-deco-num {
+    color: color-mix(in srgb, var(--yk-accent) 9%, transparent);
   }
 </style>
 
@@ -83,20 +100,25 @@ const steps = [
 
     <!-- Illustration SVG flux animé (desktop) -->
     <div class="mt-14 mb-2 hidden lg:block" aria-hidden="true">
-      <svg viewBox="0 0 900 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full">
+      <svg viewBox="0 0 900 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full">
+        <!-- Labels étapes -->
+        <text x="112" y="14" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1.5" fill="color-mix(in srgb, var(--yk-accent) 55%, transparent)" font-family="ui-monospace,monospace">DEVIS</text>
+        <text x="337" y="14" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1.5" fill="color-mix(in srgb, var(--yk-accent) 45%, transparent)" font-family="ui-monospace,monospace">STRATÉGIE</text>
+        <text x="562" y="14" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1.5" fill="color-mix(in srgb, var(--yk-accent) 45%, transparent)" font-family="ui-monospace,monospace">RÉALISATION</text>
+        <text x="788" y="14" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1.5" fill="color-mix(in srgb, var(--yk-accent) 45%, transparent)" font-family="ui-monospace,monospace">LANCEMENT</text>
         <!-- Ligne de connexion centrale -->
-        <line x1="112" y1="24" x2="788" y2="24" stroke="color-mix(in srgb, var(--yk-accent) 18%, transparent)" stroke-width="1" stroke-dasharray="6 4"/>
+        <line x1="112" y1="40" x2="788" y2="40" stroke="color-mix(in srgb, var(--yk-accent) 18%, transparent)" stroke-width="1" stroke-dasharray="6 4"/>
         <!-- Flèche animée qui parcourt la ligne -->
-        <circle class="proc-dot" r="5" cy="24" fill="var(--yk-accent)" opacity="0.85"/>
+        <circle class="proc-dot" r="5" cy="40" fill="var(--yk-accent)" opacity="0.85"/>
         <!-- Nœuds aux 4 positions -->
-        <circle cx="112" cy="24" r="10" fill="color-mix(in srgb, var(--yk-accent) 12%, transparent)" stroke="color-mix(in srgb, var(--yk-accent) 35%, transparent)" stroke-width="1.5"/>
-        <circle cx="112" cy="24" r="5" fill="var(--yk-accent)"/>
-        <circle cx="337" cy="24" r="10" fill="color-mix(in srgb, var(--yk-accent) 12%, transparent)" stroke="color-mix(in srgb, var(--yk-accent) 35%, transparent)" stroke-width="1.5"/>
-        <circle cx="337" cy="24" r="5" fill="var(--yk-accent)" opacity="0.7"/>
-        <circle cx="562" cy="24" r="10" fill="color-mix(in srgb, var(--yk-accent) 12%, transparent)" stroke="color-mix(in srgb, var(--yk-accent) 35%, transparent)" stroke-width="1.5"/>
-        <circle cx="562" cy="24" r="5" fill="var(--yk-accent)" opacity="0.7"/>
-        <circle cx="788" cy="24" r="10" fill="color-mix(in srgb, var(--yk-accent) 12%, transparent)" stroke="color-mix(in srgb, var(--yk-accent) 35%, transparent)" stroke-width="1.5"/>
-        <circle cx="788" cy="24" r="5" fill="var(--yk-accent)" opacity="0.7"/>
+        <circle cx="112" cy="40" r="10" fill="color-mix(in srgb, var(--yk-accent) 12%, transparent)" stroke="color-mix(in srgb, var(--yk-accent) 35%, transparent)" stroke-width="1.5"/>
+        <circle cx="112" cy="40" r="5" fill="var(--yk-accent)"/>
+        <circle cx="337" cy="40" r="10" fill="color-mix(in srgb, var(--yk-accent) 12%, transparent)" stroke="color-mix(in srgb, var(--yk-accent) 35%, transparent)" stroke-width="1.5"/>
+        <circle cx="337" cy="40" r="5" fill="var(--yk-accent)" opacity="0.7"/>
+        <circle cx="562" cy="40" r="10" fill="color-mix(in srgb, var(--yk-accent) 12%, transparent)" stroke="color-mix(in srgb, var(--yk-accent) 35%, transparent)" stroke-width="1.5"/>
+        <circle cx="562" cy="40" r="5" fill="var(--yk-accent)" opacity="0.7"/>
+        <circle cx="788" cy="40" r="10" fill="color-mix(in srgb, var(--yk-accent) 12%, transparent)" stroke="color-mix(in srgb, var(--yk-accent) 35%, transparent)" stroke-width="1.5"/>
+        <circle cx="788" cy="40" r="5" fill="var(--yk-accent)" opacity="0.7"/>
       </svg>
     </div>
 
@@ -152,6 +174,8 @@ const steps = [
             </div>
             <h3 class="mb-3 text-xl font-bold leading-tight text-yk-text">{step.title}</h3>
             <p class="text-sm leading-relaxed text-yk-text-muted">{step.description}</p>
+            {/* Numéro décoratif géant en fond */}
+            <span class="yk-step-deco-num" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
           </div>
         ))
       }
