@@ -6,23 +6,38 @@ const { type } = Astro.props;
 ---
 
 <style>
-  .pi-float  { animation: pi-float  5s ease-in-out infinite; }
-  .pi-float2 { animation: pi-float  6s ease-in-out 1.4s infinite reverse; }
-  .pi-float3 { animation: pi-float  7s ease-in-out 0.7s infinite; }
+  /* ── float: sinusoidal ease for natural buoyancy ── */
+  .pi-float  { animation: pi-float  5s cubic-bezier(0.37,0,0.63,1) infinite; }
+  .pi-float2 { animation: pi-float  6s cubic-bezier(0.37,0,0.63,1) 1.4s infinite reverse; }
+  .pi-float3 { animation: pi-float  7s cubic-bezier(0.37,0,0.63,1) 0.7s infinite; }
   .pi-pulse  { animation: pi-pulse  2.5s ease-in-out infinite; }
-  .pi-ping   { animation: pi-ping   2.2s ease-out infinite; }
+  .pi-ping   { animation: pi-ping   2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
   .pi-draw   { animation: pi-draw   1.6s ease-out 0.4s both; }
   .pi-bar    { animation: pi-bar    1.2s cubic-bezier(.34,1.2,.64,1) 0.6s both;
                transform-box: fill-box; transform-origin: bottom center; }
-  @keyframes pi-float  { 0%,100%{transform:translateY(0)}  50%{transform:translateY(-10px)} }
-  @keyframes pi-pulse  { 0%,100%{opacity:1}               50%{opacity:.45} }
-  @keyframes pi-ping   { 0%{transform:scale(1);opacity:.6} 100%{transform:scale(2.4);opacity:0} }
-  @keyframes pi-draw   { from{stroke-dashoffset:var(--dl,600)} to{stroke-dashoffset:0} }
-  @keyframes pi-bar    { from{transform:scaleY(0)}         to{transform:scaleY(1)} }
+  /* ── new animation primitives ── */
+  .pi-dash-flow { animation: pi-dash-flow 1.8s linear infinite; }
+  .pi-travel-h  { animation: pi-travel-h  2.2s cubic-bezier(0.37,0,0.63,1) infinite; }
+  .pi-glow      { animation: pi-glow 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  /* ── stagger delay modifiers ── */
+  .pi-stagger-1 { animation-delay: 0.15s; }
+  .pi-stagger-2 { animation-delay: 0.32s; }
+  .pi-stagger-3 { animation-delay: 0.50s; }
+  .pi-stagger-4 { animation-delay: 0.68s; }
+  .pi-stagger-5 { animation-delay: 0.88s; }
+  @keyframes pi-float     { 0%,100%{transform:translateY(0)}   50%{transform:translateY(-10px)} }
+  @keyframes pi-pulse     { 0%,100%{opacity:1}                 50%{opacity:.45} }
+  @keyframes pi-ping      { 0%{transform:scale(1);opacity:.6}  100%{transform:scale(2.4);opacity:0} }
+  @keyframes pi-draw      { from{stroke-dashoffset:var(--dl,600)} to{stroke-dashoffset:0} }
+  @keyframes pi-bar       { from{transform:scaleY(0)}          to{transform:scaleY(1)} }
+  @keyframes pi-dash-flow { from{stroke-dashoffset:0} to{stroke-dashoffset:-28} }
+  @keyframes pi-travel-h  { 0%{transform:translateX(0);opacity:0} 15%{opacity:1} 85%{opacity:1} 100%{transform:translateX(32px);opacity:0} }
+  @keyframes pi-glow      { 0%,100%{opacity:.8;transform:scale(1)} 50%{opacity:1;transform:scale(1.12)} }
   @media (prefers-reduced-motion: reduce) {
-    .pi-float,.pi-float2,.pi-float3,.pi-pulse,.pi-ping { animation: none; }
-    .pi-draw  { stroke-dashoffset: 0; }
-    .pi-bar   { transform: scaleY(1); }
+    .pi-float,.pi-float2,.pi-float3,.pi-pulse,.pi-ping,
+    .pi-dash-flow,.pi-travel-h,.pi-glow { animation: none; }
+    .pi-draw { stroke-dashoffset: 0; }
+    .pi-bar  { transform: scaleY(1); }
   }
 </style>
 
@@ -37,8 +52,11 @@ const { type } = Astro.props;
     <line x1="170" y1="248" x2="170" y2="18" stroke="var(--yk-accent)" stroke-width="2"
       stroke-dasharray="230 230" class="pi-draw" style="--dl:230"/>
 
-    <!-- 2022 -->
+    <!-- 2022 — Foundation -->
     <circle cx="170" cy="42" r="10" fill="var(--yk-accent)"/>
+    <!-- House icon: foundation/launch -->
+    <path d="M166 44 L170 39 L174 44 L174 48 H166 Z" fill="rgba(255,255,255,0.92)" stroke="none"/>
+    <rect x="168.5" y="44" width="3" height="4" fill="var(--yk-accent)"/>
     <circle cx="170" cy="42" r="18" stroke="var(--yk-accent)" stroke-width="1" fill="none" opacity=".2"/>
     <rect x="56" y="30" width="88" height="24" rx="8" fill="color-mix(in srgb,var(--yk-accent) 10%,transparent)" stroke="color-mix(in srgb,var(--yk-accent) 28%,transparent)" stroke-width="1"/>
     <text x="100" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="var(--yk-accent)" font-family="system-ui">2022</text>
@@ -46,8 +64,12 @@ const { type } = Astro.props;
     <text x="200" y="41" font-size="8" font-weight="700" fill="var(--yk-text)" font-family="system-ui">Fondation YK Groupe</text>
     <text x="200" y="51" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">Gerzat · Clermont-Ferrand</text>
 
-    <!-- 2023 -->
+    <!-- 2023 — 50+ clients -->
     <circle cx="170" cy="107" r="10" fill="color-mix(in srgb,var(--yk-accent) 75%,#A78BFA)"/>
+    <!-- People icon: team/community -->
+    <circle cx="167.5" cy="103" r="2.5" fill="rgba(255,255,255,0.9)"/>
+    <circle cx="172.5" cy="103" r="2" fill="rgba(255,255,255,0.7)"/>
+    <path d="M163 112 Q167.5 107 172 112" fill="rgba(255,255,255,0.85)" stroke="none"/>
     <circle cx="170" cy="107" r="18" stroke="var(--yk-accent)" stroke-width="1" fill="none" opacity=".15"/>
     <rect x="56" y="95" width="88" height="24" rx="8" fill="color-mix(in srgb,var(--yk-accent) 7%,transparent)" stroke="color-mix(in srgb,var(--yk-accent) 20%,transparent)" stroke-width="1"/>
     <text x="100" y="111" text-anchor="middle" font-size="11" font-weight="800" fill="var(--yk-text-2)" font-family="system-ui">2023</text>
@@ -55,8 +77,10 @@ const { type } = Astro.props;
     <text x="200" y="106" font-size="8" font-weight="700" fill="var(--yk-text)" font-family="system-ui">50+ clients accompagnés</text>
     <text x="200" y="116" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">Équipe & services élargis</text>
 
-    <!-- 2024 -->
+    <!-- 2024 — Expansion -->
     <circle cx="170" cy="172" r="10" fill="color-mix(in srgb,var(--yk-accent) 50%,#A78BFA)"/>
+    <!-- Arrow-up icon: growth/expansion -->
+    <path d="M170 179 V165 M167 168 L170 165 L173 168" stroke="rgba(255,255,255,0.92)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
     <circle cx="170" cy="172" r="18" stroke="var(--yk-accent)" stroke-width="1" fill="none" opacity=".12"/>
     <rect x="56" y="160" width="88" height="24" rx="8" fill="color-mix(in srgb,var(--yk-accent) 5%,transparent)" stroke="color-mix(in srgb,var(--yk-accent) 15%,transparent)" stroke-width="1"/>
     <text x="100" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="var(--yk-text-2)" font-family="system-ui">2024</text>
@@ -64,8 +88,10 @@ const { type } = Astro.props;
     <text x="200" y="171" font-size="8" font-weight="700" fill="var(--yk-text)" font-family="system-ui">100+ projets livrés</text>
     <text x="200" y="181" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">Leader digitale Auvergne</text>
 
-    <!-- 2025 -->
-    <circle cx="170" cy="237" r="10" fill="#FBBF24"/>
+    <!-- 2025 — Top agence (current milestone) -->
+    <circle cx="170" cy="237" r="10" fill="#FBBF24" class="pi-glow"/>
+    <!-- Check-mark icon: achievement/award -->
+    <path d="M165 237 L168.5 241.5 L176 232" stroke="rgba(0,0,0,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
     <circle cx="170" cy="237" r="18" stroke="#FBBF24" stroke-width="1" fill="none" opacity=".25"/>
     <rect x="56" y="225" width="88" height="24" rx="8" fill="rgba(251,191,36,.1)" stroke="rgba(251,191,36,.4)" stroke-width="1"/>
     <text x="100" y="241" text-anchor="middle" font-size="11" font-weight="800" fill="#92400E" font-family="system-ui">2025</text>
@@ -142,6 +168,13 @@ const { type } = Astro.props;
     <text x="284" y="215" font-size="7" fill="var(--yk-text)" font-weight="700" font-family="system-ui">Hébergement</text>
     <text x="284" y="226" font-size="6" fill="var(--yk-text-muted)" font-family="system-ui">PME • Issoire</text>
 
+    <!-- Indicateurs "live" sur les cartes (sites actifs en production) -->
+    <circle cx="116" cy="60" r="4.5" fill="#4ade80"/>
+    <circle cx="116" cy="60" r="4.5" fill="#4ade80" class="pi-ping" opacity=".55"/>
+    <circle cx="248" cy="60" r="4.5" fill="#60A5FA" class="pi-stagger-3"/>
+    <circle cx="248" cy="60" r="4.5" fill="#60A5FA" class="pi-ping pi-stagger-3" opacity=".55"/>
+    <circle cx="116" cy="162" r="4.5" fill="#4ade80" class="pi-stagger-2"/>
+    <circle cx="116" cy="162" r="4.5" fill="#4ade80" class="pi-ping pi-stagger-2" opacity=".55"/>
     <!-- Badge flottant -->
     <g class="pi-float">
       <rect x="140" y="230" width="120" height="24" rx="10" fill="var(--yk-accent)" />
@@ -159,7 +192,9 @@ const { type } = Astro.props;
     <rect x="20" y="10" width="300" height="32" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1.5"/>
     <circle cx="42" cy="26" r="7" stroke="var(--yk-text-dim)" stroke-width="1.5" fill="none"/>
     <line x1="47" y1="31" x2="52" y2="36" stroke="var(--yk-text-dim)" stroke-width="1.5" stroke-linecap="round"/>
-    <rect x="58" y="20" width="120" height="12" rx="4" fill="var(--yk-border)"/>
+    <text x="60" y="30" font-size="8.5" fill="var(--yk-text-2)" font-family="system-ui">Combien coûte un site à Clermont</text>
+    <!-- Curseur clignotant dans la barre de recherche -->
+    <rect x="239" y="21" width="1.5" height="10" rx="1" fill="var(--yk-accent)" class="pi-pulse"/>
 
     <!-- 4 lignes accordéon -->
     {[
@@ -220,6 +255,12 @@ const { type } = Astro.props;
     <path d="M40 180 Q100 160 140 130 Q180 100 220 120" stroke="var(--yk-border-2)" stroke-width="3" stroke-linecap="round" fill="none"/>
     <path d="M60 240 Q110 200 140 130" stroke="var(--yk-border-2)" stroke-width="2" stroke-linecap="round" fill="none"/>
     <path d="M40 90 Q90 95 140 130 Q190 165 240 155" stroke="var(--yk-border-2)" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- Routes secondaires -->
+    <path d="M140 130 Q155 110 180 100" stroke="var(--yk-border)" stroke-width="1" stroke-linecap="round" fill="none" stroke-dasharray="3 3"/>
+    <path d="M140 130 Q120 155 100 180" stroke="var(--yk-border)" stroke-width="1" stroke-linecap="round" fill="none" stroke-dasharray="3 3"/>
+    <!-- Labels communes voisines -->
+    <text x="178" y="97" font-size="5.5" fill="var(--yk-text-dim)" font-family="system-ui">Riom</text>
+    <text x="42" y="87" font-size="5.5" fill="var(--yk-text-dim)" font-family="system-ui">Cournon</text>
 
     <!-- Point de localisation Gerzat/Clermont -->
     <circle cx="140" cy="130" r="22" fill="color-mix(in srgb,var(--yk-accent) 10%,transparent)" class="pi-ping"/>
@@ -297,8 +338,10 @@ const { type } = Astro.props;
     ].map(({ y, color, text }) => (
       <text x="24" y={y} font-size="8" fill={color} font-family="ui-monospace,monospace" font-weight="500">{text}</text>
     ))}
+    <!-- Ligne active (VS Code style) -->
+    <rect x="10" y="221" width="170" height="13" rx="2" fill="rgba(96,165,250,0.07)"/>
     <!-- Curseur clignotant -->
-    <rect x="24" y="226" width="1.5" height="10" fill="#60A5FA" class="pi-pulse"/>
+    <rect x="24" y="223" width="1.5" height="10" fill="#60A5FA" class="pi-pulse"/>
 
     <!-- Flèche centrale -->
     <g class="pi-float">
@@ -327,13 +370,19 @@ const { type } = Astro.props;
     <rect x="232" y="147" width="148" height="6" rx="2" fill="var(--yk-border)"/>
     <rect x="232" y="158" width="120" height="5" rx="2" fill="var(--yk-border)" opacity=".6"/>
     <rect x="232" y="168" width="130" height="5" rx="2" fill="var(--yk-border)" opacity=".4"/>
-    <!-- Score Lighthouse -->
-    <rect x="242" y="184" width="28" height="28" rx="8" fill="color-mix(in srgb,var(--yk-accent) 10%,transparent)" stroke="color-mix(in srgb,var(--yk-accent) 25%,transparent)" stroke-width="1"/>
-    <text x="256" y="202" text-anchor="middle" font-size="10" font-weight="900" fill="var(--yk-accent)" font-family="system-ui">100</text>
-    <rect x="276" y="184" width="28" height="28" rx="8" fill="rgba(74,222,128,0.10)" stroke="rgba(74,222,128,0.25)" stroke-width="1"/>
-    <text x="290" y="202" text-anchor="middle" font-size="10" font-weight="900" fill="#16a34a" font-family="system-ui">100</text>
-    <rect x="310" y="184" width="28" height="28" rx="8" fill="rgba(251,191,36,0.10)" stroke="rgba(251,191,36,0.25)" stroke-width="1"/>
-    <text x="324" y="202" text-anchor="middle" font-size="10" font-weight="900" fill="#92400E" font-family="system-ui">100</text>
+    <!-- Lighthouse score gauges circulaires -->
+    <!-- Perf -->
+    <circle cx="256" cy="198" r="11" stroke="color-mix(in srgb,var(--yk-accent) 15%,transparent)" stroke-width="2.5" fill="none"/>
+    <circle cx="256" cy="198" r="11" stroke="var(--yk-accent)" stroke-width="2.5" fill="none" stroke-dasharray="69 69" stroke-linecap="round" transform="rotate(-90 256 198)" class="pi-draw" style="--dl:69"/>
+    <text x="256" y="201" text-anchor="middle" font-size="7.5" font-weight="900" fill="var(--yk-accent)" font-family="system-ui">100</text>
+    <!-- A11y -->
+    <circle cx="291" cy="198" r="11" stroke="rgba(74,222,128,0.18)" stroke-width="2.5" fill="none"/>
+    <circle cx="291" cy="198" r="11" stroke="#4ade80" stroke-width="2.5" fill="none" stroke-dasharray="69 69" stroke-linecap="round" transform="rotate(-90 291 198)" class="pi-draw" style="--dl:69;animation-delay:0.2s"/>
+    <text x="291" y="201" text-anchor="middle" font-size="7.5" font-weight="900" fill="#16a34a" font-family="system-ui">100</text>
+    <!-- SEO -->
+    <circle cx="326" cy="198" r="11" stroke="rgba(251,191,36,0.18)" stroke-width="2.5" fill="none"/>
+    <circle cx="326" cy="198" r="11" stroke="#FBBF24" stroke-width="2.5" fill="none" stroke-dasharray="69 69" stroke-linecap="round" transform="rotate(-90 326 198)" class="pi-draw" style="--dl:69;animation-delay:0.4s"/>
+    <text x="326" y="201" text-anchor="middle" font-size="7.5" font-weight="900" fill="#92400E" font-family="system-ui">100</text>
     <!-- CTA -->
     <rect x="242" y="222" width="128" height="16" rx="8" fill="var(--yk-accent)"/>
     <text x="306" y="233" text-anchor="middle" font-size="7" fill="white" font-weight="700" font-family="system-ui">Demander un devis →</text>
@@ -379,6 +428,9 @@ const { type } = Astro.props;
     <rect x="200" y="204" width="30" height="8" rx="3" fill="var(--yk-border)" opacity=".6"/>
     <rect x="240" y="204" width="30" height="8" rx="3" fill="var(--yk-border)" opacity=".6"/>
 
+    <!-- Scrollbar dans le navigateur -->
+    <rect x="290" y="46" width="4" height="170" rx="2" fill="var(--yk-border)" opacity=".5"/>
+    <rect x="290" y="54" width="4" height="42" rx="2" fill="color-mix(in srgb,var(--yk-accent) 30%,transparent)" class="pi-float3"/>
     <!-- Badges flottants droite -->
     <g class="pi-float">
       <rect x="312" y="30" width="80" height="40" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
@@ -474,6 +526,11 @@ const { type } = Astro.props;
         <rect x="208" y={27 + i*34} width="14" height="14" rx="3" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
       </>
     ))}
+    <!-- Labels rack unités -->
+    <text x="135" y="37" font-size="5.5" fill="rgba(148,163,184,0.5)" font-family="ui-monospace,monospace">WEB-01 · nginx</text>
+    <text x="135" y="71" font-size="5.5" fill="rgba(148,163,184,0.5)" font-family="ui-monospace,monospace">DB-01 · mariadb</text>
+    <text x="135" y="105" font-size="5.5" fill="rgba(148,163,184,0.5)" font-family="ui-monospace,monospace">MAIL · smtp</text>
+    <text x="135" y="139" font-size="5.5" fill="rgba(148,163,184,0.5)" font-family="ui-monospace,monospace">BAK-01 · backup</text>
     <!-- Logo serveur -->
     <text x="150" y="218" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.2)" font-family="ui-monospace,monospace">YK-SRV-01</text>
 
@@ -489,6 +546,8 @@ const { type } = Astro.props;
 
     <!-- Connexion rack → cloud -->
     <path d="M240 65 Q265 65 270 65" stroke="var(--yk-accent)" stroke-width="1.5" stroke-dasharray="4 3" stroke-linecap="round" fill="none"/>
+    <!-- Data packet rack → cloud -->
+    <circle cx="240" cy="65" r="3.5" fill="var(--yk-accent)" class="pi-travel-h"/>
 
     <!-- Métriques (bas droite) -->
     <g class="pi-float2">
@@ -505,6 +564,9 @@ const { type } = Astro.props;
     <!-- Connexion bas -->
     <path d="M240 170 Q256 170 270 170" stroke="var(--yk-accent)" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
     <path d="M240 210 Q256 210 270 210" stroke="var(--yk-accent)" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+    <!-- Data packets rack → métriques -->
+    <circle cx="240" cy="170" r="3" fill="#60A5FA" class="pi-travel-h pi-stagger-2"/>
+    <circle cx="240" cy="210" r="3" fill="#4ade80" class="pi-travel-h pi-stagger-4"/>
   </svg>
 )}
 
@@ -518,7 +580,10 @@ const { type } = Astro.props;
     <circle cx="190" cy="130" r="65" stroke="color-mix(in srgb,var(--yk-accent) 18%,transparent)" stroke-width="1" fill="none"/>
     <circle cx="190" cy="130" r="40" stroke="color-mix(in srgb,var(--yk-accent) 30%,transparent)" stroke-width="1.5" fill="color-mix(in srgb,var(--yk-accent) 5%,transparent)"/>
     <circle cx="190" cy="130" r="18" fill="color-mix(in srgb,var(--yk-accent) 15%,transparent)" stroke="var(--yk-accent)" stroke-width="2"/>
-    <circle cx="190" cy="130" r="6" fill="var(--yk-accent)"/>
+    <!-- Radar pulse rings from center -->
+    <circle cx="190" cy="130" r="9" stroke="var(--yk-accent)" stroke-width="1.5" fill="none" class="pi-ping" opacity=".55"/>
+    <circle cx="190" cy="130" r="9" stroke="var(--yk-accent)" stroke-width="1" fill="none" class="pi-ping pi-stagger-4" opacity=".4"/>
+    <circle cx="190" cy="130" r="6" fill="var(--yk-accent)" class="pi-glow"/>
     <!-- Croix de visée -->
     <line x1="190" y1="40" x2="190" y2="108" stroke="var(--yk-accent)" stroke-width="1" stroke-dasharray="4 3" opacity=".4"/>
     <line x1="190" y1="152" x2="190" y2="220" stroke="var(--yk-accent)" stroke-width="1" stroke-dasharray="4 3" opacity=".4"/>
@@ -546,10 +611,12 @@ const { type } = Astro.props;
       <text x="190" y="242" text-anchor="middle" font-size="7" fill="#A78BFA" font-weight="600" font-family="system-ui">+62% engagement</text>
     </g>
 
-    <!-- Badge résultat (gauche) -->
-    <rect x="8" y="109" width="88" height="42" rx="10" fill="var(--yk-accent)"/>
-    <text x="52" y="128" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.8)" font-family="system-ui">Objectif</text>
-    <text x="52" y="142" text-anchor="middle" font-size="13" font-weight="900" fill="white" font-family="system-ui">Top 3 Google</text>
+    <!-- Badge résultat (gauche) — animé -->
+    <g class="pi-float3 pi-stagger-2">
+      <rect x="8" y="109" width="88" height="42" rx="10" fill="var(--yk-accent)"/>
+      <text x="52" y="128" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.8)" font-family="system-ui">Objectif</text>
+      <text x="52" y="142" text-anchor="middle" font-size="13" font-weight="900" fill="white" font-family="system-ui">Top 3 Google</text>
+    </g>
   </svg>
 )}
 
@@ -577,11 +644,13 @@ const { type } = Astro.props;
     <text x="50" y="74" font-size="8" fill="var(--yk-text-dim)" font-family="system-ui">yk-groupe.com › agence-web</text>
     <text x="18" y="92" font-size="11" fill="var(--yk-accent)" font-weight="700" font-family="system-ui">Agence Web Clermont-Ferrand — YK Groupe</text>
     <text x="18" y="107" font-size="8" fill="var(--yk-text-muted)" font-family="system-ui">Agence digitale à Gerzat · 150+ clients · Devis gratuit sous 24h</text>
-    <!-- Étoiles -->
+    <!-- Étoiles + Schema.org badge -->
     {[0,1,2,3,4].map(i => (
       <text x={18 + i*12} y="120" font-size="9" fill="#f59e0b" font-family="system-ui">★</text>
     ))}
     <text x="80" y="120" font-size="8" fill="var(--yk-text-dim)" font-family="system-ui">5.0 (47 avis)</text>
+    <rect x="160" y="112" width="70" height="13" rx="4" fill="rgba(74,222,128,0.10)" stroke="rgba(74,222,128,0.3)" stroke-width="0.75"/>
+    <text x="195" y="122" text-anchor="middle" font-size="6.5" fill="#16a34a" font-weight="700" font-family="system-ui">✓ Schema.org</text>
 
     <!-- Résultat #2 (concurrent 1) -->
     <rect x="10" y="134" width="330" height="52" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
@@ -599,7 +668,13 @@ const { type } = Astro.props;
     <rect x="18" y="222" width="200" height="7" rx="3" fill="var(--yk-border)" opacity=".4"/>
     <rect x="18" y="233" width="160" height="5" rx="2" fill="var(--yk-border)" opacity=".3"/>
 
-    <!-- Badge flottant -->
+    <!-- Trending indicator (rank gain) -->
+    <g class="pi-float2 pi-stagger-2">
+      <rect x="348" y="8" width="44" height="40" rx="10" fill="rgba(74,222,128,0.12)" stroke="rgba(74,222,128,0.3)" stroke-width="1"/>
+      <text x="370" y="25" text-anchor="middle" font-size="9" fill="#16a34a" font-weight="800" font-family="system-ui">+12</text>
+      <text x="370" y="38" text-anchor="middle" font-size="6.5" fill="#16a34a" font-family="system-ui">positions ↑</text>
+    </g>
+    <!-- Badge flottant #1 -->
     <g class="pi-float">
       <rect x="348" y="56" width="44" height="44" rx="10" fill="var(--yk-accent)"/>
       <text x="370" y="78" text-anchor="middle" font-size="18" font-weight="900" fill="white" font-family="system-ui">#1</text>
@@ -634,6 +709,11 @@ const { type } = Astro.props;
       </>
     ))}
 
+    <!-- Ligne de tendance (trend overlay) -->
+    <polyline points="48,108 62,95 76,102 90,88 104,92 118,75 132,82 146,68 160,72 174,60 188,65 202,48"
+      stroke="var(--yk-accent)" stroke-width="1.5" fill="none" opacity=".55"
+      stroke-linecap="round" stroke-linejoin="round"
+      class="pi-draw" style="--dl:220;animation-delay:0.8s"/>
     <!-- Métriques -->
     <rect x="24" y="152" width="96" height="42" rx="8" fill="var(--yk-surface-2)"/>
     <text x="34" y="168" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">CTR</text>
@@ -673,11 +753,11 @@ const { type } = Astro.props;
 ═══════════════════════════════════════════════ -->
 {type === 'reseaux-sociaux' && (
   <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true">
-    <!-- Lignes de connexion entre plateformes -->
-    <line x1="120" y1="80" x2="200" y2="130" stroke="var(--yk-border-2)" stroke-width="1" stroke-dasharray="4 3"/>
-    <line x1="280" y1="80" x2="200" y2="130" stroke="var(--yk-border-2)" stroke-width="1" stroke-dasharray="4 3"/>
-    <line x1="200" y1="190" x2="200" y2="130" stroke="var(--yk-border-2)" stroke-width="1" stroke-dasharray="4 3"/>
-    <line x1="120" y1="80" x2="280" y2="80" stroke="var(--yk-border)" stroke-width="0.75" stroke-dasharray="3 4"/>
+    <!-- Lignes de connexion — flux animé accent -->
+    <line x1="120" y1="80" x2="200" y2="130" stroke="color-mix(in srgb,var(--yk-accent) 40%,transparent)" stroke-width="1.5" stroke-dasharray="5 3" class="pi-dash-flow"/>
+    <line x1="280" y1="80" x2="200" y2="130" stroke="color-mix(in srgb,var(--yk-accent) 40%,transparent)" stroke-width="1.5" stroke-dasharray="5 3" class="pi-dash-flow pi-stagger-3"/>
+    <line x1="200" y1="190" x2="200" y2="130" stroke="color-mix(in srgb,var(--yk-accent) 40%,transparent)" stroke-width="1.5" stroke-dasharray="5 3" class="pi-dash-flow pi-stagger-5"/>
+    <line x1="120" y1="80" x2="280" y2="80" stroke="color-mix(in srgb,var(--yk-accent) 20%,transparent)" stroke-width="0.75" stroke-dasharray="3 5" class="pi-dash-flow pi-stagger-2"/>
 
     <!-- Nœud central -->
     <circle cx="200" cy="130" r="28" fill="color-mix(in srgb,var(--yk-accent) 10%,transparent)" stroke="var(--yk-accent)" stroke-width="1.5"/>

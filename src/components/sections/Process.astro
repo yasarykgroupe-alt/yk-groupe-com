@@ -10,29 +10,33 @@ const steps = [
     label: 'ÉTAPE 01',
     title: 'Devis gratuit',
     description:
-      'Partagez votre projet en quelques minutes. Nous analysons vos besoins et vous répondons sous 24h, sans engagement.',
+      'Partagez votre projet en quelques minutes via notre formulaire ou par téléphone. Nous analysons vos besoins et vous répondons avec une proposition détaillée, sans engagement.',
     icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>`,
+    duration: 'Réponse sous 24h',
   },
   {
     label: 'ÉTAPE 02',
-    title: 'Stratégie',
+    title: 'Stratégie & Plan',
     description:
-      "Nous définissons ensemble les objectifs, les axes prioritaires et le plan d'action adapté à votre budget.",
+      "Réunion de cadrage (en présentiel à Gerzat ou visio) pour définir ensemble vos objectifs business, votre cible, vos concurrents et le plan d'action le plus efficace.",
     icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M6 20V10M12 20V4M18 20v-6"/></svg>`,
+    duration: '1 à 2 séances',
   },
   {
     label: 'ÉTAPE 03',
     title: 'Réalisation',
     description:
-      'Notre équipe crée votre solution digitale avec des points de validation réguliers pour ajustements.',
+      'Maquette → intégration → recette → livraison. Vous validez chaque étape avant la suivante. Accès à un lien de prévisualisation dès la première semaine.',
     icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+    duration: '3 à 8 semaines',
   },
   {
     label: 'ÉTAPE 04',
     title: 'Lancement & Suivi',
     description:
-      'Mise en ligne, formation et accompagnement continu pour maximiser vos résultats dans la durée.',
+      'Mise en ligne, formation à la gestion du contenu, tableau de bord de suivi des résultats SEO et conversions. Un interlocuteur unique disponible tout au long de la relation.',
     icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`,
+    duration: 'Suivi continu',
   },
 ];
 ---
@@ -138,7 +142,12 @@ const steps = [
               />
               <div>
                 <p class="text-[10px] font-bold uppercase tracking-[2px] text-yk-accent">{step.label}</p>
-                <p class="mt-1 text-[11px] text-yk-text-dim">Étape {idx + 1} sur {steps.length}</p>
+                <p class="mt-0.5 text-[11px] text-yk-text-dim">Étape {idx + 1} sur {steps.length}</p>
+                {'duration' in step && (
+                  <span class="mt-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-bold" style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent);">
+                    ⚡ {step.duration}
+                  </span>
+                )}
               </div>
             </div>
             <h3 class="mb-3 text-xl font-bold leading-tight text-yk-text">{step.title}</h3>

@@ -225,9 +225,15 @@ const process = [
                   'Clermont-Ferrand', 'Gerzat', 'Aubière', 'Cournon-d\'Auvergne',
                   'Chamalières', 'Beaumont', 'Ceyrat', 'Riom', 'Issoire',
                   'Royat', 'Pont-du-Château', 'Lempdes', 'Aulnat', 'Cébazat',
-                ].map((city) => (
-                  <span class="rounded-full border border-yk-border px-3 py-1 text-xs text-yk-text-muted">
-                    {city}
+                ].map((city, i) => (
+                  <span
+                    class={`rounded-full border px-3 py-1 text-xs font-medium ${
+                      i < 2
+                        ? 'border-yk-accent/35 bg-yk-accent/8 font-semibold text-yk-accent'
+                        : 'border-yk-border text-yk-text-muted hover:border-yk-accent/25 hover:text-yk-text-2 transition-colors'
+                    }`}
+                  >
+                    {i < 2 ? '📍 ' : ''}{city}
                   </span>
                 ))
               }
