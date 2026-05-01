@@ -169,7 +169,7 @@ const included = [
         {
           stats.map((s, idx) => (
             <div
-              class="yk-stat-card rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center"
+              class="yk-stat-card yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center"
               data-reveal
               data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
             >
@@ -241,8 +241,8 @@ const included = [
 
         <div class="space-y-5">
           {
-            steps.map((p) => (
-              <div class="flex gap-5 rounded-xl border border-yk-border bg-yk-surface-2 p-5">
+            steps.map((p, idx) => (
+              <div class="flex gap-5 rounded-xl border border-yk-border bg-yk-surface-2 p-5 transition-transform duration-300 hover:translate-x-1" data-reveal data-reveal-delay={String((idx % 4) + 1) as "1" | "2" | "3" | "4"}>
                 <span class="yk-step-badge flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-xs">
                   {p.step}
                 </span>

@@ -167,7 +167,7 @@ const included = [
         {
           stats.map((s, idx) => (
             <div
-              class="yk-stat-card rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center"
+              class="yk-stat-card yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center"
               data-reveal
               data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
             >
@@ -181,7 +181,8 @@ const included = [
   </section>
 
   <!-- Features -->
-  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="features-heading">
+  <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="features-heading">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mb-14" data-reveal>
         <p class="yk-section-label mb-4">Ce qu'on livre</p>
@@ -239,8 +240,8 @@ const included = [
 
         <div class="space-y-5">
           {
-            steps.map((p) => (
-              <div class="flex gap-5 rounded-xl border border-yk-border bg-yk-surface-2 p-5">
+            steps.map((p, idx) => (
+              <div class="flex gap-5 rounded-xl border border-yk-border bg-yk-surface-2 p-5 transition-transform duration-300 hover:translate-x-1" data-reveal data-reveal-delay={String((idx % 4) + 1) as "1" | "2" | "3" | "4"}>
                 <span class="yk-step-badge flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-xs">
                   {p.step}
                 </span>
@@ -293,7 +294,7 @@ const included = [
           </ul>
         </div>
 
-        <div class="yk-devis-card rounded-2xl bg-yk-surface p-8 lg:p-10">
+        <div class="yk-devis-card yk-card-glow rounded-2xl bg-yk-surface p-8 lg:p-10">
           <p class="text-xs font-bold uppercase tracking-[3px] text-yk-text-muted">Délais</p>
           <p class="mt-2 text-4xl font-black text-yk-text">
             3 à 4 <span class="text-yk-accent">semaines</span>
@@ -317,7 +318,7 @@ const included = [
                 'Consultants',
                 'Prestataires de service',
               ].map((tag) => (
-                <span class="rounded-full border border-yk-border px-3 py-1 text-xs text-yk-text-muted">
+                <span class="rounded-full border border-yk-border px-3 py-1 text-xs text-yk-text-muted transition-colors duration-200 hover:border-yk-accent/30 hover:text-yk-text">
                   {tag}
                 </span>
               ))
