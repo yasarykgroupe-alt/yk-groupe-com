@@ -7,9 +7,9 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
   class="relative overflow-hidden bg-yk-bg py-20 lg:py-28"
   aria-labelledby="audit-seo-heading"
 >
-  <!-- Barre de progression loading (apparaît pendant l'analyse) -->
-  <div id="audit-progress" class="pointer-events-none absolute inset-x-0 top-0 z-20 hidden" aria-hidden="true">
-    <div id="audit-progress-bar" class="h-1 w-0" style="background:var(--yk-accent);"></div>
+  <!-- Barre de progression loading (fixed en haut du viewport pendant l'analyse) -->
+  <div id="audit-progress" class="pointer-events-none fixed inset-x-0 top-0 z-[9999] hidden" aria-hidden="true">
+    <div id="audit-progress-bar" class="h-[3px] w-0" style="background:var(--yk-accent); box-shadow:0 0 8px rgba(var(--yk-accent-rgb),0.6);"></div>
   </div>
 
   <!-- Lueur d'accent subtile en fond -->
