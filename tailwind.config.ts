@@ -16,7 +16,7 @@ export default {
         'yk-text-2':    'var(--yk-text-2)',
         'yk-text-muted':'var(--yk-text-muted)',
         'yk-text-dim':  'var(--yk-text-dim)',
-        'yk-accent':    'rgb(var(--yk-accent-rgb) / <alpha-value>)',
+        'yk-accent':    'rgba(var(--yk-accent-rgb), <alpha-value>)',
         'yk-error':         'var(--yk-error)',
         'yk-error-bg':      'var(--yk-error-bg)',
         'yk-error-border':  'var(--yk-error-border)',
