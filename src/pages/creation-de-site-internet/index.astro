@@ -136,7 +136,7 @@ const whyUs = [
           services.map((s, idx) => (
             <a
               href={s.href}
-              class="yk-card-glow group relative flex flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface p-6"
+              class="yk-feature-card yk-card-glow group relative flex flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface p-6"
               data-reveal
               data-reveal-delay={String(idx + 1) as "1" | "2" | "3"}
             >
@@ -214,7 +214,7 @@ const whyUs = [
             {
               whyUs.map((item, idx) => (
                 <div
-                  class="yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-5"
+                  class="yk-feature-card yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-5"
                   data-reveal
                   data-reveal-delay={String((idx % 4) + 1) as "1" | "2" | "3" | "4"}
                 >
@@ -240,7 +240,7 @@ const whyUs = [
                 { step: '04', title: 'Livraison & suivi', text: 'Mise en ligne, formation à la gestion du site, et suivi des performances SEO sur les 3 premiers mois.' },
               ].map((p) => (
                 <div class="flex gap-5">
-                  <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-yk-accent/10 text-xs font-bold text-yk-accent">
+                  <span class="yk-step-badge flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-xs">
                     {p.step}
                   </span>
                   <div>
@@ -268,10 +268,10 @@ const whyUs = [
           Tout ce que vous voulez<br />
           <span class="text-yk-text-muted">savoir sur la création de site</span>
         </h2>
-        <div class="space-y-3">
+        <div class="yk-page-faq space-y-3">
           {
             frontmatter.schema.faq?.map((item) => (
-              <details class="group rounded-xl border border-yk-border bg-yk-surface-2">
+              <details class="group rounded-xl border border-yk-border bg-yk-surface-2 transition-all duration-300">
                 <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-yk-text marker:content-none">
                   {item.question}
                   <svg

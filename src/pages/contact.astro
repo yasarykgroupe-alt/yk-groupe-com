@@ -70,7 +70,8 @@ const SERVICES = [
 >
   <PageIllustration slot="illustration" type="contact" />
   <!-- Trust strip -->
-  <section class="border-b border-yk-border bg-yk-surface py-6">
+  <section class="relative overflow-hidden border-b border-yk-border bg-yk-surface py-6">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
         <div class="yk-trust-item">
@@ -102,7 +103,8 @@ const SERVICES = [
     </div>
   </section>
 
-  <section class="bg-yk-surface-2 py-20 lg:py-28">
+  <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28">
+    <div class="pointer-events-none absolute -right-40 top-0 h-[480px] w-[480px] rounded-full opacity-[0.04]" style="background: radial-gradient(circle, var(--yk-accent), transparent 70%); filter: blur(60px);" aria-hidden="true"></div>
     <div class="yk-container">
 
       <!-- ─── Onglets ─────────────────────────────────────────────────────── -->
@@ -220,7 +222,7 @@ const SERVICES = [
 
           <!-- Coordonnées -->
           <aside aria-label="Nos coordonnées" data-reveal data-reveal-delay="1">
-            <div class="rounded-2xl border border-yk-border bg-yk-surface p-8 space-y-6">
+            <div class="rounded-2xl border border-yk-border bg-yk-surface p-8 space-y-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg" style="hover:border-color: color-mix(in srgb, var(--yk-accent) 30%, var(--yk-border))">
               <div>
                 <p class="yk-section-label mb-3">Où nous trouver</p>
                 <address class="not-italic space-y-3">
