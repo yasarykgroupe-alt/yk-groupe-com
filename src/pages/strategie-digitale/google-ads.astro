@@ -188,8 +188,52 @@ const process = [
     </div>
   </section>
 
+  <!-- Mini case studies résultats Google Ads -->
+  <section class="relative overflow-hidden bg-yk-bg py-20 lg:py-24" aria-labelledby="ads-results-heading">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="yk-container">
+      <div class="mb-12" data-reveal>
+        <p class="yk-section-label mb-4">ROI prouvé</p>
+        <h2 id="ads-results-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+          Nos campagnes Google Ads<br />
+          <span class="text-yk-text-muted">en chiffres réels</span>
+        </h2>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-3">
+        {[
+          { client: 'Façade & Toiture Auvergne', city: 'Clermont-Ferrand', sector: 'BTP', budget: '400€/mois', leads: '18 leads/mois', cpa: '22€/lead', roi: '× 3.1 ROI', color: '#00E0FF' },
+          { client: 'Boutique du Centre', city: 'Clermont-Ferrand', sector: 'E-commerce', budget: '600€/mois', leads: '50 cmd/mois', cpa: '12€/cmd', roi: '× 4.2 ROI', color: '#A78BFA' },
+          { client: 'Habitat & Construction 63', city: 'Riom', sector: 'Construction', budget: '350€/mois', leads: '12 devis/mois', cpa: '29€/devis', roi: '× 2.8 ROI', color: '#FBBF24' },
+        ].map((c, idx) => (
+          <div class="yk-card-glow group relative overflow-hidden rounded-2xl border border-yk-border bg-yk-surface p-6" data-reveal data-reveal-delay={String(idx + 1) as "1" | "2" | "3"}>
+            <span class="pointer-events-none absolute inset-x-0 top-0 h-px opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={`background: linear-gradient(90deg, transparent, ${c.color}, transparent);`} aria-hidden="true"></span>
+            <div class="mb-4">
+              <p class="text-sm font-bold text-yk-text">{c.client}</p>
+              <p class="text-[11px] text-yk-text-muted">{c.sector} · {c.city}</p>
+              <span class="mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold" style={`background: color-mix(in srgb, ${c.color} 10%, transparent); color: ${c.color}; border: 1px solid color-mix(in srgb, ${c.color} 22%, transparent);`}>
+                Budget {c.budget}
+              </span>
+            </div>
+            <div class="space-y-2">
+              {[
+                { label: 'Résultats', value: c.leads },
+                { label: 'Coût / acquisition', value: c.cpa },
+              ].map((row) => (
+                <div class="flex items-center justify-between rounded-lg border border-yk-border bg-yk-surface-2 px-3 py-2 text-xs">
+                  <span class="text-yk-text-dim">{row.label}</span>
+                  <span class="font-bold text-yk-text">{row.value}</span>
+                </div>
+              ))}
+            </div>
+            <p class="mt-4 text-center text-sm font-black" style={`color: ${c.color};`}>↗ {c.roi}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- Process + Why us -->
-  <section class="bg-yk-bg py-20 lg:py-28">
+  <section class="bg-yk-surface-2 py-20 lg:py-28">
     <div class="yk-container">
       <div class="grid gap-14 lg:grid-cols-2 lg:items-start lg:gap-20">
         <!-- Process -->

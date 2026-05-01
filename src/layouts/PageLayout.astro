@@ -8,84 +8,113 @@ interface Props {
   title: string;
   subtitle?: string;
   badge?: string;
+  trustItems?: { label: string; value: string }[];
 }
 
-const { frontmatter, title, subtitle, badge } = Astro.props;
+const { frontmatter, title, subtitle, badge, trustItems } = Astro.props;
 const breadcrumb = frontmatter.schema.breadcrumb ?? [];
+
+const defaultTrust = [
+  { value: 'Devis sous 24h', label: '' },
+  { value: 'Sans engagement', label: '' },
+  { value: 'Lighthouse 100', label: '' },
+];
+const trust = trustItems ?? defaultTrust;
 ---
 
 <BaseLayout {frontmatter}>
   <section class="relative overflow-hidden border-b border-yk-border bg-yk-bg pb-14 pt-10 lg:pb-20 lg:pt-14" aria-labelledby="page-title">
-    <!-- ░ Ligne accent en haut de section -->
+    <!-- ░ Shimmer top -->
     <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
-    <!-- ░ Dot-grid background subtil -->
-    <div class="pointer-events-none absolute inset-0 yk-dot-grid opacity-[0.35]" aria-hidden="true"></div>
-    <!-- ░ Ambient orb top-right -->
-    <div class="pointer-events-none absolute -top-28 -right-20 h-80 w-80 rounded-full" style="background:radial-gradient(circle,rgba(var(--yk-accent-rgb),0.13) 0%,transparent 70%);filter:blur(52px);" aria-hidden="true"></div>
-    <!-- ░ Ambient orb bottom-left -->
-    <div class="pointer-events-none absolute -bottom-16 -left-16 h-64 w-64 rounded-full" style="background:radial-gradient(circle,rgba(var(--yk-accent-rgb),0.07) 0%,transparent 70%);filter:blur(60px);" aria-hidden="true"></div>
-    <!-- ░ Particules géométriques flottantes (desktop) -->
-    <div class="pointer-events-none absolute right-[12%] top-[20%] hidden lg:block" aria-hidden="true">
-      <div class="h-2 w-2 rotate-45 yk-particle-a" style="background:rgba(var(--yk-accent-rgb),0.25);"></div>
+    <!-- ░ Shimmer bottom -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-px" style="background: linear-gradient(to right, transparent, color-mix(in srgb, var(--yk-accent) 14%, transparent) 40%, color-mix(in srgb, var(--yk-accent) 20%, transparent) 50%, color-mix(in srgb, var(--yk-accent) 14%, transparent) 60%, transparent);" aria-hidden="true"></div>
+    <!-- ░ Dot-grid -->
+    <div class="pointer-events-none absolute inset-0 yk-dot-grid opacity-[0.30]" aria-hidden="true"></div>
+    <!-- ░ Orb accent top-right -->
+    <div class="pointer-events-none absolute -top-28 -right-20 h-96 w-96 rounded-full hidden md:block" style="background:radial-gradient(circle,rgba(var(--yk-accent-rgb),0.11) 0%,transparent 70%);filter:blur(56px);" aria-hidden="true"></div>
+    <!-- ░ Orb violet bottom-left -->
+    <div class="pointer-events-none absolute -bottom-20 -left-16 h-72 w-72 rounded-full" style="background:radial-gradient(circle,rgba(167,139,250,0.07) 0%,transparent 70%);filter:blur(52px);" aria-hidden="true"></div>
+    <!-- ░ Particules (desktop) -->
+    <div class="pointer-events-none absolute right-[12%] top-[20%] hidden lg:block yk-particle-a" aria-hidden="true">
+      <div class="h-2 w-2 rotate-45" style="background:rgba(var(--yk-accent-rgb),0.25);"></div>
     </div>
-    <div class="pointer-events-none absolute left-[8%] bottom-[25%] hidden lg:block" aria-hidden="true">
-      <div class="h-1.5 w-1.5 rotate-45 yk-particle-b" style="background:rgba(var(--yk-accent-rgb),0.18);"></div>
+    <div class="pointer-events-none absolute left-[8%] bottom-[25%] hidden lg:block yk-particle-b" aria-hidden="true">
+      <div class="h-1.5 w-1.5 rotate-45" style="background:rgba(var(--yk-accent-rgb),0.18);"></div>
     </div>
-    <div class="pointer-events-none absolute right-[30%] bottom-[15%] hidden lg:block" aria-hidden="true">
-      <div class="h-1 w-1 rotate-45 yk-particle-c" style="background:rgba(var(--yk-accent-rgb),0.20);"></div>
+    <div class="pointer-events-none absolute right-[30%] bottom-[15%] hidden lg:block yk-particle-c" aria-hidden="true">
+      <div class="h-1 w-1 rotate-45" style="background:rgba(167,139,250,0.28);"></div>
     </div>
-    <!-- ░ Coins décoratifs viseur -->
+    <!-- ░ Coins décoratifs -->
     <SectionCorners />
 
     <div class="yk-container relative z-10">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-12">
-        <!-- Left: breadcrumb + badge + title + subtitle -->
+        <!-- Left: breadcrumb + badge + title + subtitle + trust -->
         <div class="lg:max-w-2xl" data-reveal>
-          {
-            breadcrumb.length > 0 && (
-              <nav aria-label="Fil d'Ariane" class="mb-6">
-                <ol class="flex flex-wrap items-center gap-y-1 text-xs text-yk-text-muted">
-                  {breadcrumb.map((item, i) => (
-                    <li class="flex items-center">
-                      {i > 0 && (
-                        <span class="mx-2 select-none text-yk-accent opacity-40" aria-hidden="true">›</span>
-                      )}
-                      {i === breadcrumb.length - 1 ? (
-                        <span class="text-yk-text-muted" aria-current="page">
-                          {item.name}
-                        </span>
-                      ) : (
-                        <a href={item.url} class="transition-colors hover:text-yk-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-yk-accent rounded">
-                          {item.name}
-                        </a>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            )
-          }
+          <!-- Breadcrumb amélioré -->
+          {breadcrumb.length > 0 && (
+            <nav aria-label="Fil d'Ariane" class="mb-5">
+              <ol class="flex flex-wrap items-center gap-y-1 text-xs">
+                {breadcrumb.map((item, i) => (
+                  <li class="flex items-center">
+                    {i > 0 && (
+                      <svg class="mx-1.5 h-3 w-3 flex-shrink-0 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                      </svg>
+                    )}
+                    {i === breadcrumb.length - 1 ? (
+                      <span class="font-medium text-yk-accent opacity-80" aria-current="page">{item.name}</span>
+                    ) : (
+                      <a href={item.url} class="text-yk-text-dim transition-colors hover:text-yk-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-yk-accent rounded">
+                        {item.name}
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
 
-          {badge && <p class="yk-section-label mb-4">{badge}</p>}
+          <!-- Badge catégorie -->
+          {badge && (
+            <div class="mb-4 flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full animate-pulse-slow" style="background: var(--yk-accent);" aria-hidden="true"></span>
+              <p class="text-[11px] font-bold uppercase tracking-[2.5px]" style="color: var(--yk-accent);">{badge}</p>
+            </div>
+          )}
 
+          <!-- H1 -->
           <h1
             id="page-title"
-            class="text-3xl font-extrabold leading-[1.1] tracking-tight text-yk-text md:text-5xl lg:text-[52px]"
+            class="text-3xl font-extrabold leading-[1.08] tracking-tight text-yk-text md:text-5xl lg:text-[52px]"
             set:html={title}
           />
 
-          {
-            subtitle && (
-              <p
-                class="mt-5 max-w-2xl text-base leading-relaxed text-yk-text-muted md:text-lg"
-                set:html={subtitle}
-              />
-            )
-          }
+          <!-- Subtitle -->
+          {subtitle && (
+            <p class="mt-5 max-w-2xl text-base leading-relaxed text-yk-text-muted md:text-lg" set:html={subtitle} />
+          )}
+
+          <!-- Trust strip inline -->
+          <div class="mt-7 flex flex-wrap items-center gap-2">
+            {trust.map((t) => (
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-yk-border px-3 py-1.5 text-[11px] font-semibold text-yk-text-muted transition-all hover:border-yk-border-2 hover:text-yk-text">
+                <span class="text-[9px]" style="color: var(--yk-accent);" aria-hidden="true">✓</span>
+                {t.value}{t.label && <span class="opacity-60">{t.label}</span>}
+              </span>
+            ))}
+            <a
+              href="/contact/"
+              class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition-all hover:opacity-80"
+              style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent); border: 1px solid color-mix(in srgb, var(--yk-accent) 28%, transparent);"
+            >
+              Devis gratuit →
+            </a>
+          </div>
         </div>
 
-        <!-- Right: illustration slot (desktop only) -->
-        <div class="hidden lg:flex lg:flex-shrink-0 lg:items-center lg:justify-end">
+        <!-- Right: illustration (md+) -->
+        <div class="mt-10 hidden md:flex md:flex-shrink-0 md:items-center md:justify-center lg:justify-end lg:mt-0">
           <slot name="illustration" />
         </div>
       </div>

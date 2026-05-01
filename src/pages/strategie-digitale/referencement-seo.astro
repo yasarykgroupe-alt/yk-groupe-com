@@ -196,6 +196,52 @@ const process = [
     </div>
   </section>
 
+  <!-- Mini case studies résultats -->
+  <section class="relative overflow-hidden bg-yk-bg py-20 lg:py-24" aria-labelledby="results-heading">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="yk-container">
+      <div class="mb-12" data-reveal>
+        <p class="yk-section-label mb-4">Résultats prouvés</p>
+        <h2 id="results-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+          Ce que le SEO a changé<br />
+          <span class="text-yk-text-muted">pour nos clients en Auvergne</span>
+        </h2>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-3">
+        {[
+          { client: 'Garage des Volcans', city: 'Clermont-Ferrand', sector: 'Automobile', before: '8e page Google', after: 'Top 2 Google', stat: '+340% trafic', delay: '4 mois', color: '#00E0FF' },
+          { client: 'Cabinet Kiné du Puy', city: 'Aubière', sector: 'Santé', before: '0 avis Google', after: '200+ avis', stat: '×4 RDV/mois', delay: '6 mois', color: '#A78BFA' },
+          { client: 'Peinture Décor Riom', city: 'Riom', sector: 'Artisan', before: 'Agenda vide', after: 'Complet 2 mois', stat: '+280% devis', delay: '2 mois', color: '#FBBF24' },
+        ].map((c, idx) => (
+          <div class="yk-card-glow group relative overflow-hidden rounded-2xl border border-yk-border bg-yk-surface p-6" data-reveal data-reveal-delay={String(idx + 1) as "1" | "2" | "3"}>
+            <span class="pointer-events-none absolute inset-x-0 top-0 h-px opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={`background: linear-gradient(90deg, transparent, ${c.color}, transparent);`} aria-hidden="true"></span>
+            <div class="mb-4 flex items-start justify-between gap-3">
+              <div>
+                <p class="text-sm font-bold text-yk-text">{c.client}</p>
+                <p class="text-[11px] text-yk-text-muted">{c.sector} · {c.city}</p>
+              </div>
+              <span class="flex-shrink-0 rounded-full px-2 py-1 text-[9px] font-bold" style={`background: color-mix(in srgb, ${c.color} 12%, transparent); color: ${c.color}; border: 1px solid color-mix(in srgb, ${c.color} 25%, transparent);`}>
+                {c.delay}
+              </span>
+            </div>
+            <div class="flex items-center gap-3 rounded-xl border border-yk-border bg-yk-surface-2 p-3">
+              <div class="flex-1 text-center">
+                <p class="text-[10px] font-semibold uppercase tracking-wide text-yk-text-dim">Avant</p>
+                <p class="mt-0.5 text-xs font-semibold text-yk-text-muted">{c.before}</p>
+              </div>
+              <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style={`color: ${c.color};`}><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <div class="flex-1 text-center">
+                <p class="text-[10px] font-semibold uppercase tracking-wide text-yk-text-dim">Après</p>
+                <p class="mt-0.5 text-xs font-bold" style={`color: ${c.color};`}>{c.after}</p>
+              </div>
+            </div>
+            <p class="mt-4 text-center text-sm font-black" style={`color: ${c.color};`}>↗ {c.stat}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- Zone géographique + Process -->
   <section class="bg-yk-bg py-20 lg:py-28">
     <div class="yk-container">
