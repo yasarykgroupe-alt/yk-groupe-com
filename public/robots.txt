@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+# Admin et pages privées hors index
+Disallow: /v9ex67b/
+
+# Pages légales : autorisées mais hors sitemap (noindex géré via meta)
+Allow: /mentions-legales/
+Allow: /politique-de-cookies/
+
+# Sitemap généré par @astrojs/sitemap
+Sitemap: https://yk-groupe.com/sitemap-index.xml
+
+# Temps de crawl (optionnel, indice poli pour les bots)
+Crawl-delay: 1

@@ -11,6 +11,7 @@ import {
   localBusinessSchema,
   websiteSchema,
   aggregateRatingSchema,
+  founderPersonSchema,
   buildBreadcrumbSchema,
   buildPageSchema,
   buildServiceSchema,
@@ -42,6 +43,26 @@ if (pathname === '/' || pathname === '') {
 // Page contact → ajouter LocalBusiness sans AggregateRating
 if (pathname === '/contact/' || pathname === '/contact') {
   entities.push(localBusinessSchema);
+}
+
+// Notre histoire → ajouter Person (fondateur) pour E-E-A-T
+if (pathname === '/notre-histoire/' || pathname === '/notre-histoire') {
+  entities.push(founderPersonSchema);
+}
+
+// Pages services principales → AggregateRating sur le LocalBusiness
+const SERVICE_PATHS = [
+  '/creation-de-site-internet/',
+  '/creation-de-site-internet/site-vitrine/',
+  '/creation-de-site-internet/site-e-commerce/',
+  '/strategie-digitale/referencement-seo/',
+  '/strategie-digitale/google-ads/',
+];
+if (SERVICE_PATHS.some((p) => pathname === p || pathname === p.slice(0, -1))) {
+  entities.push({
+    ...localBusinessSchema,
+    aggregateRating: aggregateRatingSchema,
+  });
 }
 
 // Breadcrumb : émis uniquement si ≥ 2 items.

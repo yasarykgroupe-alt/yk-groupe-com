@@ -1,4 +1,4 @@
----
+﻿---
 export const prerender = false;
 import type { ImageMetadata } from 'astro';
 import PageLayout from '@layouts/PageLayout.astro';
@@ -26,13 +26,31 @@ const frontmatter: SeoFrontmatter = {
     'sites internet réalisés Auvergne',
     'exemples création site internet Clermont-Ferrand',
   ],
-  ogImage: '/og/default.jpg',
+  ogImage: '/og/nos-realisations.jpg',
   noindex: false,
   schema: {
     type: 'CollectionPage',
     breadcrumb: [
       { name: 'Accueil', url: '/' },
       { name: 'Nos réalisations', url: '/nos-realisations/' },
+    ],
+    faq: [
+      {
+        question: 'Combien de sites internet avez-vous réalisés en Auvergne ?',
+        answer: "YK Groupe a accompagné plus de 150 TPE et PME depuis 2022 à Clermont-Ferrand, Gerzat, Riom, Aubière, Issoire et dans tout le Puy-de-Dôme. Nos réalisations couvrent des sites vitrine, e-commerce, des projets de référencement SEO et des campagnes Google Ads.",
+      },
+      {
+        question: 'Réalisez-vous des sites internet pour tous les secteurs d\'activité ?',
+        answer: "Oui. Nous avons réalisé des projets pour des artisans du BTP, des professionnels de santé, des commerces, des restaurants, des cabinets de conseil, des industriels et des associations en Auvergne. Chaque site est conçu sur mesure selon le secteur et les objectifs du client.",
+      },
+      {
+        question: 'Les résultats présentés dans votre portfolio sont-ils vérifiables ?',
+        answer: "Tous les résultats affichés (positions Google, croissance de trafic, leads générés) sont issus de projets réels. Nous communiquons des métriques précises et mesurables — positions Google Search Console, Analytics, tableaux de bord SEO — que nous partageons avec nos clients dans des rapports mensuels.",
+      },
+      {
+        question: 'Puis-je voir un site réalisé dans mon secteur d\'activité avant de commander ?',
+        answer: "Bien sûr. Contactez-nous en précisant votre secteur (artisan, santé, commerce, restauration…) et nous vous montrons des exemples de réalisations pertinentes lors d'un rendez-vous de 30 minutes, en visioconférence ou à notre agence à Gerzat. Devis gratuit sous 24h.",
+      },
     ],
   },
 };
@@ -377,3 +395,4 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
     btn.addEventListener('click', () => applyFilter(btn.dataset.filter ?? 'Tous'));
   });
 </script>
+

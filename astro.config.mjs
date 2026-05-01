@@ -43,22 +43,51 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      changefreq: 'weekly',
-      priority: 0.7,
       lastmod: new Date(),
-      filter: (page) => !page.includes('/v9ex67b/') && !page.includes('/api/'),
-      // Routes SSR (prerender=false) ne sont pas découvertes automatiquement par
-      // @astrojs/sitemap : on les ajoute explicitement ici.
-      // Note : index.astro est désormais prerender=true → auto-découvert, retiré des customPages.
+      filter: (page) =>
+        !page.includes('/v9ex67b/') &&
+        !page.includes('/api/') &&
+        !page.includes('/mentions-legales') &&
+        !page.includes('/politique-de-cookies') &&
+        !page.includes('/404'),
+      // Routes SSR (prerender=false) ajoutées manuellement
       customPages: [
         'https://yk-groupe.com/contact/',
         'https://yk-groupe.com/nos-realisations/',
       ],
+      // Priorité et fréquence différenciées par type de page
+      serialize(item) {
+        const url = item.url;
+        if (url === 'https://yk-groupe.com/') {
+          return { ...item, priority: 1.0 };
+        }
+        if (
+          url.includes('/creation-de-site-internet/') ||
+          url.includes('/strategie-digitale/')
+        ) {
+          return { ...item, priority: 0.9 };
+        }
+        if (url.includes('/agence-web-')) {
+          return { ...item, priority: 0.8 };
+        }
+        if (
+          url.includes('/nos-realisations/') ||
+          url.includes('/notre-histoire/') ||
+          url.includes('/faq/')
+        ) {
+          return { ...item, priority: 0.8 };
+        }
+        if (url.includes('/contact/')) {
+          return { ...item, priority: 0.7 };
+        }
+        if (url.includes('/blog/')) {
+          return { ...item, priority: 0.7 };
+        }
+        return { ...item, priority: 0.6 };
+      },
       i18n: {
         defaultLocale: 'fr',
-        locales: {
-          fr: 'fr-FR',
-        },
+        locales: { fr: 'fr-FR' },
       },
     }),
   ],

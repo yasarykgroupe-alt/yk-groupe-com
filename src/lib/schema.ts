@@ -137,14 +137,23 @@ export const localBusinessSchema = {
   ],
 };
 
-// ─── WebSite (toutes pages) ───────────────────────────────────
+// ─── WebSite (toutes pages — SearchAction pour Sitelinks Search Box) ──
 export const websiteSchema = {
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
   url: SITE_URL,
   name: SITE_NAME,
+  alternateName: 'YK Groupe — Agence web Clermont-Ferrand',
   inLanguage: 'fr-FR',
   publisher: { '@id': `${SITE_URL}/#organization` },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${SITE_URL}/nos-realisations/?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
 } as const;
 
 // ─── BreadcrumbList ──────────────────────────────────────────
@@ -253,6 +262,54 @@ export const aggregateRatingSchema = {
   bestRating: '5',
   worstRating: '1',
 };
+
+// ─── Person — Fondateur Yasar KESKIN (/notre-histoire/) ──────
+export const founderPersonSchema = {
+  '@type': 'Person',
+  '@id': `${SITE_URL}/#founder`,
+  name: 'Yasar KESKIN',
+  jobTitle: 'Fondateur & Directeur Général',
+  url: `${SITE_URL}/notre-histoire/`,
+  worksFor: { '@id': `${SITE_URL}/#organization` },
+  knowsAbout: [
+    'Création de site internet',
+    'Référencement SEO local',
+    'Google Ads',
+    'Marketing digital',
+    'Développement web Astro',
+  ],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Gerzat',
+    addressRegion: 'Auvergne-Rhône-Alpes',
+    postalCode: '63360',
+    addressCountry: 'FR',
+  },
+  sameAs: [
+    'https://www.linkedin.com/company/yk-groupe',
+    'https://www.facebook.com/ykgroupe',
+  ],
+};
+
+// ─── Review type (avis client pour schema Service) ────────────
+export type ReviewItem = {
+  author: string;
+  reviewBody: string;
+  ratingValue?: number;
+};
+
+export function buildReviewSchema(reviews: ReviewItem[]) {
+  return reviews.map((r) => ({
+    '@type': 'Review',
+    author: { '@type': 'Person', name: r.author },
+    reviewBody: r.reviewBody,
+    reviewRating: {
+      '@type': 'Rating',
+      ratingValue: r.ratingValue ?? 5,
+      bestRating: 5,
+    },
+  }));
+}
 
 // ─── FAQPage ────────────────────────────────────────────────
 export function buildFaqSchema(items: FaqItem[]) {
