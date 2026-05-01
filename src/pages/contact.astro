@@ -285,6 +285,20 @@ const SERVICES = [
 
     </div>
   </section>
+
+  <!-- Maillage interne -->
+  <section class="bg-yk-surface py-12">
+    <div class="yk-container">
+      <p class="mb-5 text-xs font-bold uppercase tracking-[2px] text-yk-text-muted">Nos services à Clermont-Ferrand</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/creation-de-site-internet/site-vitrine/" class="yk-internal-link">Création site vitrine <span aria-hidden="true">→</span></a>
+        <a href="/creation-de-site-internet/site-e-commerce/" class="yk-internal-link">Site e-commerce <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/referencement-seo/" class="yk-internal-link">Référencement SEO <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/google-ads/" class="yk-internal-link">Google Ads <span aria-hidden="true">→</span></a>
+        <a href="/nos-realisations/" class="yk-internal-link">Voir nos réalisations <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
 </PageLayout>
 
 {turnstileSiteKey && (
@@ -341,6 +355,7 @@ const SERVICES = [
   function setLoading(loading: boolean) {
     if (!submitBtn || !btnLabel || !btnArrow || !btnSpinner) return;
     submitBtn.disabled = loading;
+    submitBtn.setAttribute('aria-busy', String(loading));
     btnLabel.textContent = loading ? 'Envoi en cours...' : 'Envoyer le message';
     btnArrow?.classList.toggle('hidden', loading);
     btnSpinner?.classList.toggle('hidden', !loading);
