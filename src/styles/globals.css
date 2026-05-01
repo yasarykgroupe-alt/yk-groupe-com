@@ -115,27 +115,6 @@
 }
 
 /* ══════════════════════════════════════════════════════════
-   TRANSITION douce au changement de thème
-   ══════════════════════════════════════════════════════════ */
-/* Cibler uniquement les éléments portant des tokens de couleur — évite le repaint global */
-html.theme-transitioning body,
-html.theme-transitioning header,
-html.theme-transitioning footer,
-html.theme-transitioning main,
-html.theme-transitioning nav,
-html.theme-transitioning section,
-html.theme-transitioning aside,
-html.theme-transitioning [class*="bg-yk-"],
-html.theme-transitioning [class*="text-yk-"],
-html.theme-transitioning [class*="border-yk-"] {
-  transition:
-    background-color 0.2s ease,
-    border-color     0.2s ease,
-    color            0.2s ease !important;
-  transition-delay: 0ms !important;
-}
-
-/* ══════════════════════════════════════════════════════════
    BASE
    ══════════════════════════════════════════════════════════ */
 @layer base {
@@ -278,8 +257,11 @@ html.theme-transitioning [class*="border-yk-"] {
 /* ══════════════════════════════════════════════════════════
    LOGO ADAPTATIF — blanc inversé en mode light
    ══════════════════════════════════════════════════════════ */
-html:not([data-theme="dark"]) .yk-logo-white {
+.yk-logo-white {
   filter: invert(1);
+}
+[data-theme="dark"] .yk-logo-white {
+  filter: none;
 }
 
 /* ══════════════════════════════════════════════════════════

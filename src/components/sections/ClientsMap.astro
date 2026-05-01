@@ -253,22 +253,6 @@ const fallbackLocations = [
     map.fitBounds(bounds, { top: 40, right: 40, bottom: 40, left: 40 });
     map.addListener('click', hideCard);
 
-    // Re-stylisation de la map quand l'utilisateur change de thème
-    var themeObserver = new MutationObserver(function () {
-      if (!ykMapInstance) return;
-      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      ykMapInstance.setOptions({ styles: dark ? DARK_STYLE : [] });
-      // Mise à jour du marqueur HQ avec la nouvelle couleur d'accent
-      if (ykHqMarker) {
-        var newColor = getAccentColor();
-        ykHqMarker.setIcon({
-          url: buildHqIconUrl(newColor),
-          scaledSize: new google.maps.Size(28, 28),
-          anchor: new google.maps.Point(14, 14),
-        });
-      }
-    });
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
   window.__ykInitMap = function () {
