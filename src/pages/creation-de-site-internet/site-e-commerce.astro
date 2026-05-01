@@ -183,7 +183,8 @@ const included = [
   </section>
 
   <!-- Features -->
-  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="features-heading">
+  <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="features-heading">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mb-14" data-reveal>
         <p class="yk-section-label mb-4">Fonctionnalités</p>
@@ -295,7 +296,7 @@ const included = [
           </ul>
         </div>
 
-        <div class="yk-devis-card rounded-2xl bg-yk-surface p-8 lg:p-10">
+        <div class="yk-devis-card yk-card-glow rounded-2xl bg-yk-surface p-8 lg:p-10">
           <p class="text-xs font-bold uppercase tracking-[3px] text-yk-text-muted">Délais</p>
           <p class="mt-2 text-4xl font-black text-yk-text">
             4 à 6 <span class="text-yk-accent">semaines</span>
@@ -319,7 +320,7 @@ const included = [
                 'Sport & loisirs',
                 'B2B',
               ].map((tag) => (
-                <span class="rounded-full border border-yk-border px-3 py-1 text-xs text-yk-text-muted">
+                <span class="rounded-full border border-yk-border px-3 py-1 text-xs text-yk-text-muted transition-colors duration-200 hover:border-yk-accent/30 hover:text-yk-text">
                   {tag}
                 </span>
               ))
@@ -341,7 +342,8 @@ const included = [
   </section>
 
   <!-- FAQ -->
-  <section class="bg-yk-bg py-20 lg:py-28" aria-labelledby="faq-heading">
+  <section class="relative overflow-hidden bg-yk-bg py-20 lg:py-28" aria-labelledby="faq-heading">
+    <div class="pointer-events-none absolute -left-32 top-0 h-[400px] w-[400px] rounded-full opacity-[0.05]" style="background: radial-gradient(circle, var(--yk-accent), transparent 70%); filter: blur(50px);" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mx-auto max-w-3xl">
         <p class="yk-section-label mb-4">Questions fréquentes</p>

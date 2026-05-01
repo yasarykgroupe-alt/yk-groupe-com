@@ -107,7 +107,7 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
             { num: '4 ans', label: 'd\'expérience' },
             { num: '100%', label: 'en Auvergne' },
           ].map((s, idx) => (
-            <div class="text-center" data-reveal data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}>
+            <div class="yk-stat-card yk-card-glow rounded-xl border border-yk-border bg-yk-surface p-5 text-center" data-reveal data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}>
               <p class="text-2xl font-black text-yk-accent sm:text-3xl">{s.num}</p>
               <p class="mt-0.5 text-xs text-yk-text-muted">{s.label}</p>
             </div>
@@ -118,7 +118,8 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
   </section>
 
   <!-- Projets avec filtres -->
-  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="projects-heading">
+  <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="projects-heading">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mx-auto mb-10 max-w-3xl text-center" data-reveal>
         <p class="yk-section-label mb-4">Nos projets clients</p>
@@ -140,7 +141,7 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
         {
           sectors.map((sector) => (
             <button
-              class="filter-btn rounded-full border px-4 py-2 text-sm font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+              class="filter-btn rounded-full border px-4 py-2 text-sm font-medium transition-all active:scale-95 hover:border-yk-border-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
               data-filter={sector}
               aria-pressed={sector === 'Tous' ? 'true' : 'false'}
             >
@@ -246,7 +247,7 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
             { text: "On recommande YK Groupe à toutes les entreprises d'Auvergne qui veulent être visibles sur Google. Des résultats concrets et une équipe à l'écoute.", name: 'Client satisfait', role: 'Constructeur, Clermont-Ferrand', stars: 5 },
           ].map((t, idx) => (
             <blockquote
-              class="yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-6"
+              class="yk-feature-card yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-6"
               data-reveal
               data-reveal-delay={String(idx + 1) as "1" | "2" | "3"}
             >
