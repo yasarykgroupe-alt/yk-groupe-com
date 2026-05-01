@@ -220,7 +220,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const res = await fetch(
       `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?${psiParams}`,
       {
-        signal: AbortSignal.timeout(25_000),
+        signal: AbortSignal.timeout(28_000),
         headers: { 'Referer': 'https://yk-groupe.com/' },
       }
     );

@@ -7,6 +7,11 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
   class="relative overflow-hidden bg-yk-bg py-20 lg:py-28"
   aria-labelledby="audit-seo-heading"
 >
+  <!-- Barre de progression loading (apparaît pendant l'analyse) -->
+  <div id="audit-progress" class="pointer-events-none absolute inset-x-0 top-0 z-20 hidden" aria-hidden="true">
+    <div id="audit-progress-bar" class="h-1 w-0" style="background:var(--yk-accent);"></div>
+  </div>
+
   <!-- Lueur d'accent subtile en fond -->
   <div
     class="pointer-events-none absolute inset-x-0 top-0 h-64 opacity-50"
@@ -222,6 +227,27 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
   </div>
 </section>
 
+<style>
+  /* Animation de progression simulée sur 28 s — décélération naturelle */
+  @keyframes audit-bar-run {
+    0%   { width: 0%; }
+    8%   { width: 28%; }
+    30%  { width: 52%; }
+    55%  { width: 70%; }
+    80%  { width: 84%; }
+    100% { width: 93%; }
+  }
+  #audit-progress-bar.is-running {
+    animation: audit-bar-run 28s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+  #audit-progress {
+    transition: opacity 0.4s ease;
+  }
+  #audit-progress.is-fading {
+    opacity: 0;
+  }
+</style>
+
 <script>
   interface AuditResponse {
     scores: { performance: number; accessibility: number; seo: number; bestPractices: number };
@@ -241,16 +267,43 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
   (window as unknown as Record<string, unknown>).auditTurnstileSet = (t: string) => { auditTurnstileToken = t; };
   (window as unknown as Record<string, unknown>).auditTurnstileReset = () => { auditTurnstileToken = ''; };
 
-  const form       = document.getElementById('audit-form')         as HTMLFormElement | null;
-  const input      = document.getElementById('audit-url')          as HTMLInputElement | null;
-  const submitBtn  = document.getElementById('audit-submit')        as HTMLButtonElement | null;
-  const errorBox   = document.getElementById('audit-error');
-  const resultBox  = document.getElementById('audit-result');
-  const finalUrlEl = document.getElementById('audit-final-url');
-  const overallVal = document.getElementById('audit-overall-value');
-  const overallArc = document.getElementById('audit-overall-arc')   as SVGCircleElement | null;
-  const recosBox   = document.getElementById('audit-recos');
-  const recosList  = document.getElementById('audit-recos-list');
+  const form        = document.getElementById('audit-form')          as HTMLFormElement | null;
+  const input       = document.getElementById('audit-url')           as HTMLInputElement | null;
+  const submitBtn   = document.getElementById('audit-submit')         as HTMLButtonElement | null;
+  const errorBox    = document.getElementById('audit-error');
+  const resultBox   = document.getElementById('audit-result');
+  const finalUrlEl  = document.getElementById('audit-final-url');
+  const overallVal  = document.getElementById('audit-overall-value');
+  const overallArc  = document.getElementById('audit-overall-arc')    as SVGCircleElement | null;
+  const recosBox    = document.getElementById('audit-recos');
+  const recosList   = document.getElementById('audit-recos-list');
+  const progressEl  = document.getElementById('audit-progress');
+  const progressBar = document.getElementById('audit-progress-bar')   as HTMLElement | null;
+
+  // ── Barre de progression ──────────────────────────────────────────────────
+  function startProgress(): void {
+    if (!progressEl || !progressBar) return;
+    progressBar.classList.remove('is-running');
+    progressBar.style.transition = 'none';
+    progressBar.style.width = '0%';
+    progressEl.classList.remove('is-fading');
+    progressEl.classList.remove('hidden');
+    // Force reflow pour relancer l'animation depuis 0
+    void progressBar.offsetWidth;
+    progressBar.classList.add('is-running');
+  }
+
+  function completeProgress(): void {
+    if (!progressEl || !progressBar) return;
+    progressBar.classList.remove('is-running');
+    progressBar.style.transition = 'width 0.25s ease';
+    progressBar.style.width = '100%';
+    setTimeout(() => {
+      progressEl.classList.add('is-fading');
+      setTimeout(() => progressEl.classList.add('hidden'), 420);
+    }, 260);
+  }
+  // ─────────────────────────────────────────────────────────────────────────
 
   if (form && input && submitBtn && errorBox && resultBox
       && finalUrlEl && overallVal && overallArc && recosBox && recosList) {
@@ -347,6 +400,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
       errorBox!.hidden = true;
       setLoading(true);
+      startProgress();
 
       try {
         const res  = await fetch('/api/audit', {
@@ -372,6 +426,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         showError('Erreur réseau. Vérifiez votre connexion et réessayez.');
       } finally {
         setLoading(false);
+        completeProgress();
       }
     });
   }
