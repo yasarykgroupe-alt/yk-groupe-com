@@ -122,7 +122,7 @@ const steps = [
       </svg>
     </div>
 
-    <!-- Grid 4 cards -->
+    <!-- Grid 4 cards + CTA -->
     <div class="mt-0 grid gap-px bg-yk-border md:grid-cols-2 lg:grid-cols-4">
       {
         steps.map((step, idx) => (
@@ -185,6 +185,18 @@ const steps = [
           </div>
         ))
       }
+    </div>
+
+    <!-- CTA post-process -->
+    <div class="mt-10 text-center" data-reveal>
+      <a
+        href="/contact/"
+        class="yk-btn-primary inline-flex items-center gap-2"
+      >
+        Démarrer l'étape 1 — Devis gratuit
+        <span aria-hidden="true">→</span>
+      </a>
+      <p class="mt-3 text-xs text-yk-text-dim">Sans engagement · Réponse sous 24h ouvrés</p>
     </div>
   </div>
 </section>
