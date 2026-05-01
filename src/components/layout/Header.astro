@@ -40,6 +40,7 @@ const currentPath = Astro.url.pathname;
 
 <header
   id="site-header"
+  data-theme="dark"
   class="sticky top-0 z-50 border-b border-yk-border bg-yk-bg/95 backdrop-blur-xl transition-shadow duration-300"
   role="banner"
 >
@@ -200,6 +201,7 @@ const currentPath = Astro.url.pathname;
   <nav
     id="mobile-menu"
     class="hidden border-t border-yk-border bg-yk-bg lg:hidden"
+    data-theme="dark"
     aria-label="Navigation mobile"
   >
     <div class="yk-container py-4">
@@ -370,9 +372,9 @@ const currentPath = Astro.url.pathname;
   if (header) {
     const onScroll = () => {
       if (window.scrollY > 8) {
-        header.classList.add('shadow-[0_1px_24px_rgba(10,14,39,0.10)]');
+        header.classList.add('shadow-[0_2px_32px_rgba(0,0,0,0.5)]');
       } else {
-        header.classList.remove('shadow-[0_1px_24px_rgba(10,14,39,0.10)]');
+        header.classList.remove('shadow-[0_2px_32px_rgba(0,0,0,0.5)]');
       }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
