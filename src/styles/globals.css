@@ -420,6 +420,100 @@
 }
 .yk-trust-item strong { color: var(--yk-text); font-weight: 700; }
 
+/* Feature card — pages services (hover glow + shimmer bar) */
+.yk-feature-card {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.yk-feature-card::before {
+  content: '';
+  position: absolute;
+  inset-x: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--yk-accent) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+.yk-feature-card:hover::before { opacity: 1; }
+.yk-feature-card:hover {
+  border-color: color-mix(in srgb, var(--yk-accent) 35%, transparent);
+  box-shadow: 0 12px 32px rgba(var(--yk-accent-rgb), 0.10);
+  transform: translateY(-4px);
+}
+
+/* Stat card — métriques clés pages services */
+.yk-stat-card {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.yk-stat-card::after {
+  content: '';
+  position: absolute;
+  inset-x: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--yk-accent), transparent);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.yk-stat-card:hover::after { opacity: 1; }
+.yk-stat-card:hover {
+  border-color: color-mix(in srgb, var(--yk-accent) 35%, transparent);
+  box-shadow: 0 8px 24px rgba(var(--yk-accent-rgb), 0.12);
+  transform: translateY(-3px);
+}
+
+/* FAQ open-state glow — pages services */
+.yk-page-faq details[open] {
+  border-color: color-mix(in srgb, var(--yk-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--yk-accent) 3%, var(--yk-surface-2));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--yk-accent) 10%, transparent),
+              0 8px 24px rgba(var(--yk-accent-rgb), 0.06);
+}
+.yk-page-faq details[open] > summary svg { color: var(--yk-accent); }
+
+/* Step badge — badge numéroté gradient */
+.yk-step-badge {
+  background: linear-gradient(135deg, var(--yk-accent), color-mix(in srgb, var(--yk-accent) 55%, #A78BFA));
+  color: var(--yk-bg);
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(var(--yk-accent-rgb), 0.30);
+}
+
+/* Devis card — bordure gradient + glow */
+.yk-devis-card {
+  border: 1px solid var(--yk-border);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.yk-devis-card:hover {
+  border-color: color-mix(in srgb, var(--yk-accent) 30%, transparent);
+  box-shadow: 0 16px 48px rgba(var(--yk-accent-rgb), 0.10);
+}
+
+/* Internal link pill — navigation croisée pages services */
+.yk-internal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--yk-border);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--yk-text-2);
+  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.yk-internal-link:hover {
+  border-color: color-mix(in srgb, var(--yk-accent) 45%, transparent);
+  color: var(--yk-accent);
+  box-shadow: 0 4px 12px rgba(var(--yk-accent-rgb), 0.08);
+  transform: translateY(-1px);
+}
+
 /* ══════════════════════════════════════════════════════════
    ACCESSIBILITÉ — prefers-reduced-motion
    ══════════════════════════════════════════════════════════ */

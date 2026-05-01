@@ -84,26 +84,32 @@ const stats = [
 
 const features = [
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>`,
     title: 'Serveurs haute performance',
     detail: 'Infrastructure SSD NVMe, PHP 8.3, HTTP/3, Brotli et CDN global. Votre site charge en moins de 200ms partout en France.',
   },
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>`,
     title: 'SSL / HTTPS automatique',
     detail: "Certificat SSL Let's Encrypt ou premium inclus et renouvelé automatiquement. Google et vos visiteurs font confiance à votre site.",
   },
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>`,
     title: 'Sauvegardes quotidiennes',
     detail: 'Sauvegarde automatique de votre site et de votre base de données chaque jour. Restauration en un clic en cas de problème.',
   },
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
     title: 'Uptime 99,9%',
     detail: 'Monitoring 24h/24, alertes instantanées en cas de panne. Si votre site tombe, on le remet en ligne dans les minutes qui suivent.',
   },
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>`,
     title: 'Mises à jour et maintenance',
     detail: 'WordPress, plugins, thème, PHP — tout est mis à jour régulièrement par notre équipe pour garantir la sécurité et la compatibilité.',
   },
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>`,
     title: 'Support technique inclus',
     detail: "Une question, un bug, un problème d'email ? Notre équipe à Gerzat répond dans la journée, en français, sans jargon technique.",
   },
@@ -153,9 +159,17 @@ const features = [
 
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {
-          features.map((f) => (
-            <div class="rounded-xl border border-yk-border bg-yk-surface p-6">
-              <div class="mb-4 h-1.5 w-12 rounded-full bg-yk-accent" />
+          features.map((f, idx) => (
+            <div
+              class="yk-feature-card rounded-xl border border-yk-border bg-yk-surface p-6"
+              data-reveal
+              data-reveal-delay={String((idx % 3) + 1) as "1" | "2" | "3"}
+            >
+              <div
+                class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl"
+                style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent); border: 1px solid color-mix(in srgb, var(--yk-accent) 22%, transparent);"
+                set:html={f.icon}
+              />
               <h3 class="mb-3 text-base font-bold text-yk-text">{f.title}</h3>
               <p class="text-sm leading-relaxed text-yk-text-muted">{f.detail}</p>
             </div>
@@ -190,7 +204,7 @@ const features = [
         <div class="space-y-3">
           {
             frontmatter.schema.faq?.map((item) => (
-              <details class="group rounded-xl border border-yk-border bg-yk-surface">
+              <details class="group rounded-xl border border-yk-border bg-yk-surface transition-all duration-300">
                 <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-yk-text marker:content-none">
                   {item.question}
                   <svg
@@ -218,18 +232,10 @@ const features = [
     <div class="yk-container">
       <p class="mb-4 text-sm font-semibold text-yk-text-muted">En complément de l'hébergement :</p>
       <div class="flex flex-wrap gap-3">
-        <a href="/creation-de-site-internet/site-vitrine/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Création site vitrine →
-        </a>
-        <a href="/creation-de-site-internet/site-e-commerce/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Site e-commerce →
-        </a>
-        <a href="/strategie-digitale/referencement-seo/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Référencement SEO →
-        </a>
-        <a href="/contact/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Nous contacter →
-        </a>
+        <a href="/creation-de-site-internet/site-vitrine/" class="yk-internal-link">Création site vitrine <span aria-hidden="true">→</span></a>
+        <a href="/creation-de-site-internet/site-e-commerce/" class="yk-internal-link">Site e-commerce <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/referencement-seo/" class="yk-internal-link">Référencement SEO <span aria-hidden="true">→</span></a>
+        <a href="/contact/" class="yk-internal-link">Nous contacter <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>

@@ -85,26 +85,32 @@ const stats = [
 
 const features = [
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
     title: 'Design sur mesure',
     detail: 'Votre site reflète votre identité de marque. Aucun template générique — chaque page est conçue pour vos clients et votre marché local en Auvergne.',
   },
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
     title: 'Performance Lighthouse 100',
     detail: 'LCP < 1 seconde, CLS < 0.05, INP < 100ms. Les meilleurs scores de performance web pour une expérience utilisateur irréprochable sur mobile et desktop.',
   },
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
     title: 'SEO local intégré',
     detail: 'Structure optimisée pour Google, Schema.org LocalBusiness, balises meta, maillage interne — votre site commence à se référencer dès la mise en ligne à Clermont-Ferrand.',
   },
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
     title: 'Responsive mobile-first',
     detail: "60% de votre trafic vient du mobile. Votre site s'adapte parfaitement à tous les écrans, de l'iPhone au grand écran.",
   },
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`,
     title: 'Formulaires et calls-to-action',
     detail: "Formulaires de contact, boutons d'appel et CTAs stratégiques placés pour maximiser les demandes de devis et les appels téléphoniques.",
   },
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
     title: 'Sécurité HTTPS incluse',
     detail: 'Certificat SSL, headers de sécurité, protection contre les attaques les plus courantes. Vos visiteurs et Google font confiance à votre site.',
   },
@@ -161,7 +167,7 @@ const included = [
         {
           stats.map((s, idx) => (
             <div
-              class="rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center transition-all hover:border-yk-border-2 hover:-translate-y-0.5"
+              class="yk-stat-card rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center"
               data-reveal
               data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
             >
@@ -195,11 +201,15 @@ const included = [
         {
           features.map((f, idx) => (
             <div
-              class="rounded-xl border border-yk-border bg-yk-surface p-6 transition-all hover:border-yk-border-2 hover:-translate-y-0.5"
+              class="yk-feature-card rounded-xl border border-yk-border bg-yk-surface p-6"
               data-reveal
               data-reveal-delay={String((idx % 3) + 1) as "1" | "2" | "3"}
             >
-              <div class="mb-4 h-1.5 w-12 rounded-full bg-yk-accent" />
+              <div
+                class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl"
+                style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent); border: 1px solid color-mix(in srgb, var(--yk-accent) 22%, transparent);"
+                set:html={f.icon}
+              />
               <h3 class="mb-3 text-base font-bold text-yk-text">{f.title}</h3>
               <p class="text-sm leading-relaxed text-yk-text-muted">{f.detail}</p>
             </div>
@@ -231,7 +241,7 @@ const included = [
           {
             steps.map((p) => (
               <div class="flex gap-5 rounded-xl border border-yk-border bg-yk-surface-2 p-5">
-                <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-yk-accent/10 text-xs font-bold text-yk-accent">
+                <span class="yk-step-badge flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-xs">
                   {p.step}
                 </span>
                 <div>
@@ -283,7 +293,7 @@ const included = [
           </ul>
         </div>
 
-        <div class="rounded-2xl border border-yk-border bg-yk-surface p-8 lg:p-10">
+        <div class="yk-devis-card rounded-2xl bg-yk-surface p-8 lg:p-10">
           <p class="text-xs font-bold uppercase tracking-[3px] text-yk-text-muted">Délais</p>
           <p class="mt-2 text-4xl font-black text-yk-text">
             3 à 4 <span class="text-yk-accent">semaines</span>
@@ -341,10 +351,10 @@ const included = [
           <span class="text-yk-text-muted">savoir sur votre site vitrine</span>
         </h2>
 
-        <div class="space-y-3">
+        <div class="yk-page-faq space-y-3">
           {
             frontmatter.schema.faq?.map((item) => (
-              <details class="group rounded-xl border border-yk-border bg-yk-surface-2">
+              <details class="group rounded-xl border border-yk-border bg-yk-surface-2 transition-all duration-300">
                 <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-yk-text marker:content-none">
                   {item.question}
                   <svg
@@ -381,17 +391,17 @@ const included = [
     <div class="yk-container">
       <p class="mb-4 text-sm font-semibold text-yk-text-muted">Complétez votre présence en ligne :</p>
       <div class="flex flex-wrap gap-3">
-        <a href="/creation-de-site-internet/site-e-commerce/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Site e-commerce →
+        <a href="/creation-de-site-internet/site-e-commerce/" class="yk-internal-link">
+          Site e-commerce <span aria-hidden="true">→</span>
         </a>
-        <a href="/creation-de-site-internet/hebergement-web/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Hébergement web →
+        <a href="/creation-de-site-internet/hebergement-web/" class="yk-internal-link">
+          Hébergement web <span aria-hidden="true">→</span>
         </a>
-        <a href="/strategie-digitale/referencement-seo/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Référencement SEO →
+        <a href="/strategie-digitale/referencement-seo/" class="yk-internal-link">
+          Référencement SEO <span aria-hidden="true">→</span>
         </a>
-        <a href="/nos-realisations/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Voir nos réalisations →
+        <a href="/nos-realisations/" class="yk-internal-link">
+          Voir nos réalisations <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>

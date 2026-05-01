@@ -86,26 +86,32 @@ const stats = [
 
 const features = [
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.98 1.61H19.4a2 2 0 001.98-1.72L23 6H6"/></svg>`,
     title: 'WooCommerce sur mesure',
     detail: 'La plateforme e-commerce la plus utilisée au monde, configurée et personnalisée pour votre activité. Extensible, SEO-friendly, gérable sans compétences techniques.',
   },
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>`,
     title: 'Paiements sécurisés',
     detail: 'Intégration Stripe, PayPal, virement bancaire, paiement en plusieurs fois. Transactions sécurisées SSL, conformité PCI-DSS. Vos clients paient en toute confiance.',
   },
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>`,
     title: 'Fiches produits optimisées SEO',
     detail: 'Chaque fiche produit est structurée pour Google : Schema.org Product, balises optimisées, images AVIF, URLs propres. Vos produits se référencent naturellement.',
   },
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`,
     title: 'Gestion des stocks et commandes',
     detail: "Interface d'administration intuitive pour gérer vos produits, stocks, commandes et clients. Notifications email automatiques pour vous et vos acheteurs.",
   },
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
     title: 'Performance e-commerce',
     detail: "Un site e-commerce lent perd des ventes. Nos boutiques atteignent Lighthouse 90+ avec lazy loading, cache optimisé et CDN pour des pages qui chargent en moins d'une seconde.",
   },
   {
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`,
     title: 'Livraison et logistique',
     detail: 'Configuration des frais de port, zones de livraison, Colissimo, Mondial Relay, retrait en boutique à Clermont-Ferrand. Tout est paramétrable selon votre offre.',
   },
@@ -163,7 +169,7 @@ const included = [
         {
           stats.map((s, idx) => (
             <div
-              class="rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center transition-all hover:border-yk-border-2 hover:-translate-y-0.5"
+              class="yk-stat-card rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center"
               data-reveal
               data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
             >
@@ -197,11 +203,15 @@ const included = [
         {
           features.map((f, idx) => (
             <div
-              class="rounded-xl border border-yk-border bg-yk-surface p-6 transition-all hover:border-yk-border-2 hover:-translate-y-0.5"
+              class="yk-feature-card rounded-xl border border-yk-border bg-yk-surface p-6"
               data-reveal
               data-reveal-delay={String((idx % 3) + 1) as "1" | "2" | "3"}
             >
-              <div class="mb-4 h-1.5 w-12 rounded-full bg-yk-accent" />
+              <div
+                class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl"
+                style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent); border: 1px solid color-mix(in srgb, var(--yk-accent) 22%, transparent);"
+                set:html={f.icon}
+              />
               <h3 class="mb-3 text-base font-bold text-yk-text">{f.title}</h3>
               <p class="text-sm leading-relaxed text-yk-text-muted">{f.detail}</p>
             </div>
@@ -233,7 +243,7 @@ const included = [
           {
             steps.map((p) => (
               <div class="flex gap-5 rounded-xl border border-yk-border bg-yk-surface-2 p-5">
-                <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-yk-accent/10 text-xs font-bold text-yk-accent">
+                <span class="yk-step-badge flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-xs">
                   {p.step}
                 </span>
                 <div>
@@ -285,7 +295,7 @@ const included = [
           </ul>
         </div>
 
-        <div class="rounded-2xl border border-yk-border bg-yk-surface p-8 lg:p-10">
+        <div class="yk-devis-card rounded-2xl bg-yk-surface p-8 lg:p-10">
           <p class="text-xs font-bold uppercase tracking-[3px] text-yk-text-muted">Délais</p>
           <p class="mt-2 text-4xl font-black text-yk-text">
             4 à 6 <span class="text-yk-accent">semaines</span>
@@ -343,10 +353,10 @@ const included = [
           <span class="text-yk-text-muted">la boutique en ligne</span>
         </h2>
 
-        <div class="space-y-3">
+        <div class="yk-page-faq space-y-3">
           {
             frontmatter.schema.faq?.map((item) => (
-              <details class="group rounded-xl border border-yk-border bg-yk-surface-2">
+              <details class="group rounded-xl border border-yk-border bg-yk-surface-2 transition-all duration-300">
                 <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-semibold text-yk-text marker:content-none">
                   {item.question}
                   <svg
@@ -374,18 +384,10 @@ const included = [
     <div class="yk-container">
       <p class="mb-4 text-sm font-semibold text-yk-text-muted">À explorer également :</p>
       <div class="flex flex-wrap gap-3">
-        <a href="/creation-de-site-internet/site-vitrine/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Site vitrine →
-        </a>
-        <a href="/creation-de-site-internet/hebergement-web/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Hébergement web →
-        </a>
-        <a href="/strategie-digitale/google-ads/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Google Shopping Ads →
-        </a>
-        <a href="/nos-realisations/" class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-2 transition-colors hover:border-yk-border-2 hover:text-yk-text">
-          Voir nos réalisations →
-        </a>
+        <a href="/creation-de-site-internet/site-vitrine/" class="yk-internal-link">Site vitrine <span aria-hidden="true">→</span></a>
+        <a href="/creation-de-site-internet/hebergement-web/" class="yk-internal-link">Hébergement web <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/google-ads/" class="yk-internal-link">Google Shopping Ads <span aria-hidden="true">→</span></a>
+        <a href="/nos-realisations/" class="yk-internal-link">Voir nos réalisations <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
