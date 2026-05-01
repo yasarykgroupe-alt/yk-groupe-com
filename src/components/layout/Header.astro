@@ -352,6 +352,12 @@ const currentPath = Astro.url.pathname;
         if (!isOpen) (panel.querySelector<HTMLElement>('[role="menuitem"]'))?.focus();
       }
       if (e.key === 'Escape') { closePanel(); trigger.focus(); }
+      // Tab (sans Shift) depuis le trigger : ouvre le panel et focus le premier item
+      if (e.key === 'Tab' && !e.shiftKey && !isOpen) {
+        e.preventDefault();
+        openPanel();
+        (panel.querySelector<HTMLElement>('[role="menuitem"]'))?.focus();
+      }
     });
 
     // Focus trap dans le panel ouvert (Tab / Shift+Tab)

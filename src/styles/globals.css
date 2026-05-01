@@ -152,6 +152,8 @@
     background-color: var(--yk-bg);
     color: var(--yk-text);
     min-height: 100vh;
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
   :focus-visible {
