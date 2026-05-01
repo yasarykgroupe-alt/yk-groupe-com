@@ -492,6 +492,7 @@
 .yk-devis-card:hover {
   border-color: color-mix(in srgb, var(--yk-accent) 30%, transparent);
   box-shadow: 0 16px 48px rgba(var(--yk-accent-rgb), 0.10);
+  transform: translateY(-2px);
 }
 
 /* Internal link pill — navigation croisée pages services */
@@ -511,7 +512,7 @@
   border-color: color-mix(in srgb, var(--yk-accent) 45%, transparent);
   color: var(--yk-accent);
   box-shadow: 0 4px 12px rgba(var(--yk-accent-rgb), 0.08);
-  transform: translateY(-1px);
+  transform: translateX(2px);
 }
 
 /* ══════════════════════════════════════════════════════════
