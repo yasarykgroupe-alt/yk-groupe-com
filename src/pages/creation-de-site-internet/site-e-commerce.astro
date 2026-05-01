@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
@@ -153,6 +154,7 @@ const included = [
   title="Site e-commerce<br /><span class='text-yk-accent'>à Clermont-Ferrand</span>"
   subtitle="Vendez vos produits en ligne 24h/24. YK Groupe crée votre boutique WooCommerce performante, sécurisée et optimisée pour convertir vos visiteurs en acheteurs en Auvergne."
 >
+  <PageIllustration slot="illustration" type="site-ecommerce" />
   <!-- Stats -->
   <section class="bg-yk-bg py-14">
     <div class="yk-container">

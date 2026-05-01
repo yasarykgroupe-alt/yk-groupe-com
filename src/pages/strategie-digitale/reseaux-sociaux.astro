@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
@@ -107,6 +108,7 @@ const services = [
   title="Gestion réseaux sociaux<br /><span class='text-yk-accent'>Clermont-Ferrand</span>"
   subtitle="Instagram, Facebook, LinkedIn — YK Groupe gère votre présence sociale pour fidéliser votre communauté en Auvergne et attirer de nouveaux clients à Clermont-Ferrand."
 >
+  <PageIllustration slot="illustration" type="reseaux-sociaux" />
   <!-- Stats -->
   <section class="bg-yk-bg py-14">
     <div class="yk-container">

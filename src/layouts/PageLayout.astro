@@ -16,47 +16,57 @@ const breadcrumb = frontmatter.schema.breadcrumb ?? [];
 <BaseLayout {frontmatter}>
   <section class="border-b border-yk-border bg-yk-bg pb-14 pt-10 lg:pb-20 lg:pt-14" aria-labelledby="page-title">
     <div class="yk-container">
-      {
-        breadcrumb.length > 0 && (
-          <nav aria-label="Fil d'Ariane" class="mb-6">
-            <ol class="flex flex-wrap items-center gap-y-1 text-xs text-yk-text-muted">
-              {breadcrumb.map((item, i) => (
-                <li class="flex items-center">
-                  {i > 0 && (
-                    <span class="mx-2 select-none opacity-50" aria-hidden="true">/</span>
-                  )}
-                  {i === breadcrumb.length - 1 ? (
-                    <span class="text-yk-text-muted" aria-current="page">
-                      {item.name}
-                    </span>
-                  ) : (
-                    <a href={item.url} class="transition-colors hover:text-yk-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-yk-accent rounded">
-                      {item.name}
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )
-      }
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+        <!-- Left: breadcrumb + badge + title + subtitle -->
+        <div class="lg:max-w-2xl">
+          {
+            breadcrumb.length > 0 && (
+              <nav aria-label="Fil d'Ariane" class="mb-6">
+                <ol class="flex flex-wrap items-center gap-y-1 text-xs text-yk-text-muted">
+                  {breadcrumb.map((item, i) => (
+                    <li class="flex items-center">
+                      {i > 0 && (
+                        <span class="mx-2 select-none opacity-50" aria-hidden="true">/</span>
+                      )}
+                      {i === breadcrumb.length - 1 ? (
+                        <span class="text-yk-text-muted" aria-current="page">
+                          {item.name}
+                        </span>
+                      ) : (
+                        <a href={item.url} class="transition-colors hover:text-yk-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-yk-accent rounded">
+                          {item.name}
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )
+          }
 
-      {badge && <p class="yk-section-label mb-4">{badge}</p>}
+          {badge && <p class="yk-section-label mb-4">{badge}</p>}
 
-      <h1
-        id="page-title"
-        class="max-w-3xl text-3xl font-extrabold leading-[1.1] tracking-tight text-yk-text md:text-5xl lg:text-[56px]"
-        set:html={title}
-      />
-
-      {
-        subtitle && (
-          <p
-            class="mt-5 max-w-2xl text-base leading-relaxed text-yk-text-muted md:text-lg"
-            set:html={subtitle}
+          <h1
+            id="page-title"
+            class="text-3xl font-extrabold leading-[1.1] tracking-tight text-yk-text md:text-5xl lg:text-[52px]"
+            set:html={title}
           />
-        )
-      }
+
+          {
+            subtitle && (
+              <p
+                class="mt-5 max-w-2xl text-base leading-relaxed text-yk-text-muted md:text-lg"
+                set:html={subtitle}
+              />
+            )
+          }
+        </div>
+
+        <!-- Right: illustration slot (desktop only) -->
+        <div class="hidden lg:flex lg:flex-shrink-0 lg:items-center lg:justify-end">
+          <slot name="illustration" />
+        </div>
+      </div>
     </div>
   </section>
 

@@ -3,6 +3,7 @@ export const prerender = true;
 
 import { Image } from 'astro:assets';
 import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 import founderImage from '@/assets/founder-yasar-keskin.webp';
@@ -96,6 +97,7 @@ const milestones = [
   title="L'agence digitale de proximité<br /><span class='yk-gradient-text'>pour l'Auvergne</span>"
   subtitle="Fondée en 2022 à Gerzat, YK Groupe accompagne les TPE et PME d'Auvergne dans leur transformation numérique : sites web, SEO, Google Ads et réseaux sociaux."
 >
+  <PageIllustration slot="illustration" type="notre-histoire" />
   <!-- Intro / Mission -->
   <section class="bg-yk-surface-2 py-20 lg:py-28">
     <div class="yk-container">

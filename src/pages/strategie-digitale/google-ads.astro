@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
@@ -119,6 +120,7 @@ const process = [
   title="Agence Google Ads<br /><span class='text-yk-accent'>Clermont-Ferrand</span>"
   subtitle="Des campagnes Google Ads rentables à Clermont-Ferrand et en Auvergne. YK Groupe gère vos annonces pour générer des leads qualifiés et maximiser votre retour sur investissement."
 >
+  <PageIllustration slot="illustration" type="google-ads" />
   <!-- Stats -->
   <section class="bg-yk-bg py-14">
     <div class="yk-container">

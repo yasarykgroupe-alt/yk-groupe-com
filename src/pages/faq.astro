@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
@@ -132,6 +133,7 @@ const frontmatter: SeoFrontmatter = {
   title="Questions fréquentes<br /><span class='yk-gradient-text'>sur nos services</span>"
   subtitle="Toutes les réponses à vos questions sur la création de site internet, le SEO et Google Ads à Clermont-Ferrand. Si vous ne trouvez pas votre réponse, contactez-nous."
 >
+  <PageIllustration slot="illustration" type="faq" />
   <!-- FAQ par catégories -->
   <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="faq-heading">
     <div class="yk-container">

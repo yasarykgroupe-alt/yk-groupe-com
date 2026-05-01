@@ -2,6 +2,7 @@
 export const prerender = true;
 import { Image } from 'astro:assets';
 import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 import developpementImage from '@/assets/developpement.webp';
@@ -115,6 +116,7 @@ const whyUs = [
   title="Création de site internet<br /><span class='text-yk-accent'>à Clermont-Ferrand</span>"
   subtitle="Des sites web professionnels, performants et optimisés pour le SEO local. YK Groupe crée votre présence en ligne sur mesure pour les TPE et PME d'Auvergne."
 >
+  <PageIllustration slot="illustration" type="creation-web" />
   <!-- Services cards -->
   <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="services-heading">
     <div class="yk-container">

@@ -2,6 +2,7 @@
 export const prerender = false;
 import type { ImageMetadata } from 'astro';
 import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 import portfolio1 from '@/assets/portfolio-1.webp';
@@ -94,6 +95,7 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
   title="Nos réalisations<br /><span class='yk-gradient-text'>en Auvergne</span>"
   subtitle="150+ projets livrés à des entreprises de Clermont-Ferrand, Gerzat, Riom, Aubière et dans tout le Puy-de-Dôme. Des résultats concrets, mesurables, durables."
 >
+  <PageIllustration slot="illustration" type="nos-realisations" />
   <!-- Bande stats -->
   <section class="border-y border-yk-border bg-yk-surface py-8">
     <div class="yk-container">

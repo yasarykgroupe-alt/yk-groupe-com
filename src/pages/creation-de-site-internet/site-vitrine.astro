@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
@@ -151,6 +152,7 @@ const included = [
   title="Site vitrine professionnel<br /><span class='text-yk-accent'>à Clermont-Ferrand</span>"
   subtitle="Un site vitrine rapide, beau et optimisé pour Google. YK Groupe crée votre site vitrine sur mesure pour convertir vos visiteurs en clients en Auvergne."
 >
+  <PageIllustration slot="illustration" type="site-vitrine" />
   <!-- Stats -->
   <section class="bg-yk-bg py-14">
     <div class="yk-container">

@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
@@ -119,6 +120,7 @@ const process = [
   title="Agence SEO<br /><span class='text-yk-accent'>Clermont-Ferrand</span>"
   subtitle="Positionnez votre entreprise en top 3 Google à Clermont-Ferrand et en Auvergne. YK Groupe développe une stratégie SEO locale sur mesure pour générer du trafic qualifié sans publicité payante."
 >
+  <PageIllustration slot="illustration" type="seo" />
   <!-- Résultats -->
   <section class="bg-yk-bg py-14">
     <div class="yk-container">

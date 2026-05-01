@@ -2,6 +2,7 @@
 export const prerender = true;
 import { Image } from 'astro:assets';
 import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 import objectifImage from '@/assets/objectif.webp';
@@ -105,6 +106,7 @@ const kpis = [
   title="Boostez votre visibilité<br /><span class='text-yk-accent'>à Clermont-Ferrand</span>"
   subtitle="SEO, Google Ads, réseaux sociaux — YK Groupe pilote votre stratégie digitale pour générer plus de trafic qualifié et plus de clients pour votre entreprise en Auvergne."
 >
+  <PageIllustration slot="illustration" type="strategie-digitale" />
   <!-- KPIs -->
   <section class="bg-yk-bg py-14 lg:py-16">
     <div class="yk-container">

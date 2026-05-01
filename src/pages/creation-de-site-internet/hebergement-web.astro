@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
@@ -136,6 +137,7 @@ const features = [
   title="Hébergement web professionnel<br /><span class='text-yk-accent'>en Auvergne</span>"
   subtitle="Votre site web hébergé par des professionnels à Gerzat. Serveurs rapides, SSL inclus, sauvegardes automatiques et support technique réactif — on s'occupe de tout."
 >
+  <PageIllustration slot="illustration" type="hebergement" />
   <!-- Stats -->
   <section class="bg-yk-bg py-14">
     <div class="yk-container">

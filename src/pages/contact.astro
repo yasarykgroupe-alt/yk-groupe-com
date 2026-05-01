@@ -1,6 +1,7 @@
 ---
 export const prerender = false;
 import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
 import BookingCalendar from '@components/sections/BookingCalendar.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
@@ -67,6 +68,7 @@ const SERVICES = [
   title="Parlons de votre projet<br /><span class='text-yk-accent'>à Clermont-Ferrand</span>"
   subtitle="Devis gratuit sous 24h pour les entreprises de Clermont-Ferrand, Gerzat et toute l'Auvergne. Prenez rendez-vous en ligne ou contactez-nous directement depuis le Puy-de-Dôme."
 >
+  <PageIllustration slot="illustration" type="contact" />
   <!-- Trust strip -->
   <section class="border-b border-yk-border bg-yk-surface py-6">
     <div class="yk-container">
