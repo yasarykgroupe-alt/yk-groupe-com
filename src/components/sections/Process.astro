@@ -98,8 +98,8 @@ const steps = [
       </p>
     </div>
 
-    <!-- Illustration SVG flux animé (desktop) -->
-    <div class="mt-14 mb-2 hidden lg:block" aria-hidden="true">
+    <!-- Illustration SVG flux animé (md+) -->
+    <div class="mt-14 mb-2 hidden md:block" aria-hidden="true">
       <svg viewBox="0 0 900 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full">
         <!-- Labels étapes -->
         <text x="112" y="14" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1.5" fill="color-mix(in srgb, var(--yk-accent) 55%, transparent)" font-family="ui-monospace,monospace">DEVIS</text>
@@ -131,7 +131,13 @@ const steps = [
             data-reveal
             data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
           >
-            {/* Ligne verticale cyan à droite sur desktop (sauf dernier) */}
+            {/* Ligne verticale cyan à droite sur md+ (sauf dernier de chaque rangée) */}
+            {(idx === 0 || idx === 2) && (
+              <span
+                class="yk-connector pointer-events-none absolute right-0 top-[15%] hidden h-[70%] w-0.5 md:block lg:hidden"
+                aria-hidden="true"
+              />
+            )}
             {idx < steps.length - 1 && (
               <span
                 class="yk-connector pointer-events-none absolute right-0 top-[15%] hidden h-[70%] w-0.5 lg:block"
