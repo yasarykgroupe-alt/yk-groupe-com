@@ -277,6 +277,57 @@
 }
 
 /* ══════════════════════════════════════════════════════════
+   DÉCORATION — motifs, effets, signature
+   ══════════════════════════════════════════════════════════ */
+
+/* Dot-grid subtil — fond à points espacés, couleur accent très atténuée */
+.yk-dot-grid {
+  background-image: radial-gradient(circle, rgba(var(--yk-accent-rgb), 0.13) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Grille de lignes fines — alternative au dot-grid, style blueprint */
+.yk-grid-lines {
+  background-image:
+    linear-gradient(rgba(var(--yk-accent-rgb), 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--yk-accent-rgb), 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Shimmer — balayage lumineux sur bordures/éléments accent */
+@keyframes yk-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.yk-shimmer-border {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--yk-accent-rgb), 0.4) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: yk-shimmer 3s ease-in-out infinite;
+}
+
+/* Aurora — blob gradient animé, usage CtaBand */
+@keyframes yk-aurora {
+  0%, 100% { transform: translate(0, 0) scale(1);    opacity: 0.8; }
+  33%       { transform: translate(8%, -12%) scale(1.15); opacity: 1; }
+  66%       { transform: translate(-6%, 8%) scale(0.92);  opacity: 0.7; }
+}
+.yk-aurora { animation: yk-aurora 18s ease-in-out infinite; }
+
+/* Particule flottante géométrique */
+@keyframes yk-particle {
+  0%, 100% { transform: translateY(0) rotate(0deg);   opacity: 0.35; }
+  50%       { transform: translateY(-18px) rotate(180deg); opacity: 0.7; }
+}
+.yk-particle-a { animation: yk-particle 7s ease-in-out infinite; }
+.yk-particle-b { animation: yk-particle 9s ease-in-out 2s infinite reverse; }
+.yk-particle-c { animation: yk-particle 11s ease-in-out 4s infinite; }
+
+/* ══════════════════════════════════════════════════════════
    ANIMATIONS GLOBALES
    ══════════════════════════════════════════════════════════ */
 

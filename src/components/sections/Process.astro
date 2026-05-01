@@ -3,6 +3,8 @@
  * Process — 4 étapes numérotées pour expliquer la méthode YK Groupe.
  * Thème Nuit — fond surface secondaire, accents cyan.
  */
+import YkMark from '@components/ui/YkMark.astro';
+import SectionCorners from '@components/ui/SectionCorners.astro';
 
 const steps = [
   {
@@ -47,8 +49,16 @@ const steps = [
   @media (prefers-reduced-motion: reduce) { .proc-dot { animation: none; cx: 450; } }
 </style>
 
-<section class="bg-yk-bg py-24 lg:py-32" aria-labelledby="process-heading">
-  <div class="yk-container">
+<section class="relative overflow-hidden bg-yk-bg py-24 lg:py-32" aria-labelledby="process-heading">
+  <!-- ░ Dot-grid fond -->
+  <div class="pointer-events-none absolute inset-0 yk-dot-grid opacity-[0.25]" aria-hidden="true"></div>
+  <!-- ░ Ambient orb top-right -->
+  <div class="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full hidden lg:block" style="background:radial-gradient(circle,rgba(var(--yk-accent-rgb),0.08) 0%,transparent 70%);filter:blur(60px);" aria-hidden="true"></div>
+  <!-- ░ Coins décoratifs -->
+  <SectionCorners opacity={16} />
+  <!-- ░ Signature YK° -->
+  <YkMark class="pointer-events-none select-none absolute top-10 right-10 hidden lg:block w-24 h-auto opacity-[0.06] rotate-[-6deg]" style="color:var(--yk-accent);" />
+  <div class="yk-container relative z-10">
     <!-- Header -->
     <div class="max-w-3xl" data-reveal>
       <p class="yk-section-label mb-4">Comment ça marche</p>
@@ -137,3 +147,4 @@ const steps = [
     </div>
   </div>
 </section>
+

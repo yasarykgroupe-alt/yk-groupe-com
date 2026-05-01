@@ -1,0 +1,28 @@
+---
+/**
+ * YkMark — Monogramme géométrique YK° — signature de marque YK Groupe.
+ * Le degré (°) symbolise la précision, la calibration, l'excellence mesurée.
+ * Le parent contrôle taille (h-*, w-auto), couleur (text-*) et opacité.
+ */
+interface Props { class?: string; style?: string }
+const { class: className = '', style } = Astro.props;
+---
+<svg
+  class={className}
+  style={style}
+  viewBox="0 0 47 24"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <!-- Y : deux bras diagonaux + tige verticale -->
+  <polyline points="1,2 10,14 19,2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="10" y1="14" x2="10" y2="23" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- K : barre verticale + deux diagonales depuis le centre -->
+  <line x1="26" y1="2" x2="26" y2="23" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="26" y1="13" x2="39" y2="2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="26" y1="13" x2="39" y2="23" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- ° : marque de qualité / calibration -->
+  <circle cx="44" cy="5" r="2.8" stroke="currentColor" stroke-width="1.5"/>
+</svg>

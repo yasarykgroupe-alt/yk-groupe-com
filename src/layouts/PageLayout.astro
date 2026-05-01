@@ -1,6 +1,8 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import type { SeoFrontmatter } from '@lib/seo';
+import YkMark from '@components/ui/YkMark.astro';
+import SectionCorners from '@components/ui/SectionCorners.astro';
 
 interface Props {
   frontmatter: SeoFrontmatter;
@@ -14,8 +16,31 @@ const breadcrumb = frontmatter.schema.breadcrumb ?? [];
 ---
 
 <BaseLayout {frontmatter}>
-  <section class="border-b border-yk-border bg-yk-bg pb-14 pt-10 lg:pb-20 lg:pt-14" aria-labelledby="page-title">
-    <div class="yk-container">
+  <section class="relative overflow-hidden border-b border-yk-border bg-yk-bg pb-14 pt-10 lg:pb-20 lg:pt-14" aria-labelledby="page-title">
+    <!-- ░ Ligne accent en haut de section -->
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <!-- ░ Dot-grid background subtil -->
+    <div class="pointer-events-none absolute inset-0 yk-dot-grid opacity-[0.35]" aria-hidden="true"></div>
+    <!-- ░ Ambient orb top-right -->
+    <div class="pointer-events-none absolute -top-28 -right-20 h-80 w-80 rounded-full" style="background:radial-gradient(circle,rgba(var(--yk-accent-rgb),0.13) 0%,transparent 70%);filter:blur(52px);" aria-hidden="true"></div>
+    <!-- ░ Ambient orb bottom-left -->
+    <div class="pointer-events-none absolute -bottom-16 -left-16 h-64 w-64 rounded-full" style="background:radial-gradient(circle,rgba(var(--yk-accent-rgb),0.07) 0%,transparent 70%);filter:blur(60px);" aria-hidden="true"></div>
+    <!-- ░ Particules géométriques flottantes (desktop) -->
+    <div class="pointer-events-none absolute right-[12%] top-[20%] hidden lg:block" aria-hidden="true">
+      <div class="h-2 w-2 rotate-45 yk-particle-a" style="background:rgba(var(--yk-accent-rgb),0.25);"></div>
+    </div>
+    <div class="pointer-events-none absolute left-[8%] bottom-[25%] hidden lg:block" aria-hidden="true">
+      <div class="h-1.5 w-1.5 rotate-45 yk-particle-b" style="background:rgba(var(--yk-accent-rgb),0.18);"></div>
+    </div>
+    <div class="pointer-events-none absolute right-[30%] bottom-[15%] hidden lg:block" aria-hidden="true">
+      <div class="h-1 w-1 rotate-45 yk-particle-c" style="background:rgba(var(--yk-accent-rgb),0.20);"></div>
+    </div>
+    <!-- ░ Signature YK° watermark (desktop, très discret) -->
+    <YkMark class="pointer-events-none select-none absolute bottom-5 right-6 hidden lg:block w-32 h-auto rotate-[6deg] opacity-[0.055]" style="color:var(--yk-accent);" />
+    <!-- ░ Coins décoratifs viseur -->
+    <SectionCorners />
+
+    <div class="yk-container relative z-10">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-12">
         <!-- Left: breadcrumb + badge + title + subtitle -->
         <div class="lg:max-w-2xl">

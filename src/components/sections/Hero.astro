@@ -1,5 +1,7 @@
 ---
 import Button from '@components/ui/Button.astro';
+import YkMark from '@components/ui/YkMark.astro';
+import SectionCorners from '@components/ui/SectionCorners.astro';
 ---
 
 <section
@@ -32,6 +34,22 @@ import Button from '@components/ui/Button.astro';
       -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
     "
   ></div>
+  <!-- ░ Dot-grid secondaire (accent) -->
+  <div class="pointer-events-none absolute inset-0 opacity-25 yk-dot-grid" aria-hidden="true"></div>
+  <!-- ░ Coins décoratifs viseur (blanc sur fond sombre) -->
+  <SectionCorners opacity={12} size={24} />
+  <!-- ░ Particules géométriques flottantes -->
+  <div class="pointer-events-none absolute left-[14%] top-[18%] hidden lg:block" aria-hidden="true">
+    <div class="h-2.5 w-2.5 rotate-45 yk-particle-a" style="background:rgba(0,224,255,0.3);"></div>
+  </div>
+  <div class="pointer-events-none absolute left-[42%] bottom-[22%] hidden lg:block" aria-hidden="true">
+    <div class="h-1.5 w-1.5 rotate-45 yk-particle-b" style="background:rgba(0,224,255,0.22);"></div>
+  </div>
+  <div class="pointer-events-none absolute right-[18%] top-[35%] hidden lg:block" aria-hidden="true">
+    <div class="h-2 w-2 rotate-45 yk-particle-c" style="background:rgba(167,139,250,0.25);"></div>
+  </div>
+  <!-- ░ Signature YK° watermark discrète bas-gauche -->
+  <YkMark class="pointer-events-none select-none absolute bottom-10 left-8 hidden lg:block w-20 h-auto opacity-[0.07] text-white rotate-[-4deg]" />
 
   <div class="yk-container relative z-10 w-full">
     <div class="grid lg:grid-cols-[54%_46%] lg:gap-10 lg:items-center">
