@@ -31,9 +31,8 @@ export default defineConfig({
   build: {
     format: 'directory',
     // 'auto' : inline les feuilles de style légères (<4 KB) dans <head>, externalise
-    // le reste. 'always' faisait gonfler le HTML à 100+ KB (Tailwind complet inline).
-    // CLAUDE.md cible HTML < 80 KB pré-Brotli — on garde le CSS critical inline et
-    // on charge Tailwind compilé via <link> (cache HTTP réutilisable cross-pages).
+    // le reste. 'always' faisait gonfler le HTML à 120+ KB (trop grand, cible 80KB).
+    // Tailwind compilé chargé via <link> (cache HTTP réutilisable cross-pages).
     inlineStylesheets: 'auto',
   },
   vite: {
@@ -50,8 +49,8 @@ export default defineConfig({
       filter: (page) => !page.includes('/v9ex67b/') && !page.includes('/api/'),
       // Routes SSR (prerender=false) ne sont pas découvertes automatiquement par
       // @astrojs/sitemap : on les ajoute explicitement ici.
+      // Note : index.astro est désormais prerender=true → auto-découvert, retiré des customPages.
       customPages: [
-        'https://yk-groupe.com/',
         'https://yk-groupe.com/contact/',
         'https://yk-groupe.com/nos-realisations/',
       ],
