@@ -78,6 +78,13 @@ export const organizationSchema = {
     'https://www.instagram.com/yk_groupe',
     'https://www.linkedin.com/company/yk-groupe',
   ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+33635061066',
+    contactType: 'customer service',
+    areaServed: 'FR',
+    availableLanguage: 'French',
+  },
 } as const;
 
 // ─── LocalBusiness (page d'accueil et contact) ────────────────
@@ -285,6 +292,8 @@ export const founderPersonSchema = {
     postalCode: '63360',
     addressCountry: 'FR',
   },
+  email: 'contact@yk-groupe.com',
+  telephone: '+33635061066',
   sameAs: [
     'https://www.linkedin.com/company/yk-groupe',
     'https://www.facebook.com/ykgroupe',

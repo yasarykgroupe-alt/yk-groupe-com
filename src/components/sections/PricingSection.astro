@@ -257,7 +257,7 @@ const plans = FALLBACK_PLANS[service] ?? [];
     </div>
 
     <!-- Plans grid -->
-    <div class="grid gap-6 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {plans.map((plan, planIndex) => {
         const [blobFrom, blobTo] = BLOB_PAIRS[planIndex] ?? BLOB_PAIRS[0];
         const iconHtml = SERVICE_ICONS[service] ?? '';

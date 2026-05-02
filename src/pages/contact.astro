@@ -117,7 +117,7 @@ const SERVICES = [
 
       <!-- ─── Panneau Message ──────────────────────────────────────────────── -->
       <div id="panel-message" role="tabpanel" aria-labelledby="tab-message" tabindex="0">
-        <div class="grid gap-10 md:grid-cols-[1fr_320px] md:items-start md:gap-12 lg:grid-cols-[1fr_380px] lg:gap-20">
+        <div class="grid gap-6 md:grid-cols-[1fr_320px] md:items-start md:gap-12 lg:grid-cols-[1fr_380px] lg:gap-20">
           <!-- Formulaire -->
           <div data-reveal>
             <form id="contact-form" novalidate aria-label="Formulaire de contact" class="space-y-6">
@@ -126,7 +126,7 @@ const SERVICES = [
                 <label for="hp-website">Ne pas remplir</label>
                 <input type="text" id="hp-website" name="hp_website" tabindex="-1" autocomplete="off" />
               </div>
-              <div class="grid gap-6 sm:grid-cols-2">
+              <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
                   <label for="name" class="mb-2 block text-sm font-semibold text-yk-text">
                     Votre nom <span class="text-yk-error" aria-hidden="true">*</span>
@@ -309,7 +309,7 @@ const SERVICES = [
 </PageLayout>
 
 {turnstileSiteKey && (
-  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer />
 )}
 
 <style>
