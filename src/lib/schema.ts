@@ -115,7 +115,7 @@ export const localBusinessSchema = {
     'https://www.facebook.com/ykgroupe',
     'https://www.instagram.com/yk_groupe',
     'https://www.linkedin.com/company/yk-groupe',
-    'https://g.page/yk-groupe',
+    'https://share.google/KsbGlbbG8nqofCRsN',
   ],
   knowsAbout: [
     'Création de site internet',
