@@ -78,10 +78,13 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return json({ success: true, message: 'Message envoyé.' });
   }
 
-  // Vérification Turnstile
+  // Vérification Turnstile — si secret configuré, le token est obligatoire
   const turnstileSecret =
     locals.runtime?.env?.TURNSTILE_SECRET_KEY ?? import.meta.env.TURNSTILE_SECRET_KEY;
-  if (turnstileSecret && turnstile) {
+  if (turnstileSecret) {
+    if (!turnstile) {
+      return json({ error: 'Validation anti-spam requise. Veuillez réessayer.' }, 422);
+    }
     const valid = await verifyTurnstile(turnstile, turnstileSecret);
     if (!valid) {
       return json({ error: 'Validation anti-spam échouée. Veuillez réessayer.' }, 422);
