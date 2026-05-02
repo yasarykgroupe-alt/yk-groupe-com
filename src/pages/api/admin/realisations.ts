@@ -3,6 +3,7 @@ export const prerender = false;
 import type { APIRoute } from 'astro';
 import { z } from 'zod';
 import { isAdmin } from '@lib/admin-auth';
+import { logger } from '@lib/logger';
 import { checkOrigin } from '@lib/security';
 
 const json = (data: unknown, status = 200) =>
@@ -70,7 +71,7 @@ export const GET: APIRoute = async ({ locals, cookies }) => {
       .all<RealisationRow>();
     return json({ realisations: rows.results ?? [] });
   } catch (e) {
-    console.error('[realisations GET]', e);
+    logger.error('admin_realisations_get_error', { error: e instanceof Error ? e.message : String(e) });
     return json({ error: 'Une erreur technique est survenue' }, 500);
   }
 };
@@ -113,7 +114,7 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
       .run();
     return json({ success: true, id: result.meta.last_row_id });
   } catch (e) {
-    console.error('[realisations POST]', e);
+    logger.error('admin_realisations_post_error', { error: e instanceof Error ? e.message : String(e) });
     return json({ error: 'Une erreur technique est survenue' }, 500);
   }
 };
@@ -160,7 +161,7 @@ export const PUT: APIRoute = async ({ request, locals, cookies }) => {
       .run();
     return json({ success: true });
   } catch (e) {
-    console.error('[realisations PUT]', e);
+    logger.error('admin_realisations_put_error', { error: e instanceof Error ? e.message : String(e) });
     return json({ error: 'Une erreur technique est survenue' }, 500);
   }
 };
@@ -184,7 +185,7 @@ export const DELETE: APIRoute = async ({ request, locals, cookies }) => {
     await db.prepare('DELETE FROM realisations WHERE id = ?').bind(parsed.data.id).run();
     return json({ success: true });
   } catch (e) {
-    console.error('[realisations DELETE]', e);
+    logger.error('admin_realisations_delete_error', { error: e instanceof Error ? e.message : String(e) });
     return json({ error: 'Une erreur technique est survenue' }, 500);
   }
 };

@@ -3,6 +3,7 @@ export const prerender = false;
 import type { APIRoute } from 'astro';
 import { isAdmin } from '@lib/admin-auth';
 import { checkOrigin } from '@lib/security';
+import { logger } from '@lib/logger';
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -148,12 +149,12 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
     const res = await putR2(key, buffer, detectedMime, accessKeyId, secretKey, accountId);
     if (!res.ok) {
       const text = await res.text();
-      console.error('[upload] R2 error', res.status, text);
+      logger.error('admin_upload_r2_error', { status: res.status, body: text.slice(0, 200) });
       return json({ error: 'Une erreur technique est survenue' }, 500);
     }
     return json({ success: true, url: `${r2PublicUrl}/${key}` });
   } catch (e) {
-    console.error('[upload]', e);
+    logger.error('admin_upload_error', { error: e instanceof Error ? e.message : String(e) });
     return json({ error: 'Une erreur technique est survenue' }, 500);
   }
 };
@@ -187,7 +188,7 @@ export const DELETE: APIRoute = async ({ request, locals, cookies }) => {
     await bucket.delete(key);
     return json({ success: true });
   } catch (e) {
-    console.error('[upload DELETE]', e);
+    logger.error('admin_upload_delete_error', { error: e instanceof Error ? e.message : String(e) });
     return json({ error: 'Une erreur technique est survenue' }, 500);
   }
 };

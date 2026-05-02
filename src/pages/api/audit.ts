@@ -3,6 +3,7 @@ export const prerender = false;
 import type { APIRoute } from 'astro';
 import { z } from 'zod';
 import { checkOrigin, checkRateLimit } from '@lib/security';
+import { logger } from '@lib/logger';
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  /api/audit — Audit SEO via Google PageSpeed Insights API
@@ -241,7 +242,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       // Extraire le message d'erreur PSI si possible
       let psiMsg = '';
       try { psiMsg = (JSON.parse(txt) as { error?: { message?: string } }).error?.message ?? ''; } catch { /* ignore */ }
-      console.error('[api/audit] PSI HTTP', res.status, txt.slice(0, 400));
+      logger.error('audit_psi_http_error', { status: res.status, body: txt.slice(0, 400) });
 
       if (res.status === 429) {
         return json(
@@ -262,7 +263,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     }
     const data = (await res.json()) as { lighthouseResult?: LighthouseResult; error?: { message?: string } };
     if (data.error) {
-      console.error('[api/audit] PSI error in body', data.error);
+      logger.error('audit_psi_body_error', { error: data.error?.message ?? 'unknown' });
       return json({ error: data.error.message ?? 'Erreur PageSpeed Insights' }, 502);
     }
     if (!data.lighthouseResult) {
@@ -271,7 +272,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     lhr = data.lighthouseResult;
   } catch (e) {
     const isTimeout = e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError');
-    console.error('[api/audit] fetch failed', e);
+    logger.error('audit_fetch_failed', { error: e instanceof Error ? e.message : String(e) });
     return json(
       { error: isTimeout
           ? 'L\'analyse a dépassé 25 secondes. Le site cible est peut-être trop lent ou inaccessible depuis Google.'

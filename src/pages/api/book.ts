@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { getDb, getAvailableSlots, createBooking, getSettings } from '@lib/db';
 import { sendBookingEmails } from '@lib/booking-email';
 import { checkOrigin, checkRateLimit } from '@lib/security';
+import { logger } from '@lib/logger';
 
 const BookingSchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date invalide'),
@@ -17,6 +18,7 @@ const BookingSchema = z.object({
 });
 
 export const POST: APIRoute = async ({ request, locals }) => {
+  const t0 = performance.now();
   const json = (data: unknown, status = 200) =>
     new Response(JSON.stringify(data), {
       status,
@@ -125,10 +127,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
         token,
       });
     } catch (err) {
-      console.error('[/api/book] Email error:', err);
-      // Le rendez-vous est créé — on retourne success même si l'email échoue
+      logger.error('book_email_error', { error: err instanceof Error ? err.message : String(err), ip, date, time });
     }
   }
 
+  logger.info('book_created', { ip, date, time, service: service ?? null, durationMs: Math.round(performance.now() - t0) });
   return json({ success: true, token, message: 'Rendez-vous confirmé ! Un email de confirmation vous a été envoyé.' });
 };

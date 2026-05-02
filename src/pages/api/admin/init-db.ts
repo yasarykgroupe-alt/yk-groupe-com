@@ -3,6 +3,7 @@ export const prerender = false;
 import type { APIRoute } from 'astro';
 import { isAdmin } from '@lib/admin-auth';
 import { checkOrigin } from '@lib/security';
+import { logger } from '@lib/logger';
 
 // SQL inliné (impossible de lire des fichiers à runtime dans un Worker Cloudflare)
 const SCHEMA = [
@@ -218,7 +219,7 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
     await db.batch(SCHEMA.map((sql) => db.prepare(sql)));
     return json({ success: true, message: 'Base de données initialisée avec succès.' });
   } catch (err) {
-    console.error('[init-db]', err);
+    logger.error('init_db_error', { error: err instanceof Error ? err.message : String(err) });
     return json({ error: 'Une erreur technique est survenue' }, 500);
   }
 };

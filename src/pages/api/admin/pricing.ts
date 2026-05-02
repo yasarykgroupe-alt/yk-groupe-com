@@ -3,6 +3,7 @@ export const prerender = false;
 import type { APIRoute } from 'astro';
 import { z } from 'zod';
 import { isAdmin } from '@lib/admin-auth';
+import { logger } from '@lib/logger';
 import { checkOrigin } from '@lib/security';
 
 const json = (data: unknown, status = 200) =>
@@ -94,7 +95,7 @@ export const GET: APIRoute = async ({ url, locals, cookies }) => {
       })),
     });
   } catch (e) {
-    console.error('[admin/pricing GET]', e);
+    logger.error('admin_pricing_get_error', { error: e instanceof Error ? e.message : String(e) });
     return json({ error: 'Erreur technique' }, 500);
   }
 };
@@ -134,7 +135,7 @@ export const PUT: APIRoute = async ({ request, locals, cookies }) => {
       .run();
     return json({ success: true });
   } catch (e) {
-    console.error('[admin/pricing PUT]', e);
+    logger.error('admin_pricing_put_error', { error: e instanceof Error ? e.message : String(e) });
     return json({ error: 'Erreur technique' }, 500);
   }
 };
@@ -169,7 +170,7 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
       .run();
     return json({ success: true, id: result.meta.last_row_id });
   } catch (e) {
-    console.error('[admin/pricing POST feature]', e);
+    logger.error('admin_pricing_post_feature_error', { error: e instanceof Error ? e.message : String(e) });
     return json({ error: 'Erreur technique' }, 500);
   }
 };
@@ -193,7 +194,7 @@ export const DELETE: APIRoute = async ({ request, locals, cookies }) => {
     await db.prepare('DELETE FROM pricing_features WHERE id = ?').bind(parsed.data.id).run();
     return json({ success: true });
   } catch (e) {
-    console.error('[admin/pricing DELETE feature]', e);
+    logger.error('admin_pricing_delete_feature_error', { error: e instanceof Error ? e.message : String(e) });
     return json({ error: 'Erreur technique' }, 500);
   }
 };

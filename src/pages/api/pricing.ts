@@ -1,6 +1,7 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
+import { logger } from '@lib/logger';
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -74,7 +75,7 @@ export const GET: APIRoute = async ({ url, locals }) => {
       })),
     });
   } catch (e) {
-    console.error('[/api/pricing GET]', e);
+    logger.error('pricing_error', { error: e instanceof Error ? e.message : String(e), service });
     return json({ error: 'Erreur technique' }, 500);
   }
 };

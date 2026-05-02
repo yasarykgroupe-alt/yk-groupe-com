@@ -3,6 +3,7 @@ export const prerender = false;
 import type { APIRoute } from 'astro';
 import { getDb, getAvailableSlots } from '@lib/db';
 import { checkRateLimit } from '@lib/security';
+import { logger } from '@lib/logger';
 
 export const GET: APIRoute = async ({ request, locals, url }) => {
   const json = (data: unknown, status = 200) =>
@@ -47,7 +48,7 @@ export const GET: APIRoute = async ({ request, locals, url }) => {
       },
     });
   } catch (err) {
-    console.error('[/api/slots]', err);
+    logger.error('slots_error', { error: err instanceof Error ? err.message : String(err), ip, date });
     return json({ error: 'Erreur serveur' }, 500);
   }
 };

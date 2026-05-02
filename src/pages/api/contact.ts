@@ -4,6 +4,7 @@ import type { APIRoute } from 'astro';
 import { z } from 'zod';
 import { Resend } from 'resend';
 import { checkOrigin, checkRateLimit, escapeHtml } from '@lib/security';
+import { logger } from '@lib/logger';
 
 const ContactSchema = z.object({
   name: z.string().min(2).max(100),
@@ -30,6 +31,7 @@ async function verifyTurnstile(token: string, secret: string): Promise<boolean> 
 }
 
 export const POST: APIRoute = async ({ request, locals }) => {
+  const t0 = performance.now();
   const json = (data: unknown, status = 200) =>
     new Response(JSON.stringify(data), {
       status,
@@ -133,7 +135,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     });
 
     if (error) {
-      console.error('[contact API] Resend error:', JSON.stringify(error));
+      logger.error('contact_resend_error', { error: JSON.stringify(error), ip });
       return json({ error: "Erreur d'envoi. Veuillez réessayer ou nous contacter par téléphone." }, 500);
     }
 
@@ -169,8 +171,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
 </div>`,
     });
   } else {
-    console.warn('[contact API] Message reçu (Resend non configuré)');
+    logger.warn('contact_resend_not_configured', { ip });
   }
 
+  logger.info('contact_sent', { ip, durationMs: Math.round(performance.now() - t0) });
   return json({ success: true, message: 'Message envoyé. On vous répondra sous 24h.' });
 };
