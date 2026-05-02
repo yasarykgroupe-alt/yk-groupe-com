@@ -136,6 +136,38 @@ export const POST: APIRoute = async ({ request, locals }) => {
       console.error('[contact API] Resend error:', JSON.stringify(error));
       return json({ error: "Erreur d'envoi. Veuillez réessayer ou nous contacter par téléphone." }, 500);
     }
+
+    // Confirmation à l'utilisateur
+    await resend.emails.send({
+      from: emailFrom,
+      to: email,
+      replyTo: emailTo,
+      subject: '✅ Message reçu — YK Groupe vous répond sous 24h',
+      html: `
+<div style="font-family:'Montserrat Variable','Montserrat',system-ui,sans-serif;max-width:600px;margin:0 auto;background:#07080D;color:#F4F5FA;padding:40px 32px;border-radius:16px;border:1px solid #22253A">
+  <div style="text-align:center;margin-bottom:32px">
+    <img src="${import.meta.env.PUBLIC_SITE_URL ?? 'https://yk-groupe.com'}/images/logo-yk-groupe-white.png" alt="YK Groupe" height="36" style="display:block;margin:0 auto"/>
+  </div>
+  <h2 style="color:#00E0FF;font-size:20px;margin:0 0 8px">Message bien reçu ✅</h2>
+  <p style="color:#C9CCE0;font-size:14px;line-height:1.7;margin:0 0 24px">
+    Bonjour ${escapeHtml(name)},<br/><br/>
+    Merci pour votre message. Notre équipe reviendra vers vous <strong style="color:#F4F5FA">sous 24h</strong> (jours ouvrés).
+  </p>
+  <div style="background:#101119;border:1px solid #22253A;border-radius:12px;padding:18px 20px;margin-bottom:24px">
+    <p style="margin:0 0 6px;color:#8A8FAA;font-size:12px;text-transform:uppercase;letter-spacing:1px">Votre message</p>
+    <p style="margin:0;color:#C9CCE0;font-size:14px;white-space:pre-wrap">${escapeHtml(message)}</p>
+  </div>
+  <p style="color:#8A8FAA;font-size:13px;line-height:1.6;margin:0 0 24px">
+    En attendant, vous pouvez consulter nos réalisations ou nous appeler directement :<br/>
+    <a href="tel:+33635061066" style="color:#00E0FF">06 35 06 10 66</a>
+  </p>
+  <hr style="border:none;border-top:1px solid #22253A;margin:24px 0"/>
+  <p style="font-size:12px;color:#8A8FAA;text-align:center;margin:0">
+    YK Groupe · Agence digitale · Gerzat / Clermont-Ferrand<br/>
+    <a href="${import.meta.env.PUBLIC_SITE_URL ?? 'https://yk-groupe.com'}" style="color:#8A8FAA">yk-groupe.com</a>
+  </p>
+</div>`,
+    });
   } else {
     console.warn('[contact API] Message reçu (Resend non configuré)');
   }
