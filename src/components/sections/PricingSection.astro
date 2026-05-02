@@ -197,6 +197,29 @@ const SERVICE_ICONS: Record<string, string> = {
     <line x1="-8"  y1="-20" x2="-28" y2="-9"  stroke="currentColor" stroke-width="1.4" stroke-opacity="0.35"/>`,
 };
 
+/**
+ * Décorations orbitales par tier — progression visuelle Essentiel → Pro → Sur mesure.
+ * Placées après l'icône (couche supérieure) via set:html dans <g style={iconColor}>.
+ */
+const TIER_DECOS: string[] = [
+  // Tier 0 — aucune décoration : design épuré pour l'offre d'entrée
+  '',
+
+  // Tier 1 — anneau orbital discret (card Populaire)
+  `<circle cx="0" cy="0" r="60" fill="none" stroke="currentColor"
+    stroke-width="0.8" stroke-opacity="0.32" stroke-dasharray="4 7"/>`,
+
+  // Tier 2 — anneau orbital + 3 étoiles aux points cardinaux du blob (offre premium)
+  `<circle cx="0" cy="0" r="64" fill="none" stroke="currentColor"
+    stroke-width="1" stroke-opacity="0.4" stroke-dasharray="3 6"/>
+   <path d="M 0,-74 L 2,-69 L 6,-68 L 2,-67 L 0,-62 L -2,-67 L -6,-68 L -2,-69 Z"
+    fill="currentColor" fill-opacity="0.75"/>
+   <path d="M 57,-36 L 59,-31 L 63,-30 L 59,-29 L 57,-24 L 55,-29 L 51,-30 L 55,-31 Z"
+    fill="currentColor" fill-opacity="0.52"/>
+   <path d="M 57,24 L 59,29 L 63,30 L 59,31 L 57,36 L 55,31 L 51,30 L 55,29 Z"
+    fill="currentColor" fill-opacity="0.4"/>`,
+];
+
 const {
   service,
   heading = 'Une formule pour<br />chaque projet',
@@ -239,15 +262,20 @@ const plans = FALLBACK_PLANS[service] ?? [];
         const [blobFrom, blobTo] = BLOB_PAIRS[planIndex] ?? BLOB_PAIRS[0];
         const iconHtml = SERVICE_ICONS[service] ?? '';
         const animDur = `${6 + planIndex * 1.5}s`;
-        // Couleurs adaptées au thème : accent visible sur fond sombre pour toutes les cards.
-        // La card highlight (populaire) est plus lumineuse pour marquer la hiérarchie.
-        const glowOpacity  = plan.highlight ? '0.22' : '0.1';
-        const blobStyle    = plan.highlight
-          ? 'fill:rgba(var(--yk-accent-rgb),0.24);stroke:rgba(var(--yk-accent-rgb),0.55);stroke-width:1.2;'
-          : 'fill:rgba(var(--yk-accent-rgb),0.12);stroke:rgba(var(--yk-accent-rgb),0.32);stroke-width:0.8;';
-        const iconColor    = plan.highlight
-          ? 'color:rgba(var(--yk-accent-rgb),1);'
-          : 'color:rgba(var(--yk-accent-rgb),0.82);';
+        // Progression visuelle Essentiel (0) → Pro/highlight (1) → Sur mesure/Premium (2)
+        const glowOpacity = (['0.08','0.22','0.16'] as const)[planIndex] ?? '0.1';
+        const blobStyle = ([
+          'fill:rgba(var(--yk-accent-rgb),0.1);stroke:rgba(var(--yk-accent-rgb),0.28);stroke-width:0.8;',
+          'fill:rgba(var(--yk-accent-rgb),0.24);stroke:rgba(var(--yk-accent-rgb),0.55);stroke-width:1.2;',
+          'fill:rgba(var(--yk-accent-rgb),0.15);stroke:rgba(var(--yk-accent-rgb),0.42);stroke-width:1;',
+        ] as const)[planIndex] ?? 'fill:rgba(var(--yk-accent-rgb),0.1);stroke:rgba(var(--yk-accent-rgb),0.28);stroke-width:0.8;';
+        const iconColor = ([
+          'color:rgba(var(--yk-accent-rgb),0.7);',
+          'color:rgba(var(--yk-accent-rgb),1);',
+          'color:rgba(var(--yk-accent-rgb),0.9);',
+        ] as const)[planIndex] ?? 'color:rgba(var(--yk-accent-rgb),0.7);';
+        const iconScale = planIndex === 0 ? 'scale(0.82)' : undefined;
+        const tierDeco  = TIER_DECOS[planIndex] ?? '';
         return (
           <div
             class:list={[
@@ -293,10 +321,17 @@ const plans = FALLBACK_PLANS[service] ?? [];
                   />
                 </path>
 
-                <!-- Icône service -->
-                <g fill="none" style={iconColor}>
+                <!-- Icône service (tier 0 : réduite à 82% pour signaler l'entrée de gamme) -->
+                <g fill="none" style={iconColor} transform={iconScale}>
                   <Fragment set:html={iconHtml} />
                 </g>
+
+                <!-- Décoration orbitale par tier (rien / anneau / anneau + étoiles) -->
+                {tierDeco && (
+                  <g style={iconColor}>
+                    <Fragment set:html={tierDeco} />
+                  </g>
+                )}
               </svg>
             </div>
 
