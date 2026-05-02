@@ -27,6 +27,10 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
     return json({ error: 'Trop de tentatives. Réessayez dans 15 minutes.' }, 429);
   }
 
+  if (!request.headers.get('content-type')?.includes('application/json')) {
+    return json({ error: 'Content-Type invalide' }, 400);
+  }
+
   let body: { password?: string };
   try {
     body = (await request.json()) as { password?: string };

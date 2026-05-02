@@ -149,6 +149,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return json({ error: 'Limite atteinte (5 audits/heure). Réessayez plus tard.' }, 429);
   }
 
+  if (!request.headers.get('content-type')?.includes('application/json')) {
+    return json({ error: 'Content-Type invalide' }, 400);
+  }
+
   let body: unknown;
   try {
     body = await request.json();

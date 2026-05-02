@@ -41,6 +41,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return json({ error: 'Trop de tentatives. Veuillez réessayer dans une heure.' }, 429);
   }
 
+  if (!request.headers.get('content-type')?.includes('application/json')) {
+    return json({ error: 'Content-Type invalide' }, 400);
+  }
+
   let body: unknown;
   try {
     body = await request.json();
