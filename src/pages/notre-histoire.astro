@@ -186,7 +186,7 @@ const milestones = [
               data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
             >
               <!-- Numéro décoratif en fond -->
-              <span class="pointer-events-none absolute bottom-3 right-4 select-none text-6xl font-black leading-none tabular-nums" style="color: color-mix(in srgb, var(--yk-accent) 5%, transparent);" aria-hidden="true">
+              <span class="pointer-events-none absolute bottom-3 right-4 select-none text-4xl md:text-6xl font-black leading-none tabular-nums" style="color: color-mix(in srgb, var(--yk-accent) 5%, transparent);" aria-hidden="true">
                 {String(idx + 1).padStart(2, '0')}
               </span>
               <div class="mb-5 flex items-center gap-3">
@@ -261,7 +261,7 @@ const milestones = [
                   <!-- Année flottante en arrière-plan -->
                   <span
                     class={`pointer-events-none absolute select-none font-black leading-none text-yk-text/[0.04] ${i % 2 === 0 ? 'right-8 lg:right-10' : 'left-0 lg:left-10'}`}
-                    style="font-size: clamp(4rem, 10vw, 7rem); top: -0.5rem;"
+                    style="font-size: clamp(1.5rem, 8vw, 7rem); top: -0.5rem;"
                     aria-hidden="true"
                   >{m.year}</span>
 
@@ -305,7 +305,7 @@ const milestones = [
           <!-- Glow -->
           <div class="pointer-events-none absolute -left-10 top-1/2 h-48 w-48 -translate-y-1/2 rounded-full" style="background: radial-gradient(circle, color-mix(in srgb, var(--yk-accent) 15%, transparent), transparent 70%); filter: blur(40px);" aria-hidden="true"></div>
           <!-- Guillemet -->
-          <span class="pointer-events-none absolute right-6 top-4 select-none font-black leading-none" style="font-size: 9rem; color: color-mix(in srgb, var(--yk-accent) 5%, transparent); font-family: Georgia, serif; line-height: 1;" aria-hidden="true">"</span>
+          <span class="pointer-events-none absolute right-6 top-4 select-none font-black leading-none" style="font-size: clamp(2.5rem, 12vw, 9rem); color: color-mix(in srgb, var(--yk-accent) 5%, transparent); font-family: Georgia, serif; line-height: 1;" aria-hidden="true">"</span>
           <div class="relative">
             <p class="text-xl font-semibold leading-relaxed text-yk-text md:text-2xl">
               "Un site web n'est pas une dépense — c'est le meilleur commercial que vous ayez jamais eu. Il travaille 24h/24, 7j/7, et ne prend jamais de vacances."

@@ -175,7 +175,7 @@ const services = [
 <style>
   .yk-deco-num::before {
     content: attr(data-num);
-    font-size: 6rem;
+    font-size: clamp(2rem, 6vw, 6rem);
     font-weight: 900;
     line-height: 1;
     color: color-mix(in srgb, var(--yk-text) 5%, transparent);

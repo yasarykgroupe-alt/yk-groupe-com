@@ -65,7 +65,7 @@ const trust = trustItems ?? defaultTrust;
                     {i === breadcrumb.length - 1 ? (
                       <span class="font-medium text-yk-accent opacity-80" aria-current="page">{item.name}</span>
                     ) : (
-                      <a href={item.url} class="text-yk-text-dim transition-colors hover:text-yk-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-yk-accent rounded">
+                      <a href={item.url} class="inline-flex items-center min-h-[44px] text-yk-text-dim transition-colors hover:text-yk-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-yk-accent rounded">
                         {item.name}
                       </a>
                     )}
@@ -105,7 +105,7 @@ const trust = trustItems ?? defaultTrust;
             ))}
             <a
               href="/contact/"
-              class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition-all hover:opacity-80"
+              class="inline-flex items-center gap-1.5 rounded-full px-3 py-3 text-[11px] font-bold transition-all hover:opacity-80 min-h-[44px]"
               style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent); border: 1px solid color-mix(in srgb, var(--yk-accent) 28%, transparent);"
             >
               Devis gratuit →

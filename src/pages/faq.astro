@@ -164,7 +164,7 @@ const frontmatter: SeoFrontmatter = {
           {faqCategories.map((cat) => (
             <a
               href={`#faq-cat-${cat.id}`}
-              class="flex-shrink-0 rounded-full border border-yk-border bg-yk-surface px-3 py-1.5 text-xs font-semibold text-yk-text-2 transition-all hover:border-yk-accent/40 hover:bg-yk-accent/8 hover:text-yk-accent"
+              class="flex-shrink-0 inline-flex items-center rounded-full border border-yk-border bg-yk-surface px-3 py-3 text-xs font-semibold text-yk-text-2 transition-all hover:border-yk-accent/40 hover:bg-yk-accent/8 hover:text-yk-accent min-h-[44px]"
             >
               {cat.label}
               <span class="ml-1 text-yk-text-dim">({cat.items.length})</span>
