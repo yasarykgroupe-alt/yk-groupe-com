@@ -2,13 +2,24 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { getDb, getAvailableSlots } from '@lib/db';
+import { checkRateLimit } from '@lib/security';
 
-export const GET: APIRoute = async ({ locals, url }) => {
+export const GET: APIRoute = async ({ request, locals, url }) => {
   const json = (data: unknown, status = 200) =>
     new Response(JSON.stringify(data), {
       status,
       headers: { 'Content-Type': 'application/json' },
     });
+
+  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  const allowed = await checkRateLimit({
+    kv: locals.runtime?.env?.RATE_LIMIT,
+    ip,
+    key: 'slots',
+    limit: 30,
+    windowSeconds: 60,
+  });
+  if (!allowed) return json({ error: 'Trop de requêtes. Réessayez dans une minute.' }, 429);
 
   const date = url.searchParams.get('date');
   if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {

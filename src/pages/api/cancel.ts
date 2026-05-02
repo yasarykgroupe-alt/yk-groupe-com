@@ -2,7 +2,7 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { getDb } from '@lib/db';
-import { checkOrigin, escapeHtml } from '@lib/security';
+import { checkOrigin, checkRateLimit, escapeHtml } from '@lib/security';
 
 const html = (body: string, status = 200) =>
   new Response(body, { status, headers: { 'Content-Type': 'text/html;charset=UTF-8' } });
@@ -103,6 +103,18 @@ export const GET: APIRoute = async ({ url, locals }) => {
 export const POST: APIRoute = async ({ request, url, locals }) => {
   if (!checkOrigin(request)) {
     return html(page('❌', 'Requête non autorisée', 'Origine non autorisée.', '#8A8FAA'), 403);
+  }
+
+  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  const allowed = await checkRateLimit({
+    kv: locals.runtime?.env?.RATE_LIMIT,
+    ip,
+    key: 'cancel',
+    limit: 5,
+    windowSeconds: 900,
+  });
+  if (!allowed) {
+    return html(page('⏳', 'Trop de tentatives', 'Réessayez dans 15 minutes.', '#FBBF24'), 429);
   }
 
   const token = url.searchParams.get('token');
