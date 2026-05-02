@@ -45,7 +45,7 @@ const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     <!-- Preconnect CDN assets (images R2, scripts externes) -->
     <link rel="preconnect" href="https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev" crossorigin />
     <link rel="preconnect" href="https://cdn.trustindex.io" crossorigin />
-    <link rel="dns-prefetch" href="https://challenges.cloudflare.com" />
+    <link rel="preconnect" href="https://challenges.cloudflare.com" crossorigin />
     <link rel="dns-prefetch" href="https://maps.googleapis.com" />
 
     <!-- Cloudflare Web Analytics (RGPD-friendly, zéro cookie) -->
@@ -92,6 +92,7 @@ const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
           href="/contact/"
           class="flex-shrink-0 yk-btn-primary !py-2.5 !px-4 !text-xs !rounded-xl !min-h-[44px]"
           tabindex="-1"
+          aria-label="Demander un devis gratuit"
         >
           Demander →
         </a>
