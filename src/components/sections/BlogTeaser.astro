@@ -1,31 +1,13 @@
 ---
-/**
- * BlogTeaser — section accueil affichant les 3 derniers articles de blog.
- * Priorise les articles marqués featured:true, sinon les 3 plus récents.
- * Si la collection est vide, la section n'est pas rendue.
- */
-import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
+import { getArticles } from '@lib/blog';
+import type { BlogArticle } from '@lib/blog';
 
-// Récupérer tous les articles
-const allPosts = await getCollection('blog');
+const db = Astro.locals.runtime?.env?.DB;
+const articles: BlogArticle[] = db
+  ? await getArticles(db, { status: 'published', limit: 3 })
+  : [];
+const hasPosts = articles.length > 0;
 
-// Prioriser les featured, puis les plus récents pour compléter jusqu'à 3
-const featured = allPosts
-  .filter((p) => p.data.featured)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-const nonFeatured = allPosts
-  .filter((p) => !p.data.featured)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-const posts = [...featured, ...nonFeatured].slice(0, 3);
-
-// Guard : section masquée si aucun article
-const hasPosts = posts.length > 0;
-
-// Couleurs par catégorie — utilisent des CSS variables adaptatives (light/dark)
-// définies dans globals.css → garantit un ratio WCAG AA ≥ 4.5:1 dans les deux thèmes.
 const categoryColors: Record<string, { bg: string; text: string }> = {
   'Création web':       { bg: 'var(--yk-cat-creation-bg)', text: 'var(--yk-cat-creation)' },
   'SEO':                { bg: 'var(--yk-cat-seo-bg)',      text: 'var(--yk-cat-seo)' },
@@ -34,16 +16,17 @@ const categoryColors: Record<string, { bg: string; text: string }> = {
   'Conseils digitaux':  { bg: 'var(--yk-cat-conseils-bg)', text: 'var(--yk-cat-conseils)' },
 };
 
-function getCatStyle(cat: string): { bg: string; text: string } {
-  return categoryColors[cat] ?? { bg: 'rgba(var(--yk-accent-rgb),0.10)', text: 'var(--yk-accent)' };
+function getCatStyle(cat: string | null): { bg: string; text: string } {
+  const fallback = { bg: 'rgba(var(--yk-accent-rgb),0.10)', text: 'var(--yk-accent)' };
+  if (!cat) return fallback;
+  return categoryColors[cat] ?? fallback;
 }
 
-function formatDate(d: Date): string {
+function formatDate(iso: string | null | undefined): string {
+  if (!iso) return '';
   return new Intl.DateTimeFormat('fr-FR', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  }).format(d);
+    year: 'numeric', month: 'short', day: 'numeric',
+  }).format(new Date(iso));
 }
 ---
 
@@ -87,38 +70,25 @@ function formatDate(d: Date): string {
 
       <!-- Grille 3 cards -->
       <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
-        {posts.map((post, i) => {
-          const cat = getCatStyle(post.data.category);
+        {articles.map((article, i) => {
+          const cat = getCatStyle(article.category_name);
+          const dateStr = formatDate(article.published_at ?? article.created_at);
           return (
             <li data-reveal data-reveal-delay={String(i + 1)}>
-              <article class="yk-blog-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface transition-all duration-300 hover:border-yk-accent/40 hover:-translate-y-1" style="hover-shadow:0 16px 40px rgba(var(--yk-accent-rgb),.08);">
+              <article class="yk-blog-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface transition-all duration-300 hover:border-yk-accent/40 hover:-translate-y-1">
 
                 <!-- Image ou placeholder -->
-                {post.data.image ? (
+                {article.featured_image_url ? (
                   <div class="aspect-video overflow-hidden bg-yk-surface-2">
-                    {typeof post.data.image === 'string' ? (
-                      <img
-                        src={post.data.image}
-                        alt={post.data.imageAlt}
-                        width="480"
-                        height="270"
-                        loading="lazy"
-                        decoding="async"
-                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                    ) : (
-                      <Image
-                        src={post.data.image}
-                        alt={post.data.imageAlt}
-                        width={480}
-                        height={270}
-                        widths={[320, 480, 640]}
-                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                        loading="lazy"
-                        decoding="async"
-                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                    )}
+                    <img
+                      src={article.featured_image_url}
+                      alt={article.featured_image_alt ?? article.title}
+                      width="480"
+                      height="270"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 blog-card-img"
+                    />
                   </div>
                 ) : (
                   <div
@@ -147,44 +117,48 @@ function formatDate(d: Date): string {
                 <!-- Contenu -->
                 <div class="flex flex-1 flex-col p-5">
                   <!-- Badge catégorie -->
-                  <p class="mb-3">
-                    <span
-                      class="inline-block rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide"
-                      style={`background: ${cat.bg}; color: ${cat.text};`}
-                    >
-                      {post.data.category}
-                    </span>
-                  </p>
+                  {article.category_name && (
+                    <p class="mb-3">
+                      <span
+                        class="inline-block rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide"
+                        style={`background: ${cat.bg}; color: ${cat.text};`}
+                      >
+                        {article.category_name}
+                      </span>
+                    </p>
+                  )}
 
                   <!-- Titre (2 lignes max) -->
                   <h3 class="mb-2 line-clamp-2 text-base font-bold leading-snug text-yk-text">
                     <a
-                      href={`/blog/${post.slug}/`}
+                      href={`/blog/${article.slug}/`}
                       class="transition-colors hover:text-yk-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent focus-visible:rounded"
                     >
-                      {post.data.title}
+                      {article.title}
                     </a>
                   </h3>
 
-                  <!-- Description (3 lignes max) -->
+                  <!-- Extrait (3 lignes max) -->
                   <p class="mb-4 line-clamp-3 flex-1 text-sm leading-relaxed text-yk-text-muted">
-                    {post.data.description}
+                    {article.excerpt}
                   </p>
 
                   <!-- Pied : date + readTime + lien -->
                   <div class="flex items-center justify-between border-t border-yk-border pt-4">
                     <div class="flex items-center gap-2 text-xs text-yk-text-muted">
-                      <time datetime={post.data.pubDate.toISOString()}>
-                        {formatDate(post.data.pubDate)}
-                      </time>
-                      <span aria-hidden="true">·</span>
-                      <span>{post.data.readTime} min</span>
+                      {dateStr && (
+                        <time datetime={new Date(article.published_at ?? article.created_at).toISOString()}>
+                          {dateStr}
+                        </time>
+                      )}
+                      {dateStr && <span aria-hidden="true">·</span>}
+                      <span>{article.reading_time_min} min</span>
                     </div>
                     <a
-                      href={`/blog/${post.slug}/`}
+                      href={`/blog/${article.slug}/`}
                       class="inline-flex items-center gap-1 text-xs font-semibold transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
                       style="color: var(--yk-accent);"
-                      aria-label={`Lire l'article : ${post.data.title}`}
+                      aria-label={`Lire l'article : ${article.title}`}
                     >
                       Lire l'article
                       <span aria-hidden="true">→</span>
@@ -212,6 +186,9 @@ function formatDate(d: Date): string {
 )}
 
 <style>
+  .blog-card-img {
+    filter: invert(1) hue-rotate(180deg) saturate(1.1);
+  }
   .yk-blog-card:hover {
     box-shadow: 0 16px 40px rgba(var(--yk-accent-rgb), 0.09),
                 0 0 0 1px color-mix(in srgb, var(--yk-accent) 18%, transparent);

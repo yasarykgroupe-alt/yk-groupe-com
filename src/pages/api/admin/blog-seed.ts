@@ -18,12 +18,12 @@ const IMG = (id: string) =>
 
 const ARTICLES = [
   {
-    slug: 'creer-site-internet-professionnel-tpe-pme-auvergne',
-    title: 'Créer un site internet professionnel en 2025 : guide complet pour les TPE/PME d\'Auvergne',
-    excerpt: 'Tout ce que vous devez savoir avant de créer votre site internet à Clermont-Ferrand : coûts, délais, technologies et erreurs à éviter pour une présence web rentable.',
+    slug: 'creation-site-internet-clermont-ferrand-guide-2025',
+    title: 'Création site internet Clermont-Ferrand : guide 2025',
+    excerpt: 'Guide complet de création site internet Clermont-Ferrand en 2025 : coûts, délais et erreurs à éviter pour les TPE/PME d\'Auvergne.',
     category_id: 1,
     focus_keyword: 'création site internet Clermont-Ferrand',
-    meta_description: 'Guide complet pour créer un site internet professionnel à Clermont-Ferrand en 2025. Coûts, délais, SEO local et conseils pour les TPE/PME d\'Auvergne. Devis gratuit YK Groupe.',
+    meta_description: 'Création site internet Clermont-Ferrand en 2025 : coûts, délais, technologies et conseils pratiques pour TPE/PME d\'Auvergne. Devis gratuit YK Groupe sous 24h.',
     featured_image_url: IMG('photo-1517694712202-14dd9538aa97'),
     featured_image_alt: 'Développeur web travaillant sur un site internet professionnel',
     og_image_url: IMG('photo-1517694712202-14dd9538aa97'),
@@ -35,7 +35,7 @@ const ARTICLES = [
       { q: 'Peut-on modifier son site soi-même après livraison ?', a: 'Oui, tous nos sites incluent une interface d\'administration intuitive. Nous formons nos clients à la gestion autonome du contenu.' },
     ]),
     content: [
-      '## Pourquoi votre site internet est votre meilleur commercial',
+      '## Création site internet Clermont-Ferrand : votre meilleur commercial',
       '',
       'En Auvergne comme partout en France, **93 % des décisions d\'achat commencent par une recherche sur Google**. Pourtant, selon une étude BpiFrance, près de 40 % des TPE françaises n\'ont pas de site internet — ou disposent d\'un site obsolète qui nuit à leur image.',
       '',
@@ -97,8 +97,8 @@ const ARTICLES = [
   },
   {
     slug: 'seo-local-clermont-ferrand-7-techniques-google-maps',
-    title: 'SEO local à Clermont-Ferrand : 7 techniques pour dominer Google Maps et les résultats locaux',
-    excerpt: 'Découvrez les 7 techniques SEO local les plus efficaces pour apparaître en tête de Google Maps à Clermont-Ferrand et attirer plus de clients en Auvergne.',
+    title: 'SEO local Clermont-Ferrand : 7 techniques pour dominer Google Maps',
+    excerpt: 'Découvrez les 7 techniques de SEO local Clermont-Ferrand pour dominer Google Maps et attirer plus de clients qualifiés en Auvergne.',
     category_id: 2,
     focus_keyword: 'SEO local Clermont-Ferrand',
     meta_description: '7 techniques SEO local prouvées pour dominer Google Maps à Clermont-Ferrand. Fiche Google Business, citations locales, avis clients — guide pratique pour PME d\'Auvergne.',
@@ -113,7 +113,7 @@ const ARTICLES = [
       { q: 'Faut-il un site internet pour faire du SEO local ?', a: 'La fiche Google Business Profile peut fonctionner sans site, mais un site web optimisé multiplie par 3 à 5 vos chances d\'apparaître dans le pack local de Google.' },
     ]),
     content: [
-      '## Pourquoi le SEO local est crucial pour les entreprises d\'Auvergne',
+      '## SEO local Clermont-Ferrand : pourquoi c\'est crucial pour votre entreprise',
       '',
       'Chaque mois, plus de **2 400 personnes recherchent "agence web Clermont-Ferrand"** sur Google. Ce chiffre ne représente qu\'une infime partie des requêtes locales générées dans votre secteur d\'activité.',
       '',
@@ -171,8 +171,8 @@ const ARTICLES = [
   },
   {
     slug: 'google-ads-tpe-pme-guide-complet-2025',
-    title: 'Google Ads pour TPE/PME en 2025 : guide complet pour démarrer et rentabiliser vos campagnes à Clermont-Ferrand',
-    excerpt: 'Google Ads est-il rentable pour une petite entreprise en Auvergne ? Découvrez comment créer des campagnes efficaces, maîtriser votre budget et éviter les pièges qui coûtent cher.',
+    title: 'Google Ads Clermont-Ferrand : guide complet pour TPE/PME en 2025',
+    excerpt: 'Google Ads Clermont-Ferrand : guide pour créer des campagnes rentables en Auvergne, maîtriser votre budget et éviter les pièges coûteux.',
     category_id: 3,
     focus_keyword: 'Google Ads Clermont-Ferrand',
     meta_description: 'Guide complet Google Ads pour TPE/PME à Clermont-Ferrand en 2025. Budget, ciblage, types de campagnes et ROI expliqués par l\'agence YK Groupe en Auvergne.',
@@ -187,7 +187,7 @@ const ARTICLES = [
       { q: 'SEO ou Google Ads : que choisir en priorité ?', a: 'Les deux sont complémentaires. Google Ads donne des résultats immédiats mais coûte continuellement. Le SEO est plus long mais génère du trafic gratuit sur le long terme. Idéalement, commencez les deux en parallèle.' },
     ]),
     content: [
-      '## Google Ads : l\'outil publicitaire le plus puissant pour les entreprises locales',
+      '## Google Ads Clermont-Ferrand : l\'outil publicitaire le plus puissant',
       '',
       'Avec Google Ads (anciennement Google AdWords), votre annonce peut apparaître en première position sur Google **dès demain matin**, avant même que votre SEO naturel ne commence à porter ses fruits. C\'est la principale force de la publicité search : l\'instantanéité.',
       '',
@@ -240,8 +240,8 @@ const ARTICLES = [
   },
   {
     slug: 'site-vitrine-ou-ecommerce-quel-choix-auvergne',
-    title: 'Site vitrine ou site e-commerce : quel choix pour votre entreprise en Auvergne ?',
-    excerpt: 'Hésitez-vous entre un site vitrine et un site e-commerce pour votre entreprise à Clermont-Ferrand ? Voici les critères clés pour faire le bon choix selon votre activité.',
+    title: 'Site vitrine Clermont-Ferrand ou e-commerce : lequel choisir ?',
+    excerpt: 'Site vitrine Clermont-Ferrand ou e-commerce : les critères clés pour choisir selon votre activité et budget en Auvergne.',
     category_id: 1,
     focus_keyword: 'site vitrine Clermont-Ferrand',
     meta_description: 'Site vitrine ou e-commerce : comment choisir pour une entreprise en Auvergne ? Comparatif complet des fonctionnalités, coûts et délais par YK Groupe à Clermont-Ferrand.',
@@ -256,7 +256,7 @@ const ARTICLES = [
       { q: 'Quel est le coût moyen d\'un site vitrine à Clermont-Ferrand ?', a: 'Entre 1 500 € et 4 000 € pour un site vitrine professionnel de 5 à 10 pages, selon le niveau de personnalisation graphique et les fonctionnalités incluses.' },
     ]),
     content: [
-      '## La question que se posent 8 entrepreneurs sur 10 en démarrant leur projet web',
+      '## Site vitrine Clermont-Ferrand : la question que se posent 8 entrepreneurs sur 10',
       '',
       'Quand une entreprise à Clermont-Ferrand décide de créer ou refondre son site internet, la même question revient systématiquement : **faut-il opter pour un site vitrine ou un site e-commerce ?**',
       '',
@@ -326,8 +326,8 @@ const ARTICLES = [
   },
   {
     slug: '5-signes-refonte-site-internet-est-necessaire',
-    title: '5 signes qu\'il est temps de refondre votre site internet (et comment bien le faire)',
-    excerpt: 'Votre site internet date de plus de 3 ans ? Il est peut-être en train de vous coûter des clients sans que vous le sachiez. Découvrez les 5 signes d\'alerte à ne pas ignorer.',
+    title: 'Refonte site internet : 5 signes qu\'il est temps de changer',
+    excerpt: 'Refonte site internet : 5 signes clairs que votre site vous coûte des clients chaque jour. Méthode et conseils pratiques par YK Groupe.',
     category_id: 5,
     focus_keyword: 'refonte site internet',
     meta_description: '5 signaux clairs qui indiquent que votre site internet a besoin d\'une refonte urgente. Coûts, méthode et conseils pratiques par YK Groupe à Clermont-Ferrand.',
@@ -342,7 +342,7 @@ const ARTICLES = [
       { q: 'Peut-on garder son SEO lors d\'une refonte ?', a: 'Oui, à condition de faire une migration SEO rigoureuse : redirections 301 sur toutes les anciennes URLs, maintien des balises title/description optimisées, et vérification dans Search Console après la mise en ligne.' },
     ]),
     content: [
-      '## Un site internet vieillissant coûte plus cher que sa refonte',
+      '## Refonte site internet : quand un site vieillissant coûte plus cher que sa rénovation',
       '',
       'C\'est l\'un des paradoxes du digital : les entrepreneurs hésitent à investir dans une refonte de site par peur du coût — mais leur site obsolète leur fait perdre des clients chaque jour sans qu\'ils s\'en rendent compte.',
       '',
@@ -395,10 +395,10 @@ const ARTICLES = [
   },
   {
     slug: 'reseaux-sociaux-pme-auvergne-par-ou-commencer',
-    title: 'Réseaux sociaux pour les PME d\'Auvergne : par où commencer et comment être efficace en 2025',
-    excerpt: 'Facebook, Instagram, LinkedIn : quelle plateforme choisir pour votre entreprise à Clermont-Ferrand ? Guide pratique pour une stratégie réseaux sociaux rentable sans y passer ses journées.',
+    title: 'Réseaux sociaux PME Auvergne : stratégie efficace en 2025',
+    excerpt: 'Réseaux sociaux PME Auvergne : choisir la bonne plateforme et créer une stratégie rentable à Clermont-Ferrand sans y consacrer trop de temps.',
     category_id: 4,
-    focus_keyword: 'réseaux sociaux entreprise Clermont-Ferrand',
+    focus_keyword: 'réseaux sociaux PME Auvergne',
     meta_description: 'Guide pratique réseaux sociaux pour les PME d\'Auvergne en 2025. Choisir la bonne plateforme, créer du contenu efficace et mesurer les résultats — conseils YK Groupe.',
     featured_image_url: IMG('photo-1611162617213-7d7a39e9b1d7'),
     featured_image_alt: 'Application réseaux sociaux sur smartphone pour entreprise',
@@ -411,7 +411,7 @@ const ARTICLES = [
       { q: 'Comment mesurer l\'efficacité de sa présence sur les réseaux sociaux ?', a: 'Concentrez-vous sur les métriques business : trafic depuis les réseaux vers votre site, demandes de devis ou messages directs générés, et nouveaux clients qui ont mentionné vous avoir trouvé sur les réseaux.' },
     ]),
     content: [
-      '## La promesse et la réalité des réseaux sociaux pour les entreprises',
+      '## Réseaux sociaux PME Auvergne : la promesse et la réalité',
       '',
       'En théorie, les réseaux sociaux sont une opportunité extraordinaire pour les PME locales : une visibilité potentielle de milliers de personnes, sans frais de diffusion. En pratique, la majorité des entreprises créent un compte, publient irrégulièrement pendant quelques semaines, puis abandonnent faute de résultats.',
       '',

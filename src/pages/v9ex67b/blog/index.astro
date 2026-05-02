@@ -75,6 +75,10 @@ const totalReadMin = articles.reduce((s, a) => s + a.reading_time_min, 0);
       </button>
     </div>
     <div class="flex gap-2">
+      <button id="btn-seo-fix" class="btn-secondary text-xs flex items-center gap-1.5 px-3 py-1.5" title="Appliquer les correctifs SEO sur les 6 articles de démonstration">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Corriger le SEO
+      </button>
       <a href="/blog/" target="_blank" rel="noopener noreferrer"
          class="btn-secondary text-xs flex items-center gap-1.5 px-3 py-1.5">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -233,6 +237,29 @@ const totalReadMin = articles.reduce((s, a) => s + a.reading_time_min, 0);
       }
     });
   });
+
+  // Corriger le SEO des 6 articles de démonstration
+  const seoFixBtn = document.getElementById('btn-seo-fix');
+  if (seoFixBtn) {
+    seoFixBtn.addEventListener('click', async () => {
+      const ok = await (window as unknown as { showConfirmDialog: (t: string, m: string) => Promise<boolean> })
+        .showConfirmDialog('Corriger le SEO', 'Appliquer les correctifs SEO (titre, slug, mot-clé, extrait) sur les 6 articles de démonstration ?');
+      if (!ok) return;
+      seoFixBtn.setAttribute('disabled', 'true');
+      seoFixBtn.textContent = 'Correction en cours…';
+      const res = await fetch('/api/admin/blog-seo-fix', { method: 'POST' });
+      const d = await res.json() as { success?: boolean; results?: { slug: string; status: string }[]; error?: string };
+      if (d.success) {
+        const updated = d.results?.filter((r) => r.status === 'updated').length ?? 0;
+        (window as unknown as { showToast: (m: string, t: string) => void }).showToast(`${updated} article(s) mis à jour !`, 'success');
+        setTimeout(() => location.reload(), 800);
+      } else {
+        (window as unknown as { showToast: (m: string, t: string) => void }).showToast(d.error ?? 'Erreur correctifs SEO', 'error');
+        seoFixBtn.removeAttribute('disabled');
+        seoFixBtn.textContent = 'Corriger le SEO';
+      }
+    });
+  }
 
   // Importer articles démo
   const seedBtn = document.getElementById('btn-seed-articles');

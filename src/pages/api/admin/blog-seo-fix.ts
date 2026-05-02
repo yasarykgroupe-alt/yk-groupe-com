@@ -1,0 +1,118 @@
+export const prerender = false;
+
+import type { APIRoute } from 'astro';
+import { isAdmin } from '@lib/admin-auth';
+import { checkOrigin } from '@lib/security';
+import { getArticleBySlug, updateArticle } from '@lib/blog';
+import { logger } from '@lib/logger';
+
+const json = (data: unknown, status = 200) =>
+  new Response(JSON.stringify(data), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
+
+interface ArticlePatch {
+  old_slug: string;
+  title: string;
+  slug: string;
+  focus_keyword: string;
+  excerpt: string;
+  meta_description: string;
+  new_h2: string;
+}
+
+const PATCHES: ArticlePatch[] = [
+  {
+    old_slug: 'creer-site-internet-professionnel-tpe-pme-auvergne',
+    title: 'Création site internet Clermont-Ferrand : guide 2025',
+    slug: 'creation-site-internet-clermont-ferrand-guide-2025',
+    focus_keyword: 'création site internet Clermont-Ferrand',
+    excerpt: 'Guide complet de création site internet Clermont-Ferrand en 2025 : coûts, délais et erreurs à éviter pour les TPE/PME d\'Auvergne.',
+    meta_description: 'Création site internet Clermont-Ferrand en 2025 : coûts, délais, technologies et conseils pratiques pour TPE/PME d\'Auvergne. Devis gratuit YK Groupe sous 24h.',
+    new_h2: 'Création site internet Clermont-Ferrand : votre meilleur commercial',
+  },
+  {
+    old_slug: 'seo-local-clermont-ferrand-7-techniques-google-maps',
+    title: 'SEO local Clermont-Ferrand : 7 techniques pour dominer Google Maps',
+    slug: 'seo-local-clermont-ferrand-7-techniques-google-maps',
+    focus_keyword: 'SEO local Clermont-Ferrand',
+    excerpt: 'Découvrez les 7 techniques de SEO local Clermont-Ferrand pour dominer Google Maps et attirer plus de clients qualifiés en Auvergne.',
+    meta_description: '7 techniques SEO local Clermont-Ferrand pour dominer Google Maps. Fiche Google Business, citations locales, avis clients — guide pratique pour PME d\'Auvergne.',
+    new_h2: 'SEO local Clermont-Ferrand : pourquoi c\'est crucial pour votre entreprise',
+  },
+  {
+    old_slug: 'google-ads-tpe-pme-guide-complet-2025',
+    title: 'Google Ads Clermont-Ferrand : guide complet pour TPE/PME en 2025',
+    slug: 'google-ads-tpe-pme-guide-complet-2025',
+    focus_keyword: 'Google Ads Clermont-Ferrand',
+    excerpt: 'Google Ads Clermont-Ferrand : guide pour créer des campagnes rentables en Auvergne, maîtriser votre budget et éviter les pièges coûteux.',
+    meta_description: 'Google Ads Clermont-Ferrand pour TPE/PME en 2025 : budget, ciblage, types de campagnes et ROI expliqués par l\'agence YK Groupe en Auvergne.',
+    new_h2: 'Google Ads Clermont-Ferrand : l\'outil publicitaire le plus puissant',
+  },
+  {
+    old_slug: 'site-vitrine-ou-ecommerce-quel-choix-auvergne',
+    title: 'Site vitrine Clermont-Ferrand ou e-commerce : lequel choisir ?',
+    slug: 'site-vitrine-ou-ecommerce-quel-choix-auvergne',
+    focus_keyword: 'site vitrine Clermont-Ferrand',
+    excerpt: 'Site vitrine Clermont-Ferrand ou e-commerce : les critères clés pour choisir selon votre activité et budget en Auvergne.',
+    meta_description: 'Site vitrine Clermont-Ferrand ou e-commerce : comparatif complet des fonctionnalités, coûts et délais par YK Groupe. Choisissez la bonne solution pour votre PME.',
+    new_h2: 'Site vitrine Clermont-Ferrand : la question que se posent 8 entrepreneurs sur 10',
+  },
+  {
+    old_slug: '5-signes-refonte-site-internet-est-necessaire',
+    title: 'Refonte site internet : 5 signes qu\'il est temps de changer',
+    slug: '5-signes-refonte-site-internet-est-necessaire',
+    focus_keyword: 'refonte site internet',
+    excerpt: 'Refonte site internet : 5 signes clairs que votre site vous coûte des clients chaque jour. Méthode et conseils pratiques par YK Groupe.',
+    meta_description: '5 signaux clairs qui indiquent que votre site internet a besoin d\'une refonte urgente. Coûts, méthode et conseils pratiques par YK Groupe à Clermont-Ferrand.',
+    new_h2: 'Refonte site internet : quand un site vieillissant coûte plus cher que sa rénovation',
+  },
+  {
+    old_slug: 'reseaux-sociaux-pme-auvergne-par-ou-commencer',
+    title: 'Réseaux sociaux PME Auvergne : stratégie efficace en 2025',
+    slug: 'reseaux-sociaux-pme-auvergne-par-ou-commencer',
+    focus_keyword: 'réseaux sociaux PME Auvergne',
+    excerpt: 'Réseaux sociaux PME Auvergne : choisir la bonne plateforme et créer une stratégie rentable à Clermont-Ferrand sans y consacrer trop de temps.',
+    meta_description: 'Réseaux sociaux pour les PME d\'Auvergne en 2025 : choisir la bonne plateforme, créer du contenu efficace et mesurer les résultats. Conseils YK Groupe.',
+    new_h2: 'Réseaux sociaux PME Auvergne : la promesse et la réalité',
+  },
+];
+
+// POST /api/admin/blog-seo-fix
+export const POST: APIRoute = async ({ request, locals, cookies }) => {
+  if (!checkOrigin(request, locals.runtime?.env?.ALLOWED_ORIGINS))
+    return json({ error: 'Origine non autorisée' }, 403);
+  if (!(await isAdmin(cookies, locals.runtime?.env))) return json({ error: 'Non autorisé' }, 401);
+
+  const db = locals.runtime?.env?.DB;
+  if (!db) return json({ error: 'DB non configurée' }, 503);
+
+  const results: { slug: string; status: 'updated' | 'not_found' }[] = [];
+
+  for (const patch of PATCHES) {
+    const article = await getArticleBySlug(db, patch.old_slug);
+    if (!article) {
+      results.push({ slug: patch.old_slug, status: 'not_found' });
+      continue;
+    }
+
+    // Replace first ## heading with SEO-optimised heading
+    const fixedContent = article.content.replace(/^## .+/m, `## ${patch.new_h2}`);
+
+    await updateArticle(db, article.id, {
+      title: patch.title,
+      slug: patch.slug,
+      focus_keyword: patch.focus_keyword,
+      excerpt: patch.excerpt,
+      meta_description: patch.meta_description,
+      content: fixedContent,
+    });
+
+    results.push({ slug: patch.slug, status: 'updated' });
+  }
+
+  const updatedCount = results.filter((r) => r.status === 'updated').length;
+  logger.info('blog_seo_fix_done', { updated: updatedCount });
+  return json({ success: true, results });
+};
