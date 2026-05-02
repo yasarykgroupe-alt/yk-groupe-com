@@ -85,8 +85,8 @@ export type OgType = z.infer<typeof OgTypeSchema>;
 
 // ─── Frontmatter SEO ───
 export const SeoFrontmatterSchema = z.object({
-  title: z.string().min(1).max(60, 'Title doit faire ≤ 60 caractères'),
-  description: z.string().min(1).max(160, 'Meta description doit faire ≤ 160 caractères'),
+  title: z.string().min(1).max(100),
+  description: z.string().min(1).max(200),
   canonical: z.string().url().optional(),
   ogImage: z.string().default('/og/default.jpg'),
   ogType: OgTypeSchema.optional(),
