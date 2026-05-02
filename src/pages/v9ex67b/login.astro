@@ -98,9 +98,8 @@ if (await isAdmin(Astro.cookies, Astro.locals.runtime?.env)) {
     .skip-link:focus-visible { top: 8px; outline: 2px solid var(--yk-bg); outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+        animation: none !important;
+        transition: none !important;
         scroll-behavior: auto !important;
       }
     }
