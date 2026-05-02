@@ -28,7 +28,7 @@ const ARTICLES = [
     featured_image_alt: 'Développeur web travaillant sur un site internet professionnel',
     og_image_url: IMG('photo-1517694712202-14dd9538aa97'),
     published_at: '2025-01-15T09:00:00',
-    schema_type: 'Article' as const,
+    schema_type: 'BlogPosting' as const,
     faq_json: JSON.stringify([
       { q: 'Combien coûte un site internet professionnel à Clermont-Ferrand ?', a: 'Le prix varie selon les besoins : de 1 500 € à 4 000 € pour un site vitrine, 3 000 € à 12 000 € pour un e-commerce. YK Groupe propose des tarifs adaptés aux TPE/PME d\'Auvergne avec devis gratuit sous 24h.' },
       { q: 'Combien de temps faut-il pour créer un site professionnel ?', a: 'Comptez 3 à 6 semaines pour un site vitrine et 6 à 12 semaines pour un site e-commerce, selon la complexité du projet et la disponibilité des contenus.' },
@@ -106,7 +106,7 @@ const ARTICLES = [
     featured_image_alt: 'Tableau de bord analytics SEO sur ordinateur portable',
     og_image_url: IMG('photo-1460925895917-afdab827c52f'),
     published_at: '2025-02-03T09:00:00',
-    schema_type: 'Article' as const,
+    schema_type: 'BlogPosting' as const,
     faq_json: JSON.stringify([
       { q: 'Combien de temps faut-il pour voir des résultats en SEO local ?', a: 'Les premières améliorations sont visibles en 1 à 3 mois pour la fiche GBP. Pour atteindre le top 3 sur vos mots-clés principaux, comptez 6 à 12 mois selon la concurrence dans votre secteur à Clermont-Ferrand.' },
       { q: 'Le SEO local est-il rentable pour une TPE ?', a: 'Oui, c\'est l\'un des investissements marketing avec le meilleur ROI pour les entreprises locales. Contrairement aux publicités payantes, le SEO génère du trafic gratuitement une fois les positions obtenues.' },
@@ -180,7 +180,7 @@ const ARTICLES = [
     featured_image_alt: 'Smartphone affichant une recherche Google avec annonces',
     og_image_url: IMG('photo-1611926653458-09294b3142bf'),
     published_at: '2025-02-20T09:00:00',
-    schema_type: 'Article' as const,
+    schema_type: 'BlogPosting' as const,
     faq_json: JSON.stringify([
       { q: 'Quel budget Google Ads pour une TPE à Clermont-Ferrand ?', a: 'Un budget de 300 à 800 €/mois est un bon point de départ pour une TPE locale. La clé est d\'optimiser le ciblage géographique sur Clermont-Ferrand et le Puy-de-Dôme pour maximiser le ROI.' },
       { q: 'Combien de temps avant de voir des résultats avec Google Ads ?', a: 'Les premières visites arrivent dès le lendemain de l\'activation. En revanche, l\'optimisation des campagnes demande 2 à 4 semaines de données pour ajuster les enchères et les annonces.' },
@@ -249,7 +249,7 @@ const ARTICLES = [
     featured_image_alt: 'Ordinateur portable présentant un site e-commerce moderne',
     og_image_url: IMG('photo-1467232004584-a241de8bcf5d'),
     published_at: '2025-03-10T09:00:00',
-    schema_type: 'Article' as const,
+    schema_type: 'BlogPosting' as const,
     faq_json: JSON.stringify([
       { q: 'Un site vitrine peut-il générer des ventes ?', a: 'Oui, via des formulaires de contact, de devis ou de prise de rendez-vous. Un site vitrine est parfait pour les services et les métiers de conseil où la vente nécessite un échange humain.' },
       { q: 'Peut-on transformer un site vitrine en e-commerce plus tard ?', a: 'Techniquement oui, mais la refonte est souvent plus coûteuse que partir sur une base e-commerce dès le départ. Si vous envisagez des ventes en ligne dans les 2 ans, mieux vaut anticiper.' },
@@ -335,7 +335,7 @@ const ARTICLES = [
     featured_image_alt: 'Analyse de site internet pour une refonte web',
     og_image_url: IMG('photo-1499750310107-5fef28a66643'),
     published_at: '2025-04-01T09:00:00',
-    schema_type: 'Article' as const,
+    schema_type: 'BlogPosting' as const,
     faq_json: JSON.stringify([
       { q: 'À quelle fréquence faut-il refondre son site internet ?', a: 'En moyenne tous les 3 à 5 ans. Le web évolue rapidement : les standards de design, les exigences de performance de Google et les comportements utilisateurs changent suffisamment pour justifier une refonte sur cette période.' },
       { q: 'Combien coûte une refonte de site internet ?', a: 'Les coûts sont similaires à la création initiale : 1 500 – 4 000 € pour un site vitrine, 3 000 – 12 000 € pour un e-commerce. Le prix dépend de la complexité et du volume de contenu à migrer.' },
@@ -404,7 +404,7 @@ const ARTICLES = [
     featured_image_alt: 'Application réseaux sociaux sur smartphone pour entreprise',
     og_image_url: IMG('photo-1611162617213-7d7a39e9b1d7'),
     published_at: '2025-04-22T09:00:00',
-    schema_type: 'Article' as const,
+    schema_type: 'BlogPosting' as const,
     faq_json: JSON.stringify([
       { q: 'Combien de fois par semaine faut-il publier sur les réseaux sociaux ?', a: 'La régularité prime sur la fréquence. Mieux vaut 3 publications de qualité par semaine que 2 publications médiocres par jour. Commencez par 3 à 4 posts hebdomadaires et ajustez selon votre ressenti.' },
       { q: 'Faut-il être sur tous les réseaux sociaux ?', a: 'Non. Mieux vaut exceller sur 1 ou 2 plateformes pertinentes pour votre cible que d\'être dilué sur 5 plateformes avec du contenu médiocre. Pour la plupart des PME d\'Auvergne, LinkedIn + Facebook ou Instagram suffisent.' },

@@ -107,6 +107,7 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
       excerpt: patch.excerpt,
       meta_description: patch.meta_description,
       content: fixedContent,
+      schema_type: 'BlogPosting',
     });
 
     results.push({ slug: patch.slug, status: 'updated' });
