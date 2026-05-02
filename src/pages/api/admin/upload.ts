@@ -143,7 +143,9 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
   }
 
   const ext = EXT[detectedMime] ?? 'jpg';
-  const key = `realisations/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const rawPrefix = (formData.get('prefix') as string | null)?.trim() ?? 'realisations';
+  const prefix = rawPrefix === 'blog' ? 'blog' : 'realisations';
+  const key = `${prefix}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
 
   try {
     const res = await putR2(key, buffer, detectedMime, accessKeyId, secretKey, accountId);
@@ -180,8 +182,9 @@ export const DELETE: APIRoute = async ({ request, locals, cookies }) => {
   const body = raw as { key?: unknown };
   const key = typeof body.key === 'string' ? body.key.trim() : '';
   // Validation : non vide, pas d'échappement, scoped au préfixe autorisé
-  if (!key || key.includes('..') || !key.startsWith('realisations/')) {
-    return json({ error: 'key invalide (doit cibler realisations/…)' }, 400);
+  const validPrefixes = ['realisations/', 'blog/'];
+  if (!key || key.includes('..') || !validPrefixes.some((p) => key.startsWith(p))) {
+    return json({ error: 'key invalide (doit cibler realisations/… ou blog/…)' }, 400);
   }
 
   try {

@@ -1,29 +1,383 @@
 ---
-/**
- * Page article blog — /blog/[slug]/
- * Rendu statique : getStaticPaths() génère une route par article de la collection.
- */
-export const prerender = true;
+export const prerender = false;
 
-import { getCollection } from 'astro:content';
-import BlogPostLayout from '@layouts/BlogPostLayout.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+import {
+  getArticleBySlug, getArticles, renderMarkdown,
+  extractToc, formatDateFr,
+  type FaqItem,
+} from '@lib/blog';
 
-export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  return posts.map((p) => ({
-    params: { slug: p.slug },
-    props: { post: p },
-  }));
+const { slug } = Astro.params;
+const db = Astro.locals.runtime?.env?.DB;
+
+if (!slug || !db) return Astro.redirect('/blog/');
+
+const article = await getArticleBySlug(db, slug);
+if (!article || article.status !== 'published') {
+  return new Response(null, { status: 404 });
 }
 
-type Props = {
-  post: Awaited<ReturnType<typeof getCollection<'blog'>>>[number];
+// Articles récents (suggestions en bas)
+const related = (await getArticles(db, { status: 'published', limit: 4 }))
+  .filter((a) => a.id !== article.id && a.category_id === article.category_id)
+  .slice(0, 3);
+
+const html = renderMarkdown(article.content);
+const toc  = extractToc(html);
+
+const faqItems: FaqItem[] = (() => {
+  try { return article.faq_json ? JSON.parse(article.faq_json) : []; }
+  catch { return []; }
+})();
+
+const SITE = 'https://yk-groupe.com';
+const articleUrl = `${SITE}/blog/${article.slug}/`;
+const pubDate = article.published_at ?? article.created_at;
+const modDate = article.updated_at;
+
+// ── JSON-LD ──────────────────────────────────────────────────────────────────
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': article.schema_type,
+  headline: article.title,
+  description: article.meta_description ?? article.excerpt,
+  url: articleUrl,
+  datePublished: pubDate,
+  dateModified: modDate,
+  author: {
+    '@type': 'Person',
+    name: article.author,
+    url: `${SITE}/notre-histoire/`,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'YK Groupe',
+    url: SITE,
+    logo: { '@type': 'ImageObject', url: `${SITE}/images/logo-yk-groupe-dark.svg` },
+  },
+  ...(article.featured_image_url ? { image: article.featured_image_url } : {}),
+  wordCount: article.word_count,
+  timeRequired: `PT${article.reading_time_min}M`,
+  inLanguage: 'fr-FR',
+  isPartOf: { '@type': 'Blog', url: `${SITE}/blog/` },
 };
 
-const { post } = Astro.props;
-const { Content } = await post.render();
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog/` },
+    { '@type': 'ListItem', position: 3, name: article.title, item: articleUrl },
+  ],
+};
+
+const faqSchema = faqItems.length ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+} : null;
+
+const frontmatter: SeoFrontmatter = {
+  title: `${article.title} | YK Groupe`,
+  description: article.meta_description ?? article.excerpt,
+  ogImage: article.og_image_url ?? article.featured_image_url ?? '/og/default.jpg',
+  canonical: articleUrl,
+  noindex: false,
+  schema: { type: article.schema_type as 'BlogPosting', breadcrumb: [] },
+};
 ---
 
-<BlogPostLayout frontmatter={post.data}>
-  <Content />
-</BlogPostLayout>
+<BaseLayout {frontmatter}>
+
+  <!-- JSON-LD injecté manuellement (plusieurs schémas) -->
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} slot="head" />
+  {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />}
+
+  <article itemscope itemtype="https://schema.org/Article">
+
+    <!-- ── Header ── -->
+    <header class="border-b border-yk-border bg-yk-bg pb-10 pt-8">
+      <div class="yk-container">
+        <!-- Breadcrumb -->
+        <nav aria-label="Fil d'Ariane" class="mb-6">
+          <ol class="flex flex-wrap items-center gap-y-1 text-xs text-yk-text-muted">
+            <li><a href="/" class="transition-colors hover:text-yk-accent focus-visible:rounded focus-visible:outline-2 focus-visible:outline-yk-accent">Accueil</a></li>
+            <li class="flex items-center"><span class="mx-2 opacity-50" aria-hidden="true">/</span><a href="/blog/" class="transition-colors hover:text-yk-accent focus-visible:rounded focus-visible:outline-2 focus-visible:outline-yk-accent">Blog</a></li>
+            <li class="flex items-center"><span class="mx-2 opacity-50" aria-hidden="true">/</span><span aria-current="page" class="text-yk-text">{article.title}</span></li>
+          </ol>
+        </nav>
+
+        <div class="mx-auto max-w-3xl">
+          {article.category_name && (
+            <p class="mb-4">
+              <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide"
+                    style={`background:${article.category_color ?? 'var(--yk-accent)'}18;color:${article.category_color ?? 'var(--yk-accent)'}`}>
+                {article.category_name}
+              </span>
+            </p>
+          )}
+
+          <h1 itemprop="headline"
+              class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl lg:text-5xl">
+            {article.title}
+          </h1>
+
+          {(article.excerpt || article.meta_description) && (
+            <p class="mt-4 text-lg leading-relaxed text-yk-text-muted" itemprop="description">
+              {article.excerpt || article.meta_description}
+            </p>
+          )}
+
+          <!-- Meta -->
+          <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-yk-text-muted">
+            <div class="flex items-center gap-2" itemprop="author" itemscope itemtype="https://schema.org/Person">
+              <div class="flex h-8 w-8 items-center justify-center rounded-full bg-yk-accent/10 text-xs font-bold text-yk-accent">
+                YK
+              </div>
+              <span itemprop="name">{article.author}</span>
+            </div>
+            {pubDate && (
+              <time itemprop="datePublished" datetime={pubDate} class="flex items-center gap-1.5">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                {formatDateFr(pubDate)}
+              </time>
+            )}
+            <span class="flex items-center gap-1.5">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              {article.reading_time_min} min de lecture
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              {article.word_count} mots
+            </span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Image à la une ── -->
+    {article.featured_image_url && (
+      <div class="yk-container mt-8">
+        <div class="mx-auto max-w-3xl">
+          <img
+            src={article.featured_image_url}
+            alt={article.featured_image_alt ?? article.title}
+            width="800" height="420"
+            loading="eager" fetchpriority="high" decoding="async"
+            class="w-full rounded-2xl object-cover shadow-lg"
+            itemprop="image"
+          />
+        </div>
+      </div>
+    )}
+
+    <!-- ── Corps : TOC + Contenu ── -->
+    <div class="yk-container py-10">
+      <div class={`blog-layout ${toc.length >= 3 ? 'has-toc' : ''}`}>
+
+        <!-- Table des matières (si ≥ 3 sections) -->
+        {toc.length >= 3 && (
+          <aside class="blog-toc" aria-label="Table des matières">
+            <div class="blog-toc-inner">
+              <p class="blog-toc-title">Sommaire</p>
+              <nav>
+                <ol class="blog-toc-list">
+                  {toc.map((item) => (
+                    <li class={`toc-item toc-level-${item.level}`}>
+                      <a href={`#${item.id}`} class="toc-link">{item.text}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </div>
+          </aside>
+        )}
+
+        <!-- Contenu HTML rendu depuis Markdown -->
+        <div class="blog-prose" itemprop="articleBody">
+          <Fragment set:html={html} />
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── FAQ (si définie) ── -->
+    {faqItems.length > 0 && (
+      <section class="border-t border-yk-border py-10 bg-yk-surface-3" aria-labelledby="faq-article-title">
+        <div class="yk-container">
+          <div class="mx-auto max-w-3xl">
+            <h2 id="faq-article-title" class="mb-6 text-2xl font-extrabold text-yk-text">
+              Questions fréquentes
+            </h2>
+            <div class="space-y-4">
+              {faqItems.map((item, i) => (
+                <details class="group rounded-xl border border-yk-border bg-yk-surface" open={i === 0}>
+                  <summary class="flex cursor-pointer list-none items-center justify-between px-5 py-4 font-semibold text-yk-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent min-h-[52px]">
+                    <span>{item.q}</span>
+                    <svg class="faq-chevron ml-3 flex-shrink-0 transition-transform duration-200 group-open:rotate-45" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </summary>
+                  <div class="px-5 pb-5 text-sm leading-relaxed text-yk-text-muted">
+                    <Fragment set:html={renderMarkdown(item.a)} />
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- ── Carte auteur ── -->
+    <section class="border-t border-yk-border py-10" aria-label="À propos de l'auteur">
+      <div class="yk-container">
+        <div class="mx-auto max-w-3xl">
+          <div class="flex items-start gap-5 rounded-2xl border border-yk-border bg-yk-surface p-6">
+            <div class="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-yk-accent/10 text-lg font-extrabold text-yk-accent">YK</div>
+            <div>
+              <p class="font-bold text-yk-text">{article.author}</p>
+              <p class="text-sm text-yk-text-muted">Fondateur &amp; Directeur Général — YK Groupe, agence web à Gerzat, Clermont-Ferrand.</p>
+              <a href="/notre-histoire/" class="mt-2 inline-flex text-sm font-semibold text-yk-accent hover:underline focus-visible:outline-2 focus-visible:outline-yk-accent">Notre histoire →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Articles liés ── -->
+    {related.length > 0 && (
+      <section class="border-t border-yk-border py-10 bg-yk-surface-3" aria-labelledby="related-title">
+        <div class="yk-container">
+          <div class="mx-auto max-w-5xl">
+            <h2 id="related-title" class="mb-6 text-xl font-extrabold text-yk-text">À lire aussi</h2>
+            <ul class="grid gap-4 sm:grid-cols-3" role="list">
+              {related.map((rel) => (
+                <li>
+                  <article class="flex flex-col h-full rounded-xl border border-yk-border bg-yk-surface p-5 hover:border-yk-accent/40 transition-colors">
+                    {rel.category_name && (
+                      <span class="mb-2 inline-block rounded-full px-2 py-0.5 text-[11px] font-bold uppercase"
+                            style={`background:${rel.category_color ?? 'var(--yk-accent)'}18;color:${rel.category_color ?? 'var(--yk-accent)'}`}>
+                        {rel.category_name}
+                      </span>
+                    )}
+                    <h3 class="text-sm font-bold text-yk-text leading-snug flex-1">
+                      <a href={`/blog/${rel.slug}/`}
+                         class="hover:text-yk-accent transition-colors focus-visible:outline-2 focus-visible:outline-yk-accent">
+                        {rel.title}
+                      </a>
+                    </h3>
+                    <div class="mt-3 flex items-center gap-3 text-xs text-yk-text-muted">
+                      {rel.published_at && <time datetime={rel.published_at}>{formatDateFr(rel.published_at)}</time>}
+                      <span>· {rel.reading_time_min} min</span>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- ── CTA ── -->
+    <section class="border-t border-yk-border py-12" aria-labelledby="cta-article">
+      <div class="yk-container text-center">
+        <h2 id="cta-article" class="mb-2 text-2xl font-extrabold text-yk-text">Besoin d'un accompagnement digital à Clermont-Ferrand&nbsp;?</h2>
+        <p class="mb-6 text-yk-text-muted">YK Groupe — agence web &amp; SEO à Gerzat. Devis gratuit sous 24h.</p>
+        <a href="/contact/" class="yk-btn-primary inline-flex !rounded-xl !px-6 !py-3 !text-sm">Demander un devis gratuit →</a>
+      </div>
+    </section>
+
+  </article>
+
+</BaseLayout>
+
+<style is:global>
+/* ── Layout blog ────────────────────────────────────────── */
+.blog-layout { max-width: 80rem; margin: 0 auto; }
+.blog-layout.has-toc {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 3rem;
+  align-items: start;
+}
+@media (max-width: 1024px) { .blog-layout.has-toc { grid-template-columns: 1fr; } }
+
+/* ── Table des matières ─────────────────────────────────── */
+.blog-toc { order: 2; }
+.blog-toc-inner {
+  position: sticky; top: 5rem;
+  background: var(--yk-surface); border: 1px solid var(--yk-border);
+  border-radius: 0.75rem; padding: 1.25rem;
+}
+.blog-toc-title { font-size: 0.6875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--yk-text-muted); margin-bottom: 0.75rem; }
+.blog-toc-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.125rem; }
+.toc-item { line-height: 1.4; }
+.toc-level-3 { padding-left: 0.875rem; }
+.toc-link { font-size: 0.8125rem; color: var(--yk-text-muted); text-decoration: none; display: block; padding: 0.2rem 0.5rem; border-radius: 0.25rem; border-left: 2px solid transparent; transition: all 0.15s; }
+.toc-link:hover { color: var(--yk-accent); background: rgba(var(--yk-accent-rgb),0.06); }
+.toc-link.active { color: var(--yk-accent); border-left-color: var(--yk-accent); background: rgba(var(--yk-accent-rgb),0.06); }
+
+/* ── Contenu prose ──────────────────────────────────────── */
+.blog-prose {
+  max-width: 72ch; font-size: 1rem; line-height: 1.8;
+  color: var(--yk-text); order: 1;
+}
+.blog-prose h2 { font-size: 1.5rem; font-weight: 800; color: var(--yk-text); margin-top: 2.5rem; margin-bottom: 0.75rem; line-height: 1.25; scroll-margin-top: 5rem; }
+.blog-prose h3 { font-size: 1.15rem; font-weight: 700; color: var(--yk-text); margin-top: 2rem; margin-bottom: 0.5rem; scroll-margin-top: 5rem; }
+.blog-prose p { margin-bottom: 1.25rem; }
+.blog-prose ul,.blog-prose ol { padding-left: 1.5rem; margin-bottom: 1.25rem; }
+.blog-prose li { margin-bottom: 0.375rem; }
+.blog-prose strong { font-weight: 700; color: var(--yk-text); }
+.blog-prose em { font-style: italic; }
+.blog-prose a { color: var(--yk-accent); text-decoration: underline; text-underline-offset: 2px; }
+.blog-prose a:hover { opacity: 0.8; }
+.blog-prose blockquote {
+  border-left: 3px solid var(--yk-accent); padding-left: 1rem; margin-left: 0;
+  color: var(--yk-text-muted); font-style: italic; margin-bottom: 1.25rem;
+}
+.blog-prose code {
+  background: var(--yk-surface-2); border: 1px solid var(--yk-border);
+  padding: 0.1em 0.35em; border-radius: 0.25rem; font-size: 0.85em;
+  font-family: 'Menlo','Monaco','Consolas',monospace;
+}
+.blog-prose pre {
+  background: var(--yk-surface-2); border: 1px solid var(--yk-border);
+  border-radius: 0.75rem; padding: 1.25rem; overflow-x: auto;
+  margin-bottom: 1.5rem; font-size: 0.875rem;
+}
+.blog-prose pre code { background: none; border: none; padding: 0; }
+.blog-prose img { max-width: 100%; border-radius: 0.75rem; margin: 1.5rem 0; }
+.blog-prose hr { border: none; border-top: 1px solid var(--yk-border); margin: 2rem 0; }
+.blog-prose table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; font-size: 0.9rem; }
+.blog-prose th,.blog-prose td { padding: 0.625rem 0.875rem; border: 1px solid var(--yk-border); text-align: left; }
+.blog-prose th { background: var(--yk-surface-2); font-weight: 700; }
+</style>
+
+<script>
+  // ToC : Intersection Observer pour lien actif
+  const tocLinks = document.querySelectorAll<HTMLAnchorElement>('.toc-link');
+  if (tocLinks.length) {
+    const headings = document.querySelectorAll<HTMLElement>('.blog-prose h2[id], .blog-prose h3[id]');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            tocLinks.forEach((l) => l.classList.remove('active'));
+            const active = document.querySelector<HTMLAnchorElement>(`.toc-link[href="#${entry.target.id}"]`);
+            active?.classList.add('active');
+          }
+        });
+      },
+      { rootMargin: '-80px 0px -60% 0px', threshold: 0 },
+    );
+    headings.forEach((h) => observer.observe(h));
+  }
+</script>

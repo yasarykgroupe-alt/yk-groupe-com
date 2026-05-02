@@ -1,3 +1,50 @@
+-- YK Groupe — Base de données complète (rendez-vous + blog)
+-- Cloudflare D1 (SQLite)
+
+-- ── Blog ─────────────────────────────────────────────────────────────────────
+
+CREATE TABLE IF NOT EXISTS blog_categories (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  name       TEXT NOT NULL,
+  slug       TEXT UNIQUE NOT NULL,
+  color      TEXT NOT NULL DEFAULT '#0047FF',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS blog_articles (
+  id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug                TEXT UNIQUE NOT NULL,
+  title               TEXT NOT NULL,
+  excerpt             TEXT NOT NULL DEFAULT '',
+  content             TEXT NOT NULL DEFAULT '',
+  category_id         INTEGER REFERENCES blog_categories(id) ON DELETE SET NULL,
+  author              TEXT NOT NULL DEFAULT 'Yasar KESKIN',
+  featured_image_url  TEXT,
+  featured_image_alt  TEXT,
+  og_image_url        TEXT,
+  meta_description    TEXT,
+  focus_keyword       TEXT,
+  status              TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','published')),
+  schema_type         TEXT NOT NULL DEFAULT 'BlogPosting',
+  reading_time_min    INTEGER NOT NULL DEFAULT 1,
+  word_count          INTEGER NOT NULL DEFAULT 0,
+  faq_json            TEXT,
+  published_at        TEXT,
+  created_at          TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at          TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_blog_articles_status ON blog_articles(status, published_at);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_blog_articles_slug ON blog_articles(slug);
+
+INSERT OR IGNORE INTO blog_categories (id, name, slug, color) VALUES
+  (1, 'Création web',       'creation-web',   '#1D4ED8'),
+  (2, 'SEO & Référencement','seo',             '#0E7C5C'),
+  (3, 'Google Ads',         'google-ads',      '#C2410C'),
+  (4, 'Réseaux sociaux',    'reseaux-sociaux', '#7E22CE'),
+  (5, 'Conseils digitaux',  'conseils',        '#B45309');
+
+-- ── Système de rendez-vous ────────────────────────────────────────────────────
 -- YK Groupe — Système de rendez-vous
 -- Cloudflare D1 (SQLite)
 -- Exécuter via : wrangler d1 execute yk-bookings --file=src/db/schema.sql

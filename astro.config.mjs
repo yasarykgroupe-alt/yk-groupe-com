@@ -51,9 +51,11 @@ export default defineConfig({
         !page.includes('/politique-de-cookies') &&
         !page.includes('/404'),
       // Routes SSR (prerender=false) ajoutées manuellement
+      // Note: les articles de blog sont générés dynamiquement par /blog/sitemap.xml.ts
       customPages: [
         'https://yk-groupe.com/contact/',
         'https://yk-groupe.com/nos-realisations/',
+        'https://yk-groupe.com/blog/',
       ],
       // Priorité et fréquence différenciées par type de page
       serialize(item) {

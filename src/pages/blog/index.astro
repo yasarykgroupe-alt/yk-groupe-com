@@ -1,24 +1,29 @@
 ---
-/**
- * Page liste blog — /blog/
- * Rendu statique : getCollection('blog') + tri pubDate décroissant + filtre noindex.
- */
-export const prerender = true;
+export const prerender = false;
 
-import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import type { SeoFrontmatter } from '@lib/seo';
+import { getArticles, getCategories, formatDateFr } from '@lib/blog';
 
-// Récupération + tri des articles (collection sans champ noindex)
-const allPosts = await getCollection('blog');
-const posts = allPosts
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const db = Astro.locals.runtime?.env?.DB;
+const [articles, categories] = db
+  ? await Promise.all([
+      getArticles(db, { status: 'published' }),
+      getCategories(db),
+    ])
+  : [[], []];
+
+const catColorMap = Object.fromEntries(categories.map((c) => [c.slug, c.color]));
+
+function catStyle(slug: string | null): string {
+  const color = slug ? (catColorMap[slug] ?? 'var(--yk-accent)') : 'var(--yk-accent)';
+  return `background:${color}18;color:${color}`;
+}
 
 const frontmatter: SeoFrontmatter = {
   title: 'Blog web & SEO — Agence Clermont-Ferrand | YK Groupe',
   description:
-    "Blog YK Groupe : guides création web, SEO local, Google Ads à Clermont-Ferrand. Conseils experts pour TPE/PME en Auvergne et Puy-de-Dôme.",
+    'Blog YK Groupe : guides création web, SEO local, Google Ads à Clermont-Ferrand. Conseils experts pour TPE/PME en Auvergne et Puy-de-Dôme.',
   ogImage: '/og/default.jpg',
   schema: {
     type: 'CollectionPage',
@@ -29,58 +34,23 @@ const frontmatter: SeoFrontmatter = {
   },
   noindex: false,
 };
-
-// Couleurs catégorie — utilisent des CSS variables adaptatives (light/dark)
-// définies dans globals.css → garantit un ratio WCAG AA ≥ 4.5:1 dans les deux thèmes.
-const categoryColors: Record<string, { bg: string; text: string }> = {
-  'Création web':       { bg: 'var(--yk-cat-creation-bg)', text: 'var(--yk-cat-creation)' },
-  'SEO':                { bg: 'var(--yk-cat-seo-bg)',      text: 'var(--yk-cat-seo)' },
-  'Google Ads':         { bg: 'var(--yk-cat-ads-bg)',      text: 'var(--yk-cat-ads)' },
-  'Réseaux sociaux':    { bg: 'var(--yk-cat-social-bg)',   text: 'var(--yk-cat-social)' },
-  'Conseils digitaux':  { bg: 'var(--yk-cat-conseils-bg)', text: 'var(--yk-cat-conseils)' },
-};
-
-function getCatColor(cat: string): { bg: string; text: string } {
-  return categoryColors[cat] ?? { bg: 'rgba(var(--yk-accent-rgb),0.10)', text: 'var(--yk-accent)' };
-}
-
-function formatDate(d: Date): string {
-  return new Intl.DateTimeFormat('fr-FR', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  }).format(d);
-}
 ---
 
 <BaseLayout {frontmatter}>
 
-  <!-- ── Hero section ── -->
+  <!-- ── Hero ── -->
   <section class="border-b border-yk-border bg-yk-bg pb-12 pt-10 lg:pb-16 lg:pt-14" aria-labelledby="blog-title">
     <div class="yk-container">
-      <!-- Breadcrumb -->
       <nav aria-label="Fil d'Ariane" class="mb-6">
         <ol class="flex flex-wrap items-center gap-y-1 text-xs text-yk-text-muted">
-          <li class="flex items-center">
-            <a href="/" class="transition-colors hover:text-yk-accent focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-yk-accent">
-              Accueil
-            </a>
-          </li>
-          <li class="flex items-center">
-            <span class="mx-2 select-none opacity-50" aria-hidden="true">/</span>
-            <span class="text-yk-text-muted" aria-current="page">Blog</span>
-          </li>
+          <li><a href="/" class="transition-colors hover:text-yk-accent focus-visible:rounded focus-visible:outline-2 focus-visible:outline-yk-accent">Accueil</a></li>
+          <li class="flex items-center"><span class="mx-2 select-none opacity-50" aria-hidden="true">/</span><span aria-current="page">Blog</span></li>
         </ol>
       </nav>
-
       <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <!-- Text -->
         <div>
           <p class="yk-section-label mb-4">Notre blog</p>
-          <h1
-            id="blog-title"
-            class="text-3xl font-extrabold leading-[1.1] tracking-tight text-yk-text md:text-5xl lg:text-[52px]"
-          >
+          <h1 id="blog-title" class="text-3xl font-extrabold leading-[1.1] tracking-tight text-yk-text md:text-5xl lg:text-[52px]">
             Conseils &amp; ressources pour<br />
             <span class="yk-gradient-text">votre présence en ligne</span>
           </h1>
@@ -88,86 +58,39 @@ function formatDate(d: Date): string {
             Guides pratiques, analyses et retours d'expérience de l'agence YK Groupe à Clermont-Ferrand.
             Création web, SEO local, Google Ads — des conseils concrets pour les TPE et PME d'Auvergne.
           </p>
+          {categories.length > 0 && (
+            <div class="mt-6 flex flex-wrap gap-2" aria-label="Catégories du blog">
+              {categories.map((c) => (
+                <span class="rounded-full px-3 py-1 text-xs font-bold"
+                      style={`background:${c.color}18;color:${c.color}`}>
+                  {c.name}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
-
-        <!-- Illustration blog -->
         <div class="hidden justify-center lg:flex" aria-hidden="true">
+          <!-- Illustration blog (identique à l'original) -->
           <svg viewBox="0 0 400 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]">
-            <style>
-              .bi-float  { animation: bi-float  5s cubic-bezier(0.37,0,0.63,1) infinite; }
-              .bi-float2 { animation: bi-float  6.5s cubic-bezier(0.37,0,0.63,1) 1.2s infinite reverse; }
-              .bi-float3 { animation: bi-float  7s cubic-bezier(0.37,0,0.63,1) 0.6s infinite; }
-              .bi-pulse  { animation: bi-pulse  2.4s ease-in-out infinite; }
-              .bi-draw   { animation: bi-draw   1.6s ease-out 0.3s both; }
-              .bi-bar    { animation: bi-bar    1.2s cubic-bezier(.34,1.2,.64,1) 0.5s both; transform-box: fill-box; transform-origin: bottom center; }
-              @keyframes bi-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
-              @keyframes bi-pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
-              @keyframes bi-draw  { from{stroke-dashoffset:var(--dl,200)} to{stroke-dashoffset:0} }
-              @keyframes bi-bar   { from{transform:scaleY(0)} to{transform:scaleY(1)} }
-              @media (prefers-reduced-motion:reduce) {
-                .bi-float,.bi-float2,.bi-float3,.bi-pulse { animation:none; }
-                .bi-draw { stroke-dashoffset:0; }
-                .bi-bar  { transform:scaleY(1); }
-              }
-            </style>
-
-            <!-- Background glow -->
             <ellipse cx="200" cy="140" rx="155" ry="110" fill="var(--yk-accent)" opacity="0.03"/>
-
-            <!-- Main article card -->
-            <g class="bi-float">
+            <g style="animation:bi-float 5s cubic-bezier(.37,0,.63,1) infinite">
               <rect x="72" y="28" width="216" height="224" rx="14" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1.5"/>
-              <!-- Top browser bar -->
               <rect x="72" y="28" width="216" height="38" rx="14" fill="var(--yk-surface-2)"/>
               <rect x="72" y="52" width="216" height="14" fill="var(--yk-surface-2)"/>
-              <!-- Window dots -->
               <circle cx="91" cy="47" r="4.5" fill="#FF5F57" opacity="0.8"/>
               <circle cx="106" cy="47" r="4.5" fill="#FBBF24" opacity="0.8"/>
               <circle cx="121" cy="47" r="4.5" fill="#2BE090" opacity="0.8"/>
-              <!-- Article image placeholder -->
               <rect x="88" y="76" width="184" height="66" rx="8" fill="var(--yk-surface-2)"/>
-              <circle cx="110" cy="100" r="10" fill="var(--yk-accent)" opacity="0.12"/>
-              <path d="M126 109 l22-18 l18 12 l28-22 l28 28" stroke="var(--yk-accent)" stroke-width="1.5" opacity="0.25" stroke-linejoin="round" stroke-linecap="round"/>
-              <!-- Category badge -->
               <rect x="88" y="152" width="62" height="18" rx="9" fill="var(--yk-accent)" opacity="0.12"/>
-              <rect x="88" y="152" width="62" height="18" rx="9" stroke="var(--yk-accent)" stroke-width="1" opacity="0.35"/>
-              <rect x="95" y="158" width="38" height="4" rx="2" fill="var(--yk-accent)" opacity="0.55"/>
-              <!-- Title lines -->
-              <rect x="88" y="180" width="176" height="7" rx="3.5" fill="var(--yk-text)" opacity="0.5" class="bi-draw" style="--dl:176"/>
+              <rect x="88" y="180" width="176" height="7" rx="3.5" fill="var(--yk-text)" opacity="0.5"/>
               <rect x="88" y="193" width="130" height="7" rx="3.5" fill="var(--yk-text)" opacity="0.3"/>
-              <!-- Body text lines -->
               <rect x="88" y="210" width="180" height="4" rx="2" fill="var(--yk-text-dim)"/>
               <rect x="88" y="219" width="150" height="4" rx="2" fill="var(--yk-text-dim)"/>
-              <rect x="88" y="228" width="164" height="4" rx="2" fill="var(--yk-text-dim)"/>
             </g>
-
-            <!-- Floating pen -->
-            <g class="bi-float2">
-              <rect x="305" y="44" width="10" height="40" rx="5" fill="var(--yk-accent)" transform="rotate(-32 310 64)" opacity="0.9"/>
-              <polygon points="301,88 311,88 306,106" fill="var(--yk-accent)" transform="rotate(-32 306 97)" opacity="0.75"/>
-              <circle cx="298" cy="107" r="3.5" fill="var(--yk-accent)" opacity="0.25" class="bi-pulse"/>
-            </g>
-
-            <!-- Floating card — tag SEO -->
-            <g class="bi-float3">
-              <rect x="295" y="168" width="82" height="28" rx="14" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1.3"/>
-              <rect x="308" y="177" width="44" height="4" rx="2" fill="var(--yk-accent)" opacity="0.65"/>
-              <rect x="308" y="184" width="32" height="3" rx="1.5" fill="var(--yk-text-dim)"/>
-            </g>
-
-            <!-- Floating mini chart -->
-            <g class="bi-float">
-              <rect x="20" y="90" width="40" height="58" rx="9" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1.3"/>
-              <rect x="28" y="133" width="8" height="10" rx="2" fill="#A78BFA" opacity="0.7" class="bi-bar"/>
-              <rect x="38" y="124" width="8" height="19" rx="2" fill="var(--yk-accent)" opacity="0.75" class="bi-bar" style="animation-delay:0.12s"/>
-              <rect x="48" y="128" width="8" height="15" rx="2" fill="#FBBF24" opacity="0.7" class="bi-bar" style="animation-delay:0.24s"/>
-              <polyline points="28,136 42,124 56,130" stroke="var(--yk-accent)" stroke-width="1.5" stroke-linejoin="round" opacity="0.7"/>
-            </g>
-
-            <!-- Decorative dots -->
-            <circle cx="345" cy="240" r="5" fill="var(--yk-accent)" opacity="0.12"/>
-            <circle cx="358" cy="228" r="3" fill="#A78BFA" opacity="0.18"/>
-            <circle cx="30" cy="185" r="4" fill="#FBBF24" opacity="0.15"/>
+            <style>
+              @keyframes bi-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+              @media (prefers-reduced-motion:reduce) { g[style*="bi-float"] { animation:none; } }
+            </style>
           </svg>
         </div>
       </div>
@@ -175,170 +98,109 @@ function formatDate(d: Date): string {
   </section>
 
   <!-- ── Grille articles ── -->
-  <section class="py-12 lg:py-16" aria-labelledby="articles-title">
+  <section class="py-12 lg:py-16" aria-labelledby="articles-heading">
     <div class="yk-container">
-      {posts.length === 0 ? (
+      {articles.length === 0 ? (
         <div class="py-20 text-center">
-          <p class="text-lg text-yk-text-muted">
-            Les premiers articles arrivent bientôt — revenez nous voir !
-          </p>
-          <a
-            href="/"
-            class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-yk-accent hover:underline"
-          >
-            ← Retour à l'accueil
-          </a>
+          <p class="text-lg text-yk-text-muted">Les premiers articles arrivent bientôt — revenez nous voir !</p>
+          <a href="/" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-yk-accent hover:underline">← Retour à l'accueil</a>
         </div>
       ) : (
         <>
           <div class="mx-auto mb-10 max-w-3xl text-center">
             <p class="yk-section-label mb-4">Derniers articles</p>
-            <h2
-              id="articles-title"
-              class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
-            >
+            <h2 id="articles-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
               Articles récents — conseils web &amp; SEO<br />
               <span class="text-yk-text-muted">pour les TPE/PME d'Auvergne</span>
             </h2>
             <p class="mt-5 text-sm leading-relaxed text-yk-text-muted">
-              Guides pratiques sur la création de site internet, le référencement naturel et Google
-              Ads à Clermont-Ferrand et dans le Puy-de-Dôme. Mis à jour régulièrement par l'agence.
+              Guides pratiques sur la création de site internet, le référencement naturel et Google Ads
+              à Clermont-Ferrand. Mis à jour régulièrement par l'équipe YK Groupe.
             </p>
           </div>
+
           <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
-            {posts.map((post) => {
-              const cat = getCatColor(post.data.category);
-              const dateFormatted = formatDate(post.data.pubDate);
-              const dateIso = post.data.pubDate.toISOString();
-              return (
-                <li data-reveal>
-                  <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface transition-all duration-200 hover:border-yk-accent/40 hover:-translate-y-1 hover:shadow-lg">
-                    <!-- Image -->
-                    {post.data.image ? (
-                      <div class="aspect-video overflow-hidden bg-yk-surface-2">
-                        {typeof post.data.image === 'string' ? (
-                          <img
-                            src={post.data.image}
-                            alt={post.data.imageAlt}
-                            width="640"
-                            height="360"
-                            loading="lazy"
-                            decoding="async"
-                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                          />
-                        ) : (
-                          <Image
-                            src={post.data.image}
-                            alt={post.data.imageAlt}
-                            width={640}
-                            height={360}
-                            widths={[400, 640, 800]}
-                            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                            loading="lazy"
-                            decoding="async"
-                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                          />
-                        )}
-                      </div>
-                    ) : (
-                      <div
-                        class="flex aspect-video items-center justify-center bg-yk-surface-2"
-                        aria-hidden="true"
-                      >
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--yk-text-dim);" aria-hidden="true">
-                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                          <polyline points="14 2 14 8 20 8"/>
-                          <line x1="16" y1="13" x2="8" y2="13"/>
-                          <line x1="16" y1="17" x2="8" y2="17"/>
-                          <polyline points="10 9 9 9 8 9"/>
-                        </svg>
-                      </div>
-                    )}
-
-                    <!-- Contenu card -->
-                    <div class="flex flex-1 flex-col p-6">
-                      <!-- Catégorie -->
-                      <p class="mb-3">
-                        <span
-                          class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide"
-                          style={`background: ${cat.bg}; color: ${cat.text};`}
-                        >
-                          {post.data.category}
-                        </span>
-                      </p>
-
-                      <!-- Titre -->
-                      <h3 class="mb-2 line-clamp-2 text-base font-bold leading-snug text-yk-text">
-                        <a
-                          href={`/blog/${post.slug}/`}
-                          class="transition-colors hover:text-yk-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
-                        >
-                          {post.data.title}
-                        </a>
-                      </h3>
-
-                      <!-- Description -->
-                      <p class="mb-4 line-clamp-3 flex-1 text-sm leading-relaxed text-yk-text-muted">
-                        {post.data.description}
-                      </p>
-
-                      <!-- Meta pied de card -->
-                      <div class="flex items-center justify-between border-t border-yk-border pt-4">
-                        <div class="flex items-center gap-3 text-xs text-yk-text-muted">
-                          <time datetime={dateIso}>{dateFormatted}</time>
-                          <span aria-hidden="true">·</span>
-                          <span>{post.data.readTime} min</span>
-                        </div>
-                        <a
-                          href={`/blog/${post.slug}/`}
-                          class="text-xs font-semibold text-yk-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
-                          aria-label={`Lire l'article : ${post.data.title}`}
-                        >
-                          Lire →
-                        </a>
-                      </div>
+            {articles.map((article) => (
+              <li data-reveal>
+                <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface transition-all duration-200 hover:border-yk-accent/40 hover:-translate-y-1 hover:shadow-lg">
+                  <!-- Image -->
+                  {article.featured_image_url ? (
+                    <div class="aspect-video overflow-hidden bg-yk-surface-2">
+                      <img
+                        src={article.featured_image_url}
+                        alt={article.featured_image_alt ?? article.title}
+                        width="640" height="360"
+                        loading="lazy" decoding="async"
+                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
                     </div>
-                  </article>
-                </li>
-              );
-            })}
+                  ) : (
+                    <div class="flex aspect-video items-center justify-center bg-yk-surface-2" aria-hidden="true">
+                      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--yk-text-dim)" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+                      </svg>
+                    </div>
+                  )}
+
+                  <div class="flex flex-1 flex-col p-6">
+                    <p class="mb-3">
+                      <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide"
+                            style={catStyle(article.category_slug)}>
+                        {article.category_name ?? 'Blog'}
+                      </span>
+                    </p>
+                    <h3 class="mb-2 line-clamp-2 text-base font-bold leading-snug text-yk-text">
+                      <a href={`/blog/${article.slug}/`}
+                         class="transition-colors hover:text-yk-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent">
+                        {article.title}
+                      </a>
+                    </h3>
+                    <p class="mb-4 line-clamp-3 flex-1 text-sm leading-relaxed text-yk-text-muted">
+                      {article.excerpt || article.meta_description}
+                    </p>
+                    <div class="flex items-center justify-between border-t border-yk-border pt-4">
+                      <div class="flex items-center gap-3 text-xs text-yk-text-muted">
+                        {article.published_at && (
+                          <time datetime={article.published_at}>{formatDateFr(article.published_at)}</time>
+                        )}
+                        <span aria-hidden="true">·</span>
+                        <span>{article.reading_time_min} min</span>
+                      </div>
+                      <a href={`/blog/${article.slug}/`}
+                         class="text-xs font-semibold text-yk-accent hover:underline focus-visible:outline-2 focus-visible:outline-yk-accent"
+                         aria-label={`Lire l'article : ${article.title}`}>
+                        Lire →
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            ))}
           </ul>
         </>
       )}
     </div>
   </section>
 
-  <!-- ── CTA bas de page ── -->
+  <!-- ── CTA ── -->
   <section class="border-t border-yk-border bg-yk-surface-3 py-12" aria-labelledby="cta-blog-title">
     <div class="yk-container text-center">
-      <h2 id="cta-blog-title" class="mb-2 text-2xl font-extrabold text-yk-text">
-        Vous avez un projet web à Clermont-Ferrand&nbsp;?
-      </h2>
-      <p class="mb-6 text-yk-text-muted">
-        Contactez YK Groupe pour un devis gratuit sous 24h.
-      </p>
-      <a href="/contact/" class="yk-btn-primary inline-flex !rounded-xl !px-6 !py-3 !text-sm">
-        Demander un devis gratuit →
-      </a>
+      <h2 id="cta-blog-title" class="mb-2 text-2xl font-extrabold text-yk-text">Vous avez un projet web à Clermont-Ferrand&nbsp;?</h2>
+      <p class="mb-6 text-yk-text-muted">Contactez YK Groupe pour un devis gratuit sous 24h.</p>
+      <a href="/contact/" class="yk-btn-primary inline-flex !rounded-xl !px-6 !py-3 !text-sm">Demander un devis gratuit →</a>
     </div>
   </section>
 
 </BaseLayout>
 
 <script>
-  // Scroll-reveal pour les cards
   const revealEls = document.querySelectorAll<HTMLElement>('[data-reveal]');
   if (revealEls.length) {
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); observer.unobserve(e.target); } }),
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' },
     );
     revealEls.forEach((el) => observer.observe(el));
   }

@@ -1,0 +1,147 @@
+---
+export const prerender = false;
+
+import AdminLayout from '@layouts/AdminLayout.astro';
+import { isAdmin } from '@lib/admin-auth';
+import { getArticles, getCategories, formatDateFr } from '@lib/blog';
+
+if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
+  return Astro.redirect('/v9ex67b/login/');
+}
+
+const db = Astro.locals.runtime?.env?.DB;
+const [articles, categories] = db
+  ? await Promise.all([getArticles(db), getCategories(db)])
+  : [[], []];
+
+const catMap = Object.fromEntries(categories.map((c) => [c.id, c]));
+
+const published = articles.filter((a) => a.status === 'published');
+const drafts    = articles.filter((a) => a.status === 'draft');
+---
+
+<AdminLayout title="Blog" currentPage="blog" subtitle={`${published.length} publié${published.length > 1 ? 's' : ''} · ${drafts.length} brouillon${drafts.length > 1 ? 's' : ''}`}>
+
+  <!-- Actions topbar -->
+  <div class="flex items-center justify-between mb-6">
+    <div class="flex gap-2">
+      <a href="/blog/" target="_blank" rel="noopener noreferrer"
+         class="btn-secondary text-sm flex items-center gap-2">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Voir le blog
+      </a>
+    </div>
+    <a href="/v9ex67b/blog/nouveau/" class="btn-primary text-sm flex items-center gap-2">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Nouvel article
+    </a>
+  </div>
+
+  {!db && (
+    <div class="adm-notice adm-notice-warn mb-6">
+      Base de données non configurée — les articles seront disponibles après déploiement avec le binding D1.
+    </div>
+  )}
+
+  {articles.length === 0 && db ? (
+    <div class="adm-empty-state">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="mb-4 opacity-30"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <p>Aucun article pour l'instant.</p>
+      <a href="/v9ex67b/blog/nouveau/" class="btn-primary mt-4 text-sm">Créer le premier article →</a>
+    </div>
+  ) : (
+    <div class="adm-table-wrap">
+      <table class="adm-table" aria-label="Liste des articles de blog">
+        <thead>
+          <tr>
+            <th>Titre</th>
+            <th>Catégorie</th>
+            <th>Statut</th>
+            <th>Mots</th>
+            <th>Lecture</th>
+            <th>Date</th>
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {articles.map((a) => {
+            const cat = a.category_id ? catMap[a.category_id] : null;
+            const dateStr = a.published_at
+              ? formatDateFr(a.published_at)
+              : formatDateFr(a.created_at);
+            return (
+              <tr>
+                <td>
+                  <a href={`/v9ex67b/blog/${a.id}/`}
+                     class="font-semibold text-[var(--adm-text)] hover:text-[var(--adm-accent)] transition-colors line-clamp-2">
+                    {a.title}
+                  </a>
+                  <div class="text-[11px] text-[var(--adm-text-muted)] mt-0.5 font-mono">/blog/{a.slug}/</div>
+                </td>
+                <td>
+                  {cat ? (
+                    <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold"
+                          style={`background:${cat.color}22;color:${cat.color}`}>
+                      {cat.name}
+                    </span>
+                  ) : (
+                    <span class="text-[var(--adm-text-muted)] text-xs">—</span>
+                  )}
+                </td>
+                <td>
+                  <span class={`status-badge ${a.status === 'published' ? 'status-confirmed' : 'status-cancelled'}`}>
+                    {a.status === 'published' ? 'Publié' : 'Brouillon'}
+                  </span>
+                </td>
+                <td class="tabular-nums text-sm">{a.word_count}</td>
+                <td class="text-sm">{a.reading_time_min} min</td>
+                <td class="text-sm text-[var(--adm-text-muted)] whitespace-nowrap">{dateStr}</td>
+                <td class="text-right">
+                  <div class="flex items-center justify-end gap-2">
+                    <a href={`/v9ex67b/blog/${a.id}/`}
+                       class="adm-icon-btn" title="Éditer"
+                       aria-label={`Éditer : ${a.title}`}>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    </a>
+                    {a.status === 'published' && (
+                      <a href={`/blog/${a.slug}/`} target="_blank" rel="noopener noreferrer"
+                         class="adm-icon-btn" title="Voir en ligne"
+                         aria-label={`Voir en ligne : ${a.title}`}>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                      </a>
+                    )}
+                    <button type="button" class="adm-icon-btn adm-icon-btn-danger"
+                            data-delete-id={a.id} data-delete-title={a.title}
+                            title="Supprimer" aria-label={`Supprimer : ${a.title}`}>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  )}
+</AdminLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-delete-id]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id    = btn.dataset.deleteId!;
+      const title = btn.dataset.deleteTitle ?? 'cet article';
+      const ok = await (window as unknown as { showConfirmDialog: (t: string, m: string) => Promise<boolean> })
+        .showConfirmDialog('Supprimer l\'article', `Supprimer définitivement « ${title} » ? Cette action est irréversible.`);
+      if (!ok) return;
+      const res = await fetch(`/api/admin/blog/${id}`, { method: 'DELETE' });
+      if (res.ok) {
+        (window as unknown as { showToast: (m: string, t: string) => void }).showToast('Article supprimé', 'success');
+        btn.closest('tr')?.remove();
+      } else {
+        const d = await res.json() as { error?: string };
+        (window as unknown as { showToast: (m: string, t: string) => void }).showToast(d.error ?? 'Erreur', 'error');
+      }
+    });
+  });
+</script>

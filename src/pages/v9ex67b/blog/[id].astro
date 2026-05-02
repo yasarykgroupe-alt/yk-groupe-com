@@ -1,0 +1,1018 @@
+---
+export const prerender = false;
+
+import AdminLayout from '@layouts/AdminLayout.astro';
+import { isAdmin } from '@lib/admin-auth';
+import { getArticleById, getCategories } from '@lib/blog';
+
+if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
+  return Astro.redirect('/v9ex67b/login/');
+}
+
+const { id } = Astro.params;
+const isNew = id === 'nouveau';
+
+const db = Astro.locals.runtime?.env?.DB;
+const categories = db ? await getCategories(db) : [];
+
+const article = (!isNew && db && id)
+  ? await getArticleById(db, parseInt(id, 10))
+  : null;
+
+if (!isNew && !article) {
+  return Astro.redirect('/v9ex67b/blog/');
+}
+
+const title    = isNew ? 'Nouvel article' : `Éditer : ${article!.title}`;
+const subtitle = isNew ? 'Créer et optimiser un nouvel article' : `Modifié le ${new Date(article!.updated_at).toLocaleDateString('fr-FR')}`;
+const apiUrl   = isNew ? '/api/admin/blog' : `/api/admin/blog/${article!.id}`;
+const method   = isNew ? 'POST' : 'PUT';
+
+// Valeurs initiales de l'article pour hydration JS
+const init = article ?? {
+  id: null, slug: '', title: '', excerpt: '', content: '',
+  category_id: null, author: 'Yasar KESKIN',
+  featured_image_url: null, featured_image_alt: null,
+  og_image_url: null, meta_description: null, focus_keyword: null,
+  status: 'draft', schema_type: 'BlogPosting',
+  faq_json: null, published_at: null,
+};
+
+const faqItems: Array<{q: string; a: string}> = (() => {
+  try { return init.faq_json ? JSON.parse(init.faq_json) : []; }
+  catch { return []; }
+})();
+---
+
+<AdminLayout {title} currentPage="blog" {subtitle}>
+  <!-- Barre d'actions sticky -->
+  <div id="editor-topbar" class="blog-topbar">
+    <div class="blog-topbar-left">
+      <a href="/v9ex67b/blog/" class="btn-ghost text-sm flex items-center gap-1.5">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        Articles
+      </a>
+      <span id="autosave-status" class="text-xs text-[var(--adm-text-muted)]" aria-live="polite"></span>
+    </div>
+    <div class="flex items-center gap-2">
+      {!isNew && init.status === 'published' && (
+        <a href={`/blog/${init.slug}/`} target="_blank" rel="noopener noreferrer"
+           class="btn-ghost text-sm flex items-center gap-1.5">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Voir en ligne
+        </a>
+      )}
+      <button type="button" id="btn-save-draft" class="btn-secondary text-sm">
+        Enregistrer brouillon
+      </button>
+      <button type="button" id="btn-publish" class="btn-primary text-sm">
+        {init.status === 'published' ? 'Mettre à jour' : 'Publier'}
+      </button>
+    </div>
+  </div>
+
+  <!-- Layout éditeur -->
+  <div class="blog-editor-grid">
+
+    <!-- ── Colonne gauche : éditeur de contenu ── -->
+    <div class="blog-editor-main">
+
+      <!-- Titre -->
+      <div class="blog-field">
+        <div class="blog-field-header">
+          <label for="input-title" class="blog-label">Titre de l'article</label>
+          <span id="title-counter" class="field-counter">0/60</span>
+        </div>
+        <input
+          type="text" id="input-title" name="title"
+          value={init.title}
+          placeholder="Ex : Comment créer un site vitrine professionnel à Clermont-Ferrand"
+          class="blog-input blog-input-lg"
+          maxlength="200"
+          aria-describedby="title-counter"
+        />
+      </div>
+
+      <!-- Slug -->
+      <div class="blog-field">
+        <label for="input-slug" class="blog-label">Slug URL</label>
+        <div class="slug-preview-wrap">
+          <span class="slug-base">yk-groupe.com/blog/</span>
+          <input
+            type="text" id="input-slug" name="slug"
+            value={init.slug}
+            placeholder="mon-article-seo"
+            class="blog-input slug-input"
+            pattern="[a-z0-9-]+"
+            maxlength="80"
+          />
+          <span class="slug-slash">/</span>
+        </div>
+        <p class="field-hint">Uniquement minuscules, chiffres et tirets. Auto-généré depuis le titre.</p>
+      </div>
+
+      <!-- Contenu Markdown -->
+      <div class="blog-field">
+        <div class="blog-field-header">
+          <label class="blog-label">Contenu (Markdown)</label>
+          <div class="editor-tabs" role="tablist">
+            <button type="button" id="tab-edit" class="editor-tab active" role="tab" aria-selected="true" aria-controls="panel-edit">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Éditer
+            </button>
+            <button type="button" id="tab-preview" class="editor-tab" role="tab" aria-selected="false" aria-controls="panel-preview">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              Prévisualiser
+            </button>
+            <div class="editor-tab-stat">
+              <span id="word-count">0</span> mots · <span id="reading-time">0</span> min
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-edit" role="tabpanel">
+          <div class="md-toolbar">
+            <button type="button" class="md-btn" data-md="**" title="Gras"><b>B</b></button>
+            <button type="button" class="md-btn" data-md="*" title="Italique"><i>I</i></button>
+            <button type="button" class="md-btn" data-md-heading="2" title="H2">H2</button>
+            <button type="button" class="md-btn" data-md-heading="3" title="H3">H3</button>
+            <button type="button" class="md-btn" data-md-link title="Lien">🔗</button>
+            <button type="button" class="md-btn" data-md-ul title="Liste">• —</button>
+            <button type="button" class="md-btn" data-md-quote title="Citation">❝</button>
+            <button type="button" class="md-btn" data-md-code title="Code">&lt;/&gt;</button>
+          </div>
+          <textarea
+            id="input-content" name="content"
+            class="blog-textarea blog-textarea-content"
+            placeholder="## Introduction&#10;&#10;Rédigez votre article en Markdown...&#10;&#10;## Section principale&#10;&#10;Votre contenu ici."
+            rows="28"
+            aria-label="Contenu de l'article en Markdown"
+          >{init.content}</textarea>
+        </div>
+
+        <div id="panel-preview" role="tabpanel" hidden>
+          <div id="content-preview" class="blog-md-preview prose"></div>
+        </div>
+      </div>
+
+      <!-- Extrait / Meta description -->
+      <div class="blog-field">
+        <div class="blog-field-header">
+          <label for="input-excerpt" class="blog-label">Extrait &amp; méta description</label>
+          <span id="excerpt-counter" class="field-counter">0/160</span>
+        </div>
+        <textarea
+          id="input-excerpt" name="excerpt"
+          class="blog-textarea"
+          placeholder="Résumé de l'article affiché dans Google et les réseaux sociaux (150–160 caractères recommandés)"
+          rows="3"
+          maxlength="500"
+          aria-describedby="excerpt-counter"
+        >{init.excerpt}</textarea>
+      </div>
+
+      <!-- Image à la une -->
+      <div class="blog-field">
+        <label class="blog-label">Image à la une</label>
+        <div class="image-upload-area" id="featured-upload-area">
+          <div id="featured-preview-wrap">
+            {init.featured_image_url ? (
+              <div class="image-preview-container">
+                <img id="featured-img-preview" src={init.featured_image_url} alt={init.featured_image_alt ?? ''} class="image-preview" />
+                <button type="button" id="btn-remove-featured" class="image-remove-btn" aria-label="Supprimer l'image">✕</button>
+              </div>
+            ) : (
+              <div id="featured-placeholder" class="image-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <p>Glissez une image ici ou</p>
+                <button type="button" id="btn-select-featured" class="btn-secondary text-sm mt-2">Choisir un fichier</button>
+              </div>
+            )}
+          </div>
+          <input type="file" id="upload-featured-file" accept="image/jpeg,image/png,image/webp,image/avif" class="sr-only" aria-label="Choisir l'image à la une" />
+          <input type="hidden" id="input-featured-url" name="featured_image_url" value={init.featured_image_url ?? ''} />
+        </div>
+        <input
+          type="text" id="input-featured-alt" name="featured_image_alt"
+          value={init.featured_image_alt ?? ''}
+          placeholder="Description de l'image (texte alt — obligatoire pour l'accessibilité)"
+          class="blog-input mt-2"
+          maxlength="200"
+        />
+        <div id="featured-upload-progress" class="upload-progress hidden" role="progressbar" aria-label="Upload en cours"></div>
+      </div>
+
+      <!-- Blocs FAQ (FAQPage schema) -->
+      <div class="blog-field">
+        <div class="blog-field-header">
+          <label class="blog-label">FAQ — Extraits enrichis Google</label>
+          <span class="field-badge">FAQPage schema</span>
+        </div>
+        <p class="field-hint mb-3">
+          Chaque paire Q/R génère un bloc <code>FAQPage</code> JSON-LD — Google peut afficher vos réponses
+          directement dans les résultats de recherche (rich snippets).
+        </p>
+        <div id="faq-list" class="faq-list">
+          {faqItems.map((item, i) => (
+            <div class="faq-item" data-index={i}>
+              <div class="faq-item-header">
+                <span class="faq-item-num">Q{i + 1}</span>
+                <button type="button" class="faq-remove-btn" data-faq-remove aria-label={`Supprimer la question ${i + 1}`}>✕</button>
+              </div>
+              <input type="text" class="blog-input faq-question" placeholder="Question" value={item.q} />
+              <textarea class="blog-textarea faq-answer" placeholder="Réponse (Markdown supporté)" rows="3">{item.a}</textarea>
+            </div>
+          ))}
+        </div>
+        <button type="button" id="btn-add-faq" class="btn-ghost text-sm flex items-center gap-2 mt-2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Ajouter une question
+        </button>
+        <input type="hidden" id="input-faq-json" name="faq_json" value={init.faq_json ?? ''} />
+      </div>
+
+    </div><!-- /blog-editor-main -->
+
+    <!-- ── Colonne droite : panneau SEO ── -->
+    <aside class="blog-seo-panel">
+
+      <!-- Score SEO -->
+      <div class="seo-card">
+        <div class="seo-score-header">
+          <div class="seo-score-circle" id="seo-score-circle">
+            <svg viewBox="0 0 36 36" aria-hidden="true">
+              <circle cx="18" cy="18" r="15.9155" fill="none" stroke="var(--adm-border)" stroke-width="2.5"/>
+              <circle id="seo-score-arc" cx="18" cy="18" r="15.9155" fill="none"
+                      stroke="var(--adm-accent)" stroke-width="2.5"
+                      stroke-dasharray="100 100" stroke-dashoffset="25"
+                      stroke-linecap="round" transform="rotate(-90 18 18)"/>
+            </svg>
+            <div class="seo-score-val">
+              <span id="seo-score-num">—</span>
+              <small>/100</small>
+            </div>
+          </div>
+          <div>
+            <div class="seo-score-label">Score SEO</div>
+            <div id="seo-score-status" class="seo-score-status">Saisissez le contenu</div>
+          </div>
+        </div>
+
+        <ul id="seo-checks" class="seo-checks" aria-label="Critères SEO">
+          <li data-check="title-len"    class="seo-check pending"><span class="seo-check-icon" aria-hidden="true"></span><span>Titre optimisé (≤ 60 caract.)</span></li>
+          <li data-check="desc-len"     class="seo-check pending"><span class="seo-check-icon" aria-hidden="true"></span><span>Méta description (120–160 caract.)</span></li>
+          <li data-check="kw-title"     class="seo-check pending"><span class="seo-check-icon" aria-hidden="true"></span><span>Mot-clé dans le titre</span></li>
+          <li data-check="kw-desc"      class="seo-check pending"><span class="seo-check-icon" aria-hidden="true"></span><span>Mot-clé dans la description</span></li>
+          <li data-check="kw-intro"     class="seo-check pending"><span class="seo-check-icon" aria-hidden="true"></span><span>Mot-clé dans les 100 premiers mots</span></li>
+          <li data-check="kw-slug"      class="seo-check pending"><span class="seo-check-icon" aria-hidden="true"></span><span>Mot-clé dans le slug</span></li>
+          <li data-check="word-count"   class="seo-check pending"><span class="seo-check-icon" aria-hidden="true"></span><span>Article ≥ 300 mots</span></li>
+          <li data-check="has-image"    class="seo-check pending"><span class="seo-check-icon" aria-hidden="true"></span><span>Image à la une présente</span></li>
+          <li data-check="has-link"     class="seo-check pending"><span class="seo-check-icon" aria-hidden="true"></span><span>Lien interne dans le contenu</span></li>
+          <li data-check="has-h2"       class="seo-check pending"><span class="seo-check-icon" aria-hidden="true"></span><span>Sous-titre H2 présent</span></li>
+        </ul>
+      </div>
+
+      <!-- Aperçu Google -->
+      <div class="seo-card">
+        <div class="seo-card-title">Aperçu Google</div>
+        <div class="google-preview">
+          <div class="gp-url" id="gp-url">yk-groupe.com › blog › slug</div>
+          <div class="gp-title" id="gp-title">Titre de l'article…</div>
+          <div class="gp-desc" id="gp-desc">Meta description apparaîtra ici dans les résultats Google.</div>
+        </div>
+      </div>
+
+      <!-- Mot-clé principal -->
+      <div class="seo-card">
+        <label for="input-keyword" class="seo-card-title">Mot-clé principal</label>
+        <input
+          type="text" id="input-keyword" name="focus_keyword"
+          value={init.focus_keyword ?? ''}
+          placeholder="ex : agence web Clermont-Ferrand"
+          class="blog-input mt-2"
+          maxlength="120"
+        />
+        <div id="kw-density" class="kw-density-bar hidden mt-2">
+          <div class="kw-density-label">Densité : <strong id="kw-density-val">0%</strong></div>
+          <div class="kw-density-track">
+            <div id="kw-density-fill" class="kw-density-fill" style="width:0%"></div>
+          </div>
+          <p class="field-hint">Cible : 1–2% (ni trop peu, ni du keyword stuffing)</p>
+        </div>
+      </div>
+
+      <!-- Catégorie + Schema + Statut -->
+      <div class="seo-card">
+        <div class="seo-card-title">Publication</div>
+
+        <label for="input-category" class="blog-label mt-3">Catégorie</label>
+        <select id="input-category" name="category_id" class="blog-input mt-1">
+          <option value="">— Aucune catégorie —</option>
+          {categories.map((c) => (
+            <option value={c.id} selected={init.category_id === c.id}>{c.name}</option>
+          ))}
+        </select>
+
+        <label class="blog-label mt-4">Type de schéma</label>
+        <div class="radio-group mt-1">
+          {(['BlogPosting', 'Article', 'HowTo'] as const).map((t) => (
+            <label class="radio-label">
+              <input type="radio" name="schema_type" value={t} checked={init.schema_type === t} />
+              <span>{t}</span>
+              <small class="radio-hint">
+                {t === 'BlogPosting' ? 'Article de blog classique' :
+                 t === 'Article'     ? 'Contenu éditorial/presse' :
+                                      'Guide étape par étape'}
+              </small>
+            </label>
+          ))}
+        </div>
+
+        <label class="blog-label mt-4">Statut</label>
+        <div class="radio-group mt-1">
+          <label class="radio-label">
+            <input type="radio" name="status" value="draft" checked={init.status === 'draft'} />
+            <span>Brouillon</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="status" value="published" checked={init.status === 'published'} />
+            <span>Publié</span>
+          </label>
+        </div>
+
+        <label for="input-published-at" class="blog-label mt-4">Date de publication</label>
+        <input
+          type="datetime-local" id="input-published-at" name="published_at"
+          value={init.published_at ? init.published_at.slice(0, 16) : ''}
+          class="blog-input mt-1"
+        />
+      </div>
+
+      <!-- Image OG + aperçu social -->
+      <div class="seo-card">
+        <div class="seo-card-title">Image réseaux sociaux (OG)</div>
+        <p class="field-hint mb-3">1200×630 px recommandé. Si vide, l'image à la une est utilisée.</p>
+        <div class="image-upload-area image-upload-sm">
+          <div id="og-preview-wrap">
+            {init.og_image_url ? (
+              <div class="image-preview-container">
+                <img id="og-img-preview" src={init.og_image_url} alt="" class="image-preview" />
+                <button type="button" id="btn-remove-og" class="image-remove-btn" aria-label="Supprimer l'image OG">✕</button>
+              </div>
+            ) : (
+              <div id="og-placeholder" class="image-placeholder image-placeholder-sm">
+                <button type="button" id="btn-select-og" class="btn-ghost text-xs">Choisir une image OG</button>
+              </div>
+            )}
+          </div>
+          <input type="file" id="upload-og-file" accept="image/jpeg,image/png,image/webp,image/avif" class="sr-only" aria-label="Choisir l'image OG" />
+          <input type="hidden" id="input-og-url" name="og_image_url" value={init.og_image_url ?? ''} />
+        </div>
+
+        <!-- Aperçu carte sociale -->
+        <div class="social-preview mt-3" id="social-preview" aria-label="Aperçu réseaux sociaux">
+          <div id="sp-image-wrap" class="sp-image">
+            {(init.og_image_url || init.featured_image_url) ? (
+              <img id="sp-img" src={init.og_image_url ?? init.featured_image_url ?? ''} alt="" class="sp-img" />
+            ) : (
+              <div id="sp-placeholder" class="sp-placeholder">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+            )}
+          </div>
+          <div class="sp-info">
+            <div class="sp-domain">yk-groupe.com</div>
+            <div class="sp-title" id="sp-title">{init.title || 'Titre de l\'article'}</div>
+            <div class="sp-desc" id="sp-desc">{init.excerpt || 'Meta description'}</div>
+          </div>
+        </div>
+      </div>
+
+    </aside><!-- /blog-seo-panel -->
+
+  </div><!-- /blog-editor-grid -->
+</AdminLayout>
+
+<style is:global>
+/* ── Layout éditeur ─────────────────────────────────── */
+.blog-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.75rem 0; margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--adm-border);
+  position: sticky; top: 0; z-index: 10;
+  background: var(--adm-bg);
+}
+.blog-topbar-left { display: flex; align-items: center; gap: 1rem; }
+.blog-editor-grid {
+  display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 1100px) { .blog-editor-grid { grid-template-columns: 1fr; } }
+
+.blog-editor-main { display: flex; flex-direction: column; gap: 1.5rem; }
+.blog-seo-panel { display: flex; flex-direction: column; gap: 1rem; position: sticky; top: 4rem; }
+
+/* ── Champs ─────────────────────────────────────────── */
+.blog-field { display: flex; flex-direction: column; }
+.blog-field-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+.blog-label { font-size: 0.8125rem; font-weight: 600; color: var(--adm-text); }
+.blog-input {
+  width: 100%; padding: 0.5rem 0.75rem; border-radius: 0.5rem;
+  border: 1px solid var(--adm-border); background: var(--adm-surface);
+  color: var(--adm-text); font-size: 0.875rem; outline: none;
+  transition: border-color 0.15s;
+}
+.blog-input:focus { border-color: var(--adm-accent); box-shadow: 0 0 0 2px rgba(var(--adm-accent-rgb,0,224,255),0.15); }
+.blog-input-lg { font-size: 1rem; padding: 0.625rem 0.875rem; }
+.blog-textarea {
+  width: 100%; padding: 0.625rem 0.75rem; border-radius: 0.5rem;
+  border: 1px solid var(--adm-border); background: var(--adm-surface);
+  color: var(--adm-text); font-size: 0.875rem; line-height: 1.6;
+  resize: vertical; outline: none; transition: border-color 0.15s;
+}
+.blog-textarea:focus { border-color: var(--adm-accent); box-shadow: 0 0 0 2px rgba(var(--adm-accent-rgb,0,224,255),0.15); }
+.blog-textarea-content { font-family: 'Menlo', 'Monaco', 'Consolas', monospace; font-size: 0.8125rem; min-height: 400px; }
+.field-counter { font-size: 0.75rem; color: var(--adm-text-muted); font-variant-numeric: tabular-nums; }
+.field-counter.warn { color: #fbbf24; }
+.field-counter.error { color: #f87171; }
+.field-hint { font-size: 0.75rem; color: var(--adm-text-muted); margin-top: 0.375rem; }
+.field-badge { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 999px; background: rgba(0,224,255,0.12); color: var(--adm-accent); }
+
+/* ── Slug ───────────────────────────────────────────── */
+.slug-preview-wrap { display: flex; align-items: center; border: 1px solid var(--adm-border); border-radius: 0.5rem; background: var(--adm-surface); overflow: hidden; }
+.slug-base { padding: 0.5rem 0.5rem 0.5rem 0.75rem; font-size: 0.75rem; color: var(--adm-text-muted); white-space: nowrap; flex-shrink: 0; }
+.slug-input { border: none !important; box-shadow: none !important; background: transparent !important; padding: 0.5rem 0 0.5rem 0; flex: 1; min-width: 0; font-family: monospace; font-size: 0.8125rem; }
+.slug-slash { padding: 0 0.5rem; color: var(--adm-text-muted); }
+
+/* ── Tabs éditeur ───────────────────────────────────── */
+.editor-tabs { display: flex; align-items: center; gap: 0.25rem; }
+.editor-tab { display: flex; align-items: center; gap: 0.375rem; padding: 0.25rem 0.625rem; border-radius: 0.375rem; font-size: 0.75rem; font-weight: 600; border: 1px solid transparent; cursor: pointer; background: transparent; color: var(--adm-text-muted); transition: all 0.15s; }
+.editor-tab.active { background: var(--adm-surface-2); border-color: var(--adm-border); color: var(--adm-text); }
+.editor-tab-stat { margin-left: 0.75rem; font-size: 0.6875rem; color: var(--adm-text-muted); }
+
+/* ── Toolbar MD ─────────────────────────────────────── */
+.md-toolbar { display: flex; gap: 0.25rem; padding: 0.375rem 0.5rem; background: var(--adm-surface-2); border: 1px solid var(--adm-border); border-bottom: none; border-radius: 0.5rem 0.5rem 0 0; }
+.md-btn { padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.75rem; font-weight: 600; color: var(--adm-text-muted); background: transparent; border: 1px solid transparent; cursor: pointer; transition: all 0.15s; min-width: 28px; }
+.md-btn:hover { background: var(--adm-surface); border-color: var(--adm-border); color: var(--adm-text); }
+#panel-edit .blog-textarea-content { border-radius: 0 0 0.5rem 0.5rem; }
+
+/* ── Preview Markdown ───────────────────────────────── */
+.blog-md-preview {
+  padding: 1.25rem; border: 1px solid var(--adm-border); border-radius: 0.5rem;
+  background: var(--adm-surface); min-height: 400px;
+  color: var(--adm-text); font-size: 0.9rem; line-height: 1.75;
+}
+.blog-md-preview h1,.blog-md-preview h2,.blog-md-preview h3 { color: var(--adm-text); font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+.blog-md-preview h2 { font-size: 1.25rem; }
+.blog-md-preview h3 { font-size: 1.05rem; }
+.blog-md-preview p { margin-bottom: 1rem; }
+.blog-md-preview code { background: var(--adm-surface-2); padding: 0.1em 0.35em; border-radius: 3px; font-size: 0.85em; font-family: monospace; }
+.blog-md-preview pre { background: var(--adm-surface-2); padding: 1rem; border-radius: 0.5rem; overflow-x: auto; margin-bottom: 1rem; }
+.blog-md-preview ul,.blog-md-preview ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+.blog-md-preview blockquote { border-left: 3px solid var(--adm-accent); padding-left: 1rem; color: var(--adm-text-muted); margin-left: 0; }
+.blog-md-preview a { color: var(--adm-accent); text-decoration: underline; }
+
+/* ── Image upload ───────────────────────────────────── */
+.image-upload-area { border: 2px dashed var(--adm-border); border-radius: 0.75rem; padding: 1.5rem; text-align: center; transition: border-color 0.15s; }
+.image-upload-area.drag-over { border-color: var(--adm-accent); background: rgba(0,224,255,0.04); }
+.image-upload-sm { padding: 0.75rem; }
+.image-placeholder { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: var(--adm-text-muted); font-size: 0.875rem; }
+.image-placeholder-sm { flex-direction: row; gap: 0.75rem; justify-content: center; }
+.image-preview-container { position: relative; display: inline-block; }
+.image-preview { max-height: 180px; max-width: 100%; border-radius: 0.5rem; object-fit: cover; }
+.image-remove-btn { position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; border-radius: 50%; background: #ef4444; color: #fff; font-size: 12px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.upload-progress { height: 3px; background: var(--adm-border); border-radius: 2px; overflow: hidden; margin-top: 0.5rem; }
+.upload-progress::after { content: ''; display: block; height: 100%; background: var(--adm-accent); animation: progress-indeterminate 1.2s ease infinite; }
+@keyframes progress-indeterminate { 0% { transform: translateX(-100%); width: 60%; } 100% { transform: translateX(200%); width: 60%; } }
+
+/* ── FAQ ────────────────────────────────────────────── */
+.faq-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.faq-item { background: var(--adm-surface); border: 1px solid var(--adm-border); border-radius: 0.75rem; padding: 1rem; }
+.faq-item-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+.faq-item-num { font-size: 0.75rem; font-weight: 700; color: var(--adm-accent); letter-spacing: 0.05em; }
+.faq-remove-btn { background: none; border: none; cursor: pointer; color: var(--adm-text-muted); font-size: 0.875rem; padding: 0.2rem 0.4rem; border-radius: 0.25rem; transition: all 0.15s; }
+.faq-remove-btn:hover { background: rgba(239,68,68,0.15); color: #f87171; }
+.faq-question { margin-bottom: 0.5rem; }
+.faq-answer { resize: vertical; }
+
+/* ── SEO Panel ──────────────────────────────────────── */
+.seo-card { background: var(--adm-surface); border: 1px solid var(--adm-border); border-radius: 0.75rem; padding: 1rem; }
+.seo-card-title { font-size: 0.8125rem; font-weight: 700; color: var(--adm-text); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0; }
+.seo-score-header { display: flex; align-items: center; gap: 0.875rem; margin-bottom: 1rem; }
+.seo-score-circle { position: relative; width: 56px; height: 56px; flex-shrink: 0; }
+.seo-score-circle svg { width: 56px; height: 56px; }
+.seo-score-val { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.seo-score-val span { font-size: 0.9375rem; font-weight: 800; line-height: 1; color: var(--adm-text); }
+.seo-score-val small { font-size: 0.55rem; color: var(--adm-text-muted); }
+.seo-score-label { font-size: 0.75rem; font-weight: 700; color: var(--adm-text); text-transform: uppercase; letter-spacing: 0.05em; }
+.seo-score-status { font-size: 0.75rem; color: var(--adm-text-muted); margin-top: 0.25rem; }
+.seo-checks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.375rem; }
+.seo-check { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.75rem; color: var(--adm-text-muted); }
+.seo-check-icon { width: 16px; height: 16px; flex-shrink: 0; border-radius: 50%; border: 1.5px solid var(--adm-border); display: flex; align-items: center; justify-content: center; font-size: 9px; margin-top: 0.0625rem; }
+.seo-check.pass .seo-check-icon { background: rgba(34,197,94,0.15); border-color: #22c55e; color: #22c55e; }
+.seo-check.pass .seo-check-icon::after { content: '✓'; }
+.seo-check.fail .seo-check-icon { background: rgba(239,68,68,0.1); border-color: #f87171; color: #f87171; }
+.seo-check.fail .seo-check-icon::after { content: '✗'; }
+.seo-check.pass { color: var(--adm-text); }
+
+/* ── Google Preview ─────────────────────────────────── */
+.google-preview { background: #fff; border-radius: 0.5rem; padding: 0.875rem 1rem; margin-top: 0.75rem; font-family: Arial, sans-serif; }
+.gp-url { font-size: 0.6875rem; color: #202124; opacity: 0.7; margin-bottom: 0.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gp-title { font-size: 1rem; color: #1a0dab; line-height: 1.3; margin-bottom: 0.3rem; cursor: pointer; font-weight: 400; }
+.gp-title.over { color: #d93025; }
+.gp-desc { font-size: 0.8125rem; color: #4d5156; line-height: 1.45; }
+
+/* ── Keyword density ────────────────────────────────── */
+.kw-density-label { font-size: 0.75rem; color: var(--adm-text-muted); margin-bottom: 0.25rem; }
+.kw-density-track { height: 4px; background: var(--adm-border); border-radius: 2px; overflow: hidden; }
+.kw-density-fill { height: 100%; background: var(--adm-accent); border-radius: 2px; transition: width 0.3s; }
+.kw-density-fill.over { background: #fbbf24; }
+.kw-density-fill.way-over { background: #f87171; }
+
+/* ── Radio groups ───────────────────────────────────── */
+.radio-group { display: flex; flex-direction: column; gap: 0.375rem; }
+.radio-label { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.8125rem; cursor: pointer; }
+.radio-label input { margin-top: 0.2rem; accent-color: var(--adm-accent); }
+.radio-hint { display: block; font-size: 0.6875rem; color: var(--adm-text-muted); margin-top: 0.125rem; }
+
+/* ── Social preview ─────────────────────────────────── */
+.social-preview { border: 1px solid var(--adm-border); border-radius: 0.5rem; overflow: hidden; background: var(--adm-surface-2); }
+.sp-image { aspect-ratio: 1.91/1; overflow: hidden; background: var(--adm-border); display: flex; align-items: center; justify-content: center; }
+.sp-img { width: 100%; height: 100%; object-fit: cover; }
+.sp-placeholder { color: var(--adm-text-muted); display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.sp-info { padding: 0.625rem 0.875rem; }
+.sp-domain { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--adm-text-muted); margin-bottom: 0.25rem; }
+.sp-title { font-size: 0.875rem; font-weight: 700; color: var(--adm-text); line-height: 1.3; margin-bottom: 0.25rem; }
+.sp-desc { font-size: 0.75rem; color: var(--adm-text-muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ── Misc ───────────────────────────────────────────── */
+.hidden { display: none !important; }
+.adm-empty-state { text-align: center; padding: 4rem 1rem; color: var(--adm-text-muted); display: flex; flex-direction: column; align-items: center; }
+.adm-notice-warn { background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.3); border-radius: 0.5rem; padding: 0.75rem 1rem; color: #fbbf24; font-size: 0.875rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+</style>
+
+<script>
+import { marked } from 'marked';
+
+// ─── Sélecteurs ──────────────────────────────────────────────────────────────
+const inputTitle   = document.getElementById('input-title') as HTMLInputElement;
+const inputSlug    = document.getElementById('input-slug') as HTMLInputElement;
+const inputContent = document.getElementById('input-content') as HTMLTextAreaElement;
+const inputExcerpt = document.getElementById('input-excerpt') as HTMLTextAreaElement;
+const inputKeyword = document.getElementById('input-keyword') as HTMLInputElement;
+const inputFaqJson = document.getElementById('input-faq-json') as HTMLInputElement;
+const inputFeaturedUrl = document.getElementById('input-featured-url') as HTMLInputElement;
+const inputOgUrl   = document.getElementById('input-og-url') as HTMLInputElement;
+
+// ─── Slugify ─────────────────────────────────────────────────────────────────
+function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80);
+}
+
+let slugEdited = inputSlug.value.length > 0;
+inputSlug.addEventListener('input', () => { slugEdited = true; });
+
+// ─── Compteurs ───────────────────────────────────────────────────────────────
+function updateCounter(inputEl: HTMLElement, countEl: HTMLElement, max: number) {
+  const len = (inputEl as HTMLInputElement | HTMLTextAreaElement).value.length;
+  countEl.textContent = `${len}/${max}`;
+  countEl.className = `field-counter${len > max ? ' error' : len > max * 0.9 ? ' warn' : ''}`;
+}
+
+const titleCounter  = document.getElementById('title-counter')!;
+const excerptCounter= document.getElementById('excerpt-counter')!;
+
+inputTitle.addEventListener('input', () => {
+  updateCounter(inputTitle, titleCounter, 60);
+  if (!slugEdited) inputSlug.value = slugify(inputTitle.value);
+  updateSeoPanel();
+  updateGooglePreview();
+});
+inputExcerpt.addEventListener('input', () => {
+  updateCounter(inputExcerpt, excerptCounter, 160);
+  updateSeoPanel();
+  updateGooglePreview();
+  updateSocialPreview();
+});
+inputContent.addEventListener('input', () => {
+  updateWordCount();
+  updateSeoPanel();
+  if (document.getElementById('panel-preview')?.hidden === false) renderPreview();
+});
+inputKeyword.addEventListener('input', () => { updateSeoPanel(); updateKeywordDensity(); });
+inputSlug.addEventListener('input', () => { updateGooglePreview(); updateSeoPanel(); });
+
+// Init counters
+updateCounter(inputTitle, titleCounter, 60);
+updateCounter(inputExcerpt, excerptCounter, 160);
+
+// ─── Mots + temps de lecture ─────────────────────────────────────────────────
+function updateWordCount() {
+  const words = inputContent.value.trim().split(/\s+/).filter(Boolean).length;
+  const readTime = Math.max(1, Math.ceil(words / 200));
+  document.getElementById('word-count')!.textContent = String(words);
+  document.getElementById('reading-time')!.textContent = String(readTime);
+}
+updateWordCount();
+
+// ─── Tabs éditeur ────────────────────────────────────────────────────────────
+const tabEdit    = document.getElementById('tab-edit')!;
+const tabPreview = document.getElementById('tab-preview')!;
+const panelEdit  = document.getElementById('panel-edit')!;
+const panelPreview = document.getElementById('panel-preview')!;
+
+function renderPreview() {
+  const html = marked.parse(inputContent.value) as string;
+  document.getElementById('content-preview')!.innerHTML = html;
+}
+
+tabEdit.addEventListener('click', () => {
+  panelEdit.hidden = false; panelPreview.hidden = true;
+  tabEdit.classList.add('active'); tabEdit.setAttribute('aria-selected','true');
+  tabPreview.classList.remove('active'); tabPreview.setAttribute('aria-selected','false');
+});
+tabPreview.addEventListener('click', () => {
+  panelEdit.hidden = true; panelPreview.hidden = false;
+  tabPreview.classList.add('active'); tabPreview.setAttribute('aria-selected','true');
+  tabEdit.classList.remove('active'); tabEdit.setAttribute('aria-selected','false');
+  renderPreview();
+});
+
+// ─── Toolbar Markdown ────────────────────────────────────────────────────────
+document.querySelectorAll<HTMLButtonElement>('.md-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const ta = inputContent;
+    const start = ta.selectionStart; const end = ta.selectionEnd;
+    const sel = ta.value.slice(start, end);
+
+    let insert = '';
+    if (btn.dataset.md) {
+      const wrap = btn.dataset.md;
+      insert = sel ? `${wrap}${sel}${wrap}` : `${wrap}texte${wrap}`;
+    } else if (btn.dataset.mdHeading) {
+      const lvl = '#'.repeat(parseInt(btn.dataset.mdHeading));
+      insert = `\n${lvl} ${sel || 'Titre'}`;
+    } else if (btn.dataset.mdLink !== undefined) {
+      insert = sel ? `[${sel}](url)` : `[texte](url)`;
+    } else if (btn.dataset.mdUl !== undefined) {
+      insert = `\n- ${sel || 'Élément'}`;
+    } else if (btn.dataset.mdQuote !== undefined) {
+      insert = `\n> ${sel || 'Citation'}`;
+    } else if (btn.dataset.mdCode !== undefined) {
+      insert = sel ? `\`${sel}\`` : `\`code\``;
+    }
+
+    const newVal = ta.value.slice(0, start) + insert + ta.value.slice(end);
+    ta.value = newVal;
+    ta.setSelectionRange(start + insert.length, start + insert.length);
+    ta.focus();
+    updateWordCount(); updateSeoPanel();
+  });
+});
+
+// ─── SEO Score ───────────────────────────────────────────────────────────────
+const CHECKS = {
+  'title-len':  () => { const l = inputTitle.value.length; return l >= 20 && l <= 70; },
+  'desc-len':   () => { const l = inputExcerpt.value.length; return l >= 120 && l <= 165; },
+  'kw-title':   () => { const kw = inputKeyword.value.toLowerCase().trim(); return !!kw && inputTitle.value.toLowerCase().includes(kw); },
+  'kw-desc':    () => { const kw = inputKeyword.value.toLowerCase().trim(); return !!kw && inputExcerpt.value.toLowerCase().includes(kw); },
+  'kw-intro':   () => { const kw = inputKeyword.value.toLowerCase().trim(); if (!kw) return false; const words = inputContent.value.split(/\s+/).slice(0, 100).join(' ').toLowerCase(); return words.includes(kw); },
+  'kw-slug':    () => { const kw = slugify(inputKeyword.value); return !!kw && inputSlug.value.includes(kw.split('-')[0]!); },
+  'word-count': () => inputContent.value.trim().split(/\s+/).filter(Boolean).length >= 300,
+  'has-image':  () => !!inputFeaturedUrl.value,
+  'has-link':   () => /\[([^\]]+)\]\(([^)]+)\)/.test(inputContent.value) || inputContent.value.includes('href='),
+  'has-h2':     () => /^#{2}\s/m.test(inputContent.value),
+};
+
+function updateSeoPanel() {
+  const entries = Object.entries(CHECKS) as [string, () => boolean][];
+  let pass = 0;
+  entries.forEach(([key, fn]) => {
+    const ok = fn();
+    if (ok) pass++;
+    const li = document.querySelector<HTMLElement>(`[data-check="${key}"]`);
+    if (li) { li.className = `seo-check ${ok ? 'pass' : 'fail'}`; }
+  });
+  const score = Math.round((pass / entries.length) * 100);
+  document.getElementById('seo-score-num')!.textContent = String(score);
+
+  // Arc SVG
+  const arc = document.getElementById('seo-score-arc');
+  if (arc) {
+    const color = score >= 80 ? '#22c55e' : score >= 60 ? '#fbbf24' : '#f87171';
+    arc.setAttribute('stroke', color);
+    arc.setAttribute('stroke-dasharray', `${score} 100`);
+  }
+
+  const statusEl = document.getElementById('seo-score-status');
+  if (statusEl) {
+    statusEl.textContent = score >= 80 ? 'Excellent !' : score >= 60 ? 'Peut être amélioré' : 'Optimisations nécessaires';
+  }
+}
+
+// ─── Google Snippet Preview ───────────────────────────────────────────────────
+function updateGooglePreview() {
+  const slug = inputSlug.value || 'slug-article';
+  const titleVal = inputTitle.value || 'Titre de l\'article';
+  const descVal  = inputExcerpt.value || 'Meta description apparaîtra ici dans les résultats Google.';
+
+  document.getElementById('gp-url')!.textContent   = `yk-groupe.com › blog › ${slug}`;
+  const gpTitle = document.getElementById('gp-title')!;
+  gpTitle.textContent  = titleVal.length > 70 ? titleVal.slice(0, 67) + '…' : titleVal;
+  gpTitle.className    = `gp-title${titleVal.length > 70 ? ' over' : ''}`;
+  document.getElementById('gp-desc')!.textContent  = descVal.length > 160 ? descVal.slice(0, 157) + '…' : descVal;
+}
+updateGooglePreview();
+
+// ─── Social preview ───────────────────────────────────────────────────────────
+function updateSocialPreview() {
+  document.getElementById('sp-title')!.textContent = inputTitle.value || 'Titre de l\'article';
+  document.getElementById('sp-desc')!.textContent  = inputExcerpt.value || 'Meta description';
+  const imgUrl = inputOgUrl.value || inputFeaturedUrl.value;
+  const imgEl = document.getElementById('sp-img') as HTMLImageElement | null;
+  const placeholder = document.getElementById('sp-placeholder');
+  if (imgUrl) {
+    if (imgEl) { imgEl.src = imgUrl; }
+    else {
+      const img = document.createElement('img');
+      img.id = 'sp-img'; img.src = imgUrl; img.alt = ''; img.className = 'sp-img';
+      placeholder?.replaceWith(img);
+    }
+  }
+}
+inputTitle.addEventListener('input', updateSocialPreview);
+updateSocialPreview();
+
+// ─── Densité mot-clé ─────────────────────────────────────────────────────────
+function updateKeywordDensity() {
+  const kw = inputKeyword.value.toLowerCase().trim();
+  const container = document.getElementById('kw-density');
+  if (!kw || !container) return;
+  container.classList.remove('hidden');
+  const text = inputContent.value.toLowerCase();
+  const words = text.split(/\s+/).filter(Boolean).length;
+  if (!words) return;
+  const matches = (text.match(new RegExp(kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length;
+  const density = words > 0 ? (matches / words) * 100 : 0;
+  const fill = document.getElementById('kw-density-fill')!;
+  const val  = document.getElementById('kw-density-val')!;
+  val.textContent = `${density.toFixed(1)}%`;
+  fill.style.width = `${Math.min(100, density * 20)}%`;
+  fill.className = `kw-density-fill${density > 3 ? ' way-over' : density > 2 ? ' over' : ''}`;
+}
+
+// ─── Image upload ─────────────────────────────────────────────────────────────
+async function uploadImage(file: File, prefix: 'blog' | 'realisations'): Promise<string | null> {
+  const fd = new FormData();
+  fd.append('image', file);
+  fd.append('prefix', prefix);
+  const res = await fetch('/api/admin/upload', { method: 'POST', body: fd });
+  const data = await res.json() as { url?: string; error?: string };
+  if (!res.ok || !data.url) {
+    (window as unknown as { showToast(m: string, t: string): void }).showToast(data.error ?? 'Erreur upload', 'error');
+    return null;
+  }
+  return data.url;
+}
+
+function setupImageUpload(
+  fileInput: HTMLInputElement,
+  selectBtn: HTMLElement | null,
+  removeBtn: HTMLElement | null,
+  hiddenInput: HTMLInputElement,
+  previewId: string,
+  placeholderId: string,
+  progressId: string,
+  prefix: 'blog' | 'realisations',
+  onSuccess?: (url: string) => void,
+) {
+  selectBtn?.addEventListener('click', () => fileInput.click());
+
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+    const prog = document.getElementById(progressId);
+    prog?.classList.remove('hidden');
+    const url = await uploadImage(file, prefix);
+    prog?.classList.add('hidden');
+    if (!url) return;
+    hiddenInput.value = url;
+
+    const existing = document.getElementById(previewId) as HTMLImageElement | null;
+    const ph = document.getElementById(placeholderId);
+    if (existing) {
+      existing.src = url;
+    } else if (ph) {
+      const container = document.createElement('div');
+      container.className = 'image-preview-container';
+      const img = document.createElement('img');
+      img.id = previewId; img.src = url; img.alt = ''; img.className = 'image-preview';
+      const rmBtn = document.createElement('button');
+      rmBtn.type = 'button'; rmBtn.className = 'image-remove-btn'; rmBtn.setAttribute('aria-label', 'Supprimer');
+      rmBtn.textContent = '✕';
+      rmBtn.addEventListener('click', () => { hiddenInput.value = ''; container.replaceWith(ph!); updateSeoPanel(); onSuccess?.(''); });
+      container.append(img, rmBtn);
+      ph.replaceWith(container);
+    }
+    updateSeoPanel();
+    onSuccess?.(url);
+  });
+
+  removeBtn?.addEventListener('click', () => {
+    hiddenInput.value = '';
+    const container = removeBtn.closest('.image-preview-container');
+    const ph = document.getElementById(placeholderId);
+    if (container && ph) container.replaceWith(ph);
+    updateSeoPanel();
+    onSuccess?.('');
+  });
+}
+
+setupImageUpload(
+  document.getElementById('upload-featured-file') as HTMLInputElement,
+  document.getElementById('btn-select-featured'),
+  document.getElementById('btn-remove-featured'),
+  inputFeaturedUrl,
+  'featured-img-preview', 'featured-placeholder', 'featured-upload-progress',
+  'blog',
+  () => { updateSeoPanel(); updateSocialPreview(); },
+);
+
+setupImageUpload(
+  document.getElementById('upload-og-file') as HTMLInputElement,
+  document.getElementById('btn-select-og'),
+  document.getElementById('btn-remove-og'),
+  inputOgUrl,
+  'og-img-preview', 'og-placeholder', 'og-upload-progress',
+  'blog',
+  (url) => {
+    const spImg = document.getElementById('sp-img') as HTMLImageElement | null;
+    if (url && spImg) spImg.src = url;
+    else if (url) updateSocialPreview();
+  },
+);
+
+// Drag-and-drop sur l'image à la une
+const featuredArea = document.getElementById('featured-upload-area');
+featuredArea?.addEventListener('dragover', (e) => { e.preventDefault(); featuredArea.classList.add('drag-over'); });
+featuredArea?.addEventListener('dragleave', () => featuredArea.classList.remove('drag-over'));
+featuredArea?.addEventListener('drop', (e) => {
+  e.preventDefault(); featuredArea.classList.remove('drag-over');
+  const file = (e as DragEvent).dataTransfer?.files[0];
+  if (!file) return;
+  const fi = document.getElementById('upload-featured-file') as HTMLInputElement;
+  const dt = new DataTransfer(); dt.items.add(file); fi.files = dt.files;
+  fi.dispatchEvent(new Event('change'));
+});
+
+// ─── Blocs FAQ ────────────────────────────────────────────────────────────────
+function updateFaqJson() {
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.faq-item')).map((item) => ({
+    q: (item.querySelector<HTMLInputElement>('.faq-question')?.value ?? '').trim(),
+    a: (item.querySelector<HTMLTextAreaElement>('.faq-answer')?.value ?? '').trim(),
+  })).filter((i) => i.q && i.a);
+  inputFaqJson.value = items.length ? JSON.stringify(items) : '';
+}
+
+function renderFaqItem(idx: number, q = '', a = '') {
+  const div = document.createElement('div');
+  div.className = 'faq-item'; div.dataset.index = String(idx);
+  div.innerHTML = `
+    <div class="faq-item-header">
+      <span class="faq-item-num">Q${idx + 1}</span>
+      <button type="button" class="faq-remove-btn" data-faq-remove aria-label="Supprimer la question ${idx + 1}">✕</button>
+    </div>
+    <input type="text" class="blog-input faq-question" placeholder="Question" value="${q.replace(/"/g, '&quot;')}" />
+    <textarea class="blog-textarea faq-answer" placeholder="Réponse (Markdown supporté)" rows="3">${a}</textarea>
+  `;
+  div.querySelector('[data-faq-remove]')?.addEventListener('click', () => { div.remove(); reindexFaq(); updateFaqJson(); });
+  div.querySelector('.faq-question')?.addEventListener('input', updateFaqJson);
+  div.querySelector('.faq-answer')?.addEventListener('input', updateFaqJson);
+  return div;
+}
+
+function reindexFaq() {
+  document.querySelectorAll<HTMLElement>('.faq-item').forEach((item, i) => {
+    item.dataset.index = String(i);
+    const num = item.querySelector('.faq-item-num');
+    const rm  = item.querySelector<HTMLButtonElement>('[data-faq-remove]');
+    if (num) num.textContent = `Q${i + 1}`;
+    if (rm) rm.setAttribute('aria-label', `Supprimer la question ${i + 1}`);
+  });
+}
+
+// Bind events sur FAQ existants (serveur-side rendered)
+document.querySelectorAll<HTMLElement>('.faq-item').forEach((item) => {
+  item.querySelector('[data-faq-remove]')?.addEventListener('click', () => { item.remove(); reindexFaq(); updateFaqJson(); });
+  item.querySelector('.faq-question')?.addEventListener('input', updateFaqJson);
+  item.querySelector('.faq-answer')?.addEventListener('input', updateFaqJson);
+});
+
+document.getElementById('btn-add-faq')?.addEventListener('click', () => {
+  const list = document.getElementById('faq-list')!;
+  const idx = list.querySelectorAll('.faq-item').length;
+  list.append(renderFaqItem(idx));
+  updateFaqJson();
+});
+
+// ─── Collecte du formulaire ───────────────────────────────────────────────────
+interface BlogPayload {
+  title: string; slug: string; excerpt: string; content: string;
+  category_id: number | null; author: string;
+  featured_image_url: string | null; featured_image_alt: string | null;
+  og_image_url: string | null; meta_description: string | null;
+  focus_keyword: string | null; status: string; schema_type: string;
+  faq_json: string | null; published_at: string | null;
+}
+
+function collectForm(overrideStatus?: string): BlogPayload {
+  updateFaqJson();
+  const q = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null)?.value.trim() ?? '';
+  const qr = (name: string) => (document.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? '');
+
+  const pubAt = q('input-published-at');
+  return {
+    title:               q('input-title'),
+    slug:                q('input-slug') || slugify(q('input-title')),
+    excerpt:             q('input-excerpt'),
+    content:             (document.getElementById('input-content') as HTMLTextAreaElement).value,
+    category_id:         (document.getElementById('input-category') as HTMLSelectElement)?.value
+                           ? parseInt((document.getElementById('input-category') as HTMLSelectElement).value, 10)
+                           : null,
+    author:              'Yasar KESKIN',
+    featured_image_url:  q('input-featured-url') || null,
+    featured_image_alt:  q('input-featured-alt') || null,
+    og_image_url:        q('input-og-url') || null,
+    meta_description:    q('input-excerpt') || null,
+    focus_keyword:       q('input-keyword') || null,
+    status:              overrideStatus ?? qr('status') ?? 'draft',
+    schema_type:         qr('schema_type') || 'BlogPosting',
+    faq_json:            inputFaqJson.value || null,
+    published_at:        pubAt ? new Date(pubAt).toISOString() : null,
+  };
+}
+
+// ─── Sauvegarde / publication ─────────────────────────────────────────────────
+const apiUrl  = (window as unknown as Record<string, string>).__BLOG_API_URL__
+                 ?? document.querySelector<HTMLMetaElement>('meta[name="blog-api-url"]')?.content
+                 ?? '/api/admin/blog';
+const method  = (window as unknown as Record<string, string>).__BLOG_METHOD__
+                 ?? document.querySelector<HTMLMetaElement>('meta[name="blog-method"]')?.content
+                 ?? 'POST';
+
+async function save(overrideStatus?: string) {
+  const payload = collectForm(overrideStatus);
+  if (!payload.title) {
+    (window as unknown as { showToast(m: string, t: string): void }).showToast('Le titre est obligatoire', 'error');
+    return;
+  }
+  const statusEl = document.getElementById('autosave-status')!;
+  statusEl.textContent = 'Enregistrement…';
+
+  const res = await fetch(apiUrl, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json() as { article?: { id: number; slug: string; status: string }; error?: string };
+  if (!res.ok) {
+    (window as unknown as { showToast(m: string, t: string): void }).showToast(data.error ?? 'Erreur', 'error');
+    statusEl.textContent = '';
+    return;
+  }
+  statusEl.textContent = `Sauvegardé à ${new Date().toLocaleTimeString('fr-FR')}`;
+  (window as unknown as { showToast(m: string, t: string): void }).showToast(
+    payload.status === 'published' ? 'Article publié !' : 'Brouillon enregistré',
+    'success',
+  );
+  // Redirect to edit URL on create
+  if (method === 'POST' && data.article?.id) {
+    window.location.href = `/v9ex67b/blog/${data.article.id}/`;
+  }
+}
+
+document.getElementById('btn-save-draft')?.addEventListener('click', () => save('draft'));
+document.getElementById('btn-publish')?.addEventListener('click', () => save('published'));
+
+// ─── Init SEO ────────────────────────────────────────────────────────────────
+updateSeoPanel();
+updateKeywordDensity();
+
+// Expose API url/method (injected server-side via data attributes would be cleaner
+// but we use a meta tag approach since this is inline script)
+const metaApiUrl = document.createElement('meta');
+metaApiUrl.name = 'blog-api-url'; metaApiUrl.content = '{{ API_URL }}';
+// These are set via Astro inline data instead:
+</script>
+
+<script define:vars={{ apiUrl, method }}>
+  // Expose server-side values to the bundled script
+  window.__BLOG_API_URL__ = apiUrl;
+  window.__BLOG_METHOD__  = method;
+</script>
