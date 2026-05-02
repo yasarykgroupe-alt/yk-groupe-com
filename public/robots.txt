@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Dashboard admin — accès privé, non indexable
+Disallow: /v9ex67b/
+
+# API routes — non indexables
+Disallow: /api/
+
+Sitemap: https://yk-groupe.com/sitemap-index.xml

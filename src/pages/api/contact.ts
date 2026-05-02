@@ -12,6 +12,7 @@ const ContactSchema = z.object({
   subject: z.string().max(100).optional(),
   message: z.string().min(20).max(3000),
   turnstile: z.string().optional(),
+  hp_website: z.string().optional(),
 });
 
 async function verifyTurnstile(token: string, secret: string): Promise<boolean> {
@@ -70,7 +71,12 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return json({ error: 'Champs invalides', details: parsed.error.flatten() }, 422);
   }
 
-  const { name, email, phone, subject, message, turnstile } = parsed.data;
+  const { name, email, phone, subject, message, turnstile, hp_website } = parsed.data;
+
+  // Honeypot : si rempli → bot. Répondre 200 pour ne pas alerter le bot.
+  if (hp_website && hp_website.length > 0) {
+    return json({ success: true, message: 'Message envoyé.' });
+  }
 
   // Vérification Turnstile
   const turnstileSecret =

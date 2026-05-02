@@ -18,7 +18,7 @@ const frontmatter: SeoFrontmatter = {
     'devis création site internet Puy-de-Dôme',
     'agence web contact Auvergne',
   ],
-  ogImage: '/og/contact.jpg',
+  ogImage: '/og/default.jpg',
   schema: {
     type: 'ContactPage',
     breadcrumb: [
@@ -121,6 +121,11 @@ const SERVICES = [
           <!-- Formulaire -->
           <div data-reveal>
             <form id="contact-form" novalidate aria-label="Formulaire de contact" class="space-y-6">
+              <!-- Honeypot anti-spam — caché visuellement, ne pas remplir -->
+              <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" tabindex="-1">
+                <label for="hp-website">Ne pas remplir</label>
+                <input type="text" id="hp-website" name="hp_website" tabindex="-1" autocomplete="off" />
+              </div>
               <div class="grid gap-6 sm:grid-cols-2">
                 <div>
                   <label for="name" class="mb-2 block text-sm font-semibold text-yk-text">
@@ -416,6 +421,7 @@ const SERVICES = [
           subject: data.get('subject') || undefined,
           message,
           turnstile: turnstileInput?.value || '',
+          hp_website: (data.get('hp_website') as string) || '',
         }),
       });
 
