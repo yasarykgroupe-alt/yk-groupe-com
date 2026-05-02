@@ -73,12 +73,23 @@ const footerCols = [
             </svg>
             contact&#64;yk-groupe.com
           </a>
-          <div class="flex items-center gap-2 py-1 text-sm text-white/55">
-            <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <a
+            href="https://maps.google.com/?q=61+Rue+des+Martyrs+63360+Gerzat"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-start gap-2 py-1 text-sm text-white/55 transition-colors hover:text-white/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent rounded-md"
+            aria-label="Voir YK Groupe sur Google Maps — 61 Rue des Martyrs, Gerzat"
+          >
+            <svg class="h-4 w-4 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
             </svg>
-            Gerzat · Clermont-Ferrand (63)
-          </div>
+            <address class="not-italic" itemscope itemtype="https://schema.org/PostalAddress">
+              <span itemprop="streetAddress">61 Rue des Martyrs</span>,
+              <span itemprop="addressLocality">Gerzat</span>
+              <span itemprop="postalCode">63360</span>
+              · <span itemprop="addressRegion">Clermont-Ferrand (63)</span>
+            </address>
+          </a>
         </div>
         <!-- Mini Google rating -->
         <div class="mt-4 flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">

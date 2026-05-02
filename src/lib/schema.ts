@@ -55,6 +55,12 @@ const YK_OPENING_HOURS = [
     opens: '09:00',
     closes: '18:00',
   },
+  {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Saturday'],
+    opens: '09:00',
+    closes: '12:00',
+  },
 ];
 
 // ─── Organization (réutilisable sur toutes les pages) ─────────
@@ -93,7 +99,7 @@ export const localBusinessSchema = {
   '@id': `${SITE_URL}/#localbusiness`,
   name: `${SITE_NAME} — Agence web & digitale à Clermont-Ferrand`,
   description: "YK Groupe est une agence web et digitale basée à Gerzat, près de Clermont-Ferrand. Spécialisée dans la création de sites internet, le référencement SEO local et les campagnes Google Ads pour les TPE et PME d'Auvergne.",
-  image: `${SITE_URL}/images/logo-yk-groupe-dark.svg`,
+  image: `${SITE_URL}/images/about-team.webp`,
   priceRange: '€€',
   currenciesAccepted: 'EUR',
   paymentAccepted: 'Virement bancaire, Chèque, Espèces',
@@ -105,6 +111,12 @@ export const localBusinessSchema = {
   telephone: '+33635061066',
   email: 'contact@yk-groupe.com',
   hasMap: 'https://maps.google.com/?q=61+Rue+des+Martyrs+63360+Gerzat',
+  sameAs: [
+    'https://www.facebook.com/ykgroupe',
+    'https://www.instagram.com/yk_groupe',
+    'https://www.linkedin.com/company/yk-groupe',
+    'https://g.page/yk-groupe',
+  ],
   knowsAbout: [
     'Création de site internet',
     'Référencement SEO',
@@ -265,7 +277,7 @@ export function buildServiceSchema(options: ServiceSchemaOptions) {
 export const aggregateRatingSchema = {
   '@type': 'AggregateRating',
   ratingValue: '4.9',
-  reviewCount: '47',
+  reviewCount: '12',
   bestRating: '5',
   worstRating: '1',
 };

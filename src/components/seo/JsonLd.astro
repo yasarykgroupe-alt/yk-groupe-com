@@ -50,6 +50,14 @@ if (pathname === '/notre-histoire/' || pathname === '/notre-histoire') {
   entities.push(founderPersonSchema);
 }
 
+// Pages agence-web-[ville] → LocalBusiness avec AggregateRating
+if (pathname.startsWith('/agence-web-')) {
+  entities.push({
+    ...localBusinessSchema,
+    aggregateRating: aggregateRatingSchema,
+  });
+}
+
 // Pages services principales → AggregateRating sur le LocalBusiness
 const SERVICE_PATHS = [
   '/creation-de-site-internet/',
