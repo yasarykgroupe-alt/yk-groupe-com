@@ -37,53 +37,6 @@ const articleUrl = `${SITE}/blog/${article.slug}/`;
 const pubDate = article.published_at ?? article.created_at;
 const modDate = article.updated_at;
 
-// ── JSON-LD ──────────────────────────────────────────────────────────────────
-const articleSchema = {
-  '@context': 'https://schema.org',
-  '@type': article.schema_type,
-  headline: article.title,
-  description: article.meta_description ?? article.excerpt,
-  url: articleUrl,
-  datePublished: pubDate,
-  dateModified: modDate,
-  author: {
-    '@type': 'Person',
-    name: article.author,
-    url: `${SITE}/notre-histoire/`,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'YK Groupe',
-    url: SITE,
-    logo: { '@type': 'ImageObject', url: `${SITE}/images/logo-yk-groupe-dark.svg` },
-  },
-  ...(article.featured_image_url ? { image: article.featured_image_url } : {}),
-  wordCount: article.word_count,
-  timeRequired: `PT${article.reading_time_min}M`,
-  inLanguage: 'fr-FR',
-  isPartOf: { '@type': 'Blog', url: `${SITE}/blog/` },
-};
-
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog/` },
-    { '@type': 'ListItem', position: 3, name: article.title, item: articleUrl },
-  ],
-};
-
-const faqSchema = faqItems.length ? {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqItems.map((item) => ({
-    '@type': 'Question',
-    name: item.q,
-    acceptedAnswer: { '@type': 'Answer', text: item.a },
-  })),
-} : null;
-
 const rawMetaTitle = `${article.title} | YK Groupe`;
 const metaTitle = rawMetaTitle.length > 100 ? `${article.title.slice(0, 86)}… | YK` : rawMetaTitle;
 const metaDesc = (article.meta_description ?? article.excerpt ?? '').slice(0, 200);
@@ -94,16 +47,29 @@ const frontmatter: SeoFrontmatter = {
   ogImage: article.og_image_url ?? article.featured_image_url ?? '/og/default.jpg',
   canonical: articleUrl,
   noindex: false,
-  schema: { type: 'BlogPosting' as const, breadcrumb: [] },
+  schema: {
+    type: 'BlogPosting' as const,
+    breadcrumb: [
+      { name: 'Accueil', url: `${SITE}/` },
+      { name: 'Blog', url: `${SITE}/blog/` },
+      { name: article.title, url: articleUrl },
+    ],
+    blogPosting: {
+      headline: article.title,
+      datePublished: pubDate ?? article.created_at ?? new Date().toISOString(),
+      dateModified: modDate ?? undefined,
+      author: article.author,
+      image: article.featured_image_url ?? undefined,
+      imageAlt: article.featured_image_alt ?? undefined,
+    },
+    faq: faqItems.length > 0
+      ? faqItems.map((item) => ({ question: item.q, answer: item.a }))
+      : undefined,
+  },
 };
 ---
 
 <BaseLayout {frontmatter}>
-
-  <!-- JSON-LD injecté manuellement (plusieurs schémas) -->
-  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} slot="head" />
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} slot="head" />
-  {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />}
 
   <!-- Barre de progression lecture -->
   <div id="reading-progress" aria-hidden="true" role="progressbar" aria-valuemin={0} aria-valuemax={100}></div>
@@ -343,9 +309,9 @@ const frontmatter: SeoFrontmatter = {
   pointer-events: none;
 }
 
-/* ── Image à la une inversée ────────────────────────────── */
+/* ── Image à la une ─────────────────────────────────────── */
 .article-featured-img {
-  filter: invert(1) hue-rotate(180deg) saturate(1.1);
+  object-fit: cover;
 }
 
 /* ── Layout blog ────────────────────────────────────────── */

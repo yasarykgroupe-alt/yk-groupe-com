@@ -37,6 +37,9 @@ const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     <Seo {frontmatter} />
     <JsonLd {frontmatter} />
 
+    <!-- Slot nommé pour JSON-LD additionnels (ex. BlogPosting, FAQPage article) -->
+    <slot name="head" />
+
     <!-- Preload logo LCP (premier grand visuel peint par le navigateur) -->
     <link rel="preload" href="/images/logo-yk-groupe-white.svg" as="image" type="image/svg+xml" />
     <!-- Preload police principale — évite FOUT (URL statique = preload match exact) -->
