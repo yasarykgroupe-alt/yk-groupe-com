@@ -110,19 +110,24 @@ export const POST: APIRoute = async ({ request, locals }) => {
     'contact@yk-groupe.com';
 
   if (resendKey) {
-    sendBookingEmails({
-      resendKey,
-      emailFrom,
-      adminEmail,
-      clientName: client_name,
-      clientEmail: client_email,
-      clientPhone: client_phone,
-      service,
-      message,
-      date,
-      time,
-      token,
-    }).catch((err: unknown) => console.error('[/api/book] Email error:', err));
+    try {
+      await sendBookingEmails({
+        resendKey,
+        emailFrom,
+        adminEmail,
+        clientName: client_name,
+        clientEmail: client_email,
+        clientPhone: client_phone,
+        service,
+        message,
+        date,
+        time,
+        token,
+      });
+    } catch (err) {
+      console.error('[/api/book] Email error:', err);
+      // Le rendez-vous est créé — on retourne success même si l'email échoue
+    }
   }
 
   return json({ success: true, token, message: 'Rendez-vous confirmé ! Un email de confirmation vous a été envoyé.' });
