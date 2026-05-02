@@ -278,6 +278,7 @@ export const founderPersonSchema = {
   jobTitle: 'Fondateur & Directeur Général',
   url: `${SITE_URL}/notre-histoire/`,
   worksFor: { '@id': `${SITE_URL}/#organization` },
+  image: `${SITE_URL}/images/founder-yasar-keskin.webp`,
   knowsAbout: [
     'Création de site internet',
     'Référencement SEO local',
