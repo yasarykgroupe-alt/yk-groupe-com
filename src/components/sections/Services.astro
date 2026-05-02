@@ -13,6 +13,7 @@ const services = [
       'Sites vitrine professionnels, rapides, optimisés SEO dès la livraison et conçus pour convertir à Clermont-Ferrand.',
     href: '/creation-de-site-internet/site-vitrine/',
     cta: 'En savoir plus',
+    key: 'site-vitrine',
     num: '01',
     price: '890€',
     delay: '3-4 semaines',
@@ -24,6 +25,7 @@ const services = [
       'Boutiques e-commerce WooCommerce performantes, sécurisées et pensées pour maximiser vos conversions en Auvergne.',
     href: '/creation-de-site-internet/site-e-commerce/',
     cta: 'En savoir plus',
+    key: 'site-ecommerce',
     num: '02',
     price: '1 490€',
     delay: '4-8 semaines',
@@ -34,7 +36,8 @@ const services = [
     description:
       "Visibilité Google durable avec le SEO local à Clermont-Ferrand et campagnes Google Ads ciblées sur votre zone.",
     href: '/strategie-digitale/referencement-seo/',
-    cta: 'Booster ma visibilité',
+    cta: 'En savoir plus',
+    key: 'seo',
     num: '03',
     price: '290€/mois',
     delay: 'Résultats 3 mois',
@@ -97,11 +100,10 @@ const services = [
     <div class="mt-16 grid gap-px bg-yk-border lg:grid-cols-3">
       {
         services.map((service, idx) => (
-          <a
-            href={service.href}
+          <div
             data-reveal
             data-reveal-delay={String(idx + 1) as "1" | "2" | "3"}
-            class="group relative block overflow-hidden bg-yk-surface p-6 transition-all duration-300 hover:bg-yk-surface-2 hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent md:p-10 lg:p-12"
+            class="group relative overflow-hidden bg-yk-surface p-6 transition-all duration-300 hover:bg-yk-surface-2 hover:-translate-y-2 md:p-10 lg:p-12"
             style="box-shadow: 0 0 0 0 transparent; transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.2s ease;"
           >
             {/* Barre accent top au hover — shimmer premium */}
@@ -124,20 +126,34 @@ const services = [
             </h3>
 
             {/* Description */}
-            <p class="mb-6 text-sm leading-relaxed text-yk-text-muted md:mb-10">{service.description}</p>
+            <p class="mb-6 text-sm leading-relaxed text-yk-text-muted md:mb-8">{service.description}</p>
 
             {/* Prix indicatif + délai */}
-            <div class="mb-5 flex flex-wrap items-center gap-3">
+            <div class="mb-6 flex flex-wrap items-center gap-3">
               <span class="text-xs text-yk-text-dim">
                 À partir de <strong class="font-bold text-yk-accent">{service.price}</strong> <span class="font-normal opacity-60">HT</span>
               </span>
               <span class="text-[10px] text-yk-text-dim opacity-60">·</span>
               <span class="text-xs text-yk-text-dim">{service.delay}</span>
             </div>
-            {/* CTA */}
-            <span class="inline-flex items-center gap-1.5 text-sm font-semibold transition-colors" style="color: var(--yk-accent);">
-              {service.cta} <span aria-hidden="true">→</span>
-            </span>
+
+            {/* CTAs dual — en savoir plus + devis direct */}
+            <div class="flex flex-wrap items-center gap-3 border-t pt-5" style="border-color: color-mix(in srgb, var(--yk-border) 60%, transparent);">
+              <a
+                href={service.href}
+                class="text-sm font-semibold transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent rounded"
+                style="color: var(--yk-accent);"
+              >
+                {service.cta} <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href={`/contact/?service=${service.key}`}
+                class="ml-auto flex-shrink-0 rounded-lg px-4 py-2 text-xs font-bold transition-all hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+                style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--yk-accent) 28%, transparent); color: var(--yk-accent);"
+              >
+                Devis gratuit →
+              </a>
+            </div>
 
             {/* Numéro décoratif — masqué sur mobile, visible desktop uniquement */}
             <span
@@ -145,7 +161,7 @@ const services = [
               data-num={service.num}
               aria-hidden="true"
             />
-          </a>
+          </div>
         ))
       }
     </div>

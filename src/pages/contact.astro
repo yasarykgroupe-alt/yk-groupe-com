@@ -159,19 +159,18 @@ const SERVICES = [
 
               <div>
                 <label for="subject" class="mb-2 block text-sm font-semibold text-yk-text">
-                  Votre besoin <span class="text-yk-error" aria-hidden="true">*</span>
+                  Votre besoin <span class="text-xs font-normal text-yk-text-muted">(optionnel)</span>
                 </label>
-                <select id="subject" name="subject" required
-                  class="yk-form-select"
-                  aria-required="true">
-                  <option value="" disabled selected class="text-yk-text-muted">Sélectionnez une option</option>
+                <select id="subject" name="subject"
+                  class="yk-form-select">
+                  <option value="" selected>Je ne sais pas encore</option>
                   <option value="site-vitrine">Création site vitrine</option>
                   <option value="site-ecommerce">Création site e-commerce</option>
                   <option value="seo">Référencement SEO</option>
                   <option value="google-ads">Campagne Google Ads</option>
                   <option value="reseaux-sociaux">Réseaux sociaux</option>
                   <option value="hebergement">Hébergement web</option>
-                  <option value="autre">Autre / Je ne sais pas encore</option>
+                  <option value="autre">Autre</option>
                 </select>
               </div>
 
@@ -200,8 +199,8 @@ const SERVICES = [
                 Une erreur s'est produite. Veuillez réessayer ou nous écrire directement par email.
               </div>
 
-              <button type="submit" id="submit-btn" class="yk-btn-primary w-full justify-center sm:w-auto min-h-[52px]" aria-label="Envoyer le message">
-                <span id="btn-label">Envoyer le message</span>
+              <button type="submit" id="submit-btn" class="yk-btn-primary w-full justify-center min-h-[52px]" aria-label="Recevoir mon devis gratuit">
+                <span id="btn-label">Recevoir mon devis gratuit</span>
                 <svg id="btn-arrow" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
@@ -210,6 +209,9 @@ const SERVICES = [
                   <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                 </svg>
               </button>
+              <p class="mt-3 text-center text-xs text-yk-text-muted">
+                Sans engagement · Réponse sous 24h · Votre demande reste confidentielle
+              </p>
             </form>
           </div>
 
@@ -351,6 +353,16 @@ const SERVICES = [
   // Activer l'onglet RDV si #rdv dans l'URL
   if (window.location.hash === '#rdv') switchTab('rdv');
 
+  // Pré-sélectionner le service depuis ?service= (ex: depuis les cards Services)
+  const serviceParam = new URLSearchParams(window.location.search).get('service');
+  if (serviceParam) {
+    const subjectEl = document.getElementById('subject') as HTMLSelectElement | null;
+    if (subjectEl) {
+      const match = Array.from(subjectEl.options).find(o => o.value === serviceParam);
+      if (match) subjectEl.value = serviceParam;
+    }
+  }
+
   // ─── Contact form ─────────────────────────────────────────────────────────
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
@@ -364,7 +376,7 @@ const SERVICES = [
     if (!submitBtn || !btnLabel || !btnArrow || !btnSpinner) return;
     submitBtn.disabled = loading;
     submitBtn.setAttribute('aria-busy', String(loading));
-    btnLabel.textContent = loading ? 'Envoi en cours...' : 'Envoyer le message';
+    btnLabel.textContent = loading ? 'Envoi en cours...' : 'Recevoir mon devis gratuit';
     btnArrow?.classList.toggle('hidden', loading);
     btnSpinner?.classList.toggle('hidden', !loading);
   }
