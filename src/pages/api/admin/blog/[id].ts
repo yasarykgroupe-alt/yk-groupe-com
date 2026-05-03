@@ -6,6 +6,7 @@ import { isAdmin } from '@lib/admin-auth';
 import { checkOrigin } from '@lib/security';
 import { logger } from '@lib/logger';
 import { getArticleById, updateArticle, deleteArticle } from '@lib/blog';
+import { purgeCache, blogCacheUrls } from '@lib/cache';
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -100,6 +101,7 @@ export const PUT: APIRoute = async ({ request, locals, cookies, params }) => {
     const article = await updateArticle(db, id, data);
     if (!article) return json({ error: 'Article introuvable' }, 404);
     logger.info('admin_blog_updated', { id, slug: article.slug, articleStatus: article.status });
+    await purgeCache(blogCacheUrls(article.slug), locals.runtime?.env);
     return json({ article });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
@@ -121,8 +123,10 @@ export const DELETE: APIRoute = async ({ request, locals, cookies, params }) => 
   const db = locals.runtime?.env?.DB;
   if (!db) return json({ error: 'DB non configurée' }, 503);
 
+  const existing = await getArticleById(db, id);
   const ok = await deleteArticle(db, id);
   if (!ok) return json({ error: 'Article introuvable' }, 404);
   logger.info('admin_blog_deleted', { id });
+  await purgeCache(blogCacheUrls(existing?.slug), locals.runtime?.env);
   return json({ success: true });
 };

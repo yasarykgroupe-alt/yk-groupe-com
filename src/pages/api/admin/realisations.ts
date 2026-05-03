@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { isAdmin } from '@lib/admin-auth';
 import { logger } from '@lib/logger';
 import { checkOrigin } from '@lib/security';
+import { purgeCache, REALISATION_CACHE_URLS } from '@lib/cache';
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -112,6 +113,7 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
         body.is_published !== false ? 1 : 0
       )
       .run();
+    await purgeCache(REALISATION_CACHE_URLS, locals.runtime?.env);
     return json({ success: true, id: result.meta.last_row_id });
   } catch (e) {
     logger.error('admin_realisations_post_error', { error: e instanceof Error ? e.message : String(e) });
@@ -159,6 +161,7 @@ export const PUT: APIRoute = async ({ request, locals, cookies }) => {
         body.id
       )
       .run();
+    await purgeCache(REALISATION_CACHE_URLS, locals.runtime?.env);
     return json({ success: true });
   } catch (e) {
     logger.error('admin_realisations_put_error', { error: e instanceof Error ? e.message : String(e) });
@@ -183,6 +186,7 @@ export const DELETE: APIRoute = async ({ request, locals, cookies }) => {
 
   try {
     await db.prepare('DELETE FROM realisations WHERE id = ?').bind(parsed.data.id).run();
+    await purgeCache(REALISATION_CACHE_URLS, locals.runtime?.env);
     return json({ success: true });
   } catch (e) {
     logger.error('admin_realisations_delete_error', { error: e instanceof Error ? e.message : String(e) });

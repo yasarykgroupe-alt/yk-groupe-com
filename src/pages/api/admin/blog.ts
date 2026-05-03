@@ -6,6 +6,7 @@ import { isAdmin } from '@lib/admin-auth';
 import { checkOrigin } from '@lib/security';
 import { logger } from '@lib/logger';
 import { getArticles, createArticle, slugify } from '@lib/blog';
+import { purgeCache, blogCacheUrls } from '@lib/cache';
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -92,6 +93,7 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
     const article = await createArticle(db, { ...data, slug });
     if (!article) return json({ error: 'Slug déjà utilisé' }, 409);
     logger.info('admin_blog_created', { slug: article.slug, articleStatus: article.status });
+    await purgeCache(blogCacheUrls(article.slug), locals.runtime?.env);
     return json({ article }, 201);
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
