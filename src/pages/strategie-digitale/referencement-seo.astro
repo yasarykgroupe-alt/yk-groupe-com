@@ -280,7 +280,7 @@ const process = [
                         : 'border-yk-border text-yk-text-muted hover:border-yk-accent/25 hover:text-yk-text-2 transition-colors'
                     }`}
                   >
-                    {i < 2 ? '📍 ' : ''}{city}
+                    {i < 2 && <span aria-hidden="true">📍 </span>}{city}
                   </span>
                 ))
               }

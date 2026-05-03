@@ -588,25 +588,35 @@ function updateCounter(inputEl: HTMLElement, countEl: HTMLElement, max: number) 
 const titleCounter  = document.getElementById('title-counter')!;
 const excerptCounter= document.getElementById('excerpt-counter')!;
 
+function debounce<T extends unknown[]>(fn: (...args: T) => void, ms: number) {
+  let t: ReturnType<typeof setTimeout>;
+  return (...args: T) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+}
+const debouncedSeoPanel = debounce(updateSeoPanel, 300);
+const debouncedGooglePreview = debounce(updateGooglePreview, 300);
+const debouncedSocialPreview = debounce(updateSocialPreview, 300);
+const debouncedRenderPreview = debounce(renderPreview, 300);
+const debouncedKeywordDensity = debounce(updateKeywordDensity, 300);
+
 inputTitle.addEventListener('input', () => {
   updateCounter(inputTitle, titleCounter, 60);
   if (!slugEdited) inputSlug.value = slugify(inputTitle.value);
-  updateSeoPanel();
-  updateGooglePreview();
+  debouncedSeoPanel();
+  debouncedGooglePreview();
 });
 inputExcerpt.addEventListener('input', () => {
   updateCounter(inputExcerpt, excerptCounter, 160);
-  updateSeoPanel();
-  updateGooglePreview();
-  updateSocialPreview();
+  debouncedSeoPanel();
+  debouncedGooglePreview();
+  debouncedSocialPreview();
 });
 inputContent.addEventListener('input', () => {
   updateWordCount();
-  updateSeoPanel();
-  if (document.getElementById('panel-preview')?.hidden === false) renderPreview();
+  debouncedSeoPanel();
+  if (document.getElementById('panel-preview')?.hidden === false) debouncedRenderPreview();
 });
-inputKeyword.addEventListener('input', () => { updateSeoPanel(); updateKeywordDensity(); });
-inputSlug.addEventListener('input', () => { updateGooglePreview(); updateSeoPanel(); });
+inputKeyword.addEventListener('input', () => { debouncedSeoPanel(); debouncedKeywordDensity(); });
+inputSlug.addEventListener('input', () => { debouncedGooglePreview(); debouncedSeoPanel(); });
 
 // Init counters
 updateCounter(inputTitle, titleCounter, 60);
@@ -627,9 +637,18 @@ const tabPreview = document.getElementById('tab-preview')!;
 const panelEdit  = document.getElementById('panel-edit')!;
 const panelPreview = document.getElementById('panel-preview')!;
 
+function sanitize(dirty: string): string {
+  const doc = new DOMParser().parseFromString(dirty, 'text/html');
+  doc.querySelectorAll('script,iframe,object,embed,form').forEach(el => el.remove());
+  doc.querySelectorAll('[onclick],[onerror],[onload]').forEach(el => {
+    ['onclick','onerror','onload','onmouseover'].forEach(attr => el.removeAttribute(attr));
+  });
+  return doc.body.innerHTML;
+}
+
 function renderPreview() {
   const html = marked.parse(inputContent.value) as string;
-  document.getElementById('content-preview')!.innerHTML = html;
+  document.getElementById('content-preview')!.innerHTML = sanitize(html);
 }
 
 tabEdit.addEventListener('click', () => {
@@ -746,7 +765,7 @@ function updateSocialPreview() {
     }
   }
 }
-inputTitle.addEventListener('input', updateSocialPreview);
+inputTitle.addEventListener('input', debouncedSocialPreview);
 updateSocialPreview();
 
 // ─── Densité mot-clé ─────────────────────────────────────────────────────────

@@ -18,7 +18,10 @@ function parseAllowedOrigins(allowedOriginsEnv: string | undefined): string[] {
 }
 
 function originMatches(candidate: string, allowed: string[]): boolean {
-  return allowed.some((o) => candidate === o) || candidate.endsWith('.pages.dev');
+  // Vérifie la liste blanche exacte puis les previews Cloudflare Pages du projet uniquement.
+  // On n'accepte pas tout .pages.dev — seul le projet yk-groupe-com est autorisé.
+  return allowed.some((o) => candidate === o) ||
+    /^https:\/\/[\w-]+\.yk-groupe-com\.pages\.dev$/.test(candidate);
 }
 
 /**

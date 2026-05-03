@@ -112,10 +112,10 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
     return json({ error: 'Origine non autorisée' }, 403);
   if (!await isAdmin(cookies, locals.runtime?.env)) return json({ error: 'Non autorisé' }, 401);
 
-  const accessKeyId = locals.runtime?.env?.R2_ACCESS_KEY_ID ?? import.meta.env.R2_ACCESS_KEY_ID;
-  const secretKey = locals.runtime?.env?.R2_SECRET_ACCESS_KEY ?? import.meta.env.R2_SECRET_ACCESS_KEY;
-  const accountId = locals.runtime?.env?.CF_ACCOUNT_ID ?? import.meta.env.CF_ACCOUNT_ID ?? '';
-  const r2PublicUrl = locals.runtime?.env?.R2_PUBLIC_URL ?? import.meta.env.R2_PUBLIC_URL ?? R2_PUBLIC_URL_DEFAULT;
+  const accessKeyId = locals.runtime?.env?.R2_ACCESS_KEY_ID;
+  const secretKey = locals.runtime?.env?.R2_SECRET_ACCESS_KEY;
+  const accountId = locals.runtime?.env?.CF_ACCOUNT_ID ?? '';
+  const r2PublicUrl = locals.runtime?.env?.R2_PUBLIC_URL ?? R2_PUBLIC_URL_DEFAULT;
 
   if (!accessKeyId || !secretKey) {
     return json({ error: 'R2_ACCESS_KEY_ID ou R2_SECRET_ACCESS_KEY non configurés dans Cloudflare Pages.' }, 503);
@@ -145,7 +145,7 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
   const ext = EXT[detectedMime] ?? 'jpg';
   const rawPrefix = (formData.get('prefix') as string | null)?.trim() ?? 'realisations';
   const prefix = rawPrefix === 'blog' ? 'blog' : 'realisations';
-  const key = `${prefix}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const key = `${prefix}/${crypto.randomUUID()}.${ext}`;
 
   try {
     const res = await putR2(key, buffer, detectedMime, accessKeyId, secretKey, accountId);

@@ -1,0 +1,253 @@
+
+=== home (/) ===
+📸 audit-mobile-home.png
+⚠️ Font trop grande 112px : "01"
+⚠️ Font trop grande 112px : "02"
+⚠️ Font trop grande 112px : "03"
+⚠️ Font trop grande 112px : "04"
+⚠️ Font trop grande 72px : """
+⚠️ Débordement droite: DIV.logo-ticker-row right=2459
+⚠️ Débordement droite: DIV.flex right=515
+⚠️ Débordement droite: DIV right=498
+⚠️ Débordement droite: P.whitespace-nowrap right=498
+⚠️ Débordement droite: P.text-[11px] right=498
+⚠️ Débordement droite: DIV.flex right=753
+⚠️ Débordement droite: SPAN.text-lg right=569
+⚠️ Débordement droite: DIV right=736
+⚠️ Débordement droite: P.whitespace-nowrap right=736
+⚠️ Débordement droite: P.text-[11px] right=736
+⚠️ Débordement droite: DIV.flex right=954
+⚠️ Débordement droite: SPAN.text-lg right=807
+⚠️ Débordement droite: DIV right=937
+⚠️ Débordement droite: P.whitespace-nowrap right=937
+⚠️ Débordement droite: P.text-[11px] right=937
+
+=== creation-hub (/creation-de-site-internet/) ===
+📸 audit-mobile-creation-hub.png
+⚠️ Font trop grande 60px : "01"
+⚠️ Font trop grande 60px : "02"
+⚠️ Font trop grande 60px : "03"
+⚠️ Débordement droite: SPAN.pointer-events-none right=445
+⚠️ Débordement droite: SPAN.pointer-events-none right=491
+⚠️ Débordement droite: DIV.pointer-events-none right=470
+⚠️ Touch target petit 16px : "Accueil"
+⚠️ Touch target petit 32px : "Devis gratuit →"
+⚠️ Touch target petit 18px : "Voir toute notre FAQ →"
+⚠️ Touch target petit 20px : "Voir nos réalisations"
+⚠️ Touch target petit 24px : "Mentions légales"
+⚠️ Touch target petit 24px : "Politique de cookies"
+⚠️ Touch target petit 24px : "Plan du site"
+⚠️ Touch target petit 36px : "Demander →"
+
+=== site-vitrine (/creation-de-site-internet/site-vitrine/) ===
+📸 audit-mobile-site-vitrine.png
+⚠️ Font trop grande 60px : "1"
+⚠️ Font trop grande 60px : "2"
+⚠️ Font trop grande 60px : "3"
+⚠️ Font trop grande 60px : "4"
+⚠️ Font trop grande 60px : "5"
+⚠️ Font trop grande 60px : "6"
+⚠️ Débordement droite: DIV.pointer-events-none right=495
+⚠️ Débordement droite: SPAN.pointer-events-none right=445
+⚠️ Débordement droite: SPAN.pointer-events-none right=493
+⚠️ Débordement droite: DIV.pointer-events-none right=470
+⚠️ Touch target petit 16px : "Accueil"
+⚠️ Touch target petit 16px : "Création web"
+⚠️ Touch target petit 32px : "Devis gratuit →"
+⚠️ Touch target petit 20px : "Voir nos réalisations"
+⚠️ Touch target petit 24px : "Mentions légales"
+⚠️ Touch target petit 24px : "Politique de cookies"
+⚠️ Touch target petit 24px : "Plan du site"
+⚠️ Touch target petit 36px : "Demander →"
+
+=== ecommerce (/creation-de-site-internet/site-e-commerce/) ===
+📸 audit-mobile-ecommerce.png
+⚠️ Font trop grande 60px : "1"
+⚠️ Font trop grande 60px : "2"
+⚠️ Font trop grande 60px : "3"
+⚠️ Font trop grande 60px : "4"
+⚠️ Font trop grande 60px : "5"
+⚠️ Font trop grande 60px : "6"
+⚠️ Débordement droite: DIV.pointer-events-none right=495
+⚠️ Débordement droite: SPAN.pointer-events-none right=445
+⚠️ Débordement droite: SPAN.pointer-events-none right=493
+⚠️ Débordement droite: DIV.pointer-events-none right=470
+⚠️ Touch target petit 16px : "Accueil"
+⚠️ Touch target petit 16px : "Création web"
+⚠️ Touch target petit 32px : "Devis gratuit →"
+⚠️ Touch target petit 20px : "Voir nos réalisations"
+⚠️ Touch target petit 24px : "Mentions légales"
+⚠️ Touch target petit 24px : "Politique de cookies"
+⚠️ Touch target petit 24px : "Plan du site"
+⚠️ Touch target petit 36px : "Demander →"
+
+=== hebergement (/creation-de-site-internet/hebergement-web/) ===
+📸 audit-mobile-hebergement.png
+⚠️ Font trop grande 60px : "01"
+⚠️ Font trop grande 60px : "02"
+⚠️ Font trop grande 60px : "03"
+⚠️ Font trop grande 60px : "04"
+⚠️ Font trop grande 60px : "05"
+⚠️ Font trop grande 60px : "06"
+⚠️ Débordement droite: DIV.pointer-events-none right=495
+⚠️ Débordement droite: SPAN.pointer-events-none right=445
+⚠️ Débordement droite: SPAN.pointer-events-none right=491
+⚠️ Débordement droite: DIV.pointer-events-none right=470
+⚠️ Touch target petit 16px : "Accueil"
+⚠️ Touch target petit 16px : "Création web"
+⚠️ Touch target petit 32px : "Devis gratuit →"
+⚠️ Touch target petit 20px : "Voir nos réalisations"
+⚠️ Touch target petit 24px : "Mentions légales"
+⚠️ Touch target petit 24px : "Politique de cookies"
+⚠️ Touch target petit 24px : "Plan du site"
+⚠️ Touch target petit 36px : "Demander →"
+
+=== strategie-hub (/strategie-digitale/) ===
+📸 audit-mobile-strategie-hub.png
+⚠️ Font trop grande 60px : "01"
+⚠️ Font trop grande 60px : "02"
+⚠️ Font trop grande 60px : "03"
+⚠️ Débordement droite: SPAN.pointer-events-none right=445
+⚠️ Débordement droite: SPAN.pointer-events-none right=491
+⚠️ Débordement droite: DIV.pointer-events-none right=470
+⚠️ Touch target petit 16px : "Accueil"
+⚠️ Touch target petit 32px : "Devis gratuit →"
+⚠️ Touch target petit 18px : "Voir toute notre FAQ →"
+⚠️ Touch target petit 20px : "Voir nos réalisations"
+⚠️ Touch target petit 24px : "Mentions légales"
+⚠️ Touch target petit 24px : "Politique de cookies"
+⚠️ Touch target petit 24px : "Plan du site"
+⚠️ Touch target petit 36px : "Demander →"
+
+=== seo (/strategie-digitale/referencement-seo/) ===
+📸 audit-mobile-seo.png
+⚠️ Font trop grande 60px : "1"
+⚠️ Font trop grande 60px : "2"
+⚠️ Font trop grande 60px : "3"
+⚠️ Font trop grande 60px : "4"
+⚠️ Débordement droite: DIV.pointer-events-none right=495
+⚠️ Débordement droite: SPAN.pointer-events-none right=445
+⚠️ Débordement droite: SPAN.pointer-events-none right=493
+⚠️ Débordement droite: DIV.pointer-events-none right=470
+⚠️ Touch target petit 16px : "Accueil"
+⚠️ Touch target petit 16px : "Stratégie digitale"
+⚠️ Touch target petit 32px : "Devis gratuit →"
+⚠️ Touch target petit 20px : "Voir nos réalisations"
+⚠️ Touch target petit 24px : "Mentions légales"
+⚠️ Touch target petit 24px : "Politique de cookies"
+⚠️ Touch target petit 24px : "Plan du site"
+⚠️ Touch target petit 36px : "Demander →"
+
+=== google-ads (/strategie-digitale/google-ads/) ===
+📸 audit-mobile-google-ads.png
+⚠️ Font trop grande 60px : "1"
+⚠️ Font trop grande 60px : "2"
+⚠️ Font trop grande 60px : "3"
+⚠️ Font trop grande 60px : "4"
+⚠️ Débordement droite: DIV.pointer-events-none right=495
+⚠️ Débordement droite: SPAN.pointer-events-none right=445
+⚠️ Débordement droite: SPAN.pointer-events-none right=493
+⚠️ Débordement droite: DIV.pointer-events-none right=470
+⚠️ Touch target petit 16px : "Accueil"
+⚠️ Touch target petit 16px : "Stratégie digitale"
+⚠️ Touch target petit 32px : "Devis gratuit →"
+⚠️ Touch target petit 20px : "Voir nos réalisations"
+⚠️ Touch target petit 24px : "Mentions légales"
+⚠️ Touch target petit 24px : "Politique de cookies"
+⚠️ Touch target petit 24px : "Plan du site"
+⚠️ Touch target petit 36px : "Demander →"
+
+=== reseaux-sociaux (/strategie-digitale/reseaux-sociaux/) ===
+📸 audit-mobile-reseaux-sociaux.png
+⚠️ Font trop grande 60px : "01"
+⚠️ Font trop grande 60px : "02"
+⚠️ Font trop grande 60px : "03"
+⚠️ Débordement droite: DIV.pointer-events-none right=495
+⚠️ Débordement droite: SPAN.pointer-events-none right=445
+⚠️ Débordement droite: SPAN.pointer-events-none right=492
+⚠️ Débordement droite: DIV.pointer-events-none right=470
+⚠️ Touch target petit 16px : "Accueil"
+⚠️ Touch target petit 16px : "Stratégie digitale"
+⚠️ Touch target petit 32px : "Devis gratuit →"
+⚠️ Touch target petit 20px : "Voir nos réalisations"
+⚠️ Touch target petit 24px : "Mentions légales"
+⚠️ Touch target petit 24px : "Politique de cookies"
+⚠️ Touch target petit 24px : "Plan du site"
+⚠️ Touch target petit 36px : "Demander →"
+
+=== realisations (/nos-realisations/) ===
+📸 audit-mobile-realisations.png
+⚠️ Font trop grande 72px : """
+⚠️ Débordement droite: SPAN.pointer-events-none right=445
+⚠️ Débordement droite: SPAN.pointer-events-none right=490
+⚠️ Débordement droite: DIV.pointer-events-none right=470
+⚠️ Touch target petit 16px : "Accueil"
+⚠️ Touch target petit 32px : "Devis gratuit →"
+⚠️ Touch target petit 38px : "Tous  6"
+⚠️ Touch target petit 38px : "Automobile  1"
+⚠️ Touch target petit 38px : "Artisan BTP  1"
+⚠️ Touch target petit 38px : "Santé  1"
+⚠️ Touch target petit 38px : "Construction  1"
+⚠️ Touch target petit 38px : "Commerce  1"
+⚠️ Touch target petit 38px : "Artisan  1"
+⚠️ Touch target petit 20px : "Voir nos réalisations"
+⚠️ Touch target petit 24px : "Mentions légales"
+⚠️ Touch target petit 24px : "Politique de cookies"
+⚠️ Touch target petit 24px : "Plan du site"
+⚠️ Touch target petit 36px : "Demander →"
+
+=== faq (/faq/) ===
+📸 audit-mobile-faq.png
+⚠️ Débordement droite: A.flex-shrink-0 right=396
+⚠️ Débordement droite: A.flex-shrink-0 right=582
+⚠️ Débordement droite: A.flex-shrink-0 right=727
+⚠️ Débordement droite: SPAN.pointer-events-none right=445
+⚠️ Débordement droite: SPAN.pointer-events-none right=490
+⚠️ Débordement droite: DIV.pointer-events-none right=470
+⚠️ Touch target petit 16px : "Accueil"
+⚠️ Touch target petit 32px : "Devis gratuit →"
+⚠️ Touch target petit 30px : "Tarifs & délais (4)"
+⚠️ Touch target petit 30px : "Services & accompagnement (6)"
+⚠️ Touch target petit 30px : "Technique & sécurité (2)"
+⚠️ Touch target petit 30px : "Équipe & zone (3)"
+⚠️ Touch target petit 20px : "Voir nos réalisations"
+⚠️ Touch target petit 24px : "Mentions légales"
+⚠️ Touch target petit 24px : "Politique de cookies"
+⚠️ Touch target petit 24px : "Plan du site"
+⚠️ Touch target petit 36px : "Demander →"
+
+=== contact (/contact/) ===
+📸 audit-mobile-contact.png
+⚠️ Débordement droite: DIV.pointer-events-none right=550
+⚠️ Débordement droite: DIV.pointer-events-none right=470
+⚠️ Touch target petit 16px : "Accueil"
+⚠️ Touch target petit 32px : "Devis gratuit →"
+⚠️ Touch target petit 20px : "06 35 06 10 66"
+⚠️ Touch target petit 20px : "contact@yk-groupe.com"
+⚠️ Touch target petit 24px : "Mentions légales"
+⚠️ Touch target petit 24px : "Politique de cookies"
+⚠️ Touch target petit 24px : "Plan du site"
+⚠️ Touch target petit 36px : "Demander →"
+
+=== notre-histoire (/notre-histoire/) ===
+📸 audit-mobile-notre-histoire.png
+⚠️ Font trop grande 60px : "01"
+⚠️ Font trop grande 60px : "02"
+⚠️ Font trop grande 60px : "03"
+⚠️ Font trop grande 60px : "04"
+⚠️ Font trop grande 64px : "2022"
+⚠️ Font trop grande 64px : "2023"
+⚠️ Font trop grande 64px : "2024"
+⚠️ Font trop grande 64px : "2025"
+⚠️ Font trop grande 144px : """
+⚠️ Débordement droite: DIV.pointer-events-none right=470
+⚠️ Débordement droite: DIV.pointer-events-none right=454
+⚠️ Débordement droite: SPAN.pointer-events-none right=445
+⚠️ Débordement droite: SPAN.pointer-events-none right=491
+⚠️ Touch target petit 16px : "Accueil"
+⚠️ Touch target petit 32px : "Devis gratuit →"
+⚠️ Touch target petit 18px : "stratégie digitale"
+⚠️ Touch target petit 20px : "Voir nos réalisations"
+⚠️ Touch target petit 24px : "Mentions légales"
+⚠️ Touch target petit 24px : "Politique de cookies"
+⚠️ Touch target petit 24px : "Plan du site"

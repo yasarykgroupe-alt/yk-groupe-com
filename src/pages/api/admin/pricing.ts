@@ -58,15 +58,21 @@ export const GET: APIRoute = async ({ url, locals, cookies }) => {
   const db = locals.runtime?.env?.DB;
   if (!db) return json({ error: 'DB non configurée' }, 503);
 
-  const service = url.searchParams.get('service');
+  const serviceRaw = url.searchParams.get('service');
+  const service = serviceRaw !== null
+    ? z.enum(VALID_SERVICES).safeParse(serviceRaw)
+    : null;
+  if (service !== null && !service.success)
+    return json({ error: 'Service invalide' }, 400);
+  const serviceValue = service?.data ?? null;
 
   try {
-    const query = service
+    const query = serviceValue
       ? 'SELECT * FROM pricing_plans WHERE service = ? ORDER BY sort_order ASC'
       : 'SELECT * FROM pricing_plans ORDER BY service ASC, sort_order ASC';
 
-    const plans = service
-      ? await db.prepare(query).bind(service).all<PlanRow>()
+    const plans = serviceValue
+      ? await db.prepare(query).bind(serviceValue).all<PlanRow>()
       : await db.prepare(query).all<PlanRow>();
 
     const planIds = (plans.results ?? []).map((p) => p.id);
