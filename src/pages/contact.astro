@@ -376,6 +376,22 @@ const SERVICES = [
 
   tabMsg?.addEventListener('click', () => switchTab('message'));
   tabRdv?.addEventListener('click', () => switchTab('rdv'));
+
+  // ─── Arrow-key navigation (ARIA APG tablist pattern) ──────────────────────
+  const tabButtons = document.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+  tabButtons.forEach((tab, i) => {
+    tab.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        const next = tabButtons[(i + 1) % tabButtons.length];
+        next.focus();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prev = tabButtons[(i - 1 + tabButtons.length) % tabButtons.length];
+        prev.focus();
+      }
+    });
+  });
   document.getElementById('open-rdv-tab')?.addEventListener('click', () => {
     switchTab('rdv');
     document.getElementById('panel-rdv')?.scrollIntoView({ behavior: 'smooth', block: 'start' });

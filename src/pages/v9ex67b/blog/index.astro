@@ -66,11 +66,11 @@ const totalReadMin = articles.reduce((s, a) => s + a.reading_time_min, 0);
   <div class="flex items-center justify-between mb-5">
     <div class="flex gap-2">
       <!-- Filtre statut -->
-      <button data-status-filter="" class="status-filter-btn active btn-secondary text-xs px-3 py-1.5">Tous</button>
-      <button data-status-filter="published" class="status-filter-btn btn-secondary text-xs px-3 py-1.5">
+      <button data-status-filter="" class="status-filter-btn active btn-secondary text-xs px-3 py-1.5" aria-pressed="true">Tous</button>
+      <button data-status-filter="published" class="status-filter-btn btn-secondary text-xs px-3 py-1.5" aria-pressed="false">
         <span class="inline-block w-2 h-2 rounded-full bg-[#0E7C5C] mr-1.5" aria-hidden="true"></span>Publiés
       </button>
-      <button data-status-filter="draft" class="status-filter-btn btn-secondary text-xs px-3 py-1.5">
+      <button data-status-filter="draft" class="status-filter-btn btn-secondary text-xs px-3 py-1.5" aria-pressed="false">
         <span class="inline-block w-2 h-2 rounded-full bg-[#B45309] mr-1.5" aria-hidden="true"></span>Brouillons
       </button>
     </div>
@@ -215,8 +215,12 @@ const totalReadMin = articles.reduce((s, a) => s + a.reading_time_min, 0);
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const status = btn.dataset.statusFilter ?? '';
-      filterBtns.forEach((b) => b.classList.remove('active'));
+      filterBtns.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       rows.forEach((row) => {
         row.style.display = (!status || row.dataset.status === status) ? '' : 'none';
       });

@@ -147,6 +147,7 @@ const kpis = [
           services.map((s, idx) => (
             <a
               href={s.href}
+              aria-label={`Découvrir ${s.title}`}
               class="yk-feature-card yk-card-glow group relative flex flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface p-6"
               data-reveal
               data-reveal-delay={String(idx + 1) as "1" | "2" | "3"}
@@ -202,7 +203,7 @@ const kpis = [
   </div>
 
   <!-- Approche -->
-  <section class="bg-yk-bg py-20 lg:py-28">
+  <section class="bg-yk-bg py-20 lg:py-28" aria-label="Notre approche">
     <div class="yk-container">
       <div class="grid gap-10 md:grid-cols-2 md:items-center md:gap-14 lg:gap-20">
         <div>

@@ -99,13 +99,13 @@ const milestones = [
 >
   <PageIllustration slot="illustration" type="notre-histoire" />
   <!-- Intro / Mission -->
-  <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28">
+  <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="mission-heading">
     <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="grid gap-10 md:grid-cols-2 md:items-center md:gap-14 lg:gap-20">
         <div data-reveal>
           <p class="yk-section-label mb-4">Notre mission</p>
-          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+          <h2 id="mission-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
             Impactez. Connectez.<br />
             <span class="text-yk-text-muted">Votre succès digital commence ici.</span>
           </h2>
@@ -291,7 +291,7 @@ const milestones = [
   </section>
 
   <!-- Citation fondateur -->
-  <section class="bg-yk-bg py-16 lg:py-20" aria-label="Citation">
+  <section class="bg-yk-bg py-16 lg:py-20" aria-label="Citation du fondateur">
     <div class="yk-container">
       <figure class="mx-auto max-w-3xl" aria-describedby="founder-quote-caption" data-reveal>
         <div class="relative overflow-hidden rounded-2xl border border-yk-border bg-yk-surface-2 p-8 md:p-12">
@@ -317,7 +317,7 @@ const milestones = [
   </section>
 
   <!-- Fondateur -->
-  <section class="relative overflow-hidden bg-yk-bg py-20 lg:py-28">
+  <section class="relative overflow-hidden bg-yk-bg py-20 lg:py-28" aria-labelledby="fondateur-heading">
     <div class="pointer-events-none absolute -bottom-24 -right-16 h-[400px] w-[400px] rounded-full opacity-[0.05]" style="background: radial-gradient(circle, #A78BFA, transparent 70%); filter: blur(70px);" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="grid gap-10 md:grid-cols-2 md:items-center md:gap-14 lg:gap-20">
@@ -351,7 +351,7 @@ const milestones = [
         <!-- Texte -->
         <div data-reveal data-reveal-delay="1">
           <p class="yk-section-label mb-4">Le fondateur</p>
-          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+          <h2 id="fondateur-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
             Yasar KESKIN
           </h2>
           <p class="mt-2 text-sm text-yk-text-muted">Fondateur & Directeur — YK Groupe, Gerzat</p>
