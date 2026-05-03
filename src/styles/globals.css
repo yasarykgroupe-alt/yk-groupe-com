@@ -239,7 +239,7 @@
 
   /* ── Champs de formulaire — focus accent adaptatif ── */
   .yk-form-input {
-    @apply w-full rounded-lg border bg-yk-surface-2 px-4 py-3 text-sm text-yk-text placeholder-yk-text-dim transition-colors;
+    @apply w-full min-h-[44px] rounded-lg border bg-yk-surface-2 px-4 py-3 text-sm text-yk-text placeholder-yk-text-dim transition-colors;
     border-color: var(--yk-border);
   }
   .yk-form-input:focus {

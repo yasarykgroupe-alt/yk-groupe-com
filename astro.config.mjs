@@ -53,6 +53,7 @@ export default defineConfig({
       // Note: les articles de blog sont générés dynamiquement par /blog/sitemap.xml.ts
       customPages: [
         'https://yk-groupe.com/contact/',
+        'https://yk-groupe.com/faq/',
         'https://yk-groupe.com/nos-realisations/',
         'https://yk-groupe.com/blog/',
       ],

@@ -9,7 +9,10 @@ import { logger } from '@lib/logger';
 const ContactSchema = z.object({
   name: z.string().min(2).max(100),
   email: z.string().email(),
-  phone: z.string().regex(/^(?:[+\d\s\-().]{5,20})?$/).optional(),
+  phone: z.string().regex(/^(?:\+?[\d\s\-().]{7,20})?$/).refine(
+    (v) => !v || /\d{4,}/.test(v.replace(/\D/g, '')),
+    'Numéro invalide'
+  ).optional(),
   subject: z.string().max(100).optional(),
   message: z.string().min(20).max(3000),
   turnstile: z.string().optional(),
@@ -81,8 +84,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 
   // Vérification Turnstile — si secret configuré, le token est obligatoire
-  const turnstileSecret =
-    locals.runtime?.env?.TURNSTILE_SECRET_KEY ?? import.meta.env.TURNSTILE_SECRET_KEY;
+  const turnstileSecret = locals.runtime?.env?.TURNSTILE_SECRET_KEY;
   if (turnstileSecret) {
     if (!turnstile) {
       return json({ error: 'Validation anti-spam requise. Veuillez réessayer.' }, 422);
@@ -94,8 +96,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 
   // Envoi email via Resend
-  const resendKey =
-    locals.runtime?.env?.RESEND_API_KEY ?? import.meta.env.RESEND_API_KEY;
+  const resendKey = locals.runtime?.env?.RESEND_API_KEY;
   const emailFrom =
     locals.runtime?.env?.CONTACT_EMAIL_FROM ??
     import.meta.env.CONTACT_EMAIL_FROM ??

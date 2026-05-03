@@ -33,8 +33,15 @@ const html = renderMarkdown(article.content);
 const toc  = extractToc(html);
 
 const faqItems: FaqItem[] = (() => {
-  try { return article.faq_json ? JSON.parse(article.faq_json) : []; }
-  catch { return []; }
+  try {
+    if (!article.faq_json) return [];
+    const parsed = JSON.parse(article.faq_json);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((item): item is FaqItem =>
+      item !== null && typeof item === 'object' &&
+      typeof item.q === 'string' && typeof item.a === 'string'
+    );
+  } catch { return []; }
 })();
 
 const SITE = 'https://yk-groupe.com';
@@ -199,8 +206,8 @@ const frontmatter: SeoFrontmatter = {
             </h2>
             <div class="space-y-4">
               {faqItems.map((item, i) => (
-                <details class="group rounded-xl border border-yk-border bg-yk-surface" open={i === 0}>
-                  <summary class="flex cursor-pointer list-none items-center justify-between px-5 py-4 font-semibold text-yk-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent min-h-[52px]">
+                <details class="group faq-blog-item rounded-xl border border-yk-border bg-yk-surface" open={i === 0}>
+                  <summary aria-expanded={i === 0 ? 'true' : 'false'} class="flex cursor-pointer list-none items-center justify-between px-5 py-4 font-semibold text-yk-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent min-h-[52px]">
                     <span>{item.q}</span>
                     <svg class="faq-chevron ml-3 flex-shrink-0 transition-transform duration-200 group-open:rotate-45" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                   </summary>
@@ -414,6 +421,15 @@ const frontmatter: SeoFrontmatter = {
       }
     });
   }
+
+  // aria-expanded sync on FAQ details
+  document.querySelectorAll<HTMLDetailsElement>('details.faq-blog-item').forEach((det) => {
+    const summary = det.querySelector('summary');
+    if (!summary) return;
+    det.addEventListener('toggle', () => {
+      summary.setAttribute('aria-expanded', det.open ? 'true' : 'false');
+    });
+  });
 
   // ToC : Intersection Observer pour lien actif
   const tocLinks = document.querySelectorAll<HTMLAnchorElement>('.toc-link');
