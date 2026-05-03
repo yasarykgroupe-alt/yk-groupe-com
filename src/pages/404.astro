@@ -37,28 +37,30 @@ const frontmatter: SeoFrontmatter = {
     </div>
 
     <!-- Liens utiles -->
-    <div class="mt-16 border-t border-yk-border pt-10">
-      <p class="mb-5 text-xs font-bold uppercase tracking-[2px] text-yk-text-muted">
+    <nav class="mt-16 border-t border-yk-border pt-10" aria-label="Pages d'aide">
+      <p class="mb-5 text-xs font-bold uppercase tracking-[2px] text-yk-text-muted" aria-hidden="true">
         Pages utiles
       </p>
-      <div class="flex flex-wrap justify-center gap-3">
+      <ul class="flex flex-wrap justify-center gap-3 list-none p-0 m-0">
         {
           [
-            { label: 'Création web', href: '/creation-de-site-internet/' },
-            { label: 'SEO', href: '/strategie-digitale/referencement-seo/' },
-            { label: 'Google Ads', href: '/strategie-digitale/google-ads/' },
+            { label: 'Créer votre site internet', href: '/creation-de-site-internet/' },
+            { label: 'Référencement SEO', href: '/strategie-digitale/referencement-seo/' },
+            { label: 'Campagnes Google Ads', href: '/strategie-digitale/google-ads/' },
             { label: 'Nos réalisations', href: '/nos-realisations/' },
-            { label: 'FAQ', href: '/faq/' },
+            { label: 'Questions fréquentes', href: '/faq/' },
           ].map((link) => (
-            <a
-              href={link.href}
-              class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-muted transition-colors hover:border-yk-accent/40 hover:text-yk-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
-            >
-              {link.label}
-            </a>
+            <li>
+              <a
+                href={link.href}
+                class="rounded-lg border border-yk-border px-4 py-2.5 text-sm text-yk-text-muted transition-colors hover:border-yk-accent/40 hover:text-yk-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+              >
+                {link.label}
+              </a>
+            </li>
           ))
         }
-      </div>
-    </div>
+      </ul>
+    </nav>
   </section>
 </BaseLayout>

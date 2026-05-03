@@ -106,7 +106,7 @@ const services = [
 <PageLayout
   {frontmatter}
   badge="Stratégie digitale"
-  title="Gestion réseaux sociaux<br /><span class='text-yk-accent'>Clermont-Ferrand</span>"
+  title="Gestion réseaux sociaux<br /><span class='yk-gradient-text'>Clermont-Ferrand</span>"
   subtitle="Instagram, Facebook, LinkedIn — YK Groupe gère votre présence sociale pour fidéliser votre communauté en Auvergne et attirer de nouveaux clients à Clermont-Ferrand."
 >
   <PageIllustration slot="illustration" type="reseaux-sociaux" />
@@ -318,7 +318,6 @@ const services = [
 </style>
 
 <script>
-  // aria-expanded sync FAQ
   document.querySelectorAll<HTMLDetailsElement>('details.faq-local-item').forEach((det) => {
     const summary = det.querySelector('summary');
     if (!summary) return;

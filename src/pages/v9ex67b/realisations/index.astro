@@ -182,7 +182,7 @@ const DOMAINS = [
 
           <!-- Ville + géocodage -->
           <div class="field full">
-            <label>Ville *</label>
+            <label for="f_city">Ville *</label>
             <div class="geocode-row">
               <div class="field">
                 <input type="text" id="f_city" name="city" required placeholder="Ex: Clermont-Ferrand"/>
@@ -195,8 +195,14 @@ const DOMAINS = [
           <div class="field full">
             <label>Coordonnées GPS (auto-remplies après géocodage)</label>
             <div class="latLng-row">
-              <input type="number" id="f_lat" name="lat" step="0.000001" placeholder="Latitude (ex: 45.774)"/>
-              <input type="number" id="f_lng" name="lng" step="0.000001" placeholder="Longitude (ex: 3.082)"/>
+              <div>
+                <label for="f_lat" class="sr-only">Latitude</label>
+                <input type="number" id="f_lat" name="lat" step="0.000001" placeholder="Latitude (ex: 45.774)"/>
+              </div>
+              <div>
+                <label for="f_lng" class="sr-only">Longitude</label>
+                <input type="number" id="f_lng" name="lng" step="0.000001" placeholder="Longitude (ex: 3.082)"/>
+              </div>
             </div>
           </div>
 
@@ -234,11 +240,13 @@ const DOMAINS = [
 
           <!-- Toggles -->
           <div class="field options-field">
-            <label>Options</label>
-            <div class="toggle-row">
-              <label><input type="checkbox" id="f_show_on_map" name="show_on_map" checked/> Afficher sur la carte</label>
-              <label><input type="checkbox" id="f_is_published" name="is_published" checked/> Publié</label>
-            </div>
+            <fieldset class="toggle-fieldset">
+              <legend class="field-label">Options</legend>
+              <div class="toggle-row">
+                <label><input type="checkbox" id="f_show_on_map" name="show_on_map" checked/> Afficher sur la carte</label>
+                <label><input type="checkbox" id="f_is_published" name="is_published" checked/> Publié</label>
+              </div>
+            </fieldset>
           </div>
         </div>
 
@@ -298,6 +306,8 @@ const DOMAINS = [
     }
     .modal-error[hidden] { display: none; }
     .modal-actions-split { justify-content: space-between !important; }
+    .toggle-fieldset { border: none; padding: 0; margin: 0; }
+    .field-label { font-size: 13px; font-weight: 600; color: var(--adm-text-muted); margin-bottom: 10px; display: block; }
   </style>
 </AdminLayout>
 
@@ -318,15 +328,41 @@ const DOMAINS = [
   const modalTitle = document.getElementById('modalTitle');
   const modalError = document.getElementById('modalError');
 
+  let lastFocused: HTMLElement | null = null;
+  let removeTrap: (() => void) | null = null;
+
+  function trapFocus(el: HTMLElement): () => void {
+    const sel = 'button:not([disabled]), [href], input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])';
+    const focusable = Array.from(el.querySelectorAll<HTMLElement>(sel));
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    function handler(e: KeyboardEvent): void {
+      if (e.key !== 'Tab') return;
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last?.focus(); }
+      } else {
+        if (document.activeElement === last) { e.preventDefault(); first?.focus(); }
+      }
+    }
+    el.addEventListener('keydown', handler);
+    first?.focus();
+    return () => el.removeEventListener('keydown', handler);
+  }
+
   function openModal(title: string): void {
     if (!overlay || !modalTitle) return;
+    lastFocused = document.activeElement as HTMLElement;
     modalTitle.textContent = title;
     overlay.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
+    const modal = overlay.querySelector<HTMLElement>('.modal');
+    if (modal) removeTrap = trapFocus(modal);
   }
 
   function closeModal(): void {
     if (!overlay) return;
+    removeTrap?.();
+    removeTrap = null;
     overlay.classList.add('hidden');
     document.body.style.overflow = '';
     (document.getElementById('realisationForm') as HTMLFormElement | null)?.reset();
@@ -335,6 +371,7 @@ const DOMAINS = [
     (document.getElementById('f_color') as HTMLInputElement | null)?.setAttribute('value', '#00E0FF');
     updatePreview('');
     if (modalError) modalError.style.display = 'none';
+    lastFocused?.focus();
   }
 
   document.getElementById('btnCloseModal')?.addEventListener('click', closeModal);

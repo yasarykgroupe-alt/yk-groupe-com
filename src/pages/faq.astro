@@ -371,46 +371,50 @@ const frontmatter: SeoFrontmatter = {
 
   if (!input) throw new Error('faq-search not found');
 
+  let searchTimer: ReturnType<typeof setTimeout> | undefined;
   input.addEventListener('input', () => {
-    const q = input.value.trim().toLowerCase();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      const q = input.value.trim().toLowerCase();
 
-    if (!q) {
-      allItems.forEach((el) => el.removeAttribute('data-hidden'));
-      groups.forEach((g) => { g.removeAttribute('data-hidden'); g.removeAttribute('aria-hidden'); });
-      badge?.classList.add('hidden');
-      noResult?.classList.add('hidden');
-      return;
-    }
-
-    let visible = 0;
-    allItems.forEach((item) => {
-      const text = item.textContent?.toLowerCase() ?? '';
-      if (text.includes(q)) {
-        item.removeAttribute('data-hidden');
-        visible++;
-      } else {
-        item.setAttribute('data-hidden', '');
+      if (!q) {
+        allItems.forEach((el) => el.removeAttribute('data-hidden'));
+        groups.forEach((g) => { g.removeAttribute('data-hidden'); g.removeAttribute('aria-hidden'); });
+        badge?.classList.add('hidden');
+        noResult?.classList.add('hidden');
+        return;
       }
-    });
 
-    groups.forEach((g) => {
-      const anyVisible = Array.from(g.querySelectorAll<HTMLElement>('.faq-item')).some(
-        (el) => !el.hasAttribute('data-hidden'),
-      );
-      if (anyVisible) {
-        g.removeAttribute('data-hidden');
-        g.removeAttribute('aria-hidden');
-      } else {
-        g.setAttribute('data-hidden', '');
-        g.setAttribute('aria-hidden', 'true');
+      let visible = 0;
+      allItems.forEach((item) => {
+        const text = item.textContent?.toLowerCase() ?? '';
+        if (text.includes(q)) {
+          item.removeAttribute('data-hidden');
+          visible++;
+        } else {
+          item.setAttribute('data-hidden', '');
+        }
+      });
+
+      groups.forEach((g) => {
+        const anyVisible = Array.from(g.querySelectorAll<HTMLElement>('.faq-item')).some(
+          (el) => !el.hasAttribute('data-hidden'),
+        );
+        if (anyVisible) {
+          g.removeAttribute('data-hidden');
+          g.removeAttribute('aria-hidden');
+        } else {
+          g.setAttribute('data-hidden', '');
+          g.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      if (badge) {
+        badge.textContent = `${visible} résultat${visible !== 1 ? 's' : ''}`;
+        badge.classList.toggle('hidden', visible === 0);
       }
-    });
-
-    if (badge) {
-      badge.textContent = `${visible} résultat${visible !== 1 ? 's' : ''}`;
-      badge.classList.toggle('hidden', visible === 0);
-    }
-    noResult?.classList.toggle('hidden', visible > 0);
+      noResult?.classList.toggle('hidden', visible > 0);
+    }, 200);
   });
 </script>
 
