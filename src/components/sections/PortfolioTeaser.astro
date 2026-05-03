@@ -1,12 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import portfolio1 from '@/assets/portfolio-1.webp';
-import portfolio2 from '@/assets/portfolio-2.webp';
-import portfolio3 from '@/assets/portfolio-3.webp';
-import portfolio4 from '@/assets/portfolio-4.webp';
-import portfolio5 from '@/assets/portfolio-5.webp';
-import portfolio6 from '@/assets/portfolio-6.webp';
 
 interface ProjectItem {
   title: string;
@@ -21,38 +15,13 @@ interface Props {
 
 const { projects: propProjects } = Astro.props;
 
-// Noms fictifs RGPD-compliant — alignés sur le seed `init-db.ts`.
-// Aucune donnée client réelle n'est exposée publiquement.
-const fallbackProjects: ProjectItem[] = [
-  { title: 'Garage des Volcans', category: 'Automobile · Site vitrine', href: '/nos-realisations/', img: portfolio1 },
-  { title: 'Façade & Toiture Auvergne', category: 'Artisan BTP · Site vitrine + SEO', href: '/nos-realisations/', img: portfolio2 },
-  { title: 'Cabinet Kiné du Puy', category: 'Santé · Site vitrine', href: '/nos-realisations/', img: portfolio3 },
-  { title: 'Habitat & Construction 63', category: 'BTP · Site vitrine', href: '/nos-realisations/', img: portfolio4 },
-  { title: 'Boutique du Centre', category: 'E-commerce · WooCommerce + SEO', href: '/nos-realisations/', img: portfolio5 },
-  { title: 'Peinture Décor Riom', category: 'Artisan · Site vitrine + Google Ads', href: '/nos-realisations/', img: portfolio6 },
-];
+const results: Record<string, string> = {};
+const techStack: Record<string, string> = {};
 
-const results: Record<string, string> = {
-  'Garage des Volcans': '↗ Top 3 Google en 3 mois',
-  'Façade & Toiture Auvergne': '↗ +280% devis en 6 mois',
-  'Cabinet Kiné du Puy': '↗ 200+ avis Google',
-  'Habitat & Construction 63': '↗ ×4 leads en 6 mois',
-  'Boutique du Centre': '↗ 50+ commandes/mois',
-  'Peinture Décor Riom': '↗ Agenda plein en 2 mois',
-};
-
-const techStack: Record<string, string> = {
-  'Garage des Volcans': 'WordPress · SEO Local',
-  'Façade & Toiture Auvergne': 'WordPress · SEO · Ads',
-  'Cabinet Kiné du Puy': 'Astro · Google Business',
-  'Habitat & Construction 63': 'WordPress · SEO',
-  'Boutique du Centre': 'WooCommerce · SEO Produit',
-  'Peinture Décor Riom': 'WordPress · Google Ads',
-};
-
-const projects = propProjects ?? fallbackProjects;
+const projects = propProjects ?? [];
 ---
 
+{projects.length > 0 && (
 <section class="relative overflow-hidden bg-yk-bg py-24 lg:py-32" aria-labelledby="portfolio-heading">
   <!-- Shimmer top -->
   <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
@@ -174,3 +143,4 @@ const projects = propProjects ?? fallbackProjects;
     </div>
   </div>
 </section>
+)}

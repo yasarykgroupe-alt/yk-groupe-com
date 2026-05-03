@@ -4,58 +4,9 @@ const mapsKey =
   import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY ??
   '';
 
-// Données initiales (fallback si DB non configurée).
-// Noms fictifs RGPD-compliant — alignés sur le seed `init-db.ts`.
-// Aucune donnée client réelle n'est exposée publiquement.
-const fallbackLocations = [
-  { name: 'Garage des Volcans', city: 'Clermont-Ferrand', sector: 'Automobile', lat: 45.774, lng: 3.082, color: '#00E0FF' },
-  { name: 'Façade & Toiture Auvergne', city: 'Clermont-Ferrand', sector: 'BTP', lat: 45.779, lng: 3.091, color: '#A78BFA' },
-  { name: 'Cabinet Kiné du Puy', city: 'Aubière', sector: 'Santé', lat: 45.743, lng: 3.112, color: '#2BE090' },
-  { name: 'Habitat & Construction 63', city: 'Clermont-Ferrand', sector: 'Construction', lat: 45.762, lng: 3.097, color: '#FBBF24' },
-  { name: 'Boutique du Centre', city: 'Clermont-Ferrand', sector: 'Commerce', lat: 45.770, lng: 3.107, color: '#F472B6' },
-  { name: 'Cabinet Médical de Royat', city: 'Royat', sector: 'Santé', lat: 45.765, lng: 3.067, color: '#2BE090' },
-  { name: 'Opticien des Dômes', city: 'Chamalières', sector: 'Optique', lat: 45.770, lng: 3.076, color: '#00E0FF' },
-  { name: "Pharmacie d'Aubière", city: 'Aubière', sector: 'Santé', lat: 45.739, lng: 3.118, color: '#2BE090' },
-  { name: 'Coiffure de Chamalières', city: 'Chamalières', sector: 'Beauté', lat: 45.768, lng: 3.072, color: '#F472B6' },
-  { name: 'Maison du Terroir', city: 'Clermont-Ferrand', sector: 'Commerce', lat: 45.776, lng: 3.085, color: '#F472B6' },
-  { name: 'Atelier Carreau Design', city: 'Clermont-Ferrand', sector: 'Design', lat: 45.773, lng: 3.099, color: '#A78BFA' },
-  { name: 'Assurances du Puy-de-Dôme', city: 'Clermont-Ferrand', sector: 'Assurance', lat: 45.780, lng: 3.096, color: '#2BE090' },
-  { name: 'Primeur du Marché', city: 'Clermont-Ferrand', sector: 'Alimentation', lat: 45.772, lng: 3.081, color: '#FBBF24' },
-  { name: 'Mécanique Auvergne', city: 'Clermont-Ferrand', sector: 'Automobile', lat: 45.768, lng: 3.094, color: '#00E0FF' },
-  { name: 'Boutique du Centre-Ville', city: 'Clermont-Ferrand', sector: 'Commerce', lat: 45.775, lng: 3.093, color: '#F472B6' },
-  { name: 'Bâtiment Limagne', city: 'Clermont-Ferrand', sector: 'Construction', lat: 45.761, lng: 3.104, color: '#FBBF24' },
-  { name: 'Restaurant Authentique', city: 'Clermont-Ferrand', sector: 'Restauration', lat: 45.769, lng: 3.088, color: '#FBBF24' },
-  { name: 'Menuiserie de Gerzat', city: 'Gerzat', sector: 'Artisan', lat: 45.828, lng: 3.117, color: '#FB923C' },
-  { name: 'Restaurant Le Gerzat', city: 'Gerzat', sector: 'Restauration', lat: 45.831, lng: 3.121, color: '#FBBF24' },
-  { name: 'Garage Express Gerzat', city: 'Gerzat', sector: 'Automobile', lat: 45.825, lng: 3.112, color: '#00E0FF' },
-  { name: 'Assurances de Gerzat', city: 'Gerzat', sector: 'Assurance', lat: 45.826, lng: 3.118, color: '#2BE090' },
-  { name: 'Immobilier de Gerzat', city: 'Gerzat', sector: 'Immobilier', lat: 45.824, lng: 3.115, color: '#A78BFA' },
-  { name: "Garage d'Aulnat", city: 'Aulnat', sector: 'Automobile', lat: 45.782, lng: 3.168, color: '#00E0FF' },
-  { name: "Construction d'Aulnat", city: 'Aulnat', sector: 'Construction', lat: 45.778, lng: 3.172, color: '#FBBF24' },
-  { name: 'Électricien de Cébazat', city: 'Cébazat', sector: 'Artisan', lat: 45.813, lng: 3.103, color: '#FB923C' },
-  { name: 'Peinture Décor Riom', city: 'Riom', sector: 'Artisan', lat: 45.893, lng: 3.113, color: '#FB923C' },
-  { name: 'Agence Immobilière de Riom', city: 'Riom', sector: 'Immobilier', lat: 45.897, lng: 3.119, color: '#A78BFA' },
-  { name: 'Transport du Puy-de-Dôme', city: 'Pont-du-Château', sector: 'Logistique', lat: 45.797, lng: 3.252, color: '#00E0FF' },
-  { name: 'Centre Auto de Cournon', city: "Cournon-d'Auvergne", sector: 'Automobile', lat: 45.723, lng: 3.196, color: '#00E0FF' },
-  { name: "Steakhouse d'Aubière", city: 'Aubière', sector: 'Restauration', lat: 45.745, lng: 3.115, color: '#FBBF24' },
-  { name: 'Construction Issoire', city: 'Issoire', sector: 'Construction', lat: 45.548, lng: 3.252, color: '#FBBF24' },
-  { name: 'Plomberie Issoire', city: 'Issoire', sector: 'Artisan', lat: 45.544, lng: 3.249, color: '#FB923C' },
-  { name: 'Boutique Création Thiers', city: 'Thiers', sector: 'Commerce', lat: 45.856, lng: 3.547, color: '#F472B6' },
-  { name: 'Primeur de Cusset', city: 'Cusset', sector: 'Alimentation', lat: 46.131, lng: 3.453, color: '#FBBF24' },
-  { name: 'Primeur de Vichy', city: 'Vichy', sector: 'Alimentation', lat: 46.128, lng: 3.427, color: '#FBBF24' },
-  { name: 'Couvreur de la Creuse', city: 'La Souterraine', sector: 'BTP', lat: 46.236, lng: 1.489, color: '#A78BFA' },
-  { name: 'Artisan Peintre Pibrac', city: 'Pibrac', sector: 'Artisan', lat: 43.637, lng: 1.286, color: '#FB923C' },
-  { name: 'Paysagiste de Trévoux', city: 'Trévoux', sector: 'Artisan', lat: 45.944, lng: 4.771, color: '#FB923C' },
-  { name: 'Restauration Stéphanoise', city: 'Saint-Étienne', sector: 'Restauration', lat: 45.440, lng: 4.387, color: '#FBBF24' },
-  { name: 'Artisan du Bâti Loire', city: 'Saint-Étienne', sector: 'Artisan', lat: 45.446, lng: 4.393, color: '#FB923C' },
-  { name: 'Cabinet Conseil Lyon', city: 'Lyon', sector: 'Conseil', lat: 45.748, lng: 4.847, color: '#A78BFA' },
-  { name: 'Transport Rhône', city: 'Lyon', sector: 'Logistique', lat: 45.762, lng: 4.831, color: '#00E0FF' },
-  { name: 'Brasserie Lyon Centre', city: 'Lyon', sector: 'Restauration', lat: 45.756, lng: 4.840, color: '#FBBF24' },
-  { name: 'Startup Paris 75', city: 'Paris', sector: 'Digital', lat: 48.872, lng: 2.352, color: '#00E0FF' },
-  { name: 'Cabinet Paris 8', city: 'Paris', sector: 'Conseil', lat: 48.877, lng: 2.308, color: '#A78BFA' },
-  { name: 'Restaurant du Vieux Port', city: 'Marseille', sector: 'Restauration', lat: 43.296, lng: 5.381, color: '#FBBF24' },
-  { name: 'Commerce Marseille Sud', city: 'Marseille', sector: 'Commerce', lat: 43.302, lng: 5.374, color: '#F472B6' },
-];
+// Points de carte chargés exclusivement depuis /api/clients (DB).
+// Aucune donnée fictive — tableau vide par défaut.
+const fallbackLocations: { name: string; city: string; sector: string; lat: number; lng: number; color: string }[] = [];
 ---
 
 <section class="bg-yk-bg py-24 lg:py-32" aria-labelledby="map-heading">
@@ -265,7 +216,12 @@ const fallbackLocations = [
       marker.addListener('click', function () { showCard(loc); });
     });
 
-    map.fitBounds(bounds, { top: 40, right: 40, bottom: 40, left: 40 });
+    if (locs.length > 0) {
+      map.fitBounds(bounds, { top: 40, right: 40, bottom: 40, left: 40 });
+    } else {
+      map.setCenter({ lat: 46.2, lng: 2.8 });
+      map.setZoom(6);
+    }
     map.addListener('click', hideCard);
 
   }

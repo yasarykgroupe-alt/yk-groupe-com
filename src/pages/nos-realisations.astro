@@ -7,11 +7,6 @@ import PageIllustration from '@components/ui/PageIllustration.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 import portfolio1 from '@/assets/portfolio-1.webp';
-import portfolio2 from '@/assets/portfolio-2.webp';
-import portfolio3 from '@/assets/portfolio-3.webp';
-import portfolio4 from '@/assets/portfolio-4.webp';
-import portfolio5 from '@/assets/portfolio-5.webp';
-import portfolio6 from '@/assets/portfolio-6.webp';
 
 const frontmatter: SeoFrontmatter = {
   title: 'Réalisations agence web Auvergne — 150+ projets | YK',
@@ -66,16 +61,7 @@ interface ProjectItem {
   website_url?: string | null;
 }
 
-const FALLBACK_PROJECTS: ProjectItem[] = [
-  { client: 'Garage des Volcans', sector: 'Automobile', services: ['Site vitrine', 'SEO local'], location: 'Clermont-Ferrand', result: 'Top 3 Google "garage auto Clermont-Ferrand" en 3 mois', img: portfolio1 },
-  { client: 'Façade & Toiture Auvergne', sector: 'Artisan BTP', services: ['Site vitrine', 'Google Ads'], location: 'Puy-de-Dôme', result: '+280% de demandes de devis depuis la refonte', img: portfolio2 },
-  { client: 'Cabinet Kiné du Puy', sector: 'Santé', services: ['Site vitrine', 'SEO local'], location: 'Aubière', result: 'Fiche Google optimisée — 200+ avis positifs', img: portfolio3 },
-  { client: 'Habitat & Construction 63', sector: 'Construction', services: ['Site vitrine', 'SEO', 'Google Ads'], location: 'Clermont-Ferrand', result: '× 4 de leads qualifiés en 6 mois', img: portfolio4 },
-  { client: 'Boutique du Centre', sector: 'Commerce', services: ['Site e-commerce', 'SEO'], location: 'Clermont-Ferrand', result: 'Boutique en ligne lancée — 50+ commandes/mois', img: portfolio5 },
-  { client: 'Peinture Décor Riom', sector: 'Artisan', services: ['Site vitrine', 'Réseaux sociaux'], location: 'Riom', result: 'Calendrier complet 2 mois après la mise en ligne', img: portfolio6 },
-];
-
-let projects: ProjectItem[] = FALLBACK_PROJECTS;
+let projects: ProjectItem[] = [];
 try {
   const db = Astro.locals.runtime?.env?.DB;
   if (db) {
@@ -162,23 +148,38 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
         </p>
       </div>
 
-      <!-- Filtres secteurs -->
-      <div class="mb-10 flex flex-wrap justify-center gap-2" role="group" aria-label="Filtrer par secteur">
-        {
-          sectors.map((sector) => (
-            <button
-              class="filter-btn group inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent min-h-[44px]"
-              data-filter={sector}
-              aria-pressed={sector === 'Tous' ? 'true' : 'false'}
-            >
-              {sector}
-              <span class="filter-count inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[10px] font-bold tabular-nums transition-all">
-                {sector === 'Tous' ? projectsView.length : (sectorCounts[sector] ?? 0)}
-              </span>
-            </button>
-          ))
-        }
-      </div>
+      <!-- État vide — DB sans projets publiés -->
+      {projectsView.length === 0 && (
+        <div class="mx-auto max-w-md py-16 text-center" data-reveal>
+          <p class="mb-4 text-5xl" aria-hidden="true">🏗️</p>
+          <h3 class="text-lg font-bold text-yk-text">Portfolio en construction</h3>
+          <p class="mt-3 text-sm leading-relaxed text-yk-text-muted">
+            Nos réalisations arrivent bientôt.{' '}
+            <a href="/contact/" class="font-semibold text-yk-accent hover:underline">Contactez-nous</a>
+            {' '}pour discuter de votre projet.
+          </p>
+        </div>
+      )}
+
+      <!-- Filtres secteurs (masqués si portfolio vide) -->
+      {projectsView.length > 0 && (
+        <div class="mb-10 flex flex-wrap justify-center gap-2" role="group" aria-label="Filtrer par secteur">
+          {
+            sectors.map((sector) => (
+              <button
+                class="filter-btn group inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent min-h-[44px]"
+                data-filter={sector}
+                aria-pressed={sector === 'Tous' ? 'true' : 'false'}
+              >
+                {sector}
+                <span class="filter-count inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[10px] font-bold tabular-nums transition-all">
+                  {sector === 'Tous' ? projectsView.length : (sectorCounts[sector] ?? 0)}
+                </span>
+              </button>
+            ))
+          }
+        </div>
+      )}
 
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="projects-grid">
         {

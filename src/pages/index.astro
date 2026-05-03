@@ -33,16 +33,14 @@ try {
          ORDER BY id DESC LIMIT 6`
       )
       .all<PortfolioRow>();
-    if (rows.results?.length) {
-      portfolioProjects = rows.results.map((r) => ({
-        title: r.client_name,
-        category: r.domain,
-        href: '/nos-realisations/',
-        img: r.cover_image,
-      }));
-    }
+    portfolioProjects = (rows.results ?? []).map((r) => ({
+      title: r.client_name,
+      category: r.domain,
+      href: '/nos-realisations/',
+      img: r.cover_image,
+    }));
   }
-} catch { /* DB pas configurée — PortfolioTeaser utilise son fallback */ }
+} catch { /* DB pas configurée — PortfolioTeaser masqué */ }
 
 const frontmatter: SeoFrontmatter = {
   title: 'Agence web Clermont-Ferrand — Sites & SEO | YK Groupe',

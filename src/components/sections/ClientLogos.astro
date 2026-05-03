@@ -11,33 +11,23 @@ interface Client {
   emoji: string;
 }
 
-// Noms fictifs RGPD-compliant — alignés sur le seed `init-db.ts`.
-// Aucune donnée client réelle n'est exposée publiquement.
-const clients: Client[] = [
-  { name: 'Garage des Volcans', sector: 'Automobile', emoji: '🚗' },
-  { name: 'Façade & Toiture Auvergne', sector: 'BTP', emoji: '🏗️' },
-  { name: 'Cabinet Kiné du Puy', sector: 'Santé', emoji: '💆' },
-  { name: 'Habitat & Construction 63', sector: 'Construction', emoji: '🏠' },
-  { name: 'Boutique du Centre', sector: 'Commerce', emoji: '🛍️' },
-  { name: 'Peinture Décor Riom', sector: 'Artisan', emoji: '🖌️' },
-  { name: 'Cabinet Médical de Royat', sector: 'Santé', emoji: '⚕️' },
-  { name: 'Menuiserie de Gerzat', sector: 'Artisan', emoji: '🪵' },
-  { name: 'Restaurant Le Gerzat', sector: 'Restauration', emoji: '🍽️' },
-  { name: 'Transport du Puy-de-Dôme', sector: 'Logistique', emoji: '🚛' },
-  { name: 'Agence Immobilière de Riom', sector: 'Immobilier', emoji: '🏡' },
-  { name: 'Opticien des Dômes', sector: 'Optique', emoji: '👓' },
-  { name: "Pharmacie d'Aubière", sector: 'Santé', emoji: '💊' },
-  { name: 'Électricien de Cébazat', sector: 'Artisan', emoji: '⚡' },
-  { name: 'Plomberie Issoire', sector: 'Artisan', emoji: '🔧' },
-  { name: 'Coiffure de Chamalières', sector: 'Beauté', emoji: '✂️' },
-];
+// Clients chargés depuis la DB via /api/clients — tableau vide par défaut.
+// La section est masquée SSR si vide et révélée côté client quand l'API retourne des données.
+const clients: Client[] = [];
 
 // Dupliquer pour le ticker infini — 6 par rangée = couverture écran + boucle fluide
 const row1 = [...clients.slice(0, 6), ...clients.slice(0, 6)];
 const row2 = [...clients.slice(6, 12), ...clients.slice(6, 12)];
 ---
 
-<section class="relative overflow-hidden bg-yk-surface py-16 lg:py-20" aria-label="Nos clients en Auvergne">
+<section
+  id="yk-client-logos-section"
+  class:list={[
+    "relative overflow-hidden bg-yk-surface py-16 lg:py-20",
+    clients.length === 0 && "hidden"
+  ]}
+  aria-label="Nos clients en Auvergne"
+>
   <!-- ░ Shimmer top -->
   <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
   <!-- ░ Ambient orb top-right (accent) -->
@@ -205,8 +195,10 @@ const row2 = [...clients.slice(6, 12), ...clients.slice(6, 12)];
     .then(function (data) {
       if (data && Array.isArray(data.clients) && data.clients.length > 0) {
         rebuildTicker(data.clients);
+        var section = document.getElementById('yk-client-logos-section');
+        if (section) section.classList.remove('hidden');
       }
     })
-    .catch(function () { /* silence — fallback statique reste affiché */ });
+    .catch(function () { /* silence — section reste masquée si API indisponible */ });
 })();
 </script>
