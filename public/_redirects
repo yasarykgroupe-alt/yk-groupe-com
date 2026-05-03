@@ -5,5 +5,5 @@
 /og/default.jpg /images/objectif.webp 301
 /og/* /images/objectif.webp 301
 
-# Redirect www → apex (à activer une fois le domaine principal basculé)
-# https://www.yk-groupe.com/* https://yk-groupe.com/:splat 301
+# Redirect www → apex
+https://www.yk-groupe.com/* https://yk-groupe.com/:splat 301
