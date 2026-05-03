@@ -1,7 +1,10 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
+import { z } from 'zod';
 import { hashToken, checkRateLimit, timingSafeEqual } from '@lib/security';
+
+const LoginSchema = z.object({ password: z.string().min(1) });
 
 export const POST: APIRoute = async ({ request, locals, cookies }) => {
   const json = (data: unknown, status = 200) =>
@@ -31,9 +34,12 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
     return json({ error: 'Content-Type invalide' }, 400);
   }
 
-  let body: { password?: string };
+  let body: z.infer<typeof LoginSchema>;
   try {
-    body = (await request.json()) as { password?: string };
+    const raw = await request.json();
+    const parsed = LoginSchema.safeParse(raw);
+    if (!parsed.success) return json({ error: 'Mot de passe requis' }, 400);
+    body = parsed.data;
   } catch {
     return json({ error: 'JSON invalide' }, 400);
   }
@@ -46,7 +52,7 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
   // Comparaison à temps constant : on hache les deux valeurs avec SHA-256
   // (longueur fixe 64 hex) puis on compare via timingSafeEqual (XOR cumulatif).
   const hashedToken = await hashToken(adminToken);
-  const hashedInput = body.password ? await hashToken(body.password) : '';
+  const hashedInput = await hashToken(body.password);
   if (!timingSafeEqual(hashedInput, hashedToken)) {
     return json({ error: 'Mot de passe incorrect.' }, 401);
   }

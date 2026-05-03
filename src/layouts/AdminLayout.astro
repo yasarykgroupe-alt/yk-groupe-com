@@ -234,8 +234,10 @@ const { title, currentPage, subtitle } = Astro.props;
   const confirmMessage = document.getElementById('confirmMessage');
   let confirmTrapCleanup: (() => void) | null = null;
   let resolveConfirm: ((v: boolean) => void) | null = null;
+  let dialogTrigger: HTMLElement | null = null;
 
   function showConfirmDialog(title: string, message: string): Promise<boolean> {
+    dialogTrigger = document.activeElement as HTMLElement | null;
     return new Promise((resolve) => {
       if (!confirmDialog || !confirmTitle || !confirmMessage) { resolve(false); return; }
       confirmTitle.textContent = title;
@@ -251,6 +253,8 @@ const { title, currentPage, subtitle } = Astro.props;
     confirmDialog.close();
     if (confirmTrapCleanup) { confirmTrapCleanup(); confirmTrapCleanup = null; }
     if (resolveConfirm) { resolveConfirm(result); resolveConfirm = null; }
+    dialogTrigger?.focus();
+    dialogTrigger = null;
   }
 
   confirmOk?.addEventListener('click', () => closeConfirmDialog(true));

@@ -124,7 +124,7 @@ const SERVICES = [
       </div>
 
       <!-- ─── Panneau Message ──────────────────────────────────────────────── -->
-      <div id="panel-message" role="tabpanel" aria-labelledby="tab-message" tabindex="0">
+      <div id="panel-message" role="tabpanel" aria-labelledby="tab-message" tabindex="-1">
         <div class="grid gap-6 md:grid-cols-[1fr_320px] md:items-start md:gap-12 lg:grid-cols-[1fr_380px] lg:gap-20">
           <!-- Formulaire -->
           <div data-reveal>
@@ -194,7 +194,7 @@ const SERVICES = [
               </div>
 
               {turnstileSiteKey && (
-                <div class="overflow-hidden max-w-full">
+                <div class="overflow-hidden max-w-full" aria-label="Vérification anti-spam Cloudflare Turnstile" role="group">
                   <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light" data-language="fr" data-size="flexible"/>
                 </div>
               )}
@@ -310,7 +310,7 @@ const SERVICES = [
       </div>
 
       <!-- ─── Panneau RDV ───────────────────────────────────────────────────── -->
-      <div id="panel-rdv" role="tabpanel" aria-labelledby="tab-rdv" tabindex="0" style="display:none">
+      <div id="panel-rdv" role="tabpanel" aria-labelledby="tab-rdv" tabindex="-1" style="display:none">
         <BookingCalendar
           activeDays={activeDays}
           advanceDays={advanceDays}
@@ -443,7 +443,8 @@ const SERVICES = [
     if (!name || name.length < 2) {
       showError('name', 'Veuillez saisir votre nom (2 caractères minimum).'); valid = false;
     }
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const emailInput = document.getElementById('email') as HTMLInputElement | null;
+    if (!email || !emailInput?.checkValidity()) {
       showError('email', 'Veuillez saisir une adresse email valide.'); valid = false;
     }
     if (!message || message.length < 20) {

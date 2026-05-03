@@ -1,6 +1,7 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
+import { z } from 'zod';
 import { isAdmin } from '@lib/admin-auth';
 import { checkOrigin } from '@lib/security';
 import { logger } from '@lib/logger';
@@ -179,11 +180,12 @@ export const DELETE: APIRoute = async ({ request, locals, cookies }) => {
   try { raw = await request.json(); }
   catch { return json({ error: 'JSON invalide' }, 400); }
 
-  const body = raw as { key?: unknown };
-  const key = typeof body.key === 'string' ? body.key.trim() : '';
-  // Validation : non vide, pas d'échappement, scoped au préfixe autorisé
+  const DeleteSchema = z.object({ key: z.string().trim().min(1) });
+  const deleteParsed = DeleteSchema.safeParse(raw);
+  if (!deleteParsed.success) return json({ error: 'key invalide' }, 400);
+  const key = deleteParsed.data.key;
   const validPrefixes = ['realisations/', 'blog/'];
-  if (!key || key.includes('..') || !validPrefixes.some((p) => key.startsWith(p))) {
+  if (key.includes('..') || !validPrefixes.some((p) => key.startsWith(p))) {
     return json({ error: 'key invalide (doit cibler realisations/… ou blog/…)' }, 400);
   }
 

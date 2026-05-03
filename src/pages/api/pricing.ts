@@ -1,7 +1,13 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
+import { z } from 'zod';
 import { logger } from '@lib/logger';
+
+const VALID_SERVICES = z.enum([
+  'hebergement', 'site-vitrine', 'site-ecommerce',
+  'referencement-seo', 'google-ads', 'reseaux-sociaux',
+]);
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -28,8 +34,12 @@ interface FeatureRow {
 }
 
 export const GET: APIRoute = async ({ url, locals }) => {
-  const service = url.searchParams.get('service')?.trim();
-  if (!service) return json({ error: 'Paramètre service requis' }, 400);
+  const serviceRaw = url.searchParams.get('service')?.trim();
+  if (!serviceRaw) return json({ error: 'Paramètre service requis' }, 400);
+
+  const serviceResult = VALID_SERVICES.safeParse(serviceRaw);
+  if (!serviceResult.success) return json({ error: 'Service invalide' }, 400);
+  const service = serviceResult.data;
 
   const db = locals.runtime?.env?.DB;
   if (!db) return json({ error: 'DB non configurée' }, 503);

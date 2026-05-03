@@ -43,7 +43,6 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      lastmod: new Date(),
       filter: (page) =>
         !page.includes('/v9ex67b/') &&
         !page.includes('/api/') &&
