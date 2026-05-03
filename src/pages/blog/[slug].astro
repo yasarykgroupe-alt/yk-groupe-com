@@ -20,9 +20,14 @@ if (!article || article.status !== 'published') {
 }
 
 // Articles récents (suggestions en bas)
-const related = (await getArticles(db, { status: 'published', limit: 4 }))
-  .filter((a) => a.id !== article.id && a.category_id === article.category_id)
-  .slice(0, 3);
+// Articles liés : on préfère la même catégorie ; si pas assez, on complète avec d'autres
+const allOthers = (await getArticles(db, { status: 'published', limit: 10 }))
+  .filter((a) => a.id !== article.id);
+const sameCategory = allOthers.filter((a) => a.category_id === article.category_id);
+const related = sameCategory.length >= 3
+  ? sameCategory.slice(0, 3)
+  : [...sameCategory, ...allOthers.filter((a) => a.category_id !== article.category_id)]
+      .slice(0, 3);
 
 const html = renderMarkdown(article.content);
 const toc  = extractToc(html);

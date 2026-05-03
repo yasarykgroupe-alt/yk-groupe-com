@@ -55,17 +55,21 @@ export interface TocItem {
 export function renderMarkdown(content: string): string {
   let html = marked.parse(content) as string;
 
-  // Injecte des IDs sur les h2/h3 pour la table des matières
+  // Injecte des IDs uniques sur les h2/h3 pour la table des matières
+  const usedIds = new Map<string, number>();
   html = html.replace(/<h([23])([^>]*)>([\s\S]*?)<\/h\1>/g, (_, lvl: string, attrs: string, inner: string) => {
     if (attrs.includes('id="')) return `<h${lvl}${attrs}>${inner}</h${lvl}>`;
     const clean = inner.replace(/<[^>]+>/g, '');
-    const id = clean
+    const base = clean
       .toLowerCase()
       .normalize('NFD')
       .replace(/[̀-ͯ]/g, '')
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '')
       .slice(0, 60);
+    const count = usedIds.get(base) ?? 0;
+    usedIds.set(base, count + 1);
+    const id = count === 0 ? base : `${base}-${count + 1}`;
     return `<h${lvl}${attrs} id="${id}">${inner}</h${lvl}>`;
   });
 
