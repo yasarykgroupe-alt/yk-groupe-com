@@ -23,24 +23,41 @@ interface PortfolioRow {
 }
 
 let portfolioProjects: { title: string; category: string; href: string; img: string }[] | undefined;
+let logoClients: { name: string; sector: string }[] = [];
+
 try {
   const db = Astro.locals.runtime?.env?.DB;
   if (db) {
-    const rows = await db
-      .prepare(
-        `SELECT client_name, domain, cover_image FROM realisations
-         WHERE is_published = 1 AND cover_image IS NOT NULL
-         ORDER BY id DESC LIMIT 6`
-      )
-      .all<PortfolioRow>();
-    portfolioProjects = (rows.results ?? []).map((r) => ({
+    const [portfolioRows, logoRows] = await Promise.all([
+      db
+        .prepare(
+          `SELECT client_name, domain, cover_image FROM realisations
+           WHERE is_published = 1 AND cover_image IS NOT NULL
+           ORDER BY id DESC LIMIT 6`
+        )
+        .all<PortfolioRow>(),
+      db
+        .prepare(
+          `SELECT client_name, domain FROM realisations
+           WHERE is_published = 1
+           ORDER BY created_at DESC LIMIT 48`
+        )
+        .all<{ client_name: string; domain: string }>(),
+    ]);
+
+    portfolioProjects = (portfolioRows.results ?? []).map((r) => ({
       title: r.client_name,
       category: r.domain,
       href: '/nos-realisations/',
       img: r.cover_image,
     }));
+
+    logoClients = (logoRows.results ?? []).map((r) => ({
+      name: r.client_name,
+      sector: r.domain,
+    }));
   }
-} catch { /* DB pas configurée — PortfolioTeaser masqué */ }
+} catch { /* DB pas configurée — sections masquées */ }
 
 const frontmatter: SeoFrontmatter = {
   title: 'Agence web Clermont-Ferrand — Sites & SEO | YK Groupe',
@@ -70,7 +87,7 @@ const frontmatter: SeoFrontmatter = {
 
 <BaseLayout {frontmatter}>
   <Hero />
-  <ClientLogos />
+  <ClientLogos clients={logoClients} />
   <Services />
 
   <!-- ─── Pourquoi YK Groupe ─────────────────────────────────────────────── -->

@@ -1,9 +1,17 @@
 ---
 /**
- * ClientLogos — Ticker infini de logos clients (CSS-only, 0 JS).
- * Deux rangées défilant en sens opposé.
- * Ajouter les vrais logos SVG/PNG dans public/images/logos/ quand disponibles.
+ * ClientLogos — Ticker infini de logos clients.
+ * Données injectées en SSR depuis index.astro (requête D1).
+ * Section masquée si aucun client publié.
  */
+
+const EMOJI_MAP: Record<string, string> = {
+  Automobile: '🚗', BTP: '🏗️', Construction: '🏠', Santé: '⚕️',
+  Optique: '👓', Commerce: '🛍️', Beauté: '✂️', Design: '🎨',
+  Assurance: '🛡️', Alimentation: '🥗', Artisan: '🔧',
+  Restauration: '🍽️', Immobilier: '🏡', Logistique: '🚛',
+  Conseil: '💼', Digital: '💻', Autre: '⭐',
+};
 
 interface Client {
   name: string;
@@ -11,23 +19,27 @@ interface Client {
   emoji: string;
 }
 
-// Clients chargés depuis la DB via /api/clients — tableau vide par défaut.
-// La section est masquée SSR si vide et révélée côté client quand l'API retourne des données.
-const clients: Client[] = [];
+interface Props {
+  clients?: { name: string; sector: string }[];
+}
 
-// Dupliquer pour le ticker infini — 6 par rangée = couverture écran + boucle fluide
-const row1 = [...clients.slice(0, 6), ...clients.slice(0, 6)];
-const row2 = [...clients.slice(6, 12), ...clients.slice(6, 12)];
+const { clients: propClients } = Astro.props;
+const clients: Client[] = (propClients ?? []).map((c) => ({
+  name: c.name,
+  sector: c.sector,
+  emoji: EMOJI_MAP[c.sector] ?? '⭐',
+}));
+
+// Découper en deux rangées et dupliquer pour le ticker infini
+const half = Math.ceil(clients.length / 2);
+const row1 = [...clients.slice(0, half), ...clients.slice(0, half)];
+const row2 = clients.length > 1
+  ? [...clients.slice(half), ...clients.slice(half)]
+  : [...clients, ...clients];
 ---
 
-<section
-  id="yk-client-logos-section"
-  class:list={[
-    "relative overflow-hidden bg-yk-surface py-16 lg:py-20",
-    clients.length === 0 && "hidden"
-  ]}
-  aria-label="Nos clients en Auvergne"
->
+{clients.length > 0 && (
+<section class="relative overflow-hidden bg-yk-surface py-16 lg:py-20" aria-label="Nos clients en Auvergne">
   <!-- ░ Shimmer top -->
   <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
   <!-- ░ Ambient orb top-right (accent) -->
@@ -120,6 +132,7 @@ const row2 = [...clients.slice(6, 12), ...clients.slice(6, 12)];
     </div>
   </div>
 </section>
+)}
 
 <style>
   @keyframes ticker-ltr {
@@ -157,48 +170,3 @@ const row2 = [...clients.slice(6, 12), ...clients.slice(6, 12)];
   }
 </style>
 
-<script is:inline>
-(function () {
-  var DOMAIN_EMOJI = {
-    'Automobile': '🚗', 'BTP': '🏗️', 'Construction': '🏠', 'Santé': '⚕️',
-    'Optique': '👓', 'Commerce': '🛍️', 'Beauté': '✂️', 'Design': '🎨',
-    'Assurance': '🛡️', 'Alimentation': '🥗', 'Artisan': '🔧',
-    'Restauration': '🍽️', 'Immobilier': '🏡', 'Logistique': '🚛',
-    'Conseil': '💼', 'Digital': '💻', 'Autre': '⭐',
-  };
-
-  function makeCard(c) {
-    var emoji = DOMAIN_EMOJI[c.sector] || '⭐';
-    return '<div class="flex flex-shrink-0 items-center gap-2 rounded-xl border border-yk-border bg-yk-surface-2 px-4 py-2.5 sm:gap-3 sm:px-5 sm:py-3">'
-      + '<span class="text-lg sm:text-xl" aria-hidden="true">' + emoji + '</span>'
-      + '<div><p class="whitespace-nowrap text-xs font-semibold text-yk-text-2 sm:text-sm">' + c.name.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</p>'
-      + '<p class="text-[11px] text-yk-text-muted sm:text-xs">' + (c.sector || '').replace(/&/g,'&amp;') + '</p></div>'
-      + '</div>';
-  }
-
-  function rebuildTicker(clients) {
-    if (!clients || clients.length < 4) return; // pas assez pour un ticker fluide
-    var half = Math.ceil(clients.length / 2);
-    var row1 = clients.slice(0, half);
-    var row2 = clients.slice(half);
-    // Dupliquer pour boucle infinie
-    var html1 = row1.concat(row1).map(makeCard).join('');
-    var html2 = row2.concat(row2).map(makeCard).join('');
-    var r1el = document.querySelector('.logo-ticker-ltr');
-    var r2el = document.querySelector('.logo-ticker-rtl');
-    if (r1el) r1el.innerHTML = html1;
-    if (r2el) r2el.innerHTML = html2;
-  }
-
-  fetch('/api/clients?type=ticker', { signal: AbortSignal.timeout(3000) })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (data) {
-      if (data && Array.isArray(data.clients) && data.clients.length > 0) {
-        rebuildTicker(data.clients);
-        var section = document.getElementById('yk-client-logos-section');
-        if (section) section.classList.remove('hidden');
-      }
-    })
-    .catch(function () { /* silence — section reste masquée si API indisponible */ });
-})();
-</script>
