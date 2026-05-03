@@ -69,7 +69,7 @@ export const organizationSchema = {
   '@id': `${SITE_URL}/#organization`,
   name: SITE_NAME,
   url: SITE_URL,
-  logo: `${SITE_URL}/images/logo-yk-groupe-dark.svg`,
+  logo: `${SITE_URL}/images/logo-yk-groupe-black.svg`,
   slogan: 'Impactez, Connectez',
   founder: {
     '@type': 'Person',
