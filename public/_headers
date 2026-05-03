@@ -30,7 +30,7 @@
   Cache-Control: public, max-age=86400
 
 /robots.txt
-  Cache-Control: public, max-age=86400
+  Cache-Control: no-cache, must-revalidate
 
 # Admin & API routes — jamais indexer (defense-in-depth en plus du robots.txt
 # et des <meta robots> sur AdminLayout). X-Robots-Tag écrase celui défini sur /*.

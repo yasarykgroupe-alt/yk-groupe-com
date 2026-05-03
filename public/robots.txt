@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-
-# API routes — non indexables
-Disallow: /api/
-
-Sitemap: https://yk-groupe.com/sitemap-index.xml
