@@ -1,4 +1,5 @@
 import { marked } from 'marked';
+import { formatDateFr as _formatDateFr } from '@lib/utils';
 
 // ─── Configuration marked ────────────────────────────────────────────────────
 // Appliquée une seule fois au chargement du module.
@@ -127,10 +128,8 @@ export function calcWordCount(content: string): number {
   return content.trim().split(/\s+/).filter(Boolean).length;
 }
 
-export function formatDateFr(iso: string | null | undefined): string {
-  if (!iso) return '';
-  return new Intl.DateTimeFormat('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(iso));
-}
+/** Re-exporté depuis @lib/utils — source canonique. */
+export const formatDateFr = _formatDateFr;
 
 // ─── DB helpers ──────────────────────────────────────────────────────────────
 

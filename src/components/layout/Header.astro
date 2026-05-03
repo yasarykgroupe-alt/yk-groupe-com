@@ -301,27 +301,86 @@ const currentPath = Astro.url.pathname;
   const iconOpen  = document.getElementById('icon-open');
   const iconClose = document.getElementById('icon-close');
 
+  function openMobileMenu() {
+    btn!.setAttribute('aria-expanded', 'true');
+    btn!.setAttribute('aria-label', 'Fermer le menu');
+    menu!.classList.remove('hidden');
+    iconOpen?.classList.add('hidden');
+    iconClose?.classList.remove('hidden');
+    // Move focus to first focusable item inside the menu
+    const firstFocusable = menu!.querySelector<HTMLElement>(
+      'a[href], button:not([disabled])'
+    );
+    firstFocusable?.focus();
+  }
+
+  function closeMobileMenu() {
+    btn!.setAttribute('aria-expanded', 'false');
+    btn!.setAttribute('aria-label', 'Ouvrir le menu');
+    menu!.classList.add('hidden');
+    iconOpen?.classList.remove('hidden');
+    iconClose?.classList.add('hidden');
+    btn!.focus();
+  }
+
   if (btn && menu) {
     btn.addEventListener('click', () => {
       const open = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!open));
-      btn.setAttribute('aria-label', open ? 'Ouvrir le menu' : 'Fermer le menu');
-      menu.classList.toggle('hidden');
-      iconOpen?.classList.toggle('hidden');
-      iconClose?.classList.toggle('hidden');
+      open ? closeMobileMenu() : openMobileMenu();
+    });
+
+    // Escape anywhere inside the mobile menu closes it
+    menu.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        closeMobileMenu();
+      }
     });
   }
 
   /* ── Sous-menus mobiles ── */
   document.querySelectorAll<HTMLButtonElement>('.mobile-submenu-toggle').forEach((toggle) => {
-    toggle.addEventListener('click', () => {
-      const submenu  = toggle.nextElementSibling as HTMLElement | null;
-      const chevron  = toggle.querySelector<SVGElement>('.submenu-chevron');
-      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    const getSubmenu = () => toggle.nextElementSibling as HTMLElement | null;
+    const getChevron = () => toggle.querySelector<SVGElement>('.submenu-chevron');
 
-      toggle.setAttribute('aria-expanded', String(!expanded));
-      submenu?.classList.toggle('hidden');
-      chevron?.style.setProperty('transform', expanded ? '' : 'rotate(180deg)');
+    function openSubmenu() {
+      const submenu = getSubmenu();
+      toggle.setAttribute('aria-expanded', 'true');
+      submenu?.classList.remove('hidden');
+      getChevron()?.style.setProperty('transform', 'rotate(180deg)');
+      // Move focus to first link inside the submenu
+      const firstLink = submenu?.querySelector<HTMLElement>('a[href]');
+      firstLink?.focus();
+    }
+
+    function closeSubmenu() {
+      const submenu = getSubmenu();
+      toggle.setAttribute('aria-expanded', 'false');
+      submenu?.classList.add('hidden');
+      getChevron()?.style.setProperty('transform', '');
+      toggle.focus();
+    }
+
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      expanded ? closeSubmenu() : openSubmenu();
+    });
+
+    toggle.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        if (expanded) {
+          e.stopPropagation(); // don't bubble to the menu-level Escape handler
+          closeSubmenu();
+        }
+      }
+    });
+
+    // Escape from inside the submenu links returns focus to the toggle
+    getSubmenu()?.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation(); // don't bubble to the menu-level Escape handler
+        closeSubmenu();
+      }
     });
   });
 

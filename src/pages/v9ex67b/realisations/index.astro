@@ -543,11 +543,14 @@ const DOMAINS = [
     btn.setAttribute('aria-busy', 'true');
     type GlobalWithToast = { showToast: (m: string, t?: 'success' | 'error' | 'info') => void };
     const toast = (window as unknown as GlobalWithToast).showToast;
+    const delCtrl = new AbortController();
+    const delTimeout = setTimeout(() => delCtrl.abort(), 10_000);
     try {
       const res = await fetch('/api/admin/realisations/', {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id }),
+        signal: delCtrl.signal,
       });
       if (res.ok) {
         btn.closest('tr')?.remove();
@@ -557,10 +560,11 @@ const DOMAINS = [
         btn.disabled = false;
       }
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Erreur réseau';
+      const msg = (err as Error).name === 'AbortError' ? 'Délai dépassé — réessayez' : (err instanceof Error ? err.message : 'Erreur réseau');
       toast?.(`Impossible de joindre le serveur (${msg})`, 'error');
       btn.disabled = false;
     } finally {
+      clearTimeout(delTimeout);
       btn.removeAttribute('aria-busy');
     }
   }
@@ -606,11 +610,14 @@ const DOMAINS = [
       is_published: (form['is_published'] as HTMLInputElement).checked,
     };
 
+    const mutCtrl = new AbortController();
+    const mutTimeout = setTimeout(() => mutCtrl.abort(), 10_000);
     try {
       const res = await fetch('/api/admin/realisations/', {
         method: isEdit ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
+        signal: mutCtrl.signal,
       });
 
       if (res.ok) {
@@ -622,13 +629,14 @@ const DOMAINS = [
         if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Enregistrer'; }
       }
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Erreur réseau';
+      const msg = (err as Error).name === 'AbortError' ? 'Délai dépassé — réessayez' : (err instanceof Error ? err.message : 'Erreur réseau');
       if (modalError) {
         modalError.textContent = `Impossible de joindre le serveur (${msg})`;
         modalError.style.display = 'block';
       }
       if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Enregistrer'; }
     } finally {
+      clearTimeout(mutTimeout);
       if (submitBtn) submitBtn.removeAttribute('aria-busy');
     }
   });

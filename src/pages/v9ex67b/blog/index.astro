@@ -267,16 +267,30 @@ const totalReadMin = articles.reduce((s, a) => s + a.reading_time_min, 0);
       if (!ok) return;
       seoFixBtn.setAttribute('disabled', 'true');
       seoFixBtn.textContent = 'Correction en cours…';
-      const res = await fetch('/api/admin/blog-seo-fix', { method: 'POST' });
-      const d = await res.json() as { success?: boolean; results?: { slug: string; status: string }[]; error?: string };
-      if (d.success) {
-        const updated = d.results?.filter((r) => r.status === 'updated').length ?? 0;
-        (window as unknown as { showToast: (m: string, t: string) => void }).showToast(`${updated} article(s) mis à jour !`, 'success');
-        setTimeout(() => location.reload(), 800);
-      } else {
-        (window as unknown as { showToast: (m: string, t: string) => void }).showToast(d.error ?? 'Erreur correctifs SEO', 'error');
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 10_000);
+      try {
+        const res = await fetch('/api/admin/blog-seo-fix', { method: 'POST', signal: ctrl.signal });
+        const d = await res.json() as { success?: boolean; results?: { slug: string; status: string }[]; error?: string };
+        if (d.success) {
+          const updated = d.results?.filter((r) => r.status === 'updated').length ?? 0;
+          (window as unknown as { showToast: (m: string, t: string) => void }).showToast(`${updated} article(s) mis à jour !`, 'success');
+          setTimeout(() => location.reload(), 800);
+        } else {
+          (window as unknown as { showToast: (m: string, t: string) => void }).showToast(d.error ?? 'Erreur correctifs SEO', 'error');
+          seoFixBtn.removeAttribute('disabled');
+          seoFixBtn.textContent = 'Corriger le SEO';
+        }
+      } catch (err) {
+        if ((err as Error).name === 'AbortError') {
+          (window as unknown as { showToast: (m: string, t: string) => void }).showToast('Délai dépassé. Réessayez.', 'error');
+        } else {
+          (window as unknown as { showToast: (m: string, t: string) => void }).showToast('Erreur réseau. Réessayez.', 'error');
+        }
         seoFixBtn.removeAttribute('disabled');
         seoFixBtn.textContent = 'Corriger le SEO';
+      } finally {
+        clearTimeout(t);
       }
     });
   }
@@ -290,17 +304,31 @@ const totalReadMin = articles.reduce((s, a) => s + a.reading_time_min, 0);
       if (!ok) return;
       migrateBtn.setAttribute('disabled', 'true');
       migrateBtn.textContent = 'Migration en cours…';
-      const res = await fetch('/api/admin/blog-images-migrate', { method: 'POST' });
-      const d = await res.json() as { success?: boolean; results?: { slug: string; status: string; url?: string }[]; error?: string };
-      if (d.success) {
-        const migrated = d.results?.filter((r) => r.status === 'migrated').length ?? 0;
-        const skipped  = d.results?.filter((r) => r.status === 'skipped').length ?? 0;
-        (window as unknown as { showToast: (m: string, t: string) => void }).showToast(`${migrated} image(s) migrée(s) · ${skipped} déjà sur R2`, 'success');
-        setTimeout(() => location.reload(), 1000);
-      } else {
-        (window as unknown as { showToast: (m: string, t: string) => void }).showToast(d.error ?? 'Erreur migration images', 'error');
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 10_000);
+      try {
+        const res = await fetch('/api/admin/blog-images-migrate', { method: 'POST', signal: ctrl.signal });
+        const d = await res.json() as { success?: boolean; results?: { slug: string; status: string; url?: string }[]; error?: string };
+        if (d.success) {
+          const migrated = d.results?.filter((r) => r.status === 'migrated').length ?? 0;
+          const skipped  = d.results?.filter((r) => r.status === 'skipped').length ?? 0;
+          (window as unknown as { showToast: (m: string, t: string) => void }).showToast(`${migrated} image(s) migrée(s) · ${skipped} déjà sur R2`, 'success');
+          setTimeout(() => location.reload(), 1000);
+        } else {
+          (window as unknown as { showToast: (m: string, t: string) => void }).showToast(d.error ?? 'Erreur migration images', 'error');
+          migrateBtn.removeAttribute('disabled');
+          migrateBtn.textContent = 'Migrer images → R2';
+        }
+      } catch (err) {
+        if ((err as Error).name === 'AbortError') {
+          (window as unknown as { showToast: (m: string, t: string) => void }).showToast('Délai dépassé. Réessayez.', 'error');
+        } else {
+          (window as unknown as { showToast: (m: string, t: string) => void }).showToast('Erreur réseau. Réessayez.', 'error');
+        }
         migrateBtn.removeAttribute('disabled');
         migrateBtn.textContent = 'Migrer images → R2';
+      } finally {
+        clearTimeout(t);
       }
     });
   }
@@ -314,15 +342,29 @@ const totalReadMin = articles.reduce((s, a) => s + a.reading_time_min, 0);
       if (!ok) return;
       seedBtn.setAttribute('disabled', 'true');
       seedBtn.textContent = 'Import en cours…';
-      const res = await fetch('/api/admin/blog-seed', { method: 'POST' });
-      const d = await res.json() as { success?: boolean; created?: string[]; error?: string };
-      if (d.success) {
-        (window as unknown as { showToast: (m: string, t: string) => void }).showToast(`${d.created?.length ?? 0} articles importés !`, 'success');
-        setTimeout(() => location.reload(), 800);
-      } else {
-        (window as unknown as { showToast: (m: string, t: string) => void }).showToast(d.error ?? 'Erreur import', 'error');
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 10_000);
+      try {
+        const res = await fetch('/api/admin/blog-seed', { method: 'POST', signal: ctrl.signal });
+        const d = await res.json() as { success?: boolean; created?: string[]; error?: string };
+        if (d.success) {
+          (window as unknown as { showToast: (m: string, t: string) => void }).showToast(`${d.created?.length ?? 0} articles importés !`, 'success');
+          setTimeout(() => location.reload(), 800);
+        } else {
+          (window as unknown as { showToast: (m: string, t: string) => void }).showToast(d.error ?? 'Erreur import', 'error');
+          seedBtn.removeAttribute('disabled');
+          seedBtn.textContent = 'Importer les 6 articles de démonstration';
+        }
+      } catch (err) {
+        if ((err as Error).name === 'AbortError') {
+          (window as unknown as { showToast: (m: string, t: string) => void }).showToast('Délai dépassé. Réessayez.', 'error');
+        } else {
+          (window as unknown as { showToast: (m: string, t: string) => void }).showToast('Erreur réseau. Réessayez.', 'error');
+        }
         seedBtn.removeAttribute('disabled');
         seedBtn.textContent = 'Importer les 6 articles de démonstration';
+      } finally {
+        clearTimeout(t);
       }
     });
   }
