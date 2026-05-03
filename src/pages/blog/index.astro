@@ -286,10 +286,9 @@ const frontmatter: SeoFrontmatter = {
 </BaseLayout>
 
 <style>
-/* Images inversées — traitement visuel pour images Unsplash */
 .blog-featured-img,
 .blog-card-img {
-  filter: invert(1) hue-rotate(180deg) saturate(1.1);
+  object-fit: cover;
 }
 
 /* Filtre catégories */
