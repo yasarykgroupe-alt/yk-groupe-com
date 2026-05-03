@@ -30,12 +30,11 @@ const clients: Client[] = (propClients ?? []).map((c) => ({
   emoji: EMOJI_MAP[c.sector] ?? '⭐',
 }));
 
-// Découper en deux rangées et dupliquer pour le ticker infini
-const half = Math.ceil(clients.length / 2);
-const row1 = [...clients.slice(0, half), ...clients.slice(0, half)];
-const row2 = clients.length > 1
-  ? [...clients.slice(half), ...clients.slice(half)]
-  : [...clients, ...clients];
+// Les deux rangées utilisent tous les clients (row2 inversée pour la variété visuelle).
+// 4 copies garantissent qu'à -75% il reste toujours assez de contenu à droite.
+const reversed = [...clients].reverse();
+const row1 = [...clients, ...clients, ...clients, ...clients];
+const row2 = [...reversed, ...reversed, ...reversed, ...reversed];
 ---
 
 {clients.length > 0 && (
@@ -137,10 +136,10 @@ const row2 = clients.length > 1
 <style>
   @keyframes ticker-ltr {
     0%   { transform: translateX(-25%); }
-    100% { transform: translateX(-75%); }
+    100% { transform: translateX(-50%); }
   }
   @keyframes ticker-rtl {
-    0%   { transform: translateX(-75%); }
+    0%   { transform: translateX(-50%); }
     100% { transform: translateX(-25%); }
   }
 
