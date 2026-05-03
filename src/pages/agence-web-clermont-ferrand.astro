@@ -272,7 +272,7 @@ const villesAutres = villes.filter((v) => v.slug !== 'clermont-ferrand');
       <div class="mx-auto max-w-3xl space-y-4" data-reveal>
         {frontmatter.schema.faq?.map((item, idx) => (
           <details class="group rounded-xl border border-yk-border bg-yk-surface transition-all duration-300 open:border-yk-accent/30 open:bg-yk-accent/[0.02]" name="hub-faq">
-            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 px-5 py-5">
+            <summary aria-expanded="false" class="flex cursor-pointer list-none items-start justify-between gap-4 px-5 py-5">
               <div class="flex items-start gap-3">
                 <span class="mt-0.5 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: var(--yk-accent);">{String(idx + 1).padStart(2, '0')}</span>
                 <span class="text-sm font-semibold leading-snug text-yk-text md:text-base">{item.question}</span>
