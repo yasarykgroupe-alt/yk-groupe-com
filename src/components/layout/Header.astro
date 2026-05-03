@@ -352,6 +352,11 @@ const currentPath = Astro.url.pathname;
         if (!isOpen) (panel.querySelector<HTMLElement>('[role="menuitem"]'))?.focus();
       }
       if (e.key === 'Escape') { closePanel(); trigger.focus(); }
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (!isOpen) openPanel();
+        (panel.querySelector<HTMLElement>('[role="menuitem"]'))?.focus();
+      }
       // Tab (sans Shift) depuis le trigger : ouvre le panel et focus le premier item
       if (e.key === 'Tab' && !e.shiftKey && !isOpen) {
         e.preventDefault();
@@ -360,14 +365,22 @@ const currentPath = Astro.url.pathname;
       }
     });
 
-    // Focus trap dans le panel ouvert (Tab / Shift+Tab)
+    // Navigation clavier dans le panel ouvert (Tab, Shift+Tab, ArrowDown, ArrowUp)
     panel.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { closePanel(); trigger.focus(); return; }
-      if (e.key === 'Tab') {
-        const items = Array.from(panel.querySelectorAll<HTMLElement>('[role="menuitem"]'));
-        if (!items.length) return;
-        const first = items[0]!;
-        const last  = items[items.length - 1]!;
+      const menuItems = Array.from(panel.querySelectorAll<HTMLElement>('[role="menuitem"]'));
+      if (!menuItems.length) return;
+      const first = menuItems[0]!;
+      const last  = menuItems[menuItems.length - 1]!;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const idx = menuItems.indexOf(document.activeElement as HTMLElement);
+        (idx === -1 || idx === menuItems.length - 1 ? first : menuItems[idx + 1]!).focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const idx = menuItems.indexOf(document.activeElement as HTMLElement);
+        (idx <= 0 ? last : menuItems[idx - 1]!).focus();
+      } else if (e.key === 'Tab') {
         if (e.shiftKey && document.activeElement === first) {
           e.preventDefault(); last.focus();
         } else if (!e.shiftKey && document.activeElement === last) {
