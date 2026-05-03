@@ -118,13 +118,13 @@ const totalReadMin = articles.reduce((s, a) => s + a.reading_time_min, 0);
       <table class="adm-table" aria-label="Liste des articles de blog">
         <thead>
           <tr>
-            <th>Titre</th>
-            <th>Catégorie</th>
-            <th>Statut</th>
-            <th>Mots</th>
-            <th>Lecture</th>
-            <th>Date</th>
-            <th class="text-right">Actions</th>
+            <th scope="col">Titre</th>
+            <th scope="col">Catégorie</th>
+            <th scope="col">Statut</th>
+            <th scope="col">Mots</th>
+            <th scope="col">Lecture</th>
+            <th scope="col">Date</th>
+            <th scope="col" class="text-right">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -226,18 +226,23 @@ const totalReadMin = articles.reduce((s, a) => s + a.reading_time_min, 0);
   // Delete article
   document.querySelectorAll<HTMLButtonElement>('[data-delete-id]').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const id    = btn.dataset.deleteId!;
+      const id = btn.dataset.deleteId;
+      if (!id) return;
       const title = btn.dataset.deleteTitle ?? 'cet article';
       const ok = await (window as unknown as { showConfirmDialog: (t: string, m: string) => Promise<boolean> })
         .showConfirmDialog('Supprimer l\'article', `Supprimer définitivement « ${title} » ? Cette action est irréversible.`);
       if (!ok) return;
-      const res = await fetch(`/api/admin/blog/${id}`, { method: 'DELETE' });
-      if (res.ok) {
-        (window as unknown as { showToast: (m: string, t: string) => void }).showToast('Article supprimé', 'success');
-        btn.closest('tr')?.remove();
-      } else {
-        const d = await res.json() as { error?: string };
-        (window as unknown as { showToast: (m: string, t: string) => void }).showToast(d.error ?? 'Erreur', 'error');
+      try {
+        const res = await fetch(`/api/admin/blog/${id}`, { method: 'DELETE' });
+        if (res.ok) {
+          (window as unknown as { showToast: (m: string, t: string) => void }).showToast('Article supprimé', 'success');
+          btn.closest('tr')?.remove();
+        } else {
+          const d = await res.json() as { error?: string };
+          (window as unknown as { showToast: (m: string, t: string) => void }).showToast(d.error ?? 'Erreur', 'error');
+        }
+      } catch {
+        (window as unknown as { showToast: (m: string, t: string) => void }).showToast('Erreur réseau. Réessayez.', 'error');
       }
     });
   });

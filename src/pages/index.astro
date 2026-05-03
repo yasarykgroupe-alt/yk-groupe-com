@@ -15,6 +15,7 @@ import ClientsMap from '@components/sections/ClientsMap.astro';
 import FaqTeaser from '@components/sections/FaqTeaser.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
+import { logger } from '@lib/logger';
 
 interface PortfolioRow {
   client_name: string;
@@ -57,7 +58,7 @@ try {
       sector: r.domain,
     }));
   }
-} catch { /* DB pas configurée — sections masquées */ }
+} catch (e) { logger.warn('homepage_data_error', { error: e instanceof Error ? e.message : String(e) }); }
 
 const frontmatter: SeoFrontmatter = {
   title: 'Agence web Clermont-Ferrand — Sites & SEO | YK Groupe',

@@ -122,11 +122,12 @@ const frontmatter: SeoFrontmatter = {
           <!-- Filtre catégories -->
           {categories.length > 0 && (
             <div class="mb-10 flex flex-wrap items-center gap-2" role="group" aria-label="Filtrer par catégorie">
-              <button data-cat-filter="" class="cat-filter-btn active rounded-full px-4 py-1.5 text-xs font-bold transition-all">
+              <button data-cat-filter="" aria-pressed="true" class="cat-filter-btn active rounded-full px-4 py-1.5 text-xs font-bold transition-all">
                 Tous
               </button>
               {categories.map((c) => (
                 <button data-cat-filter={c.slug}
+                        aria-pressed="false"
                         class="cat-filter-btn rounded-full px-4 py-1.5 text-xs font-bold transition-all"
                         style={`--cat-color:${c.color}`}>
                   {c.name}
@@ -326,8 +327,9 @@ const frontmatter: SeoFrontmatter = {
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const cat = btn.dataset.catFilter ?? '';
-      filterBtns.forEach((b) => b.classList.remove('active'));
+      filterBtns.forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
 
       // Affiche/masque l'article vedette
       if (featured) {

@@ -267,8 +267,8 @@ const kpis = [
         <div class="yk-page-faq space-y-3">
           {
             frontmatter.schema.faq?.map((item, idx) => (
-              <details class="faq-local group rounded-xl border border-yk-border bg-yk-surface transition-all duration-300">
-                <summary class="flex cursor-pointer items-start justify-between gap-4 p-5 marker:content-none">
+              <details class="faq-local faq-hub-item group rounded-xl border border-yk-border bg-yk-surface transition-all duration-300">
+                <summary aria-expanded="false" class="flex cursor-pointer items-start justify-between gap-4 p-5 marker:content-none">
                   <div class="flex items-start gap-3 min-w-0">
                     <span class="mt-0.5 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: var(--yk-accent);">
                       {String(idx + 1).padStart(2, '0')}
@@ -313,4 +313,12 @@ const kpis = [
   }
 </style>
 
-
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('details.faq-hub-item').forEach((det) => {
+    const summary = det.querySelector('summary');
+    if (!summary) return;
+    det.addEventListener('toggle', () => {
+      summary.setAttribute('aria-expanded', det.open ? 'true' : 'false');
+    });
+  });
+</script>

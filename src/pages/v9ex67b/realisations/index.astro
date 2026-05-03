@@ -83,12 +83,12 @@ const DOMAINS = [
       <table>
         <thead>
           <tr>
-            <th>Client</th>
-            <th>Ville · Domaine</th>
-            <th>Site web</th>
-            <th>Carte</th>
-            <th>Publié</th>
-            <th></th>
+            <th scope="col">Client</th>
+            <th scope="col">Ville · Domaine</th>
+            <th scope="col">Site web</th>
+            <th scope="col">Carte</th>
+            <th scope="col">Publié</th>
+            <th scope="col"></th>
           </tr>
         </thead>
         <tbody>
@@ -96,7 +96,7 @@ const DOMAINS = [
             <tr data-id={r.id}>
               <td>
                 <div class="client-cell">
-                  <span class="color-dot" style={`background:${r.color}`}></span>
+                  <span class="color-dot" style={`background:${/^#[0-9A-Fa-f]{3,8}$/.test(r.color ?? '') ? r.color : 'var(--yk-accent)'}`}></span>
                   <span class="cell-primary">{r.client_name}</span>
                 </div>
               </td>
