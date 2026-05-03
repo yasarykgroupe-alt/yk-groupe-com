@@ -180,8 +180,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
   } catch {
     return json({ error: 'URL malformée' }, 422);
   }
-  if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
-    return json({ error: 'URL doit utiliser http ou https' }, 422);
+  if (parsedUrl.protocol !== 'https:') {
+    return json({ error: 'URL doit utiliser https' }, 422);
   }
   if (PRIVATE_HOST_RE.test(parsedUrl.hostname)) {
     return json({ error: 'URL non autorisée (domaine privé/local)' }, 422);
