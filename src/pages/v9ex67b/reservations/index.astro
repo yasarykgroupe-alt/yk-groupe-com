@@ -109,7 +109,7 @@ const statusColor = (s: string): string =>
                 </td>
                 <td>
                   {b.status === 'confirmed' && (
-                    <button class="btn-sm btn-danger" data-action="cancel" data-id={b.id}>Annuler</button>
+                    <button class="btn-sm btn-danger" data-action="cancel" data-id={b.id} data-client={b.client_name || b.client_email} aria-label={`Annuler la réservation de ${b.client_name || b.client_email}`}>Annuler</button>
                   )}
                 </td>
               </tr>
@@ -122,7 +122,7 @@ const statusColor = (s: string): string =>
   </div>
 
   <!-- Panel : Historique -->
-  <div class="tab-panel" id="panel-past" role="tabpanel" aria-labelledby="tab-past">
+  <div class="tab-panel" id="panel-past" role="tabpanel" aria-labelledby="tab-past" aria-hidden="true">
     <div class="card" role="region" aria-label="Historique des réservations" tabindex="0">
       {past.length === 0 ? (
         <div class="empty">
@@ -166,7 +166,7 @@ const statusColor = (s: string): string =>
   </div>
 
   <!-- Panel : Disponibilités -->
-  <div class="tab-panel" id="panel-availability" role="tabpanel" aria-labelledby="tab-availability">
+  <div class="tab-panel" id="panel-availability" role="tabpanel" aria-labelledby="tab-availability" aria-hidden="true">
     <div class="card">
       <div class="avail-intro">
         <p class="font-semibold text-sm uppercase tracking-wide" style="font-size:16px;font-weight:700;color:var(--yk-text);letter-spacing:-.01em;margin-bottom:8px;">Configuration des plages horaires</p>
@@ -239,17 +239,47 @@ const statusColor = (s: string): string =>
   const tabs = document.querySelectorAll<HTMLButtonElement>('.tab');
   const panels = document.querySelectorAll<HTMLElement>('.tab-panel');
 
+  function activateTab(targetTab: HTMLButtonElement): void {
+    const panelId = targetTab.dataset['panel'];
+    tabs.forEach((t) => {
+      t.classList.remove('active');
+      t.setAttribute('aria-selected', 'false');
+      t.tabIndex = -1;
+    });
+    panels.forEach((p) => {
+      p.classList.remove('active');
+      p.setAttribute('aria-hidden', 'true');
+      p.hidden = true;
+    });
+    targetTab.classList.add('active');
+    targetTab.setAttribute('aria-selected', 'true');
+    targetTab.tabIndex = 0;
+    const activePanel = document.getElementById(`panel-${panelId}`);
+    if (activePanel) {
+      activePanel.classList.add('active');
+      activePanel.removeAttribute('aria-hidden');
+      activePanel.hidden = false;
+    }
+  }
+
+  // Set initial roving tabindex state
+  tabs.forEach((t, i) => { t.tabIndex = i === 0 ? 0 : -1; });
+
   tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const panelId = tab.dataset['panel'];
-      tabs.forEach((t) => {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      panels.forEach((p) => p.classList.remove('active'));
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
-      document.getElementById(`panel-${panelId}`)?.classList.add('active');
+    tab.addEventListener('click', () => activateTab(tab));
+  });
+
+  // Fix 2 — ArrowLeft / ArrowRight keyboard navigation (ARIA APG roving focus)
+  const tabList = Array.from(tabs) as HTMLButtonElement[];
+  tabList.forEach((tab, i) => {
+    tab.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        tabList[(i + 1) % tabList.length].focus();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        tabList[(i - 1 + tabList.length) % tabList.length].focus();
+      }
     });
   });
 

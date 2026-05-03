@@ -111,7 +111,7 @@ const services = [
 >
   <PageIllustration slot="illustration" type="reseaux-sociaux" />
   <!-- Stats -->
-  <section class="bg-yk-surface-2 py-14">
+  <section class="bg-yk-surface-2 py-14" aria-label="Chiffres clés">
     <div class="yk-container">
       <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {
@@ -167,7 +167,7 @@ const services = [
               <h3 class="text-lg font-bold text-yk-text">{p.name}</h3>
               <p class="mt-3 text-sm leading-relaxed text-yk-text-muted">{p.desc}</p>
               <div class="mt-5 flex items-start gap-2">
-                <span class="mt-0.5 flex-shrink-0 text-xs font-bold" style="color: var(--yk-accent);">✓</span>
+                <span class="mt-0.5 flex-shrink-0 text-xs font-bold" style="color: var(--yk-accent);" aria-hidden="true">✓</span>
                 <p class="text-xs text-yk-text-muted"><span class="font-semibold text-yk-text">Idéal pour&nbsp;:</span> {p.best}</p>
               </div>
             </div>
@@ -214,7 +214,7 @@ const services = [
                   style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent); border: 1px solid color-mix(in srgb, var(--yk-accent) 22%, transparent);"
                   set:html={s.icon}
                 />
-                <p class="text-sm font-bold text-yk-text">{s.title}</p>
+                <h3 class="text-sm font-bold text-yk-text">{s.title}</h3>
                 <p class="mt-2 text-xs leading-relaxed text-yk-text-muted">{s.detail}</p>
               </div>
             ))
@@ -267,7 +267,7 @@ const services = [
   </section>
 
   <!-- Zone géographique -->
-  <section class="bg-yk-surface-2 py-10">
+  <section class="bg-yk-surface-2 py-10" aria-label="Zone d'intervention">
     <div class="yk-container">
       <p class="text-sm text-yk-text-muted max-w-3xl">
         YK Groupe gère les réseaux sociaux des entreprises à <strong class="text-yk-text">Clermont-Ferrand</strong>, <strong class="text-yk-text">Gerzat</strong>, <strong class="text-yk-text">Aubière</strong>, <strong class="text-yk-text">Cournon-d'Auvergne</strong>, <strong class="text-yk-text">Riom</strong>, <strong class="text-yk-text">Issoire</strong>, <strong class="text-yk-text">Chamalières</strong>, <strong class="text-yk-text">Beaumont</strong> et dans tout le <strong class="text-yk-text">Puy-de-Dôme</strong>.
@@ -277,7 +277,7 @@ const services = [
   </section>
 
   <!-- Maillage interne — Complémentez votre stratégie -->
-  <section class="bg-yk-bg py-12">
+  <section class="bg-yk-bg py-12" aria-label="Liens internes">
     <div class="yk-container">
       <p class="mb-4 text-sm font-semibold text-yk-text-muted">Complémentez votre stratégie&nbsp;:</p>
       <div class="flex flex-wrap gap-3">

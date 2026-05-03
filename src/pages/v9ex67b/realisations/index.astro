@@ -89,7 +89,7 @@ const DOMAINS = [
             <th scope="col">Site web</th>
             <th scope="col">Carte</th>
             <th scope="col">Publié</th>
-            <th scope="col"></th>
+            <th scope="col"><span class="sr-only">Actions</span></th>
           </tr>
         </thead>
         <tbody>
@@ -195,6 +195,8 @@ const DOMAINS = [
             </div>
           </div>
 
+          <p id="geocode-status" aria-live="polite" aria-atomic="true" class="sr-only"></p>
+
           <!-- Lat / Lng -->
           <div class="field full">
             <label>Coordonnées GPS (auto-remplies après géocodage)</label>
@@ -220,7 +222,7 @@ const DOMAINS = [
           <div class="field full">
             <label>Image de couverture</label>
             <div class="upload-zone">
-              <img id="imgPreview" alt="Aperçu de l'image" aria-hidden="true" class="img-preview-small"/>
+              <img id="imgPreview" alt="" aria-hidden="true" class="img-preview-small"/>
               <div id="uploadPlaceholder" class="upload-placeholder">Aucune image sélectionnée</div>
               <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/avif" hidden/>
               <button type="button" id="btnPickFile" class="btn-upload">Choisir un fichier (JPEG, PNG, WebP — max 5 MB)</button>
@@ -475,10 +477,12 @@ const DOMAINS = [
     const latInput = document.getElementById('f_lat') as HTMLInputElement | null;
     const lngInput = document.getElementById('f_lng') as HTMLInputElement | null;
     const btn = document.getElementById('btnGeocode') as HTMLButtonElement | null;
+    const geocodeStatus = document.getElementById('geocode-status');
     const city = cityInput?.value?.trim();
     if (!city || !btn) return;
     btn.textContent = '…';
     btn.disabled = true;
+    if (geocodeStatus) geocodeStatus.textContent = '';
     const geoCtrl = new AbortController();
     const geoTimeout = setTimeout(() => geoCtrl.abort(), 5_000);
     try {
@@ -492,15 +496,21 @@ const DOMAINS = [
         latInput.value = parseFloat(data[0].lat).toFixed(6);
         lngInput.value = parseFloat(data[0].lon).toFixed(6);
         btn.textContent = 'OK';
+        if (geocodeStatus) geocodeStatus.textContent = 'Coordonnées trouvées';
       } else {
         btn.textContent = 'Non trouvé';
+        if (geocodeStatus) geocodeStatus.textContent = 'Adresse non trouvée';
       }
     } catch (err) {
       btn.textContent = (err as Error).name === 'AbortError' ? 'Délai dépassé' : 'Erreur';
+      if (geocodeStatus) geocodeStatus.textContent = (err as Error).name === 'AbortError' ? 'Délai de géocodage dépassé' : 'Erreur de géocodage';
     } finally {
       clearTimeout(geoTimeout);
     }
-    setTimeout(() => { if (btn) { btn.textContent = 'Géocoder'; btn.disabled = false; } }, 2000);
+    setTimeout(() => {
+      if (btn) { btn.textContent = 'Géocoder'; btn.disabled = false; }
+      if (geocodeStatus) geocodeStatus.textContent = '';
+    }, 2000);
   });
 
   // ─── Éditer une réalisation ───────────────────────────────────────────────

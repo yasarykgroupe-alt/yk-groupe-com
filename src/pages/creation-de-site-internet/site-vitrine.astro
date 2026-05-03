@@ -161,7 +161,7 @@ const included = [
 >
   <PageIllustration slot="illustration" type="site-vitrine" />
   <!-- Stats -->
-  <section class="bg-yk-bg py-14">
+  <section class="bg-yk-bg py-14" aria-label="Chiffres clés">
     <div class="yk-container">
       <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {
@@ -259,13 +259,13 @@ const included = [
   </section>
 
   <!-- Ce qui est inclus -->
-  <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28">
+  <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="included-heading">
     <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="grid gap-10 md:grid-cols-2 md:items-center md:gap-12 lg:gap-20">
         <div>
           <p class="yk-section-label mb-4">Contenu de l'offre</p>
-          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+          <h2 id="included-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
             Tout est inclus.<br />
             <span class="yk-gradient-text">Pas de surprise.</span>
           </h2>

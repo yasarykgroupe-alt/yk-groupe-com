@@ -41,6 +41,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
       headers: { 'Content-Type': 'application/json' },
     });
 
+  const env = locals.runtime?.env;
+
   // CSRF : vérification de l'origine
   if (!checkOrigin(request)) {
     return json({ error: 'Origine non autorisée' }, 403);
@@ -49,7 +51,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   // Rate limiting : 5 messages / heure / IP
   const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
   const allowed = await checkRateLimit({
-    kv: locals.runtime?.env?.RATE_LIMIT,
+    kv: env?.RATE_LIMIT,
     ip,
     key: 'contact',
     limit: 5,
@@ -84,7 +86,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 
   // Vérification Turnstile — si secret configuré, le token est obligatoire
-  const turnstileSecret = locals.runtime?.env?.TURNSTILE_SECRET_KEY;
+  const turnstileSecret = env?.TURNSTILE_SECRET_KEY;
   if (turnstileSecret) {
     if (!turnstile) {
       return json({ error: 'Validation anti-spam requise. Veuillez réessayer.' }, 422);
@@ -96,13 +98,13 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 
   // Envoi email via Resend
-  const resendKey = locals.runtime?.env?.RESEND_API_KEY;
+  const resendKey = env?.RESEND_API_KEY;
   const emailFrom =
-    locals.runtime?.env?.CONTACT_EMAIL_FROM ??
+    env?.CONTACT_EMAIL_FROM ??
     import.meta.env.CONTACT_EMAIL_FROM ??
     'no-reply@yk-groupe.com';
   const emailTo =
-    locals.runtime?.env?.CONTACT_EMAIL_TO ??
+    env?.CONTACT_EMAIL_TO ??
     import.meta.env.CONTACT_EMAIL_TO ??
     'contact@yk-groupe.com';
 

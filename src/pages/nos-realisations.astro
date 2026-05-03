@@ -87,14 +87,12 @@ try {
   console.error('[nos-realisations] DB error:', e);
 }
 
-const projectsView = projects;
-
 // Secteurs uniques pour les filtres avec compteurs
-const sectorCounts = projectsView.reduce<Record<string, number>>((acc, p) => {
+const sectorCounts = projects.reduce<Record<string, number>>((acc, p) => {
   acc[p.sector] = (acc[p.sector] ?? 0) + 1;
   return acc;
 }, {});
-const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)))];
+const sectors = ['Tous', ...Array.from(new Set(projects.map((p) => p.sector)))];
 ---
 
 <PageLayout
@@ -105,7 +103,7 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
 >
   <PageIllustration slot="illustration" type="nos-realisations" />
   <!-- Bande stats -->
-  <section class="border-y border-yk-border bg-yk-surface py-8">
+  <section class="border-y border-yk-border bg-yk-surface py-8" aria-label="Chiffres clés">
     <div class="yk-container">
       <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {
@@ -151,7 +149,7 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
       </div>
 
       <!-- État vide — DB sans projets publiés -->
-      {projectsView.length === 0 && (
+      {projects.length === 0 && (
         <div class="mx-auto max-w-md py-16 text-center" data-reveal>
           <p class="mb-4 text-5xl" aria-hidden="true">🏗️</p>
           <h3 class="text-lg font-bold text-yk-text">Portfolio en construction</h3>
@@ -164,7 +162,7 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
       )}
 
       <!-- Filtres secteurs (masqués si portfolio vide) -->
-      {projectsView.length > 0 && (
+      {projects.length > 0 && (
         <div class="mb-10 flex flex-wrap justify-center gap-2" role="group" aria-label="Filtrer par secteur">
           {
             sectors.map((sector) => (
@@ -175,7 +173,7 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
               >
                 {sector}
                 <span class="filter-count inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[10px] font-bold tabular-nums transition-all">
-                  {sector === 'Tous' ? projectsView.length : (sectorCounts[sector] ?? 0)}
+                  {sector === 'Tous' ? projects.length : (sectorCounts[sector] ?? 0)}
                 </span>
               </button>
             ))
@@ -185,7 +183,7 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
 
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="projects-grid">
         {
-          projectsView.map((p, idx) => (
+          projects.map((p, idx) => (
             <article
               class="yk-feature-card yk-card-glow group relative flex flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface transition-all duration-300"
               data-sector={p.sector}
