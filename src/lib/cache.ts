@@ -19,6 +19,7 @@ export function blogCacheUrls(slug?: string | null): string[] {
   return [
     `${SITE_URL}/`,
     `${SITE_URL}/blog/`,
+    `${SITE_URL}/blog/sitemap.xml`,
     ...(slug ? [`${SITE_URL}/blog/${slug}/`] : []),
   ];
 }

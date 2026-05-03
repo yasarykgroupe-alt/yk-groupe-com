@@ -8,6 +8,7 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://yk-groupe.com/sitemap-index.xml
+Sitemap: https://yk-groupe.com/blog/sitemap.xml
 `;
 
   return new Response(content, {
