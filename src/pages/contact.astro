@@ -371,7 +371,7 @@ const SERVICES = [
     tabRdv?.setAttribute('aria-selected', String(!isMsg));
     if (panelMsg) panelMsg.style.display = isMsg ? 'block' : 'none';
     if (panelRdv) panelRdv.style.display = isMsg ? 'none' : 'block';
-    (isMsg ? panelMsg : panelRdv)?.focus();
+    (isMsg ? panelMsg : panelRdv)?.focus({ preventScroll: true });
   }
 
   tabMsg?.addEventListener('click', () => switchTab('message'));
@@ -394,7 +394,6 @@ const SERVICES = [
   });
   document.getElementById('open-rdv-tab')?.addEventListener('click', () => {
     switchTab('rdv');
-    document.getElementById('panel-rdv')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   // Activer l'onglet RDV si #rdv dans l'URL
