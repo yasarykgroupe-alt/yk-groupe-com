@@ -35,7 +35,7 @@ let dbError = '';
 try {
   const db = getDb(Astro.locals);
   dbConfigured = true;
-  const r = await db.prepare('SELECT * FROM realisations ORDER BY created_at DESC').all<Realisation>();
+  const r = await db.prepare('SELECT * FROM realisations ORDER BY created_at DESC LIMIT 200').all<Realisation>();
   realisations = r.results ?? [];
 } catch (e) {
   dbError = e instanceof Error ? e.message : String(e);
