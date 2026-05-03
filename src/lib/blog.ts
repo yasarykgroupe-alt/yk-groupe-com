@@ -82,6 +82,16 @@ export function renderMarkdown(content: string): string {
   return html;
 }
 
+function decodeEntities(text: string): string {
+  return text
+    .replace(/&#(\d+);/g, (_, code: string) => String.fromCharCode(parseInt(code, 10)))
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'");
+}
+
 export function extractToc(html: string): TocItem[] {
   const toc: TocItem[] = [];
   const re = /<h([23])[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h[23]>/g;
@@ -90,7 +100,7 @@ export function extractToc(html: string): TocItem[] {
     toc.push({
       level: parseInt(m[1]!),
       id: m[2]!,
-      text: m[3]!.replace(/<[^>]+>/g, '').trim(),
+      text: decodeEntities(m[3]!.replace(/<[^>]+>/g, '').trim()),
     });
   }
   return toc;
