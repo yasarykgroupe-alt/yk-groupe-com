@@ -249,11 +249,8 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
     var stepForm = document.getElementById('stepForm');
     stepForm.style.display = 'block';
     document.getElementById('summaryText').textContent = fmtFR(selectedDate) + ' à ' + time;
-    var widget = document.getElementById('bookingWidget');
-    if (widget) window.scrollTo({ top: widget.offsetTop - 80, behavior: 'smooth' });
-    // Déplace le focus sur le titre de l'étape (accessibilité)
     setTimeout(function() {
-      document.getElementById('stepFormTitle')?.focus();
+      document.getElementById('stepFormTitle')?.focus({ preventScroll: true });
     }, 100);
   }
 
@@ -264,7 +261,6 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
     if (hasData && !window.confirm('Modifier le créneau effacera vos informations saisies. Continuer ?')) return;
     document.getElementById('stepForm').style.display = 'none';
     document.getElementById('stepCalendar').style.display = 'block';
-    document.getElementById('bookingWidget')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   document.getElementById('bookingForm')?.addEventListener('submit', async function(e) {
