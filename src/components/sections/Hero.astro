@@ -97,7 +97,7 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
 
         <!-- Trust strip -->
         <div
-          class="mt-7 flex flex-wrap items-center gap-x-2 gap-y-2 sm:gap-x-4 sm:gap-y-2.5"
+          class="mt-7 flex flex-wrap items-center gap-x-2 gap-y-2 sm:gap-x-3 sm:gap-y-2.5"
           style="animation: hero-fade-in 0.7s ease 0.4s both;"
           aria-label="Indicateurs de confiance"
         >
@@ -110,18 +110,21 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
             <span class="text-xs font-semibold text-white/70">4.9/5 Google</span>
           </div>
           <span class="hidden sm:inline text-white/20" aria-hidden="true">·</span>
-          <span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.06] px-2.5 py-1 text-[11px] font-medium text-white/70">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-slow" aria-hidden="true"></span>
-            Devis sous 24h
-          </span>
-          <span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.06] px-2.5 py-1 text-[11px] font-medium text-white/70">
-            <span class="text-emerald-400" aria-hidden="true">✓</span>
-            Sans engagement
-          </span>
-          <span class="hidden sm:inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.06] px-2.5 py-1 text-[11px] font-medium text-white/70">
-            <span class="text-[#FBBF24]" aria-hidden="true">📍</span>
-            Gerzat · Auvergne
-          </span>
+          <!-- Les 3 badges restent toujours sur la même ligne (flex-nowrap) -->
+          <div class="flex flex-nowrap items-center gap-2">
+            <span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.06] px-2.5 py-1 text-[11px] font-medium text-white/70">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-slow" aria-hidden="true"></span>
+              Devis sous 24h
+            </span>
+            <span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.06] px-2.5 py-1 text-[11px] font-medium text-white/70">
+              <span class="text-emerald-400" aria-hidden="true">✓</span>
+              Sans engagement
+            </span>
+            <span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.06] px-2.5 py-1 text-[11px] font-medium text-white/70">
+              <span class="text-[#FBBF24]" aria-hidden="true">📍</span>
+              Gerzat · Auvergne
+            </span>
+          </div>
         </div>
 
         <!-- Stats -->
