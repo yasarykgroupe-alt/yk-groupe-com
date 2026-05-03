@@ -42,7 +42,7 @@ export async function sendBookingEmails(p: BookingEmailParams): Promise<void> {
     html: `
 <div style="font-family:'Montserrat Variable','Montserrat',system-ui,-apple-system,sans-serif;max-width:600px;margin:0 auto;background:#07080D;color:#F4F5FA;padding:40px 32px;border-radius:16px;border:1px solid #22253A">
   <div style="text-align:center;margin-bottom:32px">
-    <img src="${SITE_URL}/images/logo-yk-groupe-white.png" alt="YK Groupe" height="36" style="display:block"/>
+    <img src="${SITE_URL}/images/logo-yk-groupe-white.svg" alt="YK Groupe" height="56" style="display:block"/>
   </div>
 
   <h2 style="color:#00E0FF;font-size:22px;margin:0 0 8px">Rendez-vous confirmé ✅</h2>

@@ -148,7 +148,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       html: `
 <div style="font-family:'Montserrat Variable','Montserrat',system-ui,sans-serif;max-width:600px;margin:0 auto;background:#07080D;color:#F4F5FA;padding:40px 32px;border-radius:16px;border:1px solid #22253A">
   <div style="text-align:center;margin-bottom:32px">
-    <img src="${import.meta.env.PUBLIC_SITE_URL ?? 'https://yk-groupe.com'}/images/logo-yk-groupe-white.png" alt="YK Groupe" height="36" style="display:block;margin:0 auto"/>
+    <img src="${import.meta.env.PUBLIC_SITE_URL ?? 'https://yk-groupe.com'}/images/logo-yk-groupe-white.svg" alt="YK Groupe" height="56" style="display:block;margin:0 auto"/>
   </div>
   <h2 style="color:#00E0FF;font-size:20px;margin:0 0 8px">Message bien reçu ✅</h2>
   <p style="color:#C9CCE0;font-size:14px;line-height:1.7;margin:0 0 24px">
