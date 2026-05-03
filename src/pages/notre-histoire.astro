@@ -258,14 +258,7 @@ const milestones = [
               >
                 <!-- Contenu -->
                 <div class={`relative flex-1 max-w-full lg:max-w-[calc(50%-2.5rem)] ${i % 2 === 0 ? 'lg:pr-10 lg:text-right' : 'lg:pl-10'}`}>
-                  <!-- Année flottante en arrière-plan -->
-                  <span
-                    class={`pointer-events-none absolute select-none font-black leading-none text-yk-text/[0.04] ${i % 2 === 0 ? 'right-8 lg:right-10' : 'left-0 lg:left-10'}`}
-                    style="font-size: clamp(1.5rem, 8vw, 7rem); top: -0.5rem;"
-                    aria-hidden="true"
-                  >{m.year}</span>
-
-                  <div class="yk-card-glow relative rounded-2xl border border-yk-border bg-yk-surface p-6 transition-all hover:border-yk-border-2 hover:shadow-card">
+                    <div class="yk-card-glow relative rounded-2xl border border-yk-border bg-yk-surface p-6 transition-all hover:border-yk-border-2 hover:shadow-card">
                     <!-- Badge année -->
                     <span class="yk-hero-badge mb-4 inline-flex">{m.year}</span>
                     <h3 class="text-lg font-bold text-yk-text">{m.event}</h3>
