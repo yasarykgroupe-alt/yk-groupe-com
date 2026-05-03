@@ -393,11 +393,17 @@ const frontmatter: SeoFrontmatter = {
   // Barre de progression lecture
   const progressBar = document.getElementById('reading-progress');
   if (progressBar) {
+    let rafPending = false;
     const updateProgress = () => {
       const total = document.documentElement.scrollHeight - window.innerHeight;
       progressBar.style.width = total > 0 ? `${(window.scrollY / total) * 100}%` : '0%';
+      rafPending = false;
     };
-    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('scroll', () => {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(updateProgress);
+    }, { passive: true });
     updateProgress();
   }
 

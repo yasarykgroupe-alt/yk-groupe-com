@@ -241,13 +241,20 @@ const footerCols = [
 
     // Observer pour les éléments injectés dynamiquement (reviews API)
     const mutObs = new MutationObserver((mutations) => {
-      mutations.forEach((mut) => {
-        mut.addedNodes.forEach((node) => {
-          if (node instanceof HTMLElement) {
-            node.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
-          }
+      const process = () => {
+        mutations.forEach((mut) => {
+          mut.addedNodes.forEach((node) => {
+            if (node instanceof HTMLElement) {
+              node.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
+            }
+          });
         });
-      });
+      };
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(process, { timeout: 200 });
+      } else {
+        setTimeout(process, 0);
+      }
     });
     mutObs.observe(document.body, { childList: true, subtree: true });
   } else {

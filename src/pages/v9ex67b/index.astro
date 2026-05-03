@@ -5,6 +5,7 @@ import AdminLayout from '@layouts/AdminLayout.astro';
 import { isAdmin } from '@lib/admin-auth';
 import { getDb, getUpcomingBookings, getPastBookings } from '@lib/db';
 import type { Booking } from '@lib/db';
+import { fmtDate } from '@lib/utils';
 
 // ─── Auth guard (au niveau page : Astro.redirect d'un Layout n'est pas propagé)
 if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
@@ -45,12 +46,6 @@ try {
   realisations = r.results ?? [];
 } catch (e) {
   dbError = e instanceof Error ? e.message : String(e);
-}
-
-function fmtDate(d: string): string {
-  return new Date(d + 'T12:00:00Z').toLocaleDateString('fr-FR', {
-    weekday: 'short', day: 'numeric', month: 'short',
-  });
 }
 
 const statusLabel = (s: string): string =>
@@ -117,38 +112,40 @@ const recentFive = realisations.slice(0, 5);
           <span>{dbConfigured ? 'Aucun rendez-vous à venir.' : 'DB non configurée.'}</span>
         </div>
       ) : (
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Date &amp; heure</th>
-              <th scope="col">Client</th>
-              <th scope="col">Service</th>
-              <th scope="col">Contact</th>
-              <th scope="col">Statut</th>
-            </tr>
-          </thead>
-          <tbody>
-            {nextFive.map((b) => (
+        <div class="overflow-x-auto w-full">
+          <table>
+            <thead>
               <tr>
-                <td>
-                  <div class="cell-primary">{fmtDate(b.date)}</div>
-                  <div class="cell-meta">{b.time}</div>
-                </td>
-                <td>
-                  <div class="cell-primary">{b.client_name}</div>
-                  <a href={`mailto:${b.client_email}`} class="cell-link">{b.client_email}</a>
-                </td>
-                <td class="cell-soft">{b.service ?? '—'}</td>
-                <td class="cell-meta">{b.client_phone ?? '—'}</td>
-                <td>
-                  <span class="status-badge" style={`background:${statusColor(b.status)}20;color:${statusColor(b.status)}`}>
-                    {statusLabel(b.status)}
-                  </span>
-                </td>
+                <th scope="col">Date &amp; heure</th>
+                <th scope="col">Client</th>
+                <th scope="col">Service</th>
+                <th scope="col">Contact</th>
+                <th scope="col">Statut</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {nextFive.map((b) => (
+                <tr>
+                  <td>
+                    <div class="cell-primary">{fmtDate(b.date)}</div>
+                    <div class="cell-meta">{b.time}</div>
+                  </td>
+                  <td>
+                    <div class="cell-primary">{b.client_name}</div>
+                    <a href={`mailto:${b.client_email}`} class="cell-link">{b.client_email}</a>
+                  </td>
+                  <td class="cell-soft">{b.service ?? '—'}</td>
+                  <td class="cell-meta">{b.client_phone ?? '—'}</td>
+                  <td>
+                    <span class="status-badge" style={`background:${statusColor(b.status)}20;color:${statusColor(b.status)}`}>
+                      {statusLabel(b.status)}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   </section>
@@ -174,38 +171,40 @@ const recentFive = realisations.slice(0, 5);
           <span>{dbConfigured ? 'Aucune réalisation.' : 'DB non configurée.'}</span>
         </div>
       ) : (
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Client</th>
-              <th scope="col">Ville</th>
-              <th scope="col">Site web</th>
-              <th scope="col">Publié</th>
-            </tr>
-          </thead>
-          <tbody>
-            {recentFive.map((r) => (
+        <div class="overflow-x-auto w-full">
+          <table>
+            <thead>
               <tr>
-                <td><div class="cell-primary">{r.client_name}</div></td>
-                <td class="cell-soft">{r.city}</td>
-                <td>
-                  {r.website_url ? (
-                    <a href={r.website_url} target="_blank" rel="noopener noreferrer" class="cell-link">
-                      Voir <span aria-hidden="true">→</span>
-                    </a>
-                  ) : (
-                    <span class="cell-meta" aria-label="Aucun site web renseigné">—</span>
-                  )}
-                </td>
-                <td>
-                  <span class="status-badge" style={r.is_published ? 'background:#10B98120;color:#10B981' : 'background:#8A8FAA20;color:#8A8FAA'}>
-                    {r.is_published ? 'Oui' : 'Non'}
-                  </span>
-                </td>
+                <th scope="col">Client</th>
+                <th scope="col">Ville</th>
+                <th scope="col">Site web</th>
+                <th scope="col">Publié</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {recentFive.map((r) => (
+                <tr>
+                  <td><div class="cell-primary">{r.client_name}</div></td>
+                  <td class="cell-soft">{r.city}</td>
+                  <td>
+                    {r.website_url ? (
+                      <a href={r.website_url} target="_blank" rel="noopener noreferrer" class="cell-link">
+                        Voir <span aria-hidden="true">→</span>
+                      </a>
+                    ) : (
+                      <span class="cell-meta" aria-label="Aucun site web renseigné">—</span>
+                    )}
+                  </td>
+                  <td>
+                    <span class="status-badge" style={r.is_published ? 'background:#10B98120;color:#10B981' : 'background:#8A8FAA20;color:#8A8FAA'}>
+                      {r.is_published ? 'Oui' : 'Non'}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   </section>
@@ -220,28 +219,30 @@ const recentFive = realisations.slice(0, 5);
           </span>
         </summary>
         <div class="card history-card">
-          <table>
-            <thead>
-              <tr><th scope="col">Date &amp; heure</th><th scope="col">Client</th><th scope="col">Service</th><th scope="col">Statut</th></tr>
-            </thead>
-            <tbody>
-              {past.slice(0, 10).map((b) => (
-                <tr>
-                  <td><div class="cell-primary">{fmtDate(b.date)} {b.time}</div></td>
-                  <td>
-                    <div class="cell-primary">{b.client_name}</div>
-                    <div class="cell-meta">{b.client_email}</div>
-                  </td>
-                  <td class="cell-soft">{b.service ?? '—'}</td>
-                  <td>
-                    <span class="status-badge" style={`background:${statusColor(b.status)}20;color:${statusColor(b.status)}`}>
-                      {statusLabel(b.status)}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div class="overflow-x-auto w-full">
+            <table>
+              <thead>
+                <tr><th scope="col">Date &amp; heure</th><th scope="col">Client</th><th scope="col">Service</th><th scope="col">Statut</th></tr>
+              </thead>
+              <tbody>
+                {past.slice(0, 10).map((b) => (
+                  <tr>
+                    <td><div class="cell-primary">{fmtDate(b.date)} {b.time}</div></td>
+                    <td>
+                      <div class="cell-primary">{b.client_name}</div>
+                      <div class="cell-meta">{b.client_email}</div>
+                    </td>
+                    <td class="cell-soft">{b.service ?? '—'}</td>
+                    <td>
+                      <span class="status-badge" style={`background:${statusColor(b.status)}20;color:${statusColor(b.status)}`}>
+                        {statusLabel(b.status)}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           {past.length > 10 && (
             <div class="history-more">
               Et {past.length - 10} RDV supplémentaires — <a href="/v9ex67b/reservations/" class="cell-link">voir tous</a>

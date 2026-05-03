@@ -220,7 +220,7 @@ const DOMAINS = [
               <div id="uploadPlaceholder" class="upload-placeholder">Aucune image sélectionnée</div>
               <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/avif" hidden/>
               <button type="button" id="btnPickFile" class="btn-upload">Choisir un fichier (JPEG, PNG, WebP — max 5 MB)</button>
-              <div id="uploadStatus" class="upload-status" hidden></div>
+              <div id="uploadStatus" class="upload-status" hidden aria-live="polite" aria-atomic="true"></div>
               <div class="upload-divider">ou coller une URL directement</div>
               <input type="url" id="f_cover_image" name="cover_image" placeholder="https://.../image.jpg"/>
             </div>
@@ -475,9 +475,14 @@ const DOMAINS = [
     if (!city || !btn) return;
     btn.textContent = '…';
     btn.disabled = true;
+    const geoCtrl = new AbortController();
+    const geoTimeout = setTimeout(() => geoCtrl.abort(), 5_000);
     try {
       const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(city + ', France')}&format=json&limit=1`;
-      const res = await fetch(url, { headers: { 'User-Agent': 'YKGroupe-Admin/1.0' } });
+      const res = await fetch(url, {
+        signal: geoCtrl.signal,
+        headers: { 'User-Agent': 'YKGroupe-Admin/1.0', 'Accept-Language': 'fr' },
+      });
       const data = await res.json() as Array<{ lat: string; lon: string }>;
       if (data.length > 0 && latInput && lngInput) {
         latInput.value = parseFloat(data[0].lat).toFixed(6);
@@ -486,8 +491,10 @@ const DOMAINS = [
       } else {
         btn.textContent = 'Non trouvé';
       }
-    } catch {
-      btn.textContent = 'Erreur';
+    } catch (err) {
+      btn.textContent = (err as Error).name === 'AbortError' ? 'Délai dépassé' : 'Erreur';
+    } finally {
+      clearTimeout(geoTimeout);
     }
     setTimeout(() => { if (btn) { btn.textContent = 'Géocoder'; btn.disabled = false; } }, 2000);
   });

@@ -58,7 +58,7 @@ export const GET: APIRoute = async ({ request, locals, cookies, url }) => {
   const db = locals.runtime?.env?.DB;
   if (!db) return json({ error: 'DB non configurée' }, 503);
 
-  const statusFilter = url.searchParams.get('status') as 'draft' | 'published' | null;
+  const statusFilter = z.enum(['draft', 'published']).nullable().catch(null).parse(url.searchParams.get('status'));
   try {
     const articles = await getArticles(db, statusFilter ? { status: statusFilter } : {});
     return json({ articles });

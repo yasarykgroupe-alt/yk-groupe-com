@@ -5,6 +5,7 @@ import AdminLayout from '@layouts/AdminLayout.astro';
 import { isAdmin } from '@lib/admin-auth';
 import { getDb, getUpcomingBookings, getPastBookings, getAvailability } from '@lib/db';
 import type { Booking, Availability } from '@lib/db';
+import { fmtDate } from '@lib/utils';
 
 // ─── Auth guard (au niveau page : Astro.redirect d'un Layout n'est pas propagé)
 if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
@@ -34,12 +35,6 @@ try {
 }
 
 const DAY_NAMES = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
-
-function fmtDate(d: string): string {
-  return new Date(d + 'T12:00:00Z').toLocaleDateString('fr-FR', {
-    weekday: 'short', day: 'numeric', month: 'short',
-  });
-}
 
 const statusLabel = (s: string): string =>
   s === 'confirmed' ? 'Confirmé' : s === 'cancelled' ? 'Annulé' : 'Terminé';

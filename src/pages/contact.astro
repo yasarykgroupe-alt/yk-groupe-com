@@ -454,10 +454,13 @@ const SERVICES = [
 
     const turnstileInput = form.querySelector('[name="cf-turnstile-response"]') as HTMLInputElement | null;
 
+    const ctrl = new AbortController();
+    const abortTimeout = setTimeout(() => ctrl.abort(), 15_000);
     setLoading(true);
     try {
       const res = await fetch('/api/contact/', {
         method: 'POST',
+        signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name, email,
@@ -476,9 +479,14 @@ const SERVICES = [
       } else {
         formError?.classList.remove('hidden');
       }
-    } catch {
+    } catch (err) {
+      if ((err as Error).name === 'AbortError') {
+        formError?.classList.remove('hidden');
+        return;
+      }
       formError?.classList.remove('hidden');
     } finally {
+      clearTimeout(abortTimeout);
       setLoading(false);
     }
   });
