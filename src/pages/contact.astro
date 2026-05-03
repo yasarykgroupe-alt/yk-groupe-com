@@ -96,7 +96,7 @@ const SERVICES = [
       <!-- ─── Invitation RDV ──────────────────────────────────────────────── -->
       <p class="mb-6 text-center text-sm text-yk-text-muted">
         Besoin d'un échange rapide ?
-        <button id="open-rdv-tab" class="font-semibold hover:underline focus-visible:outline-none" style="color: var(--yk-accent);">
+        <button id="open-rdv-tab" class="font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent" style="color: var(--yk-accent);">
           Réservez un créneau en ligne →
         </button>
       </p>
@@ -195,7 +195,7 @@ const SERVICES = [
 
               {turnstileSiteKey && (
                 <div class="overflow-hidden max-w-full" role="group" aria-label="CAPTCHA anti-spam — cochez la case pour valider votre message">
-                  <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light" data-language="fr" data-size="flexible"/>
+                  <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="auto" data-language="fr" data-size="flexible"/>
                 </div>
               )}
 

@@ -146,7 +146,7 @@ const whyUs = [
 >
   <PageIllustration slot="illustration" type="google-ads" />
   <!-- Stats -->
-  <section class="bg-yk-bg py-14">
+  <section class="bg-yk-bg py-14" aria-label="Chiffres clés">
     <div class="yk-container">
       <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {
@@ -284,16 +284,16 @@ const whyUs = [
         <!-- Why us -->
         <div>
           <p class="yk-section-label mb-4">Pourquoi nous</p>
-          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+          <h3 class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
             Un gestionnaire certifié<br />
             <span class="yk-gradient-text">qui connaît votre marché</span>
-          </h2>
+          </h3>
 
           <div class="mt-8 space-y-4">
             {
               whyUs.map((item, idx) => (
                 <div class="yk-feature-card yk-card-glow relative overflow-hidden rounded-xl border border-yk-border bg-yk-surface p-5" data-reveal data-reveal-delay={String((idx % 2) + 1) as "1" | "2"}>
-                  <p class="text-sm font-bold text-yk-text">{item.title}</p>
+                  <h4 class="text-sm font-bold text-yk-text">{item.title}</h4>
                   <p class="mt-1 text-xs leading-relaxed text-yk-text-muted">{item.text}</p>
                 </div>
               ))

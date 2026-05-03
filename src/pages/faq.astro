@@ -190,7 +190,7 @@ const frontmatter: SeoFrontmatter = {
             <span id="faq-results-badge" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 hidden rounded-full px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-bold" style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent);" aria-live="polite" aria-atomic="true"></span>
           </div>
         </div>
-        <p id="faq-no-result" class="mt-4 hidden text-sm text-yk-text-muted">
+        <p id="faq-no-result" class="mt-4 hidden text-sm text-yk-text-muted" aria-live="polite" aria-atomic="true">
           Aucune question trouvée.{' '}
           <a href="/contact/" class="font-semibold text-yk-accent hover:underline">Posez-la nous directement →</a>
         </p>
@@ -227,7 +227,7 @@ const frontmatter: SeoFrontmatter = {
                   )}
                 </div>
                 <div class="flex items-center gap-2">
-                  <h2 class="text-base font-bold text-yk-text">{cat.label}</h2>
+                  <h3 class="text-base font-bold text-yk-text">{cat.label}</h3>
                   <span class="rounded-full bg-yk-accent/10 px-2 py-0.5 text-xs font-bold text-yk-accent">
                     {cat.items.length}
                   </span>
@@ -369,7 +369,7 @@ const frontmatter: SeoFrontmatter = {
   const groups = document.querySelectorAll<HTMLElement>('[data-faq-group]');
   const allItems = document.querySelectorAll<HTMLElement>('.faq-item');
 
-  if (!input) throw new Error('faq-search not found');
+  if (!input) return;
 
   let searchTimer: ReturnType<typeof setTimeout> | undefined;
   input.addEventListener('input', () => {

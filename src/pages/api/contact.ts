@@ -141,12 +141,13 @@ export const POST: APIRoute = async ({ request, locals }) => {
     }
 
     // Confirmation à l'utilisateur
-    await resend.emails.send({
-      from: emailFrom,
-      to: email,
-      replyTo: emailTo,
-      subject: '✅ Message reçu — YK Groupe vous répond sous 24h',
-      html: `
+    try {
+      await resend.emails.send({
+        from: emailFrom,
+        to: email,
+        replyTo: emailTo,
+        subject: '✅ Message reçu — YK Groupe vous répond sous 24h',
+        html: `
 <div style="font-family:'Montserrat Variable','Montserrat',system-ui,sans-serif;max-width:600px;margin:0 auto;background:#07080D;color:#F4F5FA;padding:40px 32px;border-radius:16px;border:1px solid #22253A">
   <div style="text-align:center;margin-bottom:32px">
     <img src="${import.meta.env.PUBLIC_SITE_URL ?? 'https://yk-groupe.com'}/images/logo-yk-groupe-white.svg" alt="YK Groupe" height="56" style="display:block;margin:0 auto"/>
@@ -170,7 +171,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
     <a href="${import.meta.env.PUBLIC_SITE_URL ?? 'https://yk-groupe.com'}" style="color:#8A8FAA">yk-groupe.com</a>
   </p>
 </div>`,
-    });
+      });
+    } catch (confirmErr) {
+      logger.warn('contact_confirmation_email_failed', { error: String(confirmErr) });
+    }
   } else {
     logger.warn('contact_resend_not_configured', { ip });
   }

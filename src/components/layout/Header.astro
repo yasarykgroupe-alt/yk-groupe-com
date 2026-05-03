@@ -8,6 +8,7 @@ interface NavChild {
 interface NavItem {
   label:    string;
   href:     string;
+  badge?:   string;
   children?: NavChild[];
 }
 
@@ -33,7 +34,7 @@ const navItems: NavItem[] = [
   },
   { label: 'Réalisations', href: '/nos-realisations/' },
   { label: 'FAQ',          href: '/faq/' },
-  { label: 'Blog ✦',       href: '/blog/' },
+  { label: 'Blog',          href: '/blog/', badge: '✦' },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -130,6 +131,7 @@ const currentPath = Astro.url.pathname;
                   <div class="mt-1 border-t border-yk-border pt-1">
                     <a
                       href={item.href}
+                      role="menuitem"
                       class="flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold text-yk-accent transition-colors hover:bg-yk-accent/10"
                     >
                       Voir tout — {item.label}
@@ -165,7 +167,7 @@ const currentPath = Astro.url.pathname;
               ]}
               aria-current={isActive ? 'page' : undefined}
             >
-              {item.label}
+              {item.label}{item.badge && <span aria-hidden="true"> {item.badge}</span>}
             </a>
           );
         })
@@ -278,7 +280,7 @@ const currentPath = Astro.url.pathname;
                   ]}
                   aria-current={isActive ? 'page' : undefined}
                 >
-                  {item.label}
+                  {item.label}{item.badge && <span aria-hidden="true"> {item.badge}</span>}
                 </a>
               </li>
             );

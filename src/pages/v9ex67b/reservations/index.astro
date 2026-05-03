@@ -52,20 +52,20 @@ const statusColor = (s: string): string =>
   )}
 
   <!-- Onglets -->
-  <div class="tabs" id="reservationTabs">
-    <button class="tab active" data-panel="upcoming">
+  <div class="tabs" id="reservationTabs" role="tablist">
+    <button class="tab active" data-panel="upcoming" role="tab" id="tab-upcoming" aria-selected="true" aria-controls="panel-upcoming">
       À venir
       <span class="badge">{upcoming.filter((b) => b.status === 'confirmed').length}</span>
     </button>
-    <button class="tab" data-panel="past">
+    <button class="tab" data-panel="past" role="tab" id="tab-past" aria-selected="false" aria-controls="panel-past">
       Historique
       <span class="badge">{past.length}</span>
     </button>
-    <button class="tab" data-panel="availability">Disponibilités</button>
+    <button class="tab" data-panel="availability" role="tab" id="tab-availability" aria-selected="false" aria-controls="panel-availability">Disponibilités</button>
   </div>
 
   <!-- Panel : À venir -->
-  <div class="tab-panel active" id="panel-upcoming">
+  <div class="tab-panel active" id="panel-upcoming" role="tabpanel" aria-labelledby="tab-upcoming">
     <div class="card" role="region" aria-label="Réservations à venir" tabindex="0">
       {upcoming.length === 0 ? (
         <div class="empty">
@@ -77,15 +77,16 @@ const statusColor = (s: string): string =>
           <span>{dbConfigured ? 'Aucune réservation à venir.' : 'DB non configurée.'}</span>
         </div>
       ) : (
+        <div class="overflow-x-auto w-full">
         <table>
           <thead>
             <tr>
-              <th>Date &amp; heure</th>
-              <th>Client</th>
-              <th>Service</th>
-              <th>Contact</th>
-              <th>Statut</th>
-              <th></th>
+              <th scope="col">Date &amp; heure</th>
+              <th scope="col">Client</th>
+              <th scope="col">Service</th>
+              <th scope="col">Contact</th>
+              <th scope="col">Statut</th>
+              <th scope="col"></th>
             </tr>
           </thead>
           <tbody>
@@ -115,12 +116,13 @@ const statusColor = (s: string): string =>
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </div>
   </div>
 
   <!-- Panel : Historique -->
-  <div class="tab-panel" id="panel-past">
+  <div class="tab-panel" id="panel-past" role="tabpanel" aria-labelledby="tab-past">
     <div class="card" role="region" aria-label="Historique des réservations" tabindex="0">
       {past.length === 0 ? (
         <div class="empty">
@@ -130,13 +132,14 @@ const statusColor = (s: string): string =>
           <span>Aucun rendez-vous passé.</span>
         </div>
       ) : (
+        <div class="overflow-x-auto w-full">
         <table>
           <thead>
             <tr>
-              <th>Date &amp; heure</th>
-              <th>Client</th>
-              <th>Service</th>
-              <th>Statut</th>
+              <th scope="col">Date &amp; heure</th>
+              <th scope="col">Client</th>
+              <th scope="col">Service</th>
+              <th scope="col">Statut</th>
             </tr>
           </thead>
           <tbody>
@@ -157,15 +160,16 @@ const statusColor = (s: string): string =>
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </div>
   </div>
 
   <!-- Panel : Disponibilités -->
-  <div class="tab-panel" id="panel-availability">
+  <div class="tab-panel" id="panel-availability" role="tabpanel" aria-labelledby="tab-availability">
     <div class="card">
       <div class="avail-intro">
-        <h3>Configuration des plages horaires</h3>
+        <p class="font-semibold text-sm uppercase tracking-wide" style="font-size:16px;font-weight:700;color:var(--yk-text);letter-spacing:-.01em;margin-bottom:8px;">Configuration des plages horaires</p>
         <p>Ces créneaux déterminent les horaires disponibles à la réservation sur le site public.</p>
       </div>
       <div class="avail-grid" id="availGrid">
@@ -181,8 +185,8 @@ const statusColor = (s: string): string =>
                 {DAY_NAMES[a.day_of_week]}
               </label>
               <div class="avail-times">
-                <input type="time" value={a.start_time} class="avail-start" data-day={a.day_of_week}/>
-                <input type="time" value={a.end_time} class="avail-end" data-day={a.day_of_week}/>
+                <input type="time" value={a.start_time} class="avail-start" data-day={a.day_of_week} aria-label="Heure de début"/>
+                <input type="time" value={a.end_time} class="avail-end" data-day={a.day_of_week} aria-label="Heure de fin"/>
               </div>
             </div>
           ))
@@ -200,14 +204,14 @@ const statusColor = (s: string): string =>
     .avail-intro {
       padding: 32px 32px 0;
     }
-    .avail-intro h3 {
+    .avail-intro p:first-child {
       font-size: 16px;
       font-weight: 700;
       color: var(--yk-text);
       letter-spacing: -.01em;
       margin-bottom: 8px;
     }
-    .avail-intro p {
+    .avail-intro p:last-child {
       font-size: 13.5px;
       color: var(--yk-text-muted);
       line-height: 1.55;
@@ -238,14 +242,19 @@ const statusColor = (s: string): string =>
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const panelId = tab.dataset['panel'];
-      tabs.forEach((t) => t.classList.remove('active'));
+      tabs.forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
       panels.forEach((p) => p.classList.remove('active'));
       tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
       document.getElementById(`panel-${panelId}`)?.classList.add('active');
     });
   });
 
   type GlobalWithConfirm = { showConfirmDialog: (t: string, m: string) => Promise<boolean> };
+  type GlobalWithToast = { showToast: (m: string, t?: 'success' | 'error' | 'info') => void };
 
   // ─── Annuler un RDV ────────────────────────────────────────────────────────
   async function cancelBooking(btn: HTMLButtonElement): Promise<void> {
@@ -263,9 +272,13 @@ const statusColor = (s: string): string =>
     btn.textContent = '…';
     btn.setAttribute('aria-busy', 'true');
 
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 10_000);
+
     try {
       const res = await fetch('/api/admin/cancel-booking/', {
         method: 'POST',
+        signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id }),
       });
@@ -284,20 +297,19 @@ const statusColor = (s: string): string =>
       } else {
         btn.disabled = false;
         btn.textContent = 'Annuler';
-        await (window as unknown as GlobalWithConfirm).showConfirmDialog(
-          'Erreur',
-          "L'annulation a échoué. Veuillez réessayer."
-        );
+        (window as unknown as GlobalWithToast).showToast("L'annulation a échoué. Veuillez réessayer.", 'error');
       }
     } catch (err) {
       btn.disabled = false;
       btn.textContent = 'Annuler';
-      const msg = err instanceof Error ? err.message : 'Erreur réseau';
-      await (window as unknown as GlobalWithConfirm).showConfirmDialog(
-        'Erreur réseau',
-        `Impossible de joindre le serveur (${msg}). Veuillez réessayer.`
-      );
+      if ((err as Error).name === 'AbortError') {
+        (window as unknown as GlobalWithToast).showToast('La requête a expiré. Veuillez réessayer.', 'error');
+      } else {
+        const msg = err instanceof Error ? err.message : 'Erreur réseau';
+        (window as unknown as GlobalWithToast).showToast(`Impossible de joindre le serveur (${msg}). Veuillez réessayer.`, 'error');
+      }
     } finally {
+      clearTimeout(t);
       btn.removeAttribute('aria-busy');
     }
   }
@@ -330,13 +342,16 @@ const statusColor = (s: string): string =>
     btn.disabled = true;
     btn.setAttribute('aria-busy', 'true');
 
-    type GlobalWithToast = { showToast: (m: string, t?: 'success' | 'error' | 'info') => void };
     const toast = (window as unknown as GlobalWithToast).showToast;
+
+    const saveCtrl = new AbortController();
+    const saveTimeout = setTimeout(() => saveCtrl.abort(), 10_000);
 
     try {
       const results = await Promise.all(
         updates.map((u) => fetch('/api/admin/availability/', {
           method: 'POST',
+          signal: saveCtrl.signal,
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(u),
         }))
@@ -348,9 +363,14 @@ const statusColor = (s: string): string =>
         toast?.('Erreur lors de la sauvegarde — veuillez réessayer', 'error');
       }
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Erreur réseau';
-      toast?.(`Impossible de joindre le serveur (${msg})`, 'error');
+      if ((err as Error).name === 'AbortError') {
+        toast?.('La requête a expiré. Veuillez réessayer.', 'error');
+      } else {
+        const msg = err instanceof Error ? err.message : 'Erreur réseau';
+        toast?.(`Impossible de joindre le serveur (${msg})`, 'error');
+      }
     } finally {
+      clearTimeout(saveTimeout);
       btn.disabled = false;
       btn.removeAttribute('aria-busy');
     }

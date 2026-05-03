@@ -83,7 +83,9 @@ try {
       }));
     }
   }
-} catch { /* fallback */ }
+} catch (e) {
+  console.error('[nos-realisations] DB error:', e);
+}
 
 const projectsView = projects;
 
@@ -231,7 +233,7 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
                 <div class="flex items-start justify-between gap-3">
                   <div>
                     <h3 class="font-bold text-yk-text">{p.client}</h3>
-                    <p class="text-xs text-yk-text-muted">📍 {p.location}</p>
+                    <p class="text-xs text-yk-text-muted"><span aria-hidden="true">📍</span> {p.location}</p>
                   </div>
                   {p.website_url && (
                     <a
@@ -269,7 +271,7 @@ const sectors = ['Tous', ...Array.from(new Set(projectsView.map((p) => p.sector)
       </div>
 
       <!-- Message si aucun résultat après filtre -->
-      <p id="no-results" class="mt-12 hidden text-center text-sm text-yk-text-muted">
+      <p id="no-results" class="mt-12 hidden text-center text-sm text-yk-text-muted" aria-live="polite" aria-atomic="true">
         Aucun projet dans ce secteur pour l'instant.
         <a href="/contact/" class="ml-1 font-semibold text-yk-accent hover:underline">Devenez le premier →</a>
       </p>

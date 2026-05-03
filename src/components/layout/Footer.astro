@@ -138,21 +138,23 @@ const footerCols = [
       {
         footerCols.map((col, colIdx) => (
           <div data-reveal data-reveal-delay={String(colIdx + 1) as "1" | "2" | "3"}>
-            <h2 class="mb-5 text-xs font-bold uppercase tracking-[2px] text-white/75">
-              {col.title}
-            </h2>
-            <ul class="space-y-2.5">
-              {col.links.map((link) => (
-                <li>
-                  <a
-                    href={link.href}
-                    class="footer-nav-link flex items-center text-sm text-white/75 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent rounded py-1 min-h-[44px]"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <nav aria-label={col.title}>
+              <p class="mb-5 text-xs font-bold uppercase tracking-[2px] text-white/75">
+                {col.title}
+              </p>
+              <ul class="space-y-2.5">
+                {col.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      class="footer-nav-link flex items-center text-sm text-white/75 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent rounded py-1 min-h-[44px]"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         ))
       }
