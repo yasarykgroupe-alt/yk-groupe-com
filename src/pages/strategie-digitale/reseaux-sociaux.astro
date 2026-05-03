@@ -4,6 +4,7 @@ import PageLayout from '@layouts/PageLayout.astro';
 import PageIllustration from '@components/ui/PageIllustration.astro';
 import PricingSection from '@components/sections/PricingSection.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
+import FaqAccordion from '@components/ui/FaqAccordion.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
 const frontmatter: SeoFrontmatter = {
@@ -21,7 +22,7 @@ const frontmatter: SeoFrontmatter = {
     'agence Instagram Clermont-Ferrand',
     'gestion Facebook entreprise Auvergne',
   ],
-  ogImage: '/og/default.jpg',
+  ogImage: '/og/reseaux-sociaux.jpg',
   noindex: false,
   schema: {
     type: 'Service',
@@ -225,46 +226,11 @@ const services = [
   </section>
 
   <!-- FAQ -->
-  <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="faq-heading">
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
-    <div class="yk-container">
-      <div class="mx-auto max-w-3xl">
-        <div class="mb-10" data-reveal>
-          <p class="yk-section-label mb-4">Vos questions</p>
-          <h2
-            id="faq-heading"
-            class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
-          >
-            Tout ce que vous voulez<br />
-            <span class="yk-gradient-text">savoir sur le social media</span>
-          </h2>
-        </div>
-
-        <div class="yk-page-faq space-y-3">
-          {
-            frontmatter.schema.faq?.map((item, idx) => (
-              <details class="faq-local faq-local-item group rounded-xl border border-yk-border bg-yk-surface transition-all duration-300">
-                <summary aria-expanded="false" class="flex cursor-pointer items-start justify-between gap-4 p-5 marker:content-none">
-                  <div class="flex items-start gap-3 min-w-0">
-                    <span class="mt-0.5 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: var(--yk-accent);">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span class="text-sm font-semibold leading-snug text-yk-text">{item.question}</span>
-                  </div>
-                  <span class="faq-local-icon flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-yk-border text-yk-text-muted transition-all" aria-hidden="true">
-                    <svg class="h-3.5 w-3.5 transition-transform group-open:rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
-                    </svg>
-                  </span>
-                </summary>
-                <p class="px-5 pb-5 pt-1 text-sm leading-relaxed text-yk-text-muted">{item.answer}</p>
-              </details>
-            ))
-          }
-        </div>
-      </div>
-    </div>
-  </section>
+  <FaqAccordion
+    items={frontmatter.schema.faq ?? []}
+    headingId="faq-heading"
+    heading="Tout ce que vous voulez<br /><span class='yk-gradient-text'>savoir sur le social media</span>"
+  />
 
   <!-- Zone géographique -->
   <section class="bg-yk-surface-2 py-10" aria-label="Zone d'intervention">
@@ -305,25 +271,5 @@ const services = [
   />
 </PageLayout>
 
-<style>
-  .faq-local[open] {
-    border-color: color-mix(in srgb, var(--yk-accent) 30%, transparent);
-    background: color-mix(in srgb, var(--yk-accent) 2%, var(--yk-surface));
-  }
-  .faq-local[open] .faq-local-icon {
-    border-color: color-mix(in srgb, var(--yk-accent) 40%, transparent);
-    background: color-mix(in srgb, var(--yk-accent) 10%, transparent);
-    color: var(--yk-accent);
-  }
-</style>
 
-<script>
-  document.querySelectorAll<HTMLDetailsElement>('details.faq-local-item').forEach((det) => {
-    const summary = det.querySelector('summary');
-    if (!summary) return;
-    det.addEventListener('toggle', () => {
-      summary.setAttribute('aria-expanded', det.open ? 'true' : 'false');
-    });
-  });
-</script>
 

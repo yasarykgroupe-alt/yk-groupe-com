@@ -14,6 +14,7 @@
     "lint": "eslint . --ext .ts,.tsx,.astro",
     "format": "prettier --write \"**/*.{ts,tsx,astro,md,mdx,json,css}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,astro,md,mdx,json,css}\"",
+    "generate:og": "node scripts/generate-og.mjs",
     "test": "vitest run",
     "test:watch": "vitest"
   },

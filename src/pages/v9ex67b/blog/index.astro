@@ -29,7 +29,7 @@ const totalWords = articles.reduce((s, a) => s + a.word_count, 0);
 const totalReadMin = articles.reduce((s, a) => s + a.reading_time_min, 0);
 ---
 
-<AdminLayout title="Blog" currentPage="blog" subtitle={`${published.length} publié${published.length > 1 ? 's' : ''} · ${drafts.length} brouillon${drafts.length > 1 ? 's' : ''}`}>
+<AdminLayout title="Blog" pageTitle="Articles de blog" currentPage="blog" subtitle={`${published.length} publié${published.length > 1 ? 's' : ''} · ${drafts.length} brouillon${drafts.length > 1 ? 's' : ''}`}>
 
   <!-- Stats KPI -->
   <div class="grid grid-cols-2 gap-3 mb-6 sm:grid-cols-4" role="group" aria-label="Statistiques du blog">

@@ -4,11 +4,12 @@ import '../styles/admin.css';
 
 interface Props {
   title: string;
+  pageTitle?: string;
   currentPage: string;
   subtitle?: string;
 }
 
-const { title, currentPage, subtitle } = Astro.props;
+const { title, pageTitle, currentPage, subtitle } = Astro.props;
 
 // ─── Auth NOTE ──────────────────────────────────────────────────────────────
 // Le check `isAdmin` ne peut PAS être fait ici : `Astro.redirect()` retourné
@@ -151,6 +152,7 @@ const { title, currentPage, subtitle } = Astro.props;
     {subtitle && <div class="topbar-sub">{subtitle}</div>}
   </div>
   <div class="adm-body">
+    {pageTitle && <h1 class="text-2xl font-bold text-white mb-6">{pageTitle}</h1>}
     <slot/>
   </div>
 </main>

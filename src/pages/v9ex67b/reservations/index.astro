@@ -42,7 +42,7 @@ const statusColor = (s: string): string =>
   s === 'confirmed' ? '#10B981' : s === 'cancelled' ? '#EF4444' : '#8A8FAA';
 ---
 
-<AdminLayout title="Réservations" currentPage="reservations" subtitle="Rendez-vous à venir, historique et configuration des disponibilités">
+<AdminLayout title="Réservations" pageTitle="Réservations" currentPage="reservations" subtitle="Rendez-vous à venir, historique et configuration des disponibilités">
 
   {!dbConfigured && (
     <div class="alert alert-warn">

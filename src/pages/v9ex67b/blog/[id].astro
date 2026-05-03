@@ -51,7 +51,7 @@ const faqItems: Array<{q: string; a: string}> = (() => {
 })();
 ---
 
-<AdminLayout {title} currentPage="blog" {subtitle}>
+<AdminLayout {title} pageTitle={title} currentPage="blog" {subtitle}>
   <!-- Barre d'actions sticky -->
   <div id="editor-topbar" class="blog-topbar">
     <div class="blog-topbar-left">

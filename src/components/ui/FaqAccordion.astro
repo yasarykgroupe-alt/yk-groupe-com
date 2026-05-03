@@ -1,0 +1,113 @@
+---
+import type { FaqItem } from '@lib/seo';
+
+interface Props {
+  items: FaqItem[];
+  headingId?: string;
+  heading?: string;
+  sectionLabel?: string;
+}
+
+const {
+  items,
+  headingId = 'faq-heading',
+  heading = 'Questions fréquentes',
+  sectionLabel,
+} = Astro.props;
+---
+
+<section
+  class="relative overflow-hidden bg-yk-bg py-20 lg:py-28"
+  {...sectionLabel ? { 'aria-label': sectionLabel } : { 'aria-labelledby': headingId }}
+>
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+  <div class="yk-container">
+    <div class="mx-auto max-w-3xl">
+      <div class="mb-10" data-reveal>
+        <p class="yk-section-label mb-4">Questions fréquentes</p>
+        <h2
+          id={headingId}
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+          set:html={heading}
+        />
+      </div>
+
+      <div class="yk-page-faq space-y-3">
+        {
+          items.map((item, idx) => (
+            <details
+              class="faq-item group rounded-xl border border-yk-border bg-yk-surface transition-all duration-300"
+              data-faq-item
+            >
+              <summary
+                aria-expanded="false"
+                class="flex cursor-pointer items-start justify-between gap-4 p-5 marker:content-none"
+              >
+                <div class="flex min-w-0 items-start gap-3">
+                  <span
+                    class="mt-0.5 flex-shrink-0 text-[11px] font-black tabular-nums"
+                    style="color: var(--yk-accent);"
+                  >
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span class="text-sm font-semibold leading-snug text-yk-text">
+                    {item.question}
+                  </span>
+                </div>
+                <span
+                  class="faq-item-icon flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-yk-border text-yk-text-muted transition-all"
+                  aria-hidden="true"
+                >
+                  <svg
+                    class="faq-chevron h-3.5 w-3.5 transition-transform"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                  </svg>
+                </span>
+              </summary>
+              <p class="px-5 pb-5 pt-1 text-sm leading-relaxed text-yk-text-muted">
+                {item.answer}
+              </p>
+            </details>
+          ))
+        }
+      </div>
+
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-item[open] {
+    border-color: color-mix(in srgb, var(--yk-accent) 30%, transparent);
+    background: color-mix(in srgb, var(--yk-accent) 2%, var(--yk-surface));
+  }
+  .faq-item[open] .faq-item-icon {
+    border-color: color-mix(in srgb, var(--yk-accent) 40%, transparent);
+    background: color-mix(in srgb, var(--yk-accent) 10%, transparent);
+    color: var(--yk-accent);
+  }
+  details[open] .faq-chevron {
+    transform: rotate(45deg);
+  }
+</style>
+
+<script>
+  // aria-expanded sync — scoped to [data-faq-item], idempotent via WeakSet
+  const _initialised = new WeakSet<HTMLDetailsElement>();
+
+  document.querySelectorAll<HTMLDetailsElement>('[data-faq-item]').forEach((det) => {
+    if (_initialised.has(det)) return;
+    _initialised.add(det);
+    const summary = det.querySelector('summary');
+    if (!summary) return;
+    det.addEventListener('toggle', () => {
+      summary.setAttribute('aria-expanded', det.open ? 'true' : 'false');
+    });
+  });
+</script>
