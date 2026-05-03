@@ -9,7 +9,7 @@ import { logger } from '@lib/logger';
 const ContactSchema = z.object({
   name: z.string().min(2).max(100),
   email: z.string().email(),
-  phone: z.string().regex(/^[+\d\s\-().]{0,20}$/).optional(),
+  phone: z.string().regex(/^(?:[+\d\s\-().]{5,20})?$/).optional(),
   subject: z.string().max(100).optional(),
   message: z.string().min(20).max(3000),
   turnstile: z.string().optional(),
@@ -76,7 +76,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const { name, email, phone, subject, message, turnstile, hp_website } = parsed.data;
 
   // Honeypot : si rempli → bot. Répondre 200 pour ne pas alerter le bot.
-  if (hp_website && hp_website.length > 0) {
+  if (hp_website && hp_website.trim().length > 0) {
     return json({ success: true, message: 'Message envoyé.' });
   }
 

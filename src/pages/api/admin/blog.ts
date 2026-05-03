@@ -81,7 +81,10 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
   try { body = await request.json(); } catch { return json({ error: 'JSON invalide' }, 400); }
 
   const parsed = ArticleCreateSchema.safeParse(body);
-  if (!parsed.success) return json({ error: 'Données invalides', details: parsed.error.flatten() }, 422);
+  if (!parsed.success) {
+    logger.warn('admin_blog_create_validation', { fields: parsed.error.issues.map((i) => i.path.join('.')) });
+    return json({ error: 'Données invalides' }, 422);
+  }
 
   const data = parsed.data;
   const slug = data.slug || slugify(data.title);

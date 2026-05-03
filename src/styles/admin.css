@@ -1354,3 +1354,19 @@ dialog.confirm-dialog .confirm-actions {
   /* Pas de display:none sur la 4e colonne — la card a déjà overflow-x:auto + min-width:600px,
      le scroll horizontal préserve toutes les données (Carte, Statut, Date, Publié). */
 }
+
+/* ─── Responsive petit mobile (<480px) ─────────────────────────────── */
+@media (max-width: 480px) {
+  .adm-body { padding: 16px 14px 24px; }
+  .adm-topbar { padding: 18px 14px 16px; }
+  .adm-topbar h1 { font-size: 20px; }
+  .stats { grid-template-columns: 1fr; gap: 10px; }
+  .stat { padding: 18px 16px; }
+  .stat-val { font-size: 28px; }
+  .modal { padding: 20px 16px; border-radius: 14px; }
+  .modal h3 { font-size: 17px; }
+  .card-pad { padding: 18px 14px; }
+  th, td { padding: 12px 12px !important; font-size: 12.5px; }
+  .btn-sm { font-size: 11px; padding: 7px 10px; }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+}

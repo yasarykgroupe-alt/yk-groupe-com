@@ -353,6 +353,16 @@ const frontmatter: SeoFrontmatter = {
 </style>
 
 <script>
+  // Sync aria-expanded on native <details> so assistive technologies get open/close state
+  document.querySelectorAll<HTMLDetailsElement>('details.faq-item').forEach((det) => {
+    const summary = det.querySelector('summary');
+    if (!summary) return;
+    summary.setAttribute('aria-expanded', det.open ? 'true' : 'false');
+    det.addEventListener('toggle', () => {
+      summary.setAttribute('aria-expanded', det.open ? 'true' : 'false');
+    });
+  });
+
   const input = document.getElementById('faq-search') as HTMLInputElement | null;
   const badge = document.getElementById('faq-results-badge');
   const noResult = document.getElementById('faq-no-result');

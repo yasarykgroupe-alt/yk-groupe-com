@@ -39,8 +39,15 @@ const init = article ?? {
 };
 
 const faqItems: Array<{q: string; a: string}> = (() => {
-  try { return init.faq_json ? JSON.parse(init.faq_json) : []; }
-  catch { return []; }
+  try {
+    if (!init.faq_json) return [];
+    const parsed = JSON.parse(init.faq_json);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((item): item is {q: string; a: string} =>
+      item !== null && typeof item === 'object' &&
+      typeof item.q === 'string' && typeof item.a === 'string'
+    );
+  } catch { return []; }
 })();
 ---
 

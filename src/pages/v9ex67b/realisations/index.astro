@@ -454,11 +454,12 @@ const DOMAINS = [
   function editRealisation(btn: HTMLButtonElement): void {
     const raw = btn.dataset['realisation'];
     if (!raw) return;
-    const r = JSON.parse(raw) as {
+    let r: {
       id: number; client_name: string; city: string; domain: string;
       description: string | null; website_url: string | null; cover_image: string | null;
       lat: number | null; lng: number | null; color: string; show_on_map: number; is_published: number;
     };
+    try { r = JSON.parse(raw); } catch { return; }
     const field = (id: string): HTMLInputElement | null => document.getElementById(id) as HTMLInputElement | null;
     field('f_id')!.value = String(r.id);
     field('f_client_name')!.value = r.client_name;
@@ -481,7 +482,7 @@ const DOMAINS = [
     const id = Number(btn.dataset['id']);
     if (!id) return;
 
-    const clientName = btn.closest('tr')?.querySelector('strong')?.textContent ?? 'cette réalisation';
+    const clientName = btn.closest('tr')?.querySelector('.cell-primary')?.textContent ?? 'cette réalisation';
     type GlobalWithConfirm = { showConfirmDialog: (t: string, m: string) => Promise<boolean> };
     const confirmed = await (window as unknown as GlobalWithConfirm).showConfirmDialog(
       'Supprimer la réalisation',

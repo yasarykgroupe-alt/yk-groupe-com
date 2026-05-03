@@ -313,3 +313,14 @@ const villesAutres = villes.filter((v) => v.slug !== 'clermont-ferrand');
     ctaHref="/contact/"
   />
 </PageLayout>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('details[name="hub-faq"]').forEach((det) => {
+    const summary = det.querySelector('summary');
+    if (!summary) return;
+    summary.setAttribute('aria-expanded', det.open ? 'true' : 'false');
+    det.addEventListener('toggle', () => {
+      summary.setAttribute('aria-expanded', det.open ? 'true' : 'false');
+    });
+  });
+</script>
