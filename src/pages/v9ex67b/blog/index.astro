@@ -32,7 +32,7 @@ const totalReadMin = articles.reduce((s, a) => s + a.reading_time_min, 0);
 <AdminLayout title="Blog" currentPage="blog" subtitle={`${published.length} publié${published.length > 1 ? 's' : ''} · ${drafts.length} brouillon${drafts.length > 1 ? 's' : ''}`}>
 
   <!-- Stats KPI -->
-  <div class="grid grid-cols-2 gap-3 mb-6 sm:grid-cols-4">
+  <div class="grid grid-cols-2 gap-3 mb-6 sm:grid-cols-4" role="group" aria-label="Statistiques du blog">
     <div class="adm-kpi-card">
       <span class="adm-kpi-value">{articles.length}</span>
       <span class="adm-kpi-label">Total articles</span>
@@ -270,6 +270,7 @@ const totalReadMin = articles.reduce((s, a) => s + a.reading_time_min, 0);
         .showConfirmDialog('Corriger le SEO', 'Appliquer les correctifs SEO (titre, slug, mot-clé, extrait) sur les 6 articles de démonstration ?');
       if (!ok) return;
       seoFixBtn.setAttribute('disabled', 'true');
+      seoFixBtn.setAttribute('aria-busy', 'true');
       seoFixBtn.textContent = 'Correction en cours…';
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 10_000);
@@ -283,6 +284,7 @@ const totalReadMin = articles.reduce((s, a) => s + a.reading_time_min, 0);
         } else {
           (window as unknown as { showToast: (m: string, t: string) => void }).showToast(d.error ?? 'Erreur correctifs SEO', 'error');
           seoFixBtn.removeAttribute('disabled');
+          seoFixBtn.removeAttribute('aria-busy');
           seoFixBtn.textContent = 'Corriger le SEO';
         }
       } catch (err) {
@@ -292,6 +294,7 @@ const totalReadMin = articles.reduce((s, a) => s + a.reading_time_min, 0);
           (window as unknown as { showToast: (m: string, t: string) => void }).showToast('Erreur réseau. Réessayez.', 'error');
         }
         seoFixBtn.removeAttribute('disabled');
+        seoFixBtn.removeAttribute('aria-busy');
         seoFixBtn.textContent = 'Corriger le SEO';
       } finally {
         clearTimeout(t);
@@ -307,6 +310,7 @@ const totalReadMin = articles.reduce((s, a) => s + a.reading_time_min, 0);
         .showConfirmDialog('Migrer les images vers R2', 'Télécharger les images Unsplash de chaque article et les héberger sur R2. Les URLs des articles seront mises à jour automatiquement.');
       if (!ok) return;
       migrateBtn.setAttribute('disabled', 'true');
+      migrateBtn.setAttribute('aria-busy', 'true');
       migrateBtn.textContent = 'Migration en cours…';
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 10_000);
@@ -321,6 +325,7 @@ const totalReadMin = articles.reduce((s, a) => s + a.reading_time_min, 0);
         } else {
           (window as unknown as { showToast: (m: string, t: string) => void }).showToast(d.error ?? 'Erreur migration images', 'error');
           migrateBtn.removeAttribute('disabled');
+          migrateBtn.removeAttribute('aria-busy');
           migrateBtn.textContent = 'Migrer images → R2';
         }
       } catch (err) {
@@ -330,6 +335,7 @@ const totalReadMin = articles.reduce((s, a) => s + a.reading_time_min, 0);
           (window as unknown as { showToast: (m: string, t: string) => void }).showToast('Erreur réseau. Réessayez.', 'error');
         }
         migrateBtn.removeAttribute('disabled');
+        migrateBtn.removeAttribute('aria-busy');
         migrateBtn.textContent = 'Migrer images → R2';
       } finally {
         clearTimeout(t);

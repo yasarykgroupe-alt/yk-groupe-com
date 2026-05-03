@@ -70,7 +70,7 @@ const SERVICES = [
 >
   <PageIllustration slot="illustration" type="contact" />
   <!-- Trust strip -->
-  <section class="relative overflow-hidden border-b border-yk-border bg-yk-surface py-8">
+  <section class="relative overflow-hidden border-b border-yk-border bg-yk-surface py-8" aria-label="Chiffres clés">
     <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -310,7 +310,7 @@ const SERVICES = [
       </div>
 
       <!-- ─── Panneau RDV ───────────────────────────────────────────────────── -->
-      <div id="panel-rdv" role="tabpanel" aria-labelledby="tab-rdv" tabindex="-1" style="display:none">
+      <div id="panel-rdv" role="tabpanel" aria-labelledby="tab-rdv" tabindex="-1" style="display:none" aria-hidden="true">
         <BookingCalendar
           activeDays={activeDays}
           advanceDays={advanceDays}

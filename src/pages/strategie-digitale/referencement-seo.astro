@@ -236,7 +236,7 @@ const process = [
                 <p class="mt-0.5 text-xs font-bold" style={`color: ${c.color};`}>{c.after}</p>
               </div>
             </div>
-            <p class="mt-4 text-center text-sm font-black" style={`color: ${c.color};`}>↗ {c.stat}</p>
+            <p class="mt-4 text-center text-sm font-black" style={`color: ${c.color};`}><span aria-hidden="true">↗</span> {c.stat}</p>
           </div>
         ))}
       </div>
@@ -292,7 +292,7 @@ const process = [
         <div class="space-y-5">
           {
             process.map((p) => (
-              <div class="flex gap-5 rounded-xl border border-yk-border bg-yk-surface-2 p-5 transition-transform duration-300 hover:translate-x-1">
+              <div class="flex gap-5 rounded-xl border border-yk-border bg-yk-surface-2 p-5 transition-transform duration-300 motion-safe:hover:translate-x-1">
                 <span class="yk-step-badge flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-xs">
                   {p.step}
                 </span>
