@@ -220,7 +220,6 @@ type ServiceSchemaOptions = {
   name: string;
   description: string;
   areaServed?: string[];
-  priceRange?: string;
   url?: string;
   /**
    * Catalogue d'offres (plans tarifaires) — optionnel.
@@ -243,7 +242,6 @@ export function buildServiceSchema(options: ServiceSchemaOptions) {
     ...(options.url ? { url: options.url } : {}),
     offers: {
       '@type': 'Offer',
-      priceRange: options.priceRange ?? '€€',
       priceCurrency: 'EUR',
       availability: 'https://schema.org/InStock',
       areaServed: options.areaServed ?? YK_AREA_SERVED,
