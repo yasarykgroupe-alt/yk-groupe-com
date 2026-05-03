@@ -22,6 +22,8 @@ interface ArticlePatch {
   excerpt: string;
   meta_description: string;
   new_h2: string;
+  /** URL locale de l'image hébergée sur Cloudflare Pages (public/images/blog/) */
+  image_path: string;
   /** Remplacements additionnels dans le contenu (liens internes, IDs uniques…) */
   extra_patches?: ContentPatch[];
 }
@@ -35,8 +37,8 @@ const PATCHES: ArticlePatch[] = [
     excerpt: 'Guide complet de création site internet Clermont-Ferrand en 2025 : coûts, délais et erreurs à éviter pour les TPE/PME d\'Auvergne.',
     meta_description: 'Création site internet Clermont-Ferrand en 2025 : coûts, délais, technologies et conseils pratiques pour TPE/PME d\'Auvergne. Devis gratuit YK Groupe sous 24h.',
     new_h2: 'Création site internet Clermont-Ferrand : votre meilleur commercial',
+    image_path: '/images/blog/creation-site-internet.jpg',
     extra_patches: [
-      // Ajouter lien vers /creation-de-site-internet/ dans la conclusion
       {
         find: 'Chez [YK Groupe](/contact/), nous accompagnons',
         replace: 'Chez [YK Groupe](/creation-de-site-internet/), nous accompagnons',
@@ -51,8 +53,8 @@ const PATCHES: ArticlePatch[] = [
     excerpt: 'Découvrez les 7 techniques de SEO local Clermont-Ferrand pour dominer Google Maps et attirer plus de clients qualifiés en Auvergne.',
     meta_description: '7 techniques SEO local Clermont-Ferrand pour dominer Google Maps. Fiche Google Business, citations locales, avis clients — guide pratique pour PME d\'Auvergne.',
     new_h2: 'SEO local Clermont-Ferrand : pourquoi c\'est crucial pour votre entreprise',
+    image_path: '/images/blog/seo-local.jpg',
     extra_patches: [
-      // Ajouter lien vers /strategie-digitale/referencement-seo/ dans la conclusion
       {
         find: 'Vous voulez un **audit SEO gratuit** de votre site ? [Contactez YK Groupe](/contact/)',
         replace: 'Vous voulez un **audit SEO gratuit** de votre site ? Découvrez notre [service SEO local](/strategie-digitale/referencement-seo/) ou [contactez YK Groupe](/contact/)',
@@ -67,6 +69,7 @@ const PATCHES: ArticlePatch[] = [
     excerpt: 'Google Ads Clermont-Ferrand : guide pour créer des campagnes rentables en Auvergne, maîtriser votre budget et éviter les pièges coûteux.',
     meta_description: 'Google Ads Clermont-Ferrand pour TPE/PME en 2025 : budget, ciblage, types de campagnes et ROI expliqués par l\'agence YK Groupe en Auvergne.',
     new_h2: 'Google Ads Clermont-Ferrand : l\'outil publicitaire le plus puissant',
+    image_path: '/images/blog/google-ads.jpg',
   },
   {
     old_slug: 'site-vitrine-ou-ecommerce-quel-choix-auvergne',
@@ -76,8 +79,8 @@ const PATCHES: ArticlePatch[] = [
     excerpt: 'Site vitrine Clermont-Ferrand ou e-commerce : les critères clés pour choisir selon votre activité et budget en Auvergne.',
     meta_description: 'Site vitrine Clermont-Ferrand ou e-commerce : comparatif complet des fonctionnalités, coûts et délais par YK Groupe. Choisissez la bonne solution pour votre PME.',
     new_h2: 'Site vitrine Clermont-Ferrand : la question que se posent 8 entrepreneurs sur 10',
+    image_path: '/images/blog/site-vitrine-ecommerce.jpg',
     extra_patches: [
-      // Dédupliquer les H3 "Ce qu'il est" → distinguer vitrine/ecommerce
       {
         find: '### Ce qu\'il est\n\nUn site vitrine',
         replace: '### Le site vitrine : ce qu\'il est\n\nUn site vitrine',
@@ -102,7 +105,6 @@ const PATCHES: ArticlePatch[] = [
         find: '### Avantages\n- Ventes possibles',
         replace: '### Avantages du site e-commerce\n- Ventes possibles',
       },
-      // Ajouter 2 liens internes vers les pages services
       {
         find: 'Besoin d\'aide pour définir la meilleure stratégie pour votre entreprise à Clermont-Ferrand ? [Contactez YK Groupe](/contact/) pour un échange gratuit sans engagement.',
         replace: 'Consultez notre offre [site vitrine Clermont-Ferrand](/creation-de-site-internet/site-vitrine/) ou [site e-commerce](/creation-de-site-internet/site-e-commerce/) selon vos objectifs. [Contactez YK Groupe](/contact/) pour un échange gratuit sans engagement.',
@@ -117,8 +119,8 @@ const PATCHES: ArticlePatch[] = [
     excerpt: 'Refonte site internet : 5 signes clairs que votre site vous coûte des clients chaque jour. Méthode et conseils pratiques par YK Groupe.',
     meta_description: '5 signaux clairs qui indiquent que votre site internet a besoin d\'une refonte urgente. Coûts, méthode et conseils pratiques par YK Groupe à Clermont-Ferrand.',
     new_h2: 'Refonte site internet : quand un site vieillissant coûte plus cher que sa rénovation',
+    image_path: '/images/blog/refonte-site-internet.jpg',
     extra_patches: [
-      // Ajouter lien SEO dans la section migration SEO
       {
         find: '**4. Vérifiez dans Search Console**',
         replace: 'Pour une [migration SEO](/strategie-digitale/referencement-seo/) réussie :\n\n**4. Vérifiez dans Search Console**',
@@ -133,6 +135,7 @@ const PATCHES: ArticlePatch[] = [
     excerpt: 'Réseaux sociaux PME Auvergne : choisir la bonne plateforme et créer une stratégie rentable à Clermont-Ferrand sans y consacrer trop de temps.',
     meta_description: 'Réseaux sociaux pour les PME d\'Auvergne en 2025 : choisir la bonne plateforme, créer du contenu efficace et mesurer les résultats. Conseils YK Groupe.',
     new_h2: 'Réseaux sociaux PME Auvergne : la promesse et la réalité',
+    image_path: '/images/blog/reseaux-sociaux.jpg',
   },
 ];
 
@@ -170,6 +173,8 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
       meta_description: patch.meta_description,
       content: fixedContent,
       schema_type: 'BlogPosting',
+      featured_image_url: patch.image_path,
+      og_image_url: patch.image_path,
     });
 
     results.push({ slug: patch.slug, status: 'updated' });
