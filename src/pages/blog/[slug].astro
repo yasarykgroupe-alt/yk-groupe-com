@@ -42,9 +42,11 @@ const articleUrl = `${SITE}/blog/${article.slug}/`;
 const pubDate = article.published_at ?? article.created_at;
 const modDate = article.updated_at;
 
-const rawMetaTitle = `${article.title} | YK Groupe`;
-const metaTitle = rawMetaTitle.length > 100 ? `${article.title.slice(0, 86)}… | YK` : rawMetaTitle;
-const metaDesc = (article.meta_description ?? article.excerpt ?? '').slice(0, 200);
+const suffix = ' | YK Groupe';
+const metaTitle = (article.title.length + suffix.length) <= 70
+  ? `${article.title}${suffix}`
+  : article.title.slice(0, 70);
+const metaDesc = (article.meta_description ?? article.excerpt ?? '').slice(0, 165);
 
 const frontmatter: SeoFrontmatter = {
   title: metaTitle,

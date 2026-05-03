@@ -70,6 +70,12 @@ const PATCHES: ArticlePatch[] = [
     meta_description: 'Google Ads Clermont-Ferrand pour TPE/PME en 2025 : budget, ciblage, types de campagnes et ROI expliqués par l\'agence YK Groupe en Auvergne.',
     new_h2: 'Google Ads Clermont-Ferrand : l\'outil publicitaire le plus puissant',
     image_path: '/images/blog/google-ads.jpg',
+    extra_patches: [
+      {
+        find: '**4. Page de destination inadaptée** : envoyer les visiteurs sur votre page d\'accueil générique au lieu d\'une landing page dédiée fait chuter votre taux de conversion de 50 à 70 %.',
+        replace: '**4. Page de destination inadaptée** : envoyer les visiteurs sur votre page d\'accueil générique au lieu d\'une [landing page dédiée](/strategie-digitale/google-ads/) fait chuter votre taux de conversion de 50 à 70 %.',
+      },
+    ],
   },
   {
     old_slug: 'site-vitrine-ou-ecommerce-quel-choix-auvergne',
@@ -136,6 +142,12 @@ const PATCHES: ArticlePatch[] = [
     meta_description: 'Réseaux sociaux pour les PME d\'Auvergne en 2025 : choisir la bonne plateforme, créer du contenu efficace et mesurer les résultats. Conseils YK Groupe.',
     new_h2: 'Réseaux sociaux PME Auvergne : la promesse et la réalité',
     image_path: '/images/blog/reseaux-sociaux.jpg',
+    extra_patches: [
+      {
+        find: 'Avec **37 millions d\'utilisateurs actifs en France**, Facebook reste le réseau le plus populaire toutes tranches d\'âge confondues.',
+        replace: 'Avec **37 millions d\'utilisateurs actifs en France**, Facebook reste le réseau le plus populaire toutes tranches d\'âge confondues. Pour les [PME d\'Auvergne](/strategie-digitale/reseaux-sociaux/), c\'est souvent le point de départ idéal.',
+      },
+    ],
   },
 ];
 
