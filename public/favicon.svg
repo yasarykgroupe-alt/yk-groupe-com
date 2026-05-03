@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <rect width="32" height="32" rx="6" fill="#111111"/>
   <text x="16" y="22" font-family="Montserrat, sans-serif" font-size="14" font-weight="900" text-anchor="middle" fill="#ffffff">YK</text>
-  <path d="M4 28 L28 28" stroke="#B2353B" stroke-width="2" fill="none"/>
+  <path d="M4 28 L28 28" stroke="#0041e9" stroke-width="2" fill="none"/>
 </svg>
