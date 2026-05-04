@@ -104,6 +104,13 @@ const SERVICE_COLOR: Record<string, string> = {
     </div>
   )}
 
+  {dbConfigured && dbError && (
+    <div class="alert alert-warn">
+      <strong>Erreur de chargement des leads</strong> — {dbError}<br/>
+      <small>Exécutez <code>/api/admin/init-db</code> pour créer la table <code>estimator_leads</code> si elle n'existe pas encore.</small>
+    </div>
+  )}
+
   <!-- Cards stats -->
   <div class="estimator-stats">
     <div class="stat-card">

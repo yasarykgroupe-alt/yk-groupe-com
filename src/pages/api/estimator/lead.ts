@@ -171,8 +171,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
   // 4. Save lead — nom formaté à la française : "Yasar KESKIN"
   const formattedName = formatPersonName(data.name);
   const priceLabel = formatPriceLabel(result);
+  let leadSaved = false;
   try {
-    await db
+    const ins = await db
       .prepare(
         `INSERT INTO estimator_leads
            (email, name, phone, service, choices_json, recommended_plan,
@@ -196,9 +197,16 @@ export const POST: APIRoute = async ({ request, locals }) => {
         data.message || null
       )
       .run();
+    leadSaved = (ins.meta?.changes ?? 0) > 0;
+    if (!leadSaved) {
+      logger.warn('estimator_lead_insert_no_changes', { email: data.email, service });
+    }
   } catch (e) {
     logger.error('estimator_lead_insert_error', {
       error: e instanceof Error ? e.message : String(e),
+      email: data.email,
+      service,
+      hint: 'Vérifiez que /api/admin/init-db a été exécuté pour créer la table estimator_leads',
     });
   }
 
