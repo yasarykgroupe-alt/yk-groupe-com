@@ -228,6 +228,7 @@ const SERVICES = [
                     data-theme="auto"
                     data-language="fr"
                     data-size="flexible"
+                    data-execution="execute"
                   />
                   <p class="mt-2 text-xs text-yk-text-muted" aria-live="polite" id="ts-hint">
                     Validez le CAPTCHA ci-dessus pour activer l'envoi.
@@ -474,11 +475,23 @@ const SERVICES = [
   (window as any).ykContactTsReset = () => { _tsToken = ''; syncSubmitBtn(); };
 
   // Init : bouton verrouillé tant que Turnstile n'a pas répondu
-  if (hasTurnstile) syncSubmitBtn();
+  if (hasTurnstile) {
+    syncSubmitBtn();
+    // Execute challenge after callbacks are registered.
+    // data-execution="execute" prevents auto-fire; we retry until the Turnstile API is ready.
+    (function tryExec() {
+      const tsEl = document.querySelector<HTMLElement>('#contact-form .cf-turnstile');
+      if (tsEl && (window as any).turnstile) { (window as any).turnstile.execute(tsEl); }
+      else if (tsEl) { setTimeout(tryExec, 80); }
+    })();
+  }
 
   function resetTurnstile() {
-    const tsEl = document.querySelector('.cf-turnstile');
-    if (tsEl && (window as any).turnstile) (window as any).turnstile.reset(tsEl);
+    const tsEl = document.querySelector<HTMLElement>('#contact-form .cf-turnstile');
+    if (tsEl && (window as any).turnstile) {
+      (window as any).turnstile.reset(tsEl);
+      (window as any).turnstile.execute(tsEl);
+    }
     _tsToken = '';
     syncSubmitBtn();
   }

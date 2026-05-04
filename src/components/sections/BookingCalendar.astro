@@ -125,6 +125,7 @@ const { activeDays, advanceDays, minNoticeHours, services, turnstileSiteKey } = 
               data-theme="light"
               data-language="fr"
               data-size="flexible"
+              data-execution="execute"
             ></div>
             <p id="bk-ts-hint" class="mt-2 text-xs text-yk-text-muted">Validez le CAPTCHA pour confirmer votre rendez-vous.</p>
           </div>
@@ -183,7 +184,13 @@ const { activeDays, advanceDays, minNoticeHours, services, turnstileSiteKey } = 
 
   function resetBkTurnstile() {
     var tsEl = document.querySelector('#bookingForm .cf-turnstile');
-    if (tsEl && window.turnstile) window.turnstile.reset(tsEl);
+    if (tsEl && window.turnstile) {
+      window.turnstile.reset(tsEl);
+      // Re-execute if the form step is currently visible.
+      if (document.getElementById('stepForm').style.display !== 'none') {
+        window.turnstile.execute(tsEl);
+      }
+    }
     _bkTsToken = '';
     syncBkSubmitBtn();
   }
@@ -296,6 +303,12 @@ const { activeDays, advanceDays, minNoticeHours, services, turnstileSiteKey } = 
     var stepForm = document.getElementById('stepForm');
     stepForm.style.display = 'block';
     document.getElementById('summaryText').textContent = fmtFR(selectedDate) + ' à ' + time;
+    // Fire Turnstile challenge now that the form is visible.
+    // data-execution="execute" prevents auto-fire; callbacks were registered on script init.
+    if (hasBkTurnstile) {
+      var tsEl = document.querySelector('#bookingForm .cf-turnstile');
+      if (tsEl && window.turnstile) window.turnstile.execute(tsEl);
+    }
     setTimeout(function() {
       document.getElementById('stepFormTitle')?.focus({ preventScroll: true });
     }, 100);

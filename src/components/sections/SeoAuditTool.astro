@@ -80,6 +80,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
               data-expired-callback="auditTurnstileReset"
               data-theme="light"
               data-size="flexible"
+              data-execution="execute"
             ></div>
             <p id="audit-ts-hint" class="mt-1 text-xs text-yk-text-muted">Validez le CAPTCHA pour lancer l'audit.</p>
             <script is:inline defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
@@ -292,6 +293,17 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
   (window as unknown as Record<string, unknown>).auditTurnstileSet = (t: string) => { auditTurnstileToken = t; syncAuditSubmitBtn(); };
   (window as unknown as Record<string, unknown>).auditTurnstileReset = () => { auditTurnstileToken = ''; syncAuditSubmitBtn(); };
 
+  // Execute challenge after callbacks are registered.
+  // data-execution="execute" prevents auto-fire; we retry until the Turnstile API is ready.
+  if (hasTurnstile) {
+    (function tryExec() {
+      const tsEl = document.getElementById('audit-turnstile');
+      const tsApi = (window as unknown as { turnstile?: { execute: (el: Element) => void } }).turnstile;
+      if (tsEl && tsApi) { tsApi.execute(tsEl); }
+      else if (tsEl) { setTimeout(tryExec, 80); }
+    })();
+  }
+
   const form        = document.getElementById('audit-form')          as HTMLFormElement | null;
   const input       = document.getElementById('audit-url')           as HTMLInputElement | null;
   const submitBtn   = document.getElementById('audit-submit')         as HTMLButtonElement | null;
@@ -434,8 +446,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
     function resetTurnstile(): void {
       const tsEl  = document.getElementById('audit-turnstile');
-      const tsApi = (window as unknown as { turnstile?: { reset: (el: Element) => void } }).turnstile;
-      if (tsApi && tsEl) tsApi.reset(tsEl);
+      const tsApi = (window as unknown as { turnstile?: { reset: (el: Element) => void; execute: (el: Element) => void } }).turnstile;
+      if (tsApi && tsEl) { tsApi.reset(tsEl); tsApi.execute(tsEl); }
       auditTurnstileToken = '';
       syncAuditSubmitBtn();
     }

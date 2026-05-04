@@ -249,6 +249,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
                   data-expired-callback={`${id}TurnstileReset`}
                   data-theme="light"
                   data-size="flexible"
+                  data-execution="execute"
                 ></div>
                 <p id={`${id}-ts-hint`} class="mt-1 text-xs text-yk-text-muted">Validez le CAPTCHA pour recevoir votre estimation.</p>
                 <script is:inline defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
@@ -717,7 +718,13 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       [stepService, stepQuestion, stepContact, stepResult].forEach((s) => s?.classList.add('hidden'));
       const map = { service: stepService, question: stepQuestion, contact: stepContact, result: stepResult };
       map[step]?.classList.remove('hidden');
-      if (step === 'contact') syncContactSubmitBtn();
+      if (step === 'contact') {
+        syncContactSubmitBtn();
+        // Fire challenge now that form is visible and callbacks are already registered.
+        // data-execution="execute" prevents auto-fire; we trigger explicitly here.
+        const tsEl = document.getElementById(`${id}-turnstile`);
+        if (hasTurnstile && tsEl && (window as any).turnstile) (window as any).turnstile.execute(tsEl);
+      }
 
       // Progress bar visible uniquement sur question + contact
       if (step === 'question' || step === 'contact') {
@@ -996,7 +1003,11 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     function resetTurnstile(): void {
       const tsEl = document.getElementById(`${id}-turnstile`);
       const tsApi = (window as any).turnstile;
-      if (tsApi && tsEl) tsApi.reset(tsEl);
+      if (tsApi && tsEl) {
+        tsApi.reset(tsEl);
+        // Re-execute immediately if the contact step is still visible.
+        if (!stepContact?.classList.contains('hidden')) tsApi.execute(tsEl);
+      }
       turnstileToken = '';
       syncContactSubmitBtn();
     }
