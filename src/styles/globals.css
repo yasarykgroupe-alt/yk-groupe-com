@@ -625,12 +625,37 @@
 }
 
 /* ══════════════════════════════════════════════════════════
-   MOBILE — désactive les animations coûteuses sur GPU mobile
-   Les orbes Hero (orb-drift) sont des radial-gradient plein écran :
-   deux layers GPU simultanés épuisent la mémoire graphique mobile.
+   MOBILE ≤ 767px — désactive TOUTES les animations GPU coûteuses.
+   Les animations continues (orbes, particules, aurora, border-spin)
+   épuisent la mémoire graphique mobile et provoquent des chutes de
+   FPS (15-20 FPS observés sur iPhone SE, Android mid-range).
+   filter:blur() force un recomposite GPU à chaque frame — désactivé
+   sur les éléments décoratifs CtaBand / Footer.
    ══════════════════════════════════════════════════════════ */
 @media (max-width: 767px) {
-  .yk-hero-orb { animation: none !important; }
+  /* Animations continues — arrêt complet */
+  .yk-hero-orb,
+  .yk-aurora,
+  .yk-particle-a,
+  .yk-particle-b,
+  .yk-particle-c { animation: none !important; }
+
+  /* CtaBand — 3 spans décoratifs avec breathe + blur inline-style */
+  .yk-cta-band span[aria-hidden] {
+    animation: none !important;
+    filter: none !important;
+  }
+  /* Border gradient animé CtaBand (::before cta-border-spin) */
+  .yk-cta-band::before { animation: none !important; }
+
+  /* filter:brightness() sur boutons force recomposite GPU sur chaque touch */
+  .yk-btn-primary:hover,
+  [data-theme="dark"] .yk-btn-primary:hover { filter: none; }
+
+  /* data-reveal — transition raccourcie pour scroll plus fluide */
+  [data-reveal] { transition-duration: 0.18s !important; }
+  [data-reveal-delay="5"] { transition-delay: 0.12s; }
+  [data-reveal-delay="6"] { transition-delay: 0.16s; }
 }
 
 /* ══════════════════════════════════════════════════════════
