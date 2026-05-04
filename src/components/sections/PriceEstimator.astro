@@ -372,12 +372,17 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--yk-accent) 20%, transparent),
                 0 6px 16px color-mix(in srgb, var(--yk-accent) 14%, transparent);
   }
+  /* ── Bouton option (radio personnalisé) ──
+     Hiérarchie visuelle : non sélectionné = neutre clair / sélectionné = fond
+     accent SOLIDE blanc + ring + check (style aligné sur BookingCalendar). */
   .estimator-option-btn {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 14px;
     width: 100%;
-    padding: 16px 20px;
+    padding: 18px 22px;
+    padding-right: 56px;
     border: 2px solid var(--yk-border);
     border-radius: 14px;
     background: var(--yk-surface-2);
@@ -386,28 +391,40 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     font-weight: 600;
     text-align: left;
     cursor: pointer;
-    transition: all 0.18s ease;
-    min-height: 56px;
+    transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease, color 0.18s ease;
+    min-height: 60px;
   }
   .estimator-option-btn:hover {
-    border-color: color-mix(in srgb, var(--yk-accent) 50%, var(--yk-border));
+    border-color: color-mix(in srgb, var(--yk-accent) 60%, var(--yk-border));
     background: var(--yk-surface);
     transform: translateY(-1px);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--yk-accent) 8%, transparent);
+  }
+  .estimator-option-btn:focus-visible {
+    outline: 2px solid var(--yk-accent);
+    outline-offset: 2px;
   }
   .estimator-option-btn:active { transform: translateY(0); }
+
+  /* État sélectionné : fond accent SOLIDE + texte blanc — distinction maximale */
   .estimator-option-btn[data-active="true"] {
     border-color: var(--yk-accent);
-    background: linear-gradient(135deg,
-      color-mix(in srgb, var(--yk-accent) 6%, var(--yk-surface)) 0%,
-      color-mix(in srgb, var(--yk-accent) 14%, var(--yk-surface)) 100%);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--yk-accent) 22%, transparent),
-                0 6px 16px color-mix(in srgb, var(--yk-accent) 14%, transparent);
+    background: var(--yk-accent);
+    color: #ffffff;
     transform: translateY(-1px);
-    color: var(--yk-text);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--yk-accent) 22%, transparent),
+                0 10px 24px color-mix(in srgb, var(--yk-accent) 32%, transparent);
   }
   .estimator-option-btn[data-active="true"] .estimator-option-label {
-    color: var(--yk-accent);
+    color: #ffffff;
     font-weight: 700;
+  }
+  .estimator-option-btn[data-active="true"] .estimator-option-radio {
+    border-color: #ffffff;
+    background: rgba(255,255,255,0.18);
+  }
+  .estimator-option-btn[data-active="true"] .estimator-option-radio::after {
+    background: #ffffff;
   }
   .estimator-option-btn[data-active="true"] .estimator-option-radio {
     border-color: var(--yk-accent);
@@ -425,29 +442,51 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     flex-shrink: 0;
     border: 2px solid var(--yk-border-2);
     border-radius: 50%;
     background: var(--yk-surface);
-    transition: all 0.18s ease;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .estimator-option-radio::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    transition: width 0.18s ease, height 0.18s ease;
+  }
+  .estimator-option-btn[data-active="true"] .estimator-option-radio::after {
+    width: 10px;
+    height: 10px;
   }
   .estimator-option-label {
     flex: 1;
+    line-height: 1.3;
   }
+  /* Check icon en absolute à droite du bouton — toujours présent à la même
+     position pour éviter le layout shift sélection/désélection. Visible
+     uniquement quand actif. */
   .estimator-option-check {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-    color: var(--yk-accent);
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    width: 24px;
+    height: 24px;
+    transform: translateY(-50%) scale(0.6);
+    color: #ffffff;
+    background: rgba(255,255,255,0.22);
+    border-radius: 50%;
+    padding: 4px;
+    box-sizing: border-box;
     opacity: 0;
-    transform: scale(0.7);
     transition: opacity 0.18s ease, transform 0.18s ease;
   }
   .estimator-option-btn[data-active="true"] .estimator-option-check {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(-50%) scale(1);
   }
 
   /* ── Input number (pages, produits, mots-clés) ── */

@@ -26,3 +26,31 @@ export function formatDateFr(iso: string | null | undefined): string {
   if (!iso) return '';
   return new Intl.DateTimeFormat('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(iso));
 }
+
+/**
+ * Formate un nom de personne selon la convention française :
+ *   - Prénom : capitalisation (1ère lettre de chaque sous-mot, séparé par "-")
+ *   - Nom de famille : tout en MAJUSCULES
+ *
+ * Le 1er mot est considéré comme prénom, le reste comme nom.
+ * Gère les prénoms composés ("Jean-Pierre dupont" → "Jean-Pierre DUPONT").
+ *
+ * @example
+ *   formatPersonName("yasar keskin")        // "Yasar KESKIN"
+ *   formatPersonName("YASAR KESKIN")        // "Yasar KESKIN"
+ *   formatPersonName("jean-pierre dupont")  // "Jean-Pierre DUPONT"
+ *   formatPersonName("marie de la tour")    // "Marie DE LA TOUR"
+ *   formatPersonName("yasar")               // "Yasar"
+ */
+export function formatPersonName(raw: string): string {
+  const trimmed = raw.trim().replace(/\s+/g, ' ');
+  if (!trimmed) return '';
+  const parts = trimmed.split(' ');
+  const firstName = parts[0]
+    .split('-')
+    .map((p) => (p ? p.charAt(0).toUpperCase() + p.slice(1).toLowerCase() : p))
+    .join('-');
+  if (parts.length === 1) return firstName;
+  const lastName = parts.slice(1).join(' ').toUpperCase();
+  return `${firstName} ${lastName}`;
+}

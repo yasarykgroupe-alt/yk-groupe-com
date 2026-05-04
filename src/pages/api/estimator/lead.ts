@@ -6,12 +6,44 @@ import { Resend } from 'resend';
 import { getDb } from '@lib/db';
 import { logger } from '@lib/logger';
 import { checkOrigin, checkRateLimit, escapeHtml } from '@lib/security';
+import { formatPersonName } from '@lib/utils';
 import {
   estimate,
   SERVICE_LABELS,
   type EstimatorService,
   type EstimateResult,
 } from '@lib/estimator-classifier';
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  Map des question_keys → labels FR lisibles. Utilisé pour traduire les
+//  clés techniques dans le récap email (côté prospect + équipe).
+//
+//  Synchroniser avec init-db.ts si tu ajoutes/modifies des questions.
+// ─────────────────────────────────────────────────────────────────────────────
+const CHOICE_LABELS: Record<string, string> = {
+  // Site vitrine
+  pages_count: 'Nombre de pages',
+  has_blog: 'Blog intégré',
+  has_analytics: 'Analytics + GMB',
+  has_member_area: 'Espace membre',
+  has_api_integrations: 'Intégrations tierces',
+  // Site e-commerce
+  products_count: 'Nombre de produits',
+  has_marketing: 'Email marketing + filtres',
+  has_multi_payment: 'Multi-paiement',
+  has_erp: 'Connexion ERP/CRM',
+  is_b2b: 'B2B / abonnements',
+  // SEO
+  keywords_count: 'Mots-clés ciblés',
+  content_freq: 'Contenus / mois',
+  needs_link_building: 'Link building',
+  needs_pr: 'Relations presse',
+  geo_scope: 'Périmètre géographique',
+};
+
+function labelForChoice(key: string): string {
+  return CHOICE_LABELS[key] ?? key;
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  POST /api/estimator/lead — capture lead + calcule prix mathématique.
@@ -131,7 +163,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
     /* fail-soft : pas de features dans le récap */
   }
 
-  // 4. Save lead
+  // 4. Save lead — nom formaté à la française : "Yasar KESKIN"
+  const formattedName = formatPersonName(data.name);
   const priceLabel = formatPriceLabel(result);
   try {
     await db
@@ -144,7 +177,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       )
       .bind(
         data.email,
-        data.name,
+        formattedName,
         data.phone || null,
         service,
         JSON.stringify(data.choices),
@@ -179,7 +212,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
         to: data.email,
         replyTo: emailTo,
         subject: `Votre estimation YK Groupe — ${serviceLabel} (${result.plan})`,
-        html: renderProspectEmail({ name: data.name, serviceLabel, result, priceLabel, features, choices: data.choices }),
+        html: renderProspectEmail({ name: formattedName, serviceLabel, result, priceLabel, features, choices: data.choices }),
       });
     } catch (e) {
       logger.error('estimator_prospect_email_error', { error: e instanceof Error ? e.message : String(e) });
@@ -190,8 +223,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
         from: emailFrom,
         to: emailTo,
         replyTo: data.email,
-        subject: `[Estimateur] ${data.name} — ${serviceLabel} → ${result.plan} (${priceLabel})`,
-        html: renderTeamNotifEmail({ name: data.name, email: data.email, phone: data.phone, serviceLabel, result, priceLabel, message: data.message, choices: data.choices }),
+        subject: `[Estimateur] ${formattedName} — ${serviceLabel} → ${result.plan} (${priceLabel})`,
+        html: renderTeamNotifEmail({ name: formattedName, email: data.email, phone: data.phone, serviceLabel, result, priceLabel, message: data.message, choices: data.choices }),
       });
     } catch (e) {
       logger.error('estimator_team_email_error', { error: e instanceof Error ? e.message : String(e) });
@@ -241,9 +274,24 @@ interface ProspectEmailData {
   choices: Record<string, string>;
 }
 
-// SVG logo inline brand YK Groupe (compact ~560 bytes — compatible Gmail/Apple Mail).
-// Outlook desktop ne rend pas SVG → on ajoute un fallback texte stylé.
-const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 50" width="180" height="42" role="img" aria-label="YK Groupe"><rect width="44" height="44" x="3" y="3" rx="10" fill="#0047FF"/><text x="25" y="33" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="20" font-weight="900" fill="#fff">YK</text><text x="58" y="23" font-family="Arial,sans-serif" font-size="13" font-weight="800" fill="#0A0E27" letter-spacing="0.5">YK GROUPE</text><text x="58" y="38" font-family="Arial,sans-serif" font-size="10" fill="#5E6480">Agence digitale Auvergne</text></svg>`;
+// Logo HTML table (universel, fonctionne dans Gmail/Outlook/Apple Mail/Yahoo —
+// SVG inline était strippé par certains clients en concaténant les <text> sans
+// séparation, produisant "YKYK GROUPEAgence digitale Auvergne"). La table-based
+// approach est la convention emails brand.
+const LOGO_HTML = `
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;border-collapse:collapse;">
+  <tr>
+    <td style="vertical-align:middle;padding-right:12px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+        <tr><td style="background:#0047FF;width:46px;height:46px;border-radius:10px;text-align:center;vertical-align:middle;color:#ffffff;font-weight:900;font-size:20px;font-family:Arial,Helvetica,sans-serif;letter-spacing:0.5px;line-height:46px;">YK</td></tr>
+      </table>
+    </td>
+    <td style="vertical-align:middle;text-align:left;">
+      <div style="font-size:14px;font-weight:800;color:#0A0E27;letter-spacing:0.6px;font-family:Arial,Helvetica,sans-serif;line-height:1.2;">YK GROUPE</div>
+      <div style="font-size:11px;color:#5E6480;font-family:Arial,Helvetica,sans-serif;margin-top:2px;line-height:1.2;">Agence digitale Auvergne</div>
+    </td>
+  </tr>
+</table>`;
 
 function renderProspectEmail(d: ProspectEmailData): string {
   const breakdownHtml = renderBreakdownHtml(d.result, d.priceLabel);
@@ -251,7 +299,7 @@ function renderProspectEmail(d: ProspectEmailData): string {
     .map((f) => `<li style="margin:6px 0;color:#3B4168;line-height:1.5;">${escapeHtml(f)}</li>`)
     .join('');
   const choicesHtml = Object.entries(d.choices)
-    .map(([k, v]) => `<tr><td style="padding:6px 12px;color:#5E6480;border-bottom:1px solid #E5E7EE;font-size:12px;">${escapeHtml(k)}</td><td style="padding:6px 12px;color:#0A0E27;font-weight:600;border-bottom:1px solid #E5E7EE;font-size:13px;">${escapeHtml(v)}</td></tr>`)
+    .map(([k, v]) => `<tr><td style="padding:6px 12px;color:#5E6480;border-bottom:1px solid #E5E7EE;font-size:12px;">${escapeHtml(labelForChoice(k))}</td><td style="padding:6px 12px;color:#0A0E27;font-weight:600;border-bottom:1px solid #E5E7EE;font-size:13px;">${escapeHtml(v)}</td></tr>`)
     .join('');
 
   return `<!DOCTYPE html>
@@ -259,9 +307,9 @@ function renderProspectEmail(d: ProspectEmailData): string {
 <head><meta charset="utf-8"><title>Votre estimation YK Groupe</title></head>
 <body style="margin:0;background:#F6F7FB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0A0E27;">
   <div style="max-width:600px;margin:0 auto;padding:32px 24px;">
-    <!-- Header brand : logo + tagline (couleurs YK Groupe) -->
-    <div style="background:#fff;padding:24px 32px 0;border-radius:16px 16px 0 0;border:1px solid #E5E7EE;border-bottom:0;">
-      ${LOGO_SVG}
+    <!-- Header brand : logo centré -->
+    <div style="background:#fff;padding:28px 32px 24px;border-radius:16px 16px 0 0;border:1px solid #E5E7EE;border-bottom:0;text-align:center;">
+      ${LOGO_HTML}
     </div>
     <div style="background:linear-gradient(135deg,#0047FF 0%,#1d4ed8 100%);padding:28px 32px;text-align:center;border-left:1px solid #E5E7EE;border-right:1px solid #E5E7EE;">
       <h1 style="margin:0;color:#fff;font-size:22px;font-weight:800;letter-spacing:-0.3px;">Votre estimation est prête ✨</h1>
@@ -313,7 +361,7 @@ function renderProspectEmail(d: ProspectEmailData): string {
       <p style="margin:0 0 6px;">
         <strong style="color:#0A0E27;">YK Groupe</strong> — Agence digitale Auvergne
       </p>
-      <p style="margin:0 0 4px;">2 rue de l'industrie, 63360 Gerzat</p>
+      <p style="margin:0 0 4px;">61 Rue des Martyrs, 63360 Gerzat</p>
       <p style="margin:0;">
         <a href="https://yk-groupe.com" style="color:#0047FF;text-decoration:none;font-weight:600;">yk-groupe.com</a>
         &nbsp;·&nbsp;
@@ -362,7 +410,7 @@ interface TeamNotifEmailData {
 
 function renderTeamNotifEmail(d: TeamNotifEmailData): string {
   const choicesHtml = Object.entries(d.choices)
-    .map(([k, v]) => `<tr><td style="padding:6px 12px;color:#5E6480;border-bottom:1px solid #E5E7EE;font-size:12px;">${escapeHtml(k)}</td><td style="padding:6px 12px;color:#0A0E27;font-weight:600;border-bottom:1px solid #E5E7EE;font-size:13px;">${escapeHtml(v)}</td></tr>`)
+    .map(([k, v]) => `<tr><td style="padding:6px 12px;color:#5E6480;border-bottom:1px solid #E5E7EE;font-size:12px;">${escapeHtml(labelForChoice(k))}</td><td style="padding:6px 12px;color:#0A0E27;font-weight:600;border-bottom:1px solid #E5E7EE;font-size:13px;">${escapeHtml(v)}</td></tr>`)
     .join('');
   const breakdownHtml = renderBreakdownHtml(d.result, d.priceLabel);
 
@@ -371,7 +419,7 @@ function renderTeamNotifEmail(d: TeamNotifEmailData): string {
 <body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0A0E27;background:#F6F7FB;">
   <div style="max-width:600px;margin:0 auto;padding:24px;">
     <div style="background:#fff;border-radius:12px;padding:28px;border:1px solid #E5E7EE;">
-      <div style="margin:0 0 16px;text-align:left;">${LOGO_SVG}</div>
+      <div style="margin:0 0 20px;text-align:center;">${LOGO_HTML}</div>
       <h2 style="margin:0 0 4px;color:#0047FF;font-size:18px;">🎯 Nouveau lead — Estimateur</h2>
       <p style="margin:0 0 20px;font-size:13px;color:#5E6480;">${escapeHtml(d.serviceLabel)} → <strong>${escapeHtml(d.result.plan)}</strong> · <strong>${escapeHtml(d.priceLabel)}</strong>${d.result.discountPct > 0 ? ` (incl. -${d.result.discountPct}% effort)` : ''}${d.result.needsExpertReview ? ' · ⚠️ projet ambitieux à affiner' : ''}</p>
 
