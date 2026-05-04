@@ -21,8 +21,10 @@ export default {
         // syntaxe slash `rgb(R G B / A)` qui produirait `rgb(0, 71, 255 / 1)`
         // — invalide → bouton sans fond. La fonction force le format rgba(…, A)
         // compatible avec la variable existante (et les classes /opacity).
-        'yk-accent': ({ opacityValue = '1' }: { opacityValue?: string }) =>
-          `rgba(var(--yk-accent-rgb), ${opacityValue})`,
+        // Cast nécessaire : Tailwind 3 supporte les fonctions à runtime mais
+        // son type RecursiveKeyValuePair n'autorise que string en TS.
+        'yk-accent': (({ opacityValue = '1' }: { opacityValue?: string }) =>
+          `rgba(var(--yk-accent-rgb), ${opacityValue})`) as unknown as string,
         'yk-error':         'var(--yk-error)',
         'yk-error-bg':      'var(--yk-error-bg)',
         'yk-error-border':  'var(--yk-error-border)',
