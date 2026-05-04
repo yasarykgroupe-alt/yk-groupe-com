@@ -30,10 +30,13 @@ export default defineConfig({
   trailingSlash: 'always',
   build: {
     format: 'directory',
-    // 'auto' : inline les feuilles de style légères (<4 KB) dans <head>, externalise
-    // le reste. 'always' faisait gonfler le HTML à 120+ KB (trop grand, cible 80KB).
-    // Tailwind compilé chargé via <link> (cache HTTP réutilisable cross-pages).
-    inlineStylesheets: 'auto',
+    // 'always' : inline TOUS les CSS Astro dans <style> du <head>.
+    // Élimine la critical request chain HTML → CSS (780ms render-blocking
+    // détecté par Lighthouse sur les pages géo).
+    // Mesure 2026-05-04 : geo page = 170 KB raw / 30 KB gzip / 24 KB brotli q11.
+    // Reste largement sous la cible CLAUDE.md (80 KB délivré). Tailwind compresse
+    // exceptionnellement bien grâce aux classes utilitaires répétées.
+    inlineStylesheets: 'always',
   },
   vite: {
     css: {
