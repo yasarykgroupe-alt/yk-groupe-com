@@ -3,6 +3,7 @@ export const prerender = false;
 import type { APIRoute } from 'astro';
 import { isAdmin } from '@lib/admin-auth';
 import { checkOrigin } from '@lib/security';
+import { getDb } from '@lib/db';
 import { logger } from '@lib/logger';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -52,8 +53,8 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
     return json({ error: 'Origine non autorisée' }, 403);
   }
 
-  const db = locals.runtime?.env?.DB;
-  if (!db) return json({ error: 'D1 non configuré — ajoutez le binding DB dans Cloudflare Pages.' }, 503);
+  let db: D1Database;
+  try { db = getDb(locals); } catch { return json({ error: 'D1 non configuré — ajoutez le binding DB dans Cloudflare Pages.' }, 503); }
 
   try {
     await db.batch(MIGRATION.map((sql) => db.prepare(sql)));
