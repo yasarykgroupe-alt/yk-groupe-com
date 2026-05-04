@@ -45,7 +45,7 @@ export async function sendBookingEmails(p: BookingEmailParams): Promise<void> {
     <img src="${SITE_URL}/images/logo-yk-groupe-white.svg" alt="YK Groupe" height="56" style="display:block"/>
   </div>
 
-  <h2 style="color:#00E0FF;font-size:22px;margin:0 0 8px">Rendez-vous confirmé ✅</h2>
+  <h2 style="color:#0047FF;font-size:22px;margin:0 0 8px">Rendez-vous confirmé ✅</h2>
   <p style="color:#C9CCE0;font-size:14px;margin:0 0 28px">
     Bonjour ${escapeHtml(p.clientName)},<br/>
     Votre rendez-vous avec YK Groupe est bien enregistré. On vous attend !
@@ -71,9 +71,9 @@ export async function sendBookingEmails(p: BookingEmailParams): Promise<void> {
 
   <p style="color:#8A8FAA;font-size:13px;line-height:1.6">
     Besoin d'annuler ou de reporter ?<br/>
-    <a href="${cancelUrl}" style="color:#00E0FF">Annuler ce rendez-vous</a>
+    <a href="${cancelUrl}" style="color:#0047FF">Annuler ce rendez-vous</a>
     &nbsp;·&nbsp;
-    <a href="mailto:contact@yk-groupe.com" style="color:#00E0FF">Nous contacter</a>
+    <a href="mailto:contact@yk-groupe.com" style="color:#0047FF">Nous contacter</a>
   </p>
 
   <hr style="border:none;border-top:1px solid #22253A;margin:28px 0"/>
@@ -91,7 +91,7 @@ export async function sendBookingEmails(p: BookingEmailParams): Promise<void> {
     subject: `📅 Nouveau RDV — ${p.clientName} · ${formattedDate} à ${p.time}`,
     html: `
 <div style="font-family:sans-serif;max-width:600px;margin:0 auto">
-  <h2 style="color:#00E0FF">Nouveau rendez-vous 📅</h2>
+  <h2 style="color:#0047FF">Nouveau rendez-vous 📅</h2>
   <table style="width:100%;border-collapse:collapse;font-size:14px">
     <tr><td style="padding:6px 0;font-weight:bold;width:120px">Client :</td><td>${escapeHtml(p.clientName)}</td></tr>
     <tr><td style="padding:6px 0;font-weight:bold">Email :</td><td><a href="mailto:${escapeHtml(p.clientEmail)}">${escapeHtml(p.clientEmail)}</a></td></tr>
@@ -101,7 +101,7 @@ export async function sendBookingEmails(p: BookingEmailParams): Promise<void> {
     ${p.message ? `<tr><td style="padding:6px 0;font-weight:bold;vertical-align:top">Message :</td><td style="white-space:pre-wrap">${escapeHtml(p.message)}</td></tr>` : ''}
   </table>
   <p style="margin-top:20px">
-    <a href="${SITE_URL}/v9ex67b/" style="background:#00E0FF;color:#07080D;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700">Voir dans l'admin →</a>
+    <a href="${SITE_URL}/v9ex67b/" style="background:#0047FF;color:#FFFFFF;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700">Voir dans l'admin →</a>
   </p>
 </div>`,
   });

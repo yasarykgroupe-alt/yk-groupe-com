@@ -111,14 +111,34 @@ const staticTestimonials = [
       </a>
     </div>
 
-    {/* Widget Trustindex (avis Google live, mis à jour 24-48h) — opt-in via env var */}
+    {/* Widget Trustindex (avis Google live, mis à jour 24-48h) — opt-in via env var.
+        Lazy-load via IntersectionObserver : le script externe n'est injecté qu'à
+        l'apparition de la section dans le viewport (rootMargin 200px pour pré-charger). */}
     {trustindexWidgetId ? (
-      <div>
-        <script
-          is:inline
-          defer
-          src={`https://cdn.trustindex.io/loader.js?${trustindexWidgetId}`}
-        ></script>
+      <div id="yk-trustindex-mount" data-widget-id={trustindexWidgetId}>
+        <script is:inline define:vars={{ trustindexWidgetId }}>
+          (function () {
+            var mount = document.getElementById('yk-trustindex-mount');
+            if (!mount) return;
+            var loaded = false;
+            function loadTrustindex() {
+              if (loaded) return;
+              loaded = true;
+              var s = document.createElement('script');
+              s.src = 'https://cdn.trustindex.io/loader.js?' + trustindexWidgetId;
+              s.defer = true;
+              document.head.appendChild(s);
+            }
+            if ('IntersectionObserver' in window) {
+              var obs = new IntersectionObserver(function (entries) {
+                if (entries[0].isIntersecting) { loadTrustindex(); obs.disconnect(); }
+              }, { rootMargin: '200px' });
+              obs.observe(mount);
+            } else {
+              loadTrustindex();
+            }
+          })();
+        </script>
       </div>
     ) : (
       /* Grille de témoignages statiques — fallback premium si Trustindex non configuré */

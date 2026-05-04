@@ -85,7 +85,8 @@ const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
          feel premium, plus moderne que la barre full-width. -->
     <div
       id="sticky-cta"
-      class="fixed bottom-3 left-3 right-3 z-40 md:hidden translate-y-[calc(100%+1rem)] transition-transform duration-300"
+      class="fixed bottom-3 left-3 right-3 z-40 md:hidden transition-opacity duration-300 motion-reduce:transition-none"
+      style="opacity:0;pointer-events:none;"
       aria-hidden="true"
     >
       <div class="rounded-2xl border border-gray-100 bg-white px-3 py-2.5 flex items-center gap-2.5 shadow-[0_8px_24px_rgba(10,14,39,0.18),0_2px_6px_rgba(10,14,39,0.06)]">
@@ -118,13 +119,13 @@ const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 
   if (stickyCta && onSkipPage) {
     stickyCta.remove();
-  } else if (stickyCta && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const HIDDEN_CLASS = 'translate-y-[calc(100%+1rem)]';
+  } else if (stickyCta) {
     const show = () => {
       const scrolled = window.scrollY > 400;
       const nearBottom = window.scrollY + window.innerHeight >= document.body.scrollHeight - 100;
       const visible = scrolled && !nearBottom;
-      stickyCta.classList.toggle(HIDDEN_CLASS, !visible);
+      stickyCta.style.opacity = visible ? '1' : '0';
+      stickyCta.style.pointerEvents = visible ? 'auto' : 'none';
       stickyCta.setAttribute('aria-hidden', String(!visible));
       stickyCta.querySelectorAll('a').forEach(a => {
         a.setAttribute('tabindex', visible ? '0' : '-1');

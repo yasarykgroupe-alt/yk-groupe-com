@@ -117,7 +117,14 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     ></div>
 
     <!-- ── Résultats ── -->
-    <div id="audit-result" hidden class="mx-auto mt-10 max-w-4xl">
+    <div
+      id="audit-result"
+      hidden
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      class="mx-auto mt-10 max-w-4xl"
+    >
 
       <!-- Bandeau URL -->
       <div class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-yk-border bg-yk-surface px-4 py-3 shadow-sm">

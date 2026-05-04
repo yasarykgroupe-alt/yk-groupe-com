@@ -154,7 +154,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   <div style="text-align:center;margin-bottom:32px">
     <img src="${import.meta.env.PUBLIC_SITE_URL ?? 'https://yk-groupe.com'}/images/logo-yk-groupe-white.svg" alt="YK Groupe" height="56" style="display:block;margin:0 auto"/>
   </div>
-  <h2 style="color:#00E0FF;font-size:20px;margin:0 0 8px">Message bien reçu ✅</h2>
+  <h2 style="color:#0047FF;font-size:20px;margin:0 0 8px">Message bien reçu ✅</h2>
   <p style="color:#C9CCE0;font-size:14px;line-height:1.7;margin:0 0 24px">
     Bonjour ${escapeHtml(name)},<br/><br/>
     Merci pour votre message. Notre équipe reviendra vers vous <strong style="color:#F4F5FA">sous 24h</strong> (jours ouvrés).
@@ -165,7 +165,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   </div>
   <p style="color:#8A8FAA;font-size:13px;line-height:1.6;margin:0 0 24px">
     En attendant, vous pouvez consulter nos réalisations ou nous appeler directement :<br/>
-    <a href="tel:+33635061066" style="color:#00E0FF">06 35 06 10 66</a>
+    <a href="tel:+33635061066" style="color:#0047FF">06 35 06 10 66</a>
   </p>
   <hr style="border:none;border-top:1px solid #22253A;margin:24px 0"/>
   <p style="font-size:12px;color:#8A8FAA;text-align:center;margin:0">

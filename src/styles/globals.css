@@ -638,3 +638,18 @@
     transform: none !important;
   }
 }
+
+/* ════════════════════════════════════════════════════════════════════
+   prefers-reduced-motion — désactive toutes les animations CSS pour les
+   utilisateurs qui activent la préférence système. Couvre les animations
+   custom du site (yk-particle*, yk-aurora, orb-drift, hero-fade-in*, etc.)
+   sans toucher aux composants qui gèrent déjà la préférence en JS.
+   ════════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
