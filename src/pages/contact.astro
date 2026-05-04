@@ -218,7 +218,25 @@ const SERVICES = [
               </div>
 
               {turnstileSiteKey && (
-                <div class="overflow-hidden max-w-full" role="group" aria-label="CAPTCHA anti-spam — cochez la case pour valider votre message">
+                <div class="overflow-hidden max-w-full" role="group" aria-label="CAPTCHA anti-spam">
+                  {/* Callback inline synchrone — exécuté avant le script Turnstile (defer) */}
+                  <script is:inline>
+                    window.__contactTsToken = '';
+                    window.ykContactTsOk = function(t) {
+                      window.__contactTsToken = t;
+                      var btn  = document.getElementById('submit-btn');
+                      var hint = document.getElementById('ts-hint');
+                      if (btn)  { btn.disabled = false; btn.removeAttribute('aria-disabled'); }
+                      if (hint) hint.style.display = 'none';
+                    };
+                    window.ykContactTsReset = function() {
+                      window.__contactTsToken = '';
+                      var btn  = document.getElementById('submit-btn');
+                      var hint = document.getElementById('ts-hint');
+                      if (btn)  { btn.disabled = true; btn.setAttribute('aria-disabled', 'true'); }
+                      if (hint) hint.style.display = '';
+                    };
+                  </script>
                   <div
                     class="cf-turnstile"
                     data-sitekey={turnstileSiteKey}
@@ -228,7 +246,6 @@ const SERVICES = [
                     data-theme="light"
                     data-language="fr"
                     data-size="flexible"
-                    data-execution="execute"
                   />
                   <p class="mt-2 text-xs text-yk-text-muted" aria-live="polite" id="ts-hint">
                     Validez le CAPTCHA ci-dessus pour activer l'envoi.
@@ -455,53 +472,22 @@ const SERVICES = [
   const btnSpinner = document.getElementById('btn-spinner');
   const formSuccess = document.getElementById('form-success');
   const formError = document.getElementById('form-error');
-  const tsHint = document.getElementById('ts-hint');
 
   // ─── Turnstile token management ────────────────────────────────────────────
-  // .cf-turnstile est présent uniquement si PUBLIC_TURNSTILE_SITE_KEY est définie.
-  const hasTurnstile = !!document.querySelector('.cf-turnstile');
-  let _tsToken = '';
-
-  function syncSubmitBtn() {
-    if (!submitBtn) return;
-    const locked = hasTurnstile && !_tsToken;
-    submitBtn.disabled = locked;
-    submitBtn.setAttribute('aria-disabled', String(locked));
-    if (tsHint) tsHint.style.display = locked ? '' : 'none';
-  }
-
-  // Callbacks globaux requis par l'API Cloudflare Turnstile (attributs data-callback).
-  // Enregistrés ici — avec data-execution="execute" le défi ne se déclenche QUE
-  // quand l'utilisateur clique sur la checkbox, donc toujours après le chargement du module.
-  (window as any).ykContactTsOk = (token: string) => { _tsToken = token; syncSubmitBtn(); };
-  (window as any).ykContactTsReset = () => { _tsToken = ''; syncSubmitBtn(); };
-
-  // Bouton verrouillé jusqu'à la validation Turnstile
-  if (hasTurnstile) {
-    syncSubmitBtn();
-    // Rendre le widget visible au premier focus sur n'importe quel champ du formulaire
-    document.getElementById('contact-form')?.addEventListener('focusin', () => {
-      const tsEl = document.querySelector<HTMLElement>('#contact-form .cf-turnstile');
-      const tsApi = (window as any).turnstile;
-      if (tsEl && tsApi) tsApi.execute(tsEl);
-    }, { once: true });
-  }
+  // Token géré par le script is:inline (synchrone, avant Turnstile) — lecture seule ici
+  const hasTurnstile = !!document.querySelector('#contact-form .cf-turnstile');
+  const getTsToken = () => (window as any).__contactTsToken as string ?? '';
 
   function resetTurnstile() {
     const tsEl = document.querySelector<HTMLElement>('#contact-form .cf-turnstile');
     const tsApi = (window as any).turnstile;
-    if (tsEl && tsApi) {
-      tsApi.reset(tsEl);
-      tsApi.execute(tsEl);
-    }
-    _tsToken = '';
-    syncSubmitBtn();
+    if (tsEl && tsApi) tsApi.reset(tsEl);
+    // Le script inline remet __contactTsToken = '' via data-expired-callback / data-error-callback
   }
 
   function setLoading(loading: boolean) {
     if (!submitBtn || !btnLabel || !btnArrow || !btnSpinner) return;
-    // En chargement : toujours désactivé. Sinon : respecte l'état Turnstile.
-    submitBtn.disabled = loading || (hasTurnstile && !_tsToken);
+    submitBtn.disabled = loading || (hasTurnstile && !getTsToken());
     submitBtn.setAttribute('aria-busy', String(loading));
     btnLabel.textContent = loading ? 'Envoi en cours...' : 'Recevoir mon devis gratuit';
     btnArrow?.classList.toggle('hidden', loading);
@@ -528,7 +514,7 @@ const SERVICES = [
     e.preventDefault();
 
     // Guard : Turnstile non validé → ne pas soumettre
-    if (hasTurnstile && !_tsToken) return;
+    if (hasTurnstile && !getTsToken()) return;
 
     clearErrors();
     formSuccess?.classList.add('hidden');
@@ -565,7 +551,7 @@ const SERVICES = [
           phone: (data.get('phone') as string)?.trim() || undefined,
           subject: data.get('subject') || undefined,
           message,
-          turnstile: _tsToken,
+          turnstile: getTsToken(),
           hp_website: (data.get('hp_website') as string) || '',
         }),
       });
