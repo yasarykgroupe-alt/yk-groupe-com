@@ -63,6 +63,9 @@ export default defineConfig({
         if (url === 'https://yk-groupe.com/') {
           return { ...item, priority: 1.0 };
         }
+        if (url.includes('/estimer-mon-projet/')) {
+          return { ...item, priority: 0.9 };
+        }
         if (
           url.includes('/creation-de-site-internet/') ||
           url.includes('/strategie-digitale/')
