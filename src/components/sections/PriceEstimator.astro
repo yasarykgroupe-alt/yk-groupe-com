@@ -365,7 +365,13 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
   </div>
 </section>
 
-<style>
+<style is:global>
+  /* CSS volontairement is:global : les éléments .estimator-option-btn,
+     .estimator-number-* et .estim-bd-* sont générés dynamiquement via
+     innerHTML par le script ci-dessous. Sans is:global, Astro scope le
+     CSS avec [data-astro-cid-XXX] qui n'est PAS injecté sur les éléments
+     créés par JS → aucun style ne s'applique. Préfixes estimator-/estim-
+     uniques pour éviter toute collision avec d'autres composants. */
   .estimator-service-btn[data-active="true"] {
     border-color: var(--yk-accent);
     background: var(--yk-surface);

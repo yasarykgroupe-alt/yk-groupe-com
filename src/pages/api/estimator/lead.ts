@@ -274,24 +274,19 @@ interface ProspectEmailData {
   choices: Record<string, string>;
 }
 
-// Logo HTML table (universel, fonctionne dans Gmail/Outlook/Apple Mail/Yahoo —
-// SVG inline était strippé par certains clients en concaténant les <text> sans
-// séparation, produisant "YKYK GROUPEAgence digitale Auvergne"). La table-based
-// approach est la convention emails brand.
+// Logo officiel YK Groupe — SVG hébergé sur le site, référencé via <img>.
+// `text-align:center` sur le wrapper + `display:inline-block` sur l'img =
+// recette qui fonctionne universellement (Gmail/Outlook/Apple Mail/Yahoo).
+// `border:0; outline:none` indispensable pour Outlook qui ajoute un border
+// par défaut sur les images.
 const LOGO_HTML = `
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;border-collapse:collapse;">
-  <tr>
-    <td style="vertical-align:middle;padding-right:12px;">
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
-        <tr><td style="background:#0047FF;width:46px;height:46px;border-radius:10px;text-align:center;vertical-align:middle;color:#ffffff;font-weight:900;font-size:20px;font-family:Arial,Helvetica,sans-serif;letter-spacing:0.5px;line-height:46px;">YK</td></tr>
-      </table>
-    </td>
-    <td style="vertical-align:middle;text-align:left;">
-      <div style="font-size:14px;font-weight:800;color:#0A0E27;letter-spacing:0.6px;font-family:Arial,Helvetica,sans-serif;line-height:1.2;">YK GROUPE</div>
-      <div style="font-size:11px;color:#5E6480;font-family:Arial,Helvetica,sans-serif;margin-top:2px;line-height:1.2;">Agence digitale Auvergne</div>
-    </td>
-  </tr>
-</table>`;
+<div style="text-align:center;line-height:0;">
+  <img src="https://yk-groupe.com/images/logo-yk-groupe-black.svg"
+       alt="YK Groupe — Agence digitale Auvergne"
+       width="180"
+       height="56"
+       style="display:inline-block;border:0;outline:none;text-decoration:none;height:56px;width:auto;max-width:180px;"/>
+</div>`;
 
 function renderProspectEmail(d: ProspectEmailData): string {
   const breakdownHtml = renderBreakdownHtml(d.result, d.priceLabel);
