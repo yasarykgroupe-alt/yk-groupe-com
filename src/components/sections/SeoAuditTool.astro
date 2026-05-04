@@ -290,19 +290,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     if (hint) hint.style.display = locked ? '' : 'none';
   }
 
+  // Enregistrés ici — avec data-execution="execute" le défi ne se déclenche QUE
+  // quand l'utilisateur clique sur la checkbox, donc toujours après le chargement du module.
   (window as unknown as Record<string, unknown>).auditTurnstileSet = (t: string) => { auditTurnstileToken = t; syncAuditSubmitBtn(); };
   (window as unknown as Record<string, unknown>).auditTurnstileReset = () => { auditTurnstileToken = ''; syncAuditSubmitBtn(); };
-
-  // Execute challenge after callbacks are registered.
-  // data-execution="execute" prevents auto-fire; we retry until the Turnstile API is ready.
-  if (hasTurnstile) {
-    (function tryExec() {
-      const tsEl = document.getElementById('audit-turnstile');
-      const tsApi = (window as unknown as { turnstile?: { execute: (el: Element) => void } }).turnstile;
-      if (tsEl && tsApi) { tsApi.execute(tsEl); }
-      else if (tsEl) { setTimeout(tryExec, 80); }
-    })();
-  }
 
   const form        = document.getElementById('audit-form')          as HTMLFormElement | null;
   const input       = document.getElementById('audit-url')           as HTMLInputElement | null;
@@ -446,8 +437,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
     function resetTurnstile(): void {
       const tsEl  = document.getElementById('audit-turnstile');
-      const tsApi = (window as unknown as { turnstile?: { reset: (el: Element) => void; execute: (el: Element) => void } }).turnstile;
-      if (tsApi && tsEl) { tsApi.reset(tsEl); tsApi.execute(tsEl); }
+      const tsApi = (window as unknown as { turnstile?: { reset: (el: Element) => void } }).turnstile;
+      if (tsApi && tsEl) tsApi.reset(tsEl);
       auditTurnstileToken = '';
       syncAuditSubmitBtn();
     }

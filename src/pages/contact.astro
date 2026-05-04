@@ -470,28 +470,18 @@ const SERVICES = [
     if (tsHint) tsHint.style.display = locked ? '' : 'none';
   }
 
-  // Callbacks globaux requis par l'API Cloudflare Turnstile (attributs data-callback)
+  // Callbacks globaux requis par l'API Cloudflare Turnstile (attributs data-callback).
+  // Enregistrés ici — avec data-execution="execute" le défi ne se déclenche QUE
+  // quand l'utilisateur clique sur la checkbox, donc toujours après le chargement du module.
   (window as any).ykContactTsOk = (token: string) => { _tsToken = token; syncSubmitBtn(); };
   (window as any).ykContactTsReset = () => { _tsToken = ''; syncSubmitBtn(); };
 
-  // Init : bouton verrouillé tant que Turnstile n'a pas répondu
-  if (hasTurnstile) {
-    syncSubmitBtn();
-    // Execute challenge after callbacks are registered.
-    // data-execution="execute" prevents auto-fire; we retry until the Turnstile API is ready.
-    (function tryExec() {
-      const tsEl = document.querySelector<HTMLElement>('#contact-form .cf-turnstile');
-      if (tsEl && (window as any).turnstile) { (window as any).turnstile.execute(tsEl); }
-      else if (tsEl) { setTimeout(tryExec, 80); }
-    })();
-  }
+  // Bouton verrouillé jusqu'au clic utilisateur sur le CAPTCHA
+  if (hasTurnstile) syncSubmitBtn();
 
   function resetTurnstile() {
     const tsEl = document.querySelector<HTMLElement>('#contact-form .cf-turnstile');
-    if (tsEl && (window as any).turnstile) {
-      (window as any).turnstile.reset(tsEl);
-      (window as any).turnstile.execute(tsEl);
-    }
+    if (tsEl && (window as any).turnstile) (window as any).turnstile.reset(tsEl);
     _tsToken = '';
     syncSubmitBtn();
   }
