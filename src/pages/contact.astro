@@ -89,6 +89,30 @@ const SERVICES = [
     </div>
   </section>
 
+  <!-- Banner estimateur (option pour les indécis sur le budget) -->
+  <section class="bg-yk-surface py-6" aria-label="Estimer mon projet">
+    <div class="yk-container">
+      <a
+        href="/estimer-mon-projet/"
+        class="group flex flex-col items-start gap-3 rounded-xl border border-yk-border bg-yk-surface-2 p-4 transition-all hover:border-yk-accent hover:shadow-md sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-5"
+      >
+        <div class="flex items-center gap-3">
+          <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-yk-accent/10 text-base font-black text-yk-accent">€</span>
+          <div>
+            <p class="text-sm font-bold text-yk-text">Pas encore d'idée du budget ?</p>
+            <p class="mt-0.5 text-xs text-yk-text-muted">Lancez notre estimateur en 2 min — recevez l'estimation par email.</p>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1.5 self-end rounded-lg bg-yk-accent px-3.5 py-2 text-xs font-bold text-white transition-all group-hover:opacity-90 sm:self-auto">
+          Estimer
+          <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </section>
+
   <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28">
     <div class="pointer-events-none absolute -right-40 top-0 h-[480px] w-[480px] rounded-full opacity-[0.04]" style="background: radial-gradient(circle, var(--yk-accent), transparent 70%); filter: blur(60px);" aria-hidden="true"></div>
     <div class="yk-container">

@@ -200,6 +200,63 @@ const SCHEMA = [
     (16,'reseaux-sociaux','Starter','1 réseau social, 8 posts/mois','290 €/mois','sans engagement',0,1),
     (17,'reseaux-sociaux','Pro','2 réseaux sociaux, 16 posts/mois','490 €/mois','sans engagement',1,2),
     (18,'reseaux-sociaux','Agence','3 réseaux sociaux, 24 posts/mois','890 €/mois','sans engagement',0,3)`,
+  /* ── Estimateur de prix interactif ────────────────────────────────────────
+     estimator_questions : questions configurables par service (admin)
+     estimator_leads     : leads capturés (email + choix + plan recommandé)
+
+     Le prix recommandé n'est PAS stocké ici — on lit directement la table
+     pricing_plans (single source of truth). Seul un snapshot textuel est
+     conservé dans estimator_leads pour traçabilité historique.            */
+  `CREATE TABLE IF NOT EXISTS estimator_questions (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    service         TEXT    NOT NULL,
+    question_key    TEXT    NOT NULL,
+    question_label  TEXT    NOT NULL,
+    question_help   TEXT,
+    question_type   TEXT    NOT NULL DEFAULT 'radio',
+    options_json    TEXT    NOT NULL DEFAULT '[]',
+    is_required     INTEGER NOT NULL DEFAULT 1,
+    sort_order      INTEGER NOT NULL DEFAULT 0,
+    is_published    INTEGER NOT NULL DEFAULT 1,
+    created_at      TEXT    NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(service, question_key)
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_estimator_questions_service ON estimator_questions(service, sort_order)`,
+  `CREATE TABLE IF NOT EXISTS estimator_leads (
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    email             TEXT    NOT NULL,
+    name              TEXT,
+    phone             TEXT,
+    service           TEXT    NOT NULL,
+    choices_json      TEXT    NOT NULL,
+    recommended_plan  TEXT    NOT NULL,
+    recommended_price TEXT    NOT NULL,
+    message           TEXT,
+    contacted_at      TEXT,
+    notes             TEXT,
+    created_at        TEXT    NOT NULL DEFAULT (datetime('now'))
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_estimator_leads_created ON estimator_leads(created_at DESC)`,
+  `CREATE INDEX IF NOT EXISTS idx_estimator_leads_service ON estimator_leads(service)`,
+  /* Seed des questions par défaut. Les options_json sont des arrays JSON
+     ["1-5 pages","6-12 pages","13+ pages"]. La logique de classification
+     (besoins → plan recommandé) est dans src/lib/estimator-classifier.ts. */
+  `INSERT OR IGNORE INTO estimator_questions (id,service,question_key,question_label,question_help,question_type,options_json,sort_order) VALUES
+    (1,'site-vitrine','pages_count','Combien de pages prévoyez-vous ?','Une page = une section indépendante (Accueil, À propos, Services, Contact…)','radio','["1 à 5 pages","6 à 12 pages","13 pages ou plus"]',1),
+    (2,'site-vitrine','has_blog','Souhaitez-vous un blog intégré ?','Pour publier des articles régulièrement et améliorer votre SEO','radio','["Oui","Non"]',2),
+    (3,'site-vitrine','has_analytics','Google Analytics + Google My Business optimisés ?','Pour mesurer votre trafic et apparaître dans la recherche locale','radio','["Oui","Non"]',3),
+    (4,'site-vitrine','has_member_area','Voulez-vous un espace membre ou un espace client privé ?','Connexion utilisateur, contenu réservé, dashboard personnel','radio','["Oui","Non"]',4),
+    (5,'site-vitrine','has_api_integrations','Intégrations à des outils tiers (CRM, ERP, paiement avancé) ?','API tierces, automatisations Make/Zapier, sync avec votre logiciel métier','radio','["Oui","Non"]',5),
+    (6,'site-ecommerce','products_count','Combien de produits voulez-vous proposer ?','Estimez votre catalogue à terme (1ère année)','radio','["1 à 50 produits","51 à 500 produits","Plus de 500 produits"]',1),
+    (7,'site-ecommerce','has_marketing','Email marketing + filtres de recherche avancée ?','Newsletters automatiques, recherche multi-critères, recommandations','radio','["Oui","Non"]',2),
+    (8,'site-ecommerce','has_multi_payment','Plusieurs moyens de paiement (PayPal, Apple Pay, paiement en plusieurs fois) ?','Au-delà de la carte bancaire et Stripe basique','radio','["Oui","Non"]',3),
+    (9,'site-ecommerce','has_erp','Connexion à un ERP, CRM ou PIM ?','Synchronisation automatique avec votre logiciel de gestion','radio','["Oui","Non"]',4),
+    (10,'site-ecommerce','is_b2b','B2B, marketplace ou abonnements/paiements récurrents ?','Vente entre professionnels, plusieurs vendeurs, ou modèle subscription','radio','["Oui","Non"]',5),
+    (11,'referencement-seo','keywords_count','Sur combien de mots-clés voulez-vous être positionné ?','Plus de mots-clés = plus de trafic potentiel mais effort plus important','radio','["1 à 5 mots-clés","6 à 15 mots-clés","16 à 30 mots-clés"]',1),
+    (12,'referencement-seo','content_freq','Combien de contenus optimisés par mois ?','Articles de blog, fiches services, pages locales — moteur principal du SEO','radio','["1 contenu par mois","4 contenus par mois","8 contenus par mois"]',2),
+    (13,'referencement-seo','needs_link_building','Stratégie de backlinks (link building) ?','Obtenir des liens depuis d''autres sites pour booster votre autorité','radio','["Oui","Non"]',3),
+    (14,'referencement-seo','needs_pr','Relations presse digitale (RP) ?','Publications dans la presse en ligne pour gagner en notoriété','radio','["Oui","Non"]',4),
+    (15,'referencement-seo','geo_scope','Périmètre géographique ciblé ?','Local = Auvergne / quelques départements ; National = France entière','radio','["Local","National"]',5)`,
   `INSERT OR IGNORE INTO pricing_features (plan_id,feature_text,sort_order) VALUES
     (1,"5 Go d''espace disque",1),(1,'SSL inclus',2),(1,'Sauvegardes hebdomadaires',3),(1,'Support email',4),(1,'1 compte email professionnel',5),
     (2,"20 Go d''espace disque",1),(2,'SSL premium',2),(2,'Sauvegardes quotidiennes',3),(2,'Support prioritaire',4),(2,'5 comptes email',5),(2,'Monitoring uptime 24h/24',6),(2,'Mises à jour incluses',7),

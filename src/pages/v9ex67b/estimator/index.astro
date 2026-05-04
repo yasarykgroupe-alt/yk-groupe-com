@@ -1,0 +1,538 @@
+---
+export const prerender = false;
+
+import AdminLayout from '@layouts/AdminLayout.astro';
+import { isAdmin } from '@lib/admin-auth';
+import { getDb } from '@lib/db';
+import { fmtDate } from '@lib/utils';
+
+if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
+  return Astro.redirect('/v9ex67b/login/');
+}
+
+interface LeadRow {
+  id: number;
+  email: string;
+  name: string | null;
+  phone: string | null;
+  service: string;
+  choices_json: string;
+  recommended_plan: string;
+  recommended_price: string;
+  message: string | null;
+  contacted_at: string | null;
+  notes: string | null;
+  created_at: string;
+}
+
+interface LeadView extends LeadRow {
+  choices: Record<string, string>;
+}
+
+let leads: LeadView[] = [];
+let dbConfigured = false;
+let dbError = '';
+let total = 0;
+let totalNotContacted = 0;
+const byService: Record<string, number> = { 'site-vitrine': 0, 'site-ecommerce': 0, 'referencement-seo': 0 };
+
+try {
+  const db = getDb(Astro.locals);
+  dbConfigured = true;
+  const rows = await db
+    .prepare(
+      `SELECT id, email, name, phone, service, choices_json, recommended_plan,
+              recommended_price, message, contacted_at, notes, created_at
+         FROM estimator_leads
+        ORDER BY created_at DESC
+        LIMIT 200`
+    )
+    .all<LeadRow>();
+  leads = (rows.results ?? []).map((r) => ({
+    ...r,
+    choices: safeParseChoices(r.choices_json),
+  }));
+  total = leads.length;
+  totalNotContacted = leads.filter((l) => !l.contacted_at).length;
+  for (const l of leads) {
+    if (l.service in byService) {
+      byService[l.service] = (byService[l.service] ?? 0) + 1;
+    }
+  }
+} catch (e) {
+  dbError = e instanceof Error ? e.message : String(e);
+}
+
+function safeParseChoices(raw: string): Record<string, string> {
+  try {
+    const parsed = JSON.parse(raw) as unknown;
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      const out: Record<string, string> = {};
+      for (const [k, v] of Object.entries(parsed)) {
+        if (typeof v === 'string') out[k] = v;
+      }
+      return out;
+    }
+  } catch { /* ignore */ }
+  return {};
+}
+
+const SERVICE_LABEL: Record<string, string> = {
+  'site-vitrine': 'Site vitrine',
+  'site-ecommerce': 'Site e-commerce',
+  'referencement-seo': 'SEO',
+};
+
+const SERVICE_COLOR: Record<string, string> = {
+  'site-vitrine': '#0047FF',
+  'site-ecommerce': '#A78BFA',
+  'referencement-seo': '#10B981',
+};
+---
+
+<AdminLayout
+  title="Estimateur"
+  pageTitle="Leads de l'estimateur"
+  currentPage="estimator"
+  subtitle="Prospects ayant utilisé l'outil d'estimation de prix"
+>
+
+  {!dbConfigured && (
+    <div class="alert alert-warn">
+      <strong>Base de données non configurée</strong><br/>
+      {dbError || 'Ajoutez le binding D1 "DB" dans Cloudflare Pages > Settings > Functions.'}
+    </div>
+  )}
+
+  <!-- Cards stats -->
+  <div class="estimator-stats">
+    <div class="stat-card">
+      <p class="stat-label">Total leads</p>
+      <p class="stat-value">{total}</p>
+    </div>
+    <div class="stat-card stat-card-warn">
+      <p class="stat-label">À recontacter</p>
+      <p class="stat-value">{totalNotContacted}</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Site vitrine</p>
+      <p class="stat-value">{byService['site-vitrine'] ?? 0}</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">E-commerce</p>
+      <p class="stat-value">{byService['site-ecommerce'] ?? 0}</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">SEO</p>
+      <p class="stat-value">{byService['referencement-seo'] ?? 0}</p>
+    </div>
+  </div>
+
+  <!-- Filtres -->
+  <div class="filter-bar">
+    <input
+      id="lead-search"
+      type="search"
+      placeholder="Rechercher email ou nom…"
+      class="filter-search"
+      autocomplete="off"
+    />
+    <div class="filter-chips" role="group" aria-label="Filtrer par service">
+      <button type="button" class="filter-chip active" data-service-filter="">Tous</button>
+      <button type="button" class="filter-chip" data-service-filter="site-vitrine">Site vitrine</button>
+      <button type="button" class="filter-chip" data-service-filter="site-ecommerce">E-commerce</button>
+      <button type="button" class="filter-chip" data-service-filter="referencement-seo">SEO</button>
+      <button type="button" class="filter-chip" data-status-filter="not-contacted">À recontacter</button>
+    </div>
+  </div>
+
+  <!-- Table des leads -->
+  <div class="card" role="region" aria-label="Leads estimateur" tabindex="0">
+    {leads.length === 0 ? (
+      <div class="empty">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="2" width="16" height="20" rx="2"/>
+          <line x1="8" y1="7" x2="16" y2="7"/>
+          <line x1="8" y1="11" x2="16" y2="11"/>
+          <line x1="8" y1="15" x2="13" y2="15"/>
+        </svg>
+        <span>{dbConfigured ? 'Aucun lead capturé pour le moment.' : 'DB non configurée.'}</span>
+      </div>
+    ) : (
+      <div class="overflow-x-auto w-full">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Contact</th>
+            <th scope="col">Service</th>
+            <th scope="col">Plan recommandé</th>
+            <th scope="col">Statut</th>
+            <th scope="col"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="leads-tbody">
+          {leads.map((l) => (
+            <tr data-id={l.id} data-service={l.service} data-contacted={l.contacted_at ? '1' : '0'} data-search={`${l.email} ${l.name ?? ''}`.toLowerCase()}>
+              <td>
+                <div class="cell-primary">{fmtDate(l.created_at.split('T')[0] ?? l.created_at)}</div>
+                <div class="cell-meta">{(l.created_at.split('T')[1] ?? '').slice(0, 5)}</div>
+              </td>
+              <td>
+                <div class="cell-primary">{l.name ?? '—'}</div>
+                <div class="cell-meta">
+                  <a href={`mailto:${l.email}`} style="color:inherit;">{l.email}</a>
+                  {l.phone && <><br/><a href={`tel:${l.phone}`} style="color:inherit;">{l.phone}</a></>}
+                </div>
+              </td>
+              <td>
+                <span class="service-pill" style={`background: color-mix(in srgb, ${SERVICE_COLOR[l.service] ?? '#888'} 18%, transparent); color: ${SERVICE_COLOR[l.service] ?? '#888'};`}>
+                  {SERVICE_LABEL[l.service] ?? l.service}
+                </span>
+              </td>
+              <td>
+                <div class="cell-primary">{l.recommended_plan}</div>
+                <div class="cell-meta">{l.recommended_price}</div>
+              </td>
+              <td>
+                {l.contacted_at ? (
+                  <span class="status-badge" style="background: rgba(16,185,129,0.15); color: #10B981;">
+                    ✓ Contacté
+                  </span>
+                ) : (
+                  <span class="status-badge" style="background: rgba(245,158,11,0.18); color: #F59E0B;">
+                    À recontacter
+                  </span>
+                )}
+              </td>
+              <td>
+                <div class="row-actions">
+                  <button type="button" class="btn-icon" data-action="view" data-id={l.id} title="Voir détail">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="btn-icon" data-action="toggle-contacted" data-id={l.id} title="Basculer statut contacté">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="btn-icon btn-icon-danger" data-action="delete" data-id={l.id} title="Supprimer">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="3 6 5 6 21 6"/>
+                      <path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/>
+                      <path d="M10 11v6M14 11v6"/>
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      </div>
+    )}
+    <p id="leads-empty-filter" class="empty hidden" style="display:none;padding:32px;text-align:center;color:var(--adm-text-muted,#8A8FAA);">
+      Aucun lead ne correspond à ce filtre.
+    </p>
+  </div>
+
+  <!-- Modal détail -->
+  <div id="lead-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title" hidden>
+    <div class="modal-card" style="max-width:600px;">
+      <div class="modal-header">
+        <h2 id="lead-modal-title">Détail du lead</h2>
+        <button type="button" class="btn-icon" data-modal-close aria-label="Fermer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="lead-modal-body"></div>
+      <div class="modal-footer">
+        <textarea id="lead-modal-notes" placeholder="Notes internes (visibles uniquement par l'équipe)…" rows="3" maxlength="2000"></textarea>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel-modal" data-modal-close>Fermer</button>
+          <button type="button" class="btn-primary" id="lead-modal-save">Enregistrer les notes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</AdminLayout>
+
+<style>
+  .estimator-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--adm-surface, #1a1d2e);
+    border: 1px solid var(--adm-border, #2a2e44);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .stat-card-warn { border-color: rgba(245,158,11,0.4); background: linear-gradient(135deg, rgba(245,158,11,0.06), transparent); }
+  .stat-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--adm-text-muted, #8A8FAA); margin: 0 0 4px; }
+  .stat-value { font-size: 28px; font-weight: 800; color: var(--adm-text, #fff); margin: 0; line-height: 1; }
+
+  .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .filter-search {
+    flex: 1; min-width: 220px;
+    background: var(--adm-surface, #1a1d2e);
+    border: 1px solid var(--adm-border, #2a2e44);
+    color: var(--adm-text, #fff);
+    padding: 9px 14px; border-radius: 8px; font-size: 14px;
+  }
+  .filter-search:focus { outline: 2px solid #0047FF; outline-offset: 1px; border-color: #0047FF; }
+  .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-chip {
+    background: var(--adm-surface, #1a1d2e);
+    border: 1px solid var(--adm-border, #2a2e44);
+    color: var(--adm-text-muted, #8A8FAA);
+    padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .filter-chip:hover { border-color: #4a4f6a; color: var(--adm-text, #fff); }
+  .filter-chip.active { background: #0047FF; border-color: #0047FF; color: #fff; }
+
+  .service-pill {
+    display: inline-flex; align-items: center;
+    padding: 3px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .row-actions { display: flex; gap: 4px; }
+  .btn-icon-danger:hover { color: #EF4444; background: rgba(239,68,68,0.12); }
+
+  .modal-body { max-height: 50vh; overflow-y: auto; padding: 16px 20px; font-size: 14px; line-height: 1.6; }
+  .modal-body dl { margin: 0; display: grid; grid-template-columns: 130px 1fr; gap: 8px 14px; }
+  .modal-body dt { color: var(--adm-text-muted, #8A8FAA); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; padding-top: 2px; }
+  .modal-body dd { margin: 0; color: var(--adm-text, #fff); }
+  .modal-body .choices-list li { padding: 6px 0; border-bottom: 1px solid var(--adm-border, #2a2e44); }
+  .modal-body .choices-list li:last-child { border-bottom: none; }
+  .modal-body .choices-list .ck { color: var(--adm-text-muted, #8A8FAA); font-size: 12px; }
+  .modal-body .choices-list .cv { color: var(--adm-text, #fff); font-weight: 600; margin-left: 6px; }
+  .modal-body .lead-message { background: var(--adm-surface, #1a1d2e); border-left: 3px solid #F59E0B; padding: 10px 14px; border-radius: 6px; white-space: pre-wrap; margin-top: 8px; }
+  .modal-footer { padding: 14px 20px; border-top: 1px solid var(--adm-border, #2a2e44); }
+  .modal-footer textarea {
+    width: 100%; box-sizing: border-box;
+    background: var(--adm-bg, #0e1018); border: 1px solid var(--adm-border, #2a2e44);
+    color: var(--adm-text, #fff); padding: 9px 12px; border-radius: 8px; font-size: 13px;
+    font-family: inherit; resize: vertical;
+  }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+</style>
+
+<script>
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  // ── État de filtres ─────────────────────────────────────────────────
+  let currentServiceFilter = '';
+  let currentStatusFilter = '';
+  let currentSearch = '';
+
+  function applyFilters(): void {
+    const tbody = document.getElementById('leads-tbody');
+    const empty = document.getElementById('leads-empty-filter');
+    if (!tbody) return;
+    const rows = tbody.querySelectorAll<HTMLTableRowElement>('tr[data-id]');
+    let visible = 0;
+    rows.forEach((row) => {
+      const svc = row.dataset.service ?? '';
+      const contacted = row.dataset.contacted === '1';
+      const searchData = row.dataset.search ?? '';
+
+      let show = true;
+      if (currentServiceFilter && svc !== currentServiceFilter) show = false;
+      if (currentStatusFilter === 'not-contacted' && contacted) show = false;
+      if (currentSearch && !searchData.includes(currentSearch)) show = false;
+
+      row.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    if (empty) empty.style.display = visible === 0 && rows.length > 0 ? 'block' : 'none';
+  }
+
+  // ── Filter chips ──────────────────────────────────────────────────────
+  document.querySelectorAll<HTMLButtonElement>('.filter-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      if (chip.dataset.statusFilter) {
+        // Status filter (toggle)
+        if (currentStatusFilter === chip.dataset.statusFilter) {
+          currentStatusFilter = '';
+          chip.classList.remove('active');
+        } else {
+          currentStatusFilter = chip.dataset.statusFilter;
+          // Désactiver les autres status chips
+          document.querySelectorAll<HTMLButtonElement>('.filter-chip[data-status-filter]').forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+        }
+      } else {
+        // Service filter (mutuellement exclusif)
+        currentServiceFilter = chip.dataset.serviceFilter ?? '';
+        document.querySelectorAll<HTMLButtonElement>('.filter-chip[data-service-filter]').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+      }
+      applyFilters();
+    });
+  });
+
+  // ── Search ───────────────────────────────────────────────────────────
+  const searchInput = document.getElementById('lead-search') as HTMLInputElement | null;
+  searchInput?.addEventListener('input', () => {
+    currentSearch = (searchInput.value ?? '').trim().toLowerCase();
+    applyFilters();
+  });
+
+  // ── Actions sur lignes ───────────────────────────────────────────────
+  document.querySelectorAll<HTMLButtonElement>('button[data-action]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = parseInt(btn.dataset.id ?? '0', 10);
+      if (!id) return;
+      const action = btn.dataset.action;
+
+      if (action === 'view') {
+        openModal(id);
+      } else if (action === 'toggle-contacted') {
+        const row = document.querySelector<HTMLTableRowElement>(`tr[data-id="${id}"]`);
+        const wasContacted = row?.dataset.contacted === '1';
+        const res = await fetch('/api/admin/estimator-leads/', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, contacted: !wasContacted }),
+        });
+        if (res.ok) location.reload();
+      } else if (action === 'delete') {
+        if (!confirm('Supprimer définitivement ce lead ?')) return;
+        const res = await fetch('/api/admin/estimator-leads/', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id }),
+        });
+        if (res.ok) location.reload();
+      }
+    });
+  });
+
+  // ── Modal détail ─────────────────────────────────────────────────────
+  let modalLeadId = 0;
+
+  function openModal(id: number): void {
+    const row = document.querySelector<HTMLTableRowElement>(`tr[data-id="${id}"]`);
+    if (!row) return;
+    modalLeadId = id;
+    // On reconstruit les infos depuis le DOM (déjà rendues par Astro)
+    // — alternative : appel API GET /api/admin/estimator-leads/?id=…
+    // Mais comme on a tout en DOM, on reuse.
+    const rowData = (window as any).__leadsData?.[id];
+    if (!rowData) {
+      // Fallback : on parse les cellules
+      buildModalFromRow(row);
+    } else {
+      buildModalFromData(rowData);
+    }
+    const modal = document.getElementById('lead-modal');
+    if (modal) {
+      modal.hidden = false;
+      modal.classList.remove('hidden');
+    }
+  }
+
+  function buildModalFromRow(row: HTMLTableRowElement): void {
+    const body = document.getElementById('lead-modal-body');
+    if (!body) return;
+    const cells = row.querySelectorAll('td');
+    body.innerHTML = `
+      <p style="color:var(--adm-text-muted,#8A8FAA);font-size:13px;margin:0 0 16px;">
+        Pour voir les détails complets (réponses + message), recharge la page ou utilise la table directement.
+      </p>
+      <dl>
+        <dt>Date</dt><dd>${cells[0]?.textContent?.trim() ?? '—'}</dd>
+        <dt>Contact</dt><dd>${cells[1]?.innerHTML ?? '—'}</dd>
+        <dt>Service</dt><dd>${cells[2]?.textContent?.trim() ?? '—'}</dd>
+        <dt>Plan</dt><dd>${cells[3]?.textContent?.trim() ?? '—'}</dd>
+      </dl>
+    `;
+  }
+
+  function buildModalFromData(data: any): void {
+    const body = document.getElementById('lead-modal-body');
+    const notesField = document.getElementById('lead-modal-notes') as HTMLTextAreaElement | null;
+    if (!body) return;
+
+    const choicesHtml = Object.entries(data.choices ?? {})
+      .map(([k, v]) => `<li><span class="ck">${escapeHtml(k)}:</span><span class="cv">${escapeHtml(String(v))}</span></li>`)
+      .join('');
+
+    body.innerHTML = `
+      <dl>
+        <dt>Nom</dt><dd>${escapeHtml(data.name ?? '—')}</dd>
+        <dt>Email</dt><dd><a href="mailto:${escapeHtml(data.email)}" style="color:#4f8aff;">${escapeHtml(data.email)}</a></dd>
+        ${data.phone ? `<dt>Téléphone</dt><dd><a href="tel:${escapeHtml(data.phone)}" style="color:#4f8aff;">${escapeHtml(data.phone)}</a></dd>` : ''}
+        <dt>Service</dt><dd>${escapeHtml(data.service)}</dd>
+        <dt>Plan</dt><dd><strong>${escapeHtml(data.recommended_plan)}</strong> — ${escapeHtml(data.recommended_price)}</dd>
+        <dt>Date</dt><dd>${escapeHtml(data.created_at)}</dd>
+      </dl>
+      ${choicesHtml ? `<h4 style="margin:18px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:0.4px;color:var(--adm-text-muted,#8A8FAA);">Réponses du prospect</h4>
+      <ul class="choices-list" style="list-style:none;padding:0;margin:0;">${choicesHtml}</ul>` : ''}
+      ${data.message ? `<h4 style="margin:18px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:0.4px;color:var(--adm-text-muted,#8A8FAA);">Message</h4>
+      <div class="lead-message">${escapeHtml(data.message)}</div>` : ''}
+    `;
+
+    if (notesField) notesField.value = data.notes ?? '';
+  }
+
+  function escapeHtml(s: string): string {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
+  }
+
+  // Save notes
+  document.getElementById('lead-modal-save')?.addEventListener('click', async () => {
+    if (!modalLeadId) return;
+    const notesField = document.getElementById('lead-modal-notes') as HTMLTextAreaElement | null;
+    const res = await fetch('/api/admin/estimator-leads/', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: modalLeadId, notes: notesField?.value ?? '' }),
+    });
+    if (res.ok) {
+      closeModal();
+    }
+  });
+
+  // Close modal
+  document.querySelectorAll<HTMLButtonElement>('[data-modal-close]').forEach((btn) => {
+    btn.addEventListener('click', closeModal);
+  });
+  document.getElementById('lead-modal')?.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+
+  function closeModal(): void {
+    const modal = document.getElementById('lead-modal');
+    if (modal) {
+      modal.hidden = true;
+      modal.classList.add('hidden');
+    }
+    modalLeadId = 0;
+  }
+
+  // ── Hydratation des données lignes pour le modal ────────────────────
+  // Pour avoir les détails (choices, message, notes) sans re-fetch, on hydrate
+  // une fois au load via API.
+  (async () => {
+    try {
+      const res = await fetch('/api/admin/estimator-leads/?limit=200');
+      if (!res.ok) return;
+      const data = await res.json() as { leads: Array<Record<string, unknown>> };
+      const map: Record<number, Record<string, unknown>> = {};
+      for (const l of data.leads ?? []) {
+        if (typeof l.id === 'number') map[l.id] = l;
+      }
+      (window as any).__leadsData = map;
+    } catch { /* fail-soft : modal fonctionne en mode dégradé */ }
+  })();
+</script>

@@ -1,0 +1,756 @@
+---
+/**
+ * PriceEstimator — Estimateur de prix interactif (3 services).
+ *
+ * Flow :
+ *   1. Sélection du service (skip si props.service défini)
+ *   2. Questions step-by-step (chargées via /api/estimator/questions/?service=…)
+ *   3. Formulaire de contact (email + nom + tél optionnel + message optionnel)
+ *   4. Affichage du résultat (plan recommandé + prix + features) après POST /api/estimator/lead
+ *
+ * Le prix recommandé vient de la table pricing_plans (single source of truth)
+ * — donc cohérent avec PricingSection partout sur le site.
+ */
+
+interface Props {
+  /** Service pré-sélectionné (skip étape 1). Cohérent avec query string ?service= */
+  service?: 'site-vitrine' | 'site-ecommerce' | 'referencement-seo';
+  /** ID HTML pour ancres (default: 'estimateur') */
+  id?: string;
+}
+
+const { service: presetService, id = 'estimateur' } = Astro.props;
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+---
+
+<section
+  id={id}
+  class="relative overflow-hidden bg-yk-bg py-20 lg:py-28"
+  aria-labelledby={`${id}-heading`}
+  data-preset-service={presetService ?? ''}
+>
+  <!-- Lueur d'accent en fond -->
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 h-64 opacity-50"
+    aria-hidden="true"
+    style="background: radial-gradient(ellipse 70% 100% at 50% 0%, rgba(var(--yk-accent-rgb), 0.07), transparent 80%);"
+  ></div>
+
+  <div class="yk-container relative z-10">
+
+    <!-- En-tête -->
+    <div class="mx-auto mb-10 max-w-2xl text-center" data-reveal>
+      <p class="yk-section-label mb-4">Outil gratuit</p>
+      <h2
+        id={`${id}-heading`}
+        class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+      >
+        Estimez votre projet<br />
+        <span class="yk-gradient-text">en 2 minutes</span>
+      </h2>
+      <p class="mt-5 text-base leading-relaxed text-yk-text-muted">
+        Quelques questions pour identifier le plan adapté à votre besoin —
+        recevez votre estimation par email immédiatement.
+      </p>
+    </div>
+
+    <!-- ── Conteneur principal ───────────────────────────────────────────── -->
+    <div class="mx-auto max-w-3xl" data-reveal data-reveal-delay="1">
+      <div
+        id={`${id}-card`}
+        class="rounded-2xl border border-yk-border bg-yk-surface p-6 shadow-sm sm:p-10"
+      >
+
+        <!-- Barre de progression (étapes) -->
+        <div id={`${id}-progress`} class="mb-8 hidden">
+          <div class="mb-2 flex items-center justify-between text-xs font-semibold text-yk-text-muted">
+            <span id={`${id}-step-label`}>Étape 1</span>
+            <span id={`${id}-step-count`}>1 / 5</span>
+          </div>
+          <div class="h-1.5 overflow-hidden rounded-full bg-yk-border">
+            <div
+              id={`${id}-progress-bar`}
+              class="h-full rounded-full transition-[width] duration-500 ease-out"
+              style="width: 0%; background: var(--yk-accent);"
+            ></div>
+          </div>
+        </div>
+
+        <!-- ── ÉTAPE 0 : sélection du service ─────────────────────────── -->
+        <div id={`${id}-step-service`} class="estimator-step">
+          <h3 class="mb-2 text-xl font-bold text-yk-text">Quel projet souhaitez-vous estimer ?</h3>
+          <p class="mb-6 text-sm text-yk-text-muted">Sélectionnez le service qui correspond à votre besoin.</p>
+
+          <div class="grid gap-3 sm:grid-cols-3">
+            <button
+              type="button"
+              data-service-choice="site-vitrine"
+              class="estimator-service-btn group flex flex-col items-start gap-2 rounded-xl border-2 border-yk-border bg-yk-surface-2 p-5 text-left transition-all hover:border-yk-accent hover:bg-yk-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+            >
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-yk-accent/10">
+                <svg class="h-5 w-5 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </span>
+              <span class="text-base font-bold text-yk-text">Site vitrine</span>
+              <span class="text-xs text-yk-text-muted">Présence en ligne, formulaire contact, blog</span>
+            </button>
+
+            <button
+              type="button"
+              data-service-choice="site-ecommerce"
+              class="estimator-service-btn group flex flex-col items-start gap-2 rounded-xl border-2 border-yk-border bg-yk-surface-2 p-5 text-left transition-all hover:border-yk-accent hover:bg-yk-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+            >
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-yk-accent/10">
+                <svg class="h-5 w-5 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+              </span>
+              <span class="text-base font-bold text-yk-text">Site e-commerce</span>
+              <span class="text-xs text-yk-text-muted">Boutique en ligne, paiement, gestion stocks</span>
+            </button>
+
+            <button
+              type="button"
+              data-service-choice="referencement-seo"
+              class="estimator-service-btn group flex flex-col items-start gap-2 rounded-xl border-2 border-yk-border bg-yk-surface-2 p-5 text-left transition-all hover:border-yk-accent hover:bg-yk-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+            >
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-yk-accent/10">
+                <svg class="h-5 w-5 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+              </span>
+              <span class="text-base font-bold text-yk-text">Référencement SEO</span>
+              <span class="text-xs text-yk-text-muted">Top Google sur vos mots-clés ciblés</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── ÉTAPE Question (rendu dynamique) ───────────────────────── -->
+        <div id={`${id}-step-question`} class="estimator-step hidden">
+          <p id={`${id}-q-help`} class="mb-2 text-xs font-bold uppercase tracking-widest text-yk-accent"></p>
+          <h3 id={`${id}-q-label`} class="mb-2 text-xl font-bold leading-tight text-yk-text"></h3>
+          <p id={`${id}-q-help-text`} class="mb-6 text-sm text-yk-text-muted"></p>
+
+          <div id={`${id}-q-options`} class="space-y-2.5"></div>
+
+          <div class="mt-8 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              id={`${id}-q-back`}
+              class="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-yk-text-muted hover:bg-yk-surface-2 hover:text-yk-text transition-colors"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+              </svg>
+              Précédent
+            </button>
+            <button
+              type="button"
+              id={`${id}-q-next`}
+              disabled
+              class="inline-flex items-center gap-2 rounded-xl bg-yk-accent px-6 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Suivant
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── ÉTAPE Coordonnées (avant calcul) ────────────────────────── -->
+        <div id={`${id}-step-contact`} class="estimator-step hidden">
+          <h3 class="mb-2 text-xl font-bold text-yk-text">Recevez votre estimation par email</h3>
+          <p class="mb-6 text-sm text-yk-text-muted">
+            Quelques infos pour personnaliser votre estimation et vous l'envoyer directement.
+          </p>
+
+          <form id={`${id}-contact-form`} class="space-y-4" novalidate>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for={`${id}-name`} class="mb-1.5 block text-sm font-semibold text-yk-text">
+                  Votre nom <span class="text-yk-error">*</span>
+                </label>
+                <input
+                  id={`${id}-name`}
+                  name="name"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  minlength="2"
+                  maxlength="100"
+                  class="w-full rounded-lg border border-yk-border bg-yk-surface-2 px-4 py-2.5 text-yk-text transition-colors focus:border-yk-accent focus:bg-yk-surface focus:outline-2 focus:outline-offset-2 focus:outline-yk-accent"
+                />
+              </div>
+              <div>
+                <label for={`${id}-email`} class="mb-1.5 block text-sm font-semibold text-yk-text">
+                  Email <span class="text-yk-error">*</span>
+                </label>
+                <input
+                  id={`${id}-email`}
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  maxlength="200"
+                  class="w-full rounded-lg border border-yk-border bg-yk-surface-2 px-4 py-2.5 text-yk-text transition-colors focus:border-yk-accent focus:bg-yk-surface focus:outline-2 focus:outline-offset-2 focus:outline-yk-accent"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for={`${id}-phone`} class="mb-1.5 block text-sm font-semibold text-yk-text">
+                Téléphone <span class="text-yk-text-muted font-normal">(optionnel)</span>
+              </label>
+              <input
+                id={`${id}-phone`}
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                maxlength="30"
+                class="w-full rounded-lg border border-yk-border bg-yk-surface-2 px-4 py-2.5 text-yk-text transition-colors focus:border-yk-accent focus:bg-yk-surface focus:outline-2 focus:outline-offset-2 focus:outline-yk-accent"
+              />
+            </div>
+
+            <div>
+              <label for={`${id}-message`} class="mb-1.5 block text-sm font-semibold text-yk-text">
+                Précisions sur votre projet <span class="text-yk-text-muted font-normal">(optionnel)</span>
+              </label>
+              <textarea
+                id={`${id}-message`}
+                name="message"
+                rows="3"
+                maxlength="2000"
+                placeholder="Délais, secteur d'activité, contraintes particulières…"
+                class="w-full rounded-lg border border-yk-border bg-yk-surface-2 px-4 py-2.5 text-yk-text transition-colors focus:border-yk-accent focus:bg-yk-surface focus:outline-2 focus:outline-offset-2 focus:outline-yk-accent"
+              ></textarea>
+            </div>
+
+            <!-- Honeypot (champ caché pour bots) -->
+            <input
+              type="text"
+              name="hp_website"
+              id={`${id}-hp`}
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+              style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0;"
+            />
+
+            {turnstileSiteKey && (
+              <>
+                <div
+                  id={`${id}-turnstile`}
+                  class="cf-turnstile"
+                  data-sitekey={turnstileSiteKey}
+                  data-callback={`${id}TurnstileSet`}
+                  data-error-callback={`${id}TurnstileReset`}
+                  data-expired-callback={`${id}TurnstileReset`}
+                  data-theme="light"
+                  data-size="flexible"
+                ></div>
+                <script is:inline defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
+              </>
+            )}
+
+            <p class="text-xs leading-relaxed text-yk-text-muted">
+              En soumettant, vous acceptez d'être recontacté par notre équipe sous 24h. Vos données sont traitées dans le respect du RGPD.
+            </p>
+
+            <div class="flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <button
+                type="button"
+                id={`${id}-contact-back`}
+                class="inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-semibold text-yk-text-muted hover:bg-yk-surface-2 hover:text-yk-text transition-colors"
+              >
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+                Précédent
+              </button>
+              <button
+                type="submit"
+                id={`${id}-contact-submit`}
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-yk-accent px-6 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <span class="estimator-btn-label">Recevoir mon estimation</span>
+                <svg class="estimator-btn-spinner hidden h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-opacity="0.3"/>
+                  <path d="M22 12a10 10 0 0 1-10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <div
+            id={`${id}-error`}
+            role="alert"
+            hidden
+            class="mt-4 rounded-lg border px-4 py-3 text-sm font-medium"
+            style="border-color:var(--yk-error-border);background:var(--yk-error-bg);color:var(--yk-error);"
+          ></div>
+        </div>
+
+        <!-- ── ÉTAPE Résultat ─────────────────────────────────────────── -->
+        <div id={`${id}-step-result`} class="estimator-step hidden">
+          <div class="text-center">
+            <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full" style="background: color-mix(in srgb, var(--yk-success) 15%, transparent);">
+              <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="color:var(--yk-success);" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <p class="mb-1 text-xs font-bold uppercase tracking-widest text-yk-text-muted">Plan recommandé</p>
+            <h3 id={`${id}-result-plan`} class="mb-1 text-3xl font-black tracking-tight text-yk-accent sm:text-4xl">—</h3>
+            <p id={`${id}-result-price`} class="text-2xl font-bold text-yk-text">—</p>
+            <p id={`${id}-result-detail`} class="mt-1 text-sm text-yk-text-muted"></p>
+            <p id={`${id}-result-reason`} class="mx-auto mt-4 max-w-md text-sm italic text-yk-text-2"></p>
+          </div>
+
+          <div id={`${id}-result-features-wrap`} class="mt-8 hidden rounded-xl border border-yk-border bg-yk-surface-2 p-5 sm:p-6">
+            <p class="mb-3 text-xs font-bold uppercase tracking-widest text-yk-text-muted">Inclus dans ce plan</p>
+            <ul id={`${id}-result-features`} class="space-y-2"></ul>
+          </div>
+
+          <div class="mt-6 rounded-xl border bg-yk-surface p-4 text-center text-sm" style="border-color:color-mix(in srgb, var(--yk-success) 30%, var(--yk-border)); background:color-mix(in srgb, var(--yk-success) 5%, var(--yk-surface));">
+            <p class="font-semibold text-yk-text">📩 Votre estimation détaillée a été envoyée par email</p>
+            <p class="mt-1 text-xs text-yk-text-muted">Vérifiez votre boîte (et les spams si besoin).</p>
+          </div>
+
+          <div class="mt-6 grid gap-3 sm:grid-cols-3">
+            <a
+              href="/contact/?tab=booking"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-yk-accent px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90"
+            >
+              📅 Réserver un RDV
+            </a>
+            <a
+              href="/contact/"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-yk-accent bg-yk-surface px-5 py-3 text-sm font-bold text-yk-accent transition-all hover:bg-yk-accent/10"
+            >
+              💬 Envoyer un message
+            </a>
+            <button
+              type="button"
+              id={`${id}-restart`}
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-yk-border bg-yk-surface px-5 py-3 text-sm font-bold text-yk-text-muted transition-all hover:border-yk-border-2 hover:text-yk-text"
+            >
+              🔁 Refaire une estimation
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Note bas de carte -->
+      <p class="mt-3 text-center text-xs text-yk-text-muted">
+        100% gratuit · Estimation indicative · Devis ferme remis sous 24h après échange
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .estimator-service-btn[data-active="true"] {
+    border-color: var(--yk-accent);
+    background: var(--yk-surface);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--yk-accent) 15%, transparent);
+  }
+  .estimator-option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--yk-border);
+    border-radius: 12px;
+    background: var(--yk-surface-2);
+    color: var(--yk-text);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .estimator-option-btn:hover {
+    border-color: color-mix(in srgb, var(--yk-accent) 50%, var(--yk-border));
+    background: var(--yk-surface);
+  }
+  .estimator-option-btn[data-active="true"] {
+    border-color: var(--yk-accent);
+    background: color-mix(in srgb, var(--yk-accent) 8%, var(--yk-surface));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--yk-accent) 15%, transparent);
+  }
+  .estimator-option-btn[data-active="true"] .estimator-option-radio {
+    border-color: var(--yk-accent);
+    background: var(--yk-accent);
+  }
+  .estimator-option-btn[data-active="true"] .estimator-option-radio::after {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+  }
+  .estimator-option-radio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border: 2px solid var(--yk-border-2);
+    border-radius: 50%;
+    background: var(--yk-surface);
+    transition: all 0.18s ease;
+  }
+</style>
+
+<script>
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  interface Question {
+    id: number;
+    key: string;
+    label: string;
+    help: string | null;
+    type: string;
+    options: string[];
+    required: boolean;
+  }
+
+  interface QuestionsResponse {
+    service: string;
+    questions: Question[];
+  }
+
+  interface PlanResult {
+    name: string;
+    price: string;
+    priceDetail: string | null;
+    idealFor: string;
+    reason: string;
+    features: string[];
+  }
+
+  interface LeadResponse {
+    ok?: boolean;
+    plan?: PlanResult;
+    error?: string;
+  }
+
+  // Initialisation pour CHAQUE estimateur sur la page (id unique)
+  document.querySelectorAll<HTMLElement>('section[aria-labelledby$="-heading"][data-preset-service]').forEach((root) => {
+    const id = root.id;
+    if (!id) return;
+
+    // ── Refs ───────────────────────────────────────────────────────────
+    const card             = document.getElementById(`${id}-card`);
+    const progressEl       = document.getElementById(`${id}-progress`);
+    const progressBar      = document.getElementById(`${id}-progress-bar`);
+    const stepLabel        = document.getElementById(`${id}-step-label`);
+    const stepCount        = document.getElementById(`${id}-step-count`);
+
+    const stepService      = document.getElementById(`${id}-step-service`);
+    const stepQuestion     = document.getElementById(`${id}-step-question`);
+    const stepContact      = document.getElementById(`${id}-step-contact`);
+    const stepResult       = document.getElementById(`${id}-step-result`);
+
+    const qLabel           = document.getElementById(`${id}-q-label`);
+    const qHelp            = document.getElementById(`${id}-q-help`);
+    const qHelpText        = document.getElementById(`${id}-q-help-text`);
+    const qOptions         = document.getElementById(`${id}-q-options`);
+    const qBack            = document.getElementById(`${id}-q-back`) as HTMLButtonElement | null;
+    const qNext            = document.getElementById(`${id}-q-next`) as HTMLButtonElement | null;
+
+    const contactForm      = document.getElementById(`${id}-contact-form`) as HTMLFormElement | null;
+    const contactBack      = document.getElementById(`${id}-contact-back`);
+    const contactSubmit    = document.getElementById(`${id}-contact-submit`) as HTMLButtonElement | null;
+    const errorBox         = document.getElementById(`${id}-error`);
+
+    const resultPlan       = document.getElementById(`${id}-result-plan`);
+    const resultPrice      = document.getElementById(`${id}-result-price`);
+    const resultDetail     = document.getElementById(`${id}-result-detail`);
+    const resultReason     = document.getElementById(`${id}-result-reason`);
+    const resultFeatWrap   = document.getElementById(`${id}-result-features-wrap`);
+    const resultFeatures   = document.getElementById(`${id}-result-features`);
+    const restartBtn       = document.getElementById(`${id}-restart`);
+
+    if (!stepService || !stepQuestion || !stepContact || !stepResult ||
+        !qLabel || !qOptions || !qBack || !qNext ||
+        !contactForm || !contactSubmit) return;
+
+    // ── State ─────────────────────────────────────────────────────────
+    let service: string = root.dataset.presetService ?? '';
+    let questions: Question[] = [];
+    let currentQ = 0;
+    const choices: Record<string, string> = {};
+    let turnstileToken = '';
+
+    // Turnstile callbacks (uniques par instance via id préfixe)
+    (window as any)[`${id}TurnstileSet`] = (t: string) => { turnstileToken = t; };
+    (window as any)[`${id}TurnstileReset`] = () => { turnstileToken = ''; };
+
+    // ── Helpers UI ─────────────────────────────────────────────────────
+    function showStep(step: 'service' | 'question' | 'contact' | 'result'): void {
+      [stepService, stepQuestion, stepContact, stepResult].forEach((s) => s?.classList.add('hidden'));
+      const map = { service: stepService, question: stepQuestion, contact: stepContact, result: stepResult };
+      map[step]?.classList.remove('hidden');
+
+      // Progress bar visible uniquement sur question + contact
+      if (step === 'question' || step === 'contact') {
+        progressEl?.classList.remove('hidden');
+      } else {
+        progressEl?.classList.add('hidden');
+      }
+
+      card?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updateProgress(): void {
+      if (!progressBar || !stepLabel || !stepCount) return;
+      const total = questions.length + 1; // +1 pour étape contact
+      const current = stepContact?.classList.contains('hidden') === false
+        ? questions.length + 1
+        : currentQ + 1;
+      const pct = Math.round((current / total) * 100);
+      progressBar.style.width = `${pct}%`;
+      stepLabel.textContent = stepContact?.classList.contains('hidden') === false
+        ? 'Vos coordonnées'
+        : `Question ${currentQ + 1}`;
+      stepCount.textContent = `${current} / ${total}`;
+    }
+
+    // ── Chargement des questions ──────────────────────────────────────
+    async function loadQuestions(svc: string): Promise<void> {
+      try {
+        const res = await fetch(`/api/estimator/questions/?service=${encodeURIComponent(svc)}`);
+        const data = await res.json() as QuestionsResponse | { error: string };
+        if (!res.ok || 'error' in data) {
+          showError('error' in data ? data.error : 'Impossible de charger les questions.');
+          return;
+        }
+        questions = data.questions;
+        if (questions.length === 0) {
+          showError('Aucune question disponible pour ce service.');
+          return;
+        }
+        currentQ = 0;
+        Object.keys(choices).forEach((k) => delete choices[k]);
+        renderQuestion();
+        showStep('question');
+      } catch {
+        showError('Erreur réseau. Vérifiez votre connexion.');
+      }
+    }
+
+    // ── Rendu d'une question ──────────────────────────────────────────
+    function renderQuestion(): void {
+      const q = questions[currentQ];
+      if (!q || !qLabel || !qOptions) return;
+
+      if (qHelp) qHelp.textContent = `Question ${currentQ + 1} sur ${questions.length}`;
+      qLabel.textContent = q.label;
+      if (qHelpText) qHelpText.textContent = q.help ?? '';
+
+      qOptions.innerHTML = q.options.map((opt) => `
+        <button type="button" class="estimator-option-btn" data-option="${escapeAttr(opt)}">
+          <span class="estimator-option-radio" aria-hidden="true"></span>
+          <span class="flex-1">${escapeHtml(opt)}</span>
+        </button>
+      `).join('');
+
+      qOptions.querySelectorAll<HTMLButtonElement>('.estimator-option-btn').forEach((btn) => {
+        const opt = btn.dataset.option ?? '';
+        if (choices[q.key] === opt) btn.dataset.active = 'true';
+        btn.addEventListener('click', () => {
+          qOptions.querySelectorAll<HTMLButtonElement>('.estimator-option-btn').forEach((b) => delete b.dataset.active);
+          btn.dataset.active = 'true';
+          choices[q.key] = opt;
+          if (qNext) qNext.disabled = false;
+        });
+      });
+
+      if (qBack) qBack.disabled = currentQ === 0 && !root.dataset.presetService;
+      if (qNext) {
+        qNext.disabled = !choices[q.key];
+        qNext.textContent = currentQ === questions.length - 1 ? 'Voir mon estimation' : 'Suivant';
+      }
+      updateProgress();
+    }
+
+    // ── Navigation ────────────────────────────────────────────────────
+    qNext.addEventListener('click', () => {
+      const q = questions[currentQ];
+      if (!q || !choices[q.key]) return;
+      if (currentQ < questions.length - 1) {
+        currentQ++;
+        renderQuestion();
+      } else {
+        showStep('contact');
+        updateProgress();
+      }
+    });
+
+    qBack.addEventListener('click', () => {
+      if (currentQ > 0) {
+        currentQ--;
+        renderQuestion();
+      } else if (!root.dataset.presetService) {
+        showStep('service');
+      }
+    });
+
+    contactBack?.addEventListener('click', () => {
+      showStep('question');
+      currentQ = questions.length - 1;
+      renderQuestion();
+    });
+
+    // ── Sélection service ─────────────────────────────────────────────
+    document.querySelectorAll<HTMLButtonElement>(`#${id}-step-service .estimator-service-btn`).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const svc = btn.dataset.serviceChoice ?? '';
+        if (!svc) return;
+        document.querySelectorAll<HTMLButtonElement>(`#${id}-step-service .estimator-service-btn`).forEach((b) => delete b.dataset.active);
+        btn.dataset.active = 'true';
+        service = svc;
+        void loadQuestions(svc);
+      });
+    });
+
+    // ── Submit final ──────────────────────────────────────────────────
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!service) { showError('Service non sélectionné.'); return; }
+
+      const formData = new FormData(contactForm);
+      const payload = {
+        service,
+        choices,
+        name: String(formData.get('name') ?? '').trim(),
+        email: String(formData.get('email') ?? '').trim(),
+        phone: String(formData.get('phone') ?? '').trim(),
+        message: String(formData.get('message') ?? '').trim(),
+        hp_website: String(formData.get('hp_website') ?? ''),
+        turnstile: turnstileToken || undefined,
+      };
+
+      setLoading(true);
+      hideError();
+
+      try {
+        const res = await fetch('/api/estimator/lead/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json() as LeadResponse;
+
+        if (!res.ok || data.error || !data.plan) {
+          showError(data.error ?? 'Une erreur est survenue. Réessayez.');
+          resetTurnstile();
+          return;
+        }
+
+        renderResult(data.plan);
+        showStep('result');
+      } catch {
+        showError('Erreur réseau. Vérifiez votre connexion et réessayez.');
+        resetTurnstile();
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    // ── Restart ──────────────────────────────────────────────────────
+    restartBtn?.addEventListener('click', () => {
+      currentQ = 0;
+      Object.keys(choices).forEach((k) => delete choices[k]);
+      contactForm.reset();
+      hideError();
+      resetTurnstile();
+      if (root.dataset.presetService) {
+        showStep('question');
+        renderQuestion();
+      } else {
+        document.querySelectorAll<HTMLButtonElement>(`#${id}-step-service .estimator-service-btn`).forEach((b) => delete b.dataset.active);
+        showStep('service');
+      }
+    });
+
+    // ── Helpers ──────────────────────────────────────────────────────
+    function setLoading(on: boolean): void {
+      if (!contactSubmit) return;
+      contactSubmit.disabled = on;
+      const label = contactSubmit.querySelector('.estimator-btn-label');
+      const spin  = contactSubmit.querySelector('.estimator-btn-spinner');
+      if (label) label.textContent = on ? 'Envoi en cours…' : 'Recevoir mon estimation';
+      spin?.classList.toggle('hidden', !on);
+    }
+
+    function showError(msg: string): void {
+      if (!errorBox) return;
+      errorBox.textContent = msg;
+      errorBox.hidden = false;
+    }
+
+    function hideError(): void {
+      if (errorBox) errorBox.hidden = true;
+    }
+
+    function resetTurnstile(): void {
+      const tsEl = document.getElementById(`${id}-turnstile`);
+      const tsApi = (window as any).turnstile;
+      if (tsApi && tsEl) tsApi.reset(tsEl);
+      turnstileToken = '';
+    }
+
+    function renderResult(plan: PlanResult): void {
+      if (resultPlan) resultPlan.textContent = plan.name;
+      if (resultPrice) resultPrice.textContent = plan.price;
+      if (resultDetail) resultDetail.textContent = plan.priceDetail ?? '';
+      if (resultReason) resultReason.textContent = plan.reason;
+
+      if (plan.features.length > 0 && resultFeatWrap && resultFeatures) {
+        resultFeatures.innerHTML = plan.features.map((f) => `
+          <li class="flex items-start gap-2 text-sm text-yk-text-2">
+            <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>${escapeHtml(f)}</span>
+          </li>
+        `).join('');
+        resultFeatWrap.classList.remove('hidden');
+      }
+    }
+
+    function escapeHtml(s: string): string {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+              .replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
+    }
+    function escapeAttr(s: string): string { return escapeHtml(s); }
+
+    // ── Boot ─────────────────────────────────────────────────────────
+    // Priorité : prop Astro (data-preset-service) > query string ?service=
+    // — utile sur /estimer-mon-projet/?service=site-vitrine venant des bandeaux
+    //   de la home / pages services.
+    let bootService = root.dataset.presetService ?? '';
+    if (!bootService) {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get('service') ?? '';
+      const valid = ['site-vitrine', 'site-ecommerce', 'referencement-seo'];
+      if (valid.includes(fromUrl)) {
+        bootService = fromUrl;
+        root.dataset.presetService = fromUrl;
+      }
+    }
+
+    if (bootService) {
+      void loadQuestions(bootService);
+    } else {
+      showStep('service');
+    }
+  });
+</script>

@@ -102,6 +102,19 @@ Format idéal : WebP ou JPG, 1200×750px. Les placer dans `public/images/`.
 
 ---
 
+## 🆕 Estimateur de prix interactif — V2 (post-MVP)
+
+| Tâche | Priorité | Note |
+|-------|----------|------|
+| **Génération PDF du devis** (lib `pdf-lib`) | 🟡 Moyenne | MVP utilise un email HTML stylé. PDF en V2 si demande conversion observée. ~300KB ajoutés au bundle Worker (à valider sous limite 1MB) |
+| **CRUD admin des questions** | 🟡 Moyenne | Questions seedées en DB via init-db.ts. Pour modifier sans toucher au code, créer `/v9ex67b/estimator/questions/` (CRUD similaire à `/tarifs/`) |
+| **Action `init-db` pour seeder estimator_questions en prod** | 🔴 Immédiat (dès déploiement) | Aller sur `/v9ex67b/parametres/`, lancer "Init DB" pour créer les tables `estimator_questions` + `estimator_leads` et seed les 15 questions par défaut. Sinon l'estimateur ne fonctionnera pas en prod. |
+| **Harmoniser les prix** : 990 € (PricingSection fallback) vs 1 200 € (FAQ + meta SEO site-vitrine) | 🟢 Faible | Détecté lors de l'analyse pour l'estimateur — décider si on aligne tout sur 590 € (DB live), 990 € (fallback) ou 1 200 € (FAQ marketing) |
+| **Bouton "Refaire estimation" qui pré-sélectionne autre service** | 🟢 Faible | Actuellement réinitialise mais reste sur le service en cours. Possibilité d'offrir "Estimer un autre service" |
+| **Export CSV des leads** | 🟢 Faible | Bouton dans `/v9ex67b/estimator/` pour export par mois |
+
+---
+
 ## 📌 Règle
 
 Dès que tu peux me fournir un élément (image, URL, coordonnées) : dis-le en conversation, j'intègre immédiatement. Je n'attends pas pour avancer.

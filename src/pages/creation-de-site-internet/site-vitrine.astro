@@ -3,6 +3,7 @@ export const prerender = true;
 import PageLayout from '@layouts/PageLayout.astro';
 import PageIllustration from '@components/ui/PageIllustration.astro';
 import PricingSection from '@components/sections/PricingSection.astro';
+import EstimatorBanner from '@components/sections/EstimatorBanner.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import FaqAccordion from '@components/ui/FaqAccordion.astro';
 import type { SeoFrontmatter } from '@lib/seo';
@@ -348,6 +349,9 @@ const included = [
     headingId="faq-heading"
     heading="Tout ce que vous voulez<br /><span class='yk-gradient-text'>savoir sur votre site vitrine</span>"
   />
+
+  <!-- Bandeau estimateur (avant PricingSection) -->
+  <EstimatorBanner service="site-vitrine" />
 
   <!-- Plans tarifaires dynamiques -->
   <PricingSection

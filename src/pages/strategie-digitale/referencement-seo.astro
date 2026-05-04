@@ -3,6 +3,7 @@ export const prerender = true;
 import PageLayout from '@layouts/PageLayout.astro';
 import PageIllustration from '@components/ui/PageIllustration.astro';
 import PricingSection from '@components/sections/PricingSection.astro';
+import EstimatorBanner from '@components/sections/EstimatorBanner.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
@@ -362,6 +363,9 @@ const process = [
       </div>
     </div>
   </section>
+
+  <!-- Bandeau estimateur (avant PricingSection) -->
+  <EstimatorBanner service="referencement-seo" />
 
   <!-- Plans tarifaires dynamiques -->
   <PricingSection
