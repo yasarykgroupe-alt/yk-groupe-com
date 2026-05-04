@@ -645,6 +645,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     ok?: boolean;
     plan?: PlanResult;
     error?: string;
+    leadSaved?: boolean;
+    leadError?: string;
   }
 
   // Initialisation pour CHAQUE estimateur sur la page (id unique)
@@ -956,6 +958,14 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         }
 
         renderResult(data.plan);
+        if (data.leadSaved === false) {
+          const msg = data.leadError ?? 'raison inconnue';
+          console.error('[Estimateur] Lead non sauvegardé en base:', msg);
+          const warn = document.createElement('p');
+          warn.style.cssText = 'font-size:11px;color:#F59E0B;text-align:center;margin-top:12px;padding:8px;background:rgba(245,158,11,0.08);border-radius:6px;border:1px solid rgba(245,158,11,0.3);';
+          warn.textContent = '⚠ Lead non sauvegardé — ' + msg;
+          document.getElementById(`${id}-step-result`)?.appendChild(warn);
+        }
         showStep('result');
       } catch {
         showError('Erreur réseau. Vérifiez votre connexion et réessayez.');

@@ -174,7 +174,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   let leadSaved = false;
   let leadError: string | undefined;
   try {
-    const ins = await db
+    await db
       .prepare(
         `INSERT INTO estimator_leads
            (email, name, phone, service, choices_json, recommended_plan,
@@ -198,11 +198,11 @@ export const POST: APIRoute = async ({ request, locals }) => {
         data.message || null
       )
       .run();
-    leadSaved = (ins.meta?.changes ?? 0) > 0;
-    if (!leadSaved) {
-      leadError = 'INSERT n\'a affecté aucune ligne';
-      logger.warn('estimator_lead_insert_no_changes', { email: data.email, service });
-    }
+    // Pour un INSERT standard (non INSERT OR IGNORE), si .run() ne throw pas
+    // → la ligne a été insérée. meta.changes peut être undefined sur certaines
+    // versions de D1 preview, d'où l'absence de vérification > 0.
+    leadSaved = true;
+    logger.info('estimator_lead_saved', { email: data.email, service });
   } catch (e) {
     leadError = e instanceof Error ? e.message : String(e);
     logger.error('estimator_lead_insert_error', {
