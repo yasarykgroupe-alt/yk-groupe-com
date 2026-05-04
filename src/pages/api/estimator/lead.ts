@@ -392,14 +392,16 @@ a { text-decoration: none; }
 `;
 
 function logoBlock(): string {
-  // Un seul logo (noir) — le header garde un fond blanc forcé en light ET dark
-  // mode, donc le logo blanc n'a plus d'usage. Gmail bypass de toute façon
-  // prefers-color-scheme, simplification = code plus lisible et 0 souci.
+  // PNG (480x192) avec halo blanc gravé dans l'image. Gmail dark inverse
+  // les couleurs CSS (bgcolor, background), mais NE PEUT PAS inverser les
+  // pixels d'un bitmap. Le rectangle blanc autour du logo fait partie de
+  // l'image elle-même → indélébile, peu importe le thème.
+  // Aspect ratio image = 480/192 = 2.5 ; affiché à 180px de large = 72px haut.
   return `<img class="yk-logo-img"
-     src="https://yk-groupe.com/images/logo-yk-groupe-black.svg"
+     src="https://yk-groupe.com/email/logo-yk-on-white.png"
      alt="YK Groupe — Agence digitale Auvergne"
-     width="180" height="56"
-     style="display:inline-block;border:0;outline:none;text-decoration:none;height:56px;width:auto;max-width:180px;"/>`;
+     width="180" height="72"
+     style="display:inline-block;border:0;outline:none;text-decoration:none;width:180px;height:auto;max-width:180px;"/>`;
 }
 
 function bulletproofCta(href: string, label: string, primary: boolean): string {
