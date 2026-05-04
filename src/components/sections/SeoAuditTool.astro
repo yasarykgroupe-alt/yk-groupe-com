@@ -290,8 +290,6 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     if (hint) hint.style.display = locked ? '' : 'none';
   }
 
-  // Enregistrés ici — avec data-execution="execute" le défi ne se déclenche QUE
-  // quand l'utilisateur clique sur la checkbox, donc toujours après le chargement du module.
   (window as unknown as Record<string, unknown>).auditTurnstileSet = (t: string) => { auditTurnstileToken = t; syncAuditSubmitBtn(); };
   (window as unknown as Record<string, unknown>).auditTurnstileReset = () => { auditTurnstileToken = ''; syncAuditSubmitBtn(); };
 
@@ -307,6 +305,16 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
   const recosList   = document.getElementById('audit-recos-list');
   const progressEl  = document.getElementById('audit-progress');
   const progressBar = document.getElementById('audit-progress-bar')   as HTMLElement | null;
+
+  // Rendre le widget Turnstile visible au premier focus sur le champ URL
+  if (hasTurnstile) {
+    syncAuditSubmitBtn();
+    input?.addEventListener('focus', () => {
+      const tsEl = document.getElementById('audit-turnstile');
+      const tsApi = (window as unknown as { turnstile?: { execute: (el: Element) => void } }).turnstile;
+      if (tsEl && tsApi) tsApi.execute(tsEl);
+    }, { once: true });
+  }
 
   // ── Barre de progression asymptotique (durée PSI imprévisible) ────────────
   // Plutôt qu'une animation à durée fixe, on avance par paliers : très vite au
@@ -437,8 +445,11 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
     function resetTurnstile(): void {
       const tsEl  = document.getElementById('audit-turnstile');
-      const tsApi = (window as unknown as { turnstile?: { reset: (el: Element) => void } }).turnstile;
-      if (tsApi && tsEl) tsApi.reset(tsEl);
+      const tsApi = (window as unknown as { turnstile?: { reset: (el: Element) => void; execute: (el: Element) => void } }).turnstile;
+      if (tsApi && tsEl) {
+        tsApi.reset(tsEl);
+        tsApi.execute(tsEl);
+      }
       auditTurnstileToken = '';
       syncAuditSubmitBtn();
     }

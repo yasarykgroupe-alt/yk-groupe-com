@@ -476,12 +476,24 @@ const SERVICES = [
   (window as any).ykContactTsOk = (token: string) => { _tsToken = token; syncSubmitBtn(); };
   (window as any).ykContactTsReset = () => { _tsToken = ''; syncSubmitBtn(); };
 
-  // Bouton verrouillé jusqu'au clic utilisateur sur le CAPTCHA
-  if (hasTurnstile) syncSubmitBtn();
+  // Bouton verrouillé jusqu'à la validation Turnstile
+  if (hasTurnstile) {
+    syncSubmitBtn();
+    // Rendre le widget visible au premier focus sur n'importe quel champ du formulaire
+    document.getElementById('contact-form')?.addEventListener('focusin', () => {
+      const tsEl = document.querySelector<HTMLElement>('#contact-form .cf-turnstile');
+      const tsApi = (window as any).turnstile;
+      if (tsEl && tsApi) tsApi.execute(tsEl);
+    }, { once: true });
+  }
 
   function resetTurnstile() {
     const tsEl = document.querySelector<HTMLElement>('#contact-form .cf-turnstile');
-    if (tsEl && (window as any).turnstile) (window as any).turnstile.reset(tsEl);
+    const tsApi = (window as any).turnstile;
+    if (tsEl && tsApi) {
+      tsApi.reset(tsEl);
+      tsApi.execute(tsEl);
+    }
     _tsToken = '';
     syncSubmitBtn();
   }

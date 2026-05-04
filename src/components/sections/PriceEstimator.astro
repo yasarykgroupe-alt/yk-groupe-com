@@ -718,7 +718,12 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       [stepService, stepQuestion, stepContact, stepResult].forEach((s) => s?.classList.add('hidden'));
       const map = { service: stepService, question: stepQuestion, contact: stepContact, result: stepResult };
       map[step]?.classList.remove('hidden');
-      if (step === 'contact') syncContactSubmitBtn();
+      if (step === 'contact') {
+        syncContactSubmitBtn();
+        const tsEl = document.getElementById(`${id}-turnstile`);
+        const tsApi = (window as any).turnstile;
+        if (hasTurnstile && tsEl && tsApi) tsApi.execute(tsEl);
+      }
 
       // Progress bar visible uniquement sur question + contact
       if (step === 'question' || step === 'contact') {
@@ -997,7 +1002,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     function resetTurnstile(): void {
       const tsEl = document.getElementById(`${id}-turnstile`);
       const tsApi = (window as any).turnstile;
-      if (tsApi && tsEl) tsApi.reset(tsEl);
+      if (tsApi && tsEl) {
+        tsApi.reset(tsEl);
+        if (stepContact && !stepContact.classList.contains('hidden')) tsApi.execute(tsEl);
+      }
       turnstileToken = '';
       syncContactSubmitBtn();
     }

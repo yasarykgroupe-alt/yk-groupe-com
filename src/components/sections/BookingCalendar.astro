@@ -184,7 +184,10 @@ const { activeDays, advanceDays, minNoticeHours, services, turnstileSiteKey } = 
 
   function resetBkTurnstile() {
     var tsEl = document.querySelector('#bookingForm .cf-turnstile');
-    if (tsEl && window.turnstile) window.turnstile.reset(tsEl);
+    if (tsEl && window.turnstile) {
+      window.turnstile.reset(tsEl);
+      if (document.getElementById('stepForm').style.display !== 'none') window.turnstile.execute(tsEl);
+    }
     _bkTsToken = '';
     syncBkSubmitBtn();
   }
@@ -297,6 +300,10 @@ const { activeDays, advanceDays, minNoticeHours, services, turnstileSiteKey } = 
     var stepForm = document.getElementById('stepForm');
     stepForm.style.display = 'block';
     document.getElementById('summaryText').textContent = fmtFR(selectedDate) + ' à ' + time;
+    if (hasBkTurnstile) {
+      var tsEl = document.querySelector('#bookingForm .cf-turnstile');
+      if (tsEl && window.turnstile) window.turnstile.execute(tsEl);
+    }
     setTimeout(function() {
       document.getElementById('stepFormTitle')?.focus({ preventScroll: true });
     }, 100);
