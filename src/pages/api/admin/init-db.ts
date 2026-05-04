@@ -231,6 +231,11 @@ const SCHEMA = [
     choices_json      TEXT    NOT NULL,
     recommended_plan  TEXT    NOT NULL,
     recommended_price TEXT    NOT NULL,
+    total_raw         INTEGER,
+    total_final       INTEGER,
+    discount_pct      INTEGER DEFAULT 0,
+    is_monthly        INTEGER DEFAULT 0,
+    breakdown_json    TEXT,
     message           TEXT,
     contacted_at      TEXT,
     notes             TEXT,
@@ -242,21 +247,38 @@ const SCHEMA = [
      ["1-5 pages","6-12 pages","13+ pages"]. La logique de classification
      (besoins → plan recommandé) est dans src/lib/estimator-classifier.ts. */
   `INSERT OR IGNORE INTO estimator_questions (id,service,question_key,question_label,question_help,question_type,options_json,sort_order) VALUES
-    (1,'site-vitrine','pages_count','Combien de pages prévoyez-vous ?','Une page = une section indépendante (Accueil, À propos, Services, Contact…)','radio','["1 à 5 pages","6 à 12 pages","13 pages ou plus"]',1),
+    (1,'site-vitrine','pages_count','Combien de pages exactement ?','Une page = une section indépendante (Accueil, À propos, Services, Contact…). Saisissez le nombre estimé.','number','{"min":1,"max":100,"step":1,"default":5,"unit":"pages"}',1),
     (2,'site-vitrine','has_blog','Souhaitez-vous un blog intégré ?','Pour publier des articles régulièrement et améliorer votre SEO','radio','["Oui","Non"]',2),
     (3,'site-vitrine','has_analytics','Google Analytics + Google My Business optimisés ?','Pour mesurer votre trafic et apparaître dans la recherche locale','radio','["Oui","Non"]',3),
     (4,'site-vitrine','has_member_area','Voulez-vous un espace membre ou un espace client privé ?','Connexion utilisateur, contenu réservé, dashboard personnel','radio','["Oui","Non"]',4),
     (5,'site-vitrine','has_api_integrations','Intégrations à des outils tiers (CRM, ERP, paiement avancé) ?','API tierces, automatisations Make/Zapier, sync avec votre logiciel métier','radio','["Oui","Non"]',5),
-    (6,'site-ecommerce','products_count','Combien de produits voulez-vous proposer ?','Estimez votre catalogue à terme (1ère année)','radio','["1 à 50 produits","51 à 500 produits","Plus de 500 produits"]',1),
+    (6,'site-ecommerce','products_count','Combien de produits exactement ?','Estimez votre catalogue à terme (1ère année). Saisissez le nombre.','number','{"min":1,"max":5000,"step":1,"default":50,"unit":"produits"}',1),
     (7,'site-ecommerce','has_marketing','Email marketing + filtres de recherche avancée ?','Newsletters automatiques, recherche multi-critères, recommandations','radio','["Oui","Non"]',2),
     (8,'site-ecommerce','has_multi_payment','Plusieurs moyens de paiement (PayPal, Apple Pay, paiement en plusieurs fois) ?','Au-delà de la carte bancaire et Stripe basique','radio','["Oui","Non"]',3),
     (9,'site-ecommerce','has_erp','Connexion à un ERP, CRM ou PIM ?','Synchronisation automatique avec votre logiciel de gestion','radio','["Oui","Non"]',4),
     (10,'site-ecommerce','is_b2b','B2B, marketplace ou abonnements/paiements récurrents ?','Vente entre professionnels, plusieurs vendeurs, ou modèle subscription','radio','["Oui","Non"]',5),
-    (11,'referencement-seo','keywords_count','Sur combien de mots-clés voulez-vous être positionné ?','Plus de mots-clés = plus de trafic potentiel mais effort plus important','radio','["1 à 5 mots-clés","6 à 15 mots-clés","16 à 30 mots-clés"]',1),
+    (11,'referencement-seo','keywords_count','Combien de mots-clés cibler exactement ?','Plus de mots-clés = plus de trafic potentiel. Saisissez le nombre visé.','number','{"min":1,"max":100,"step":1,"default":5,"unit":"mots-clés"}',1),
     (12,'referencement-seo','content_freq','Combien de contenus optimisés par mois ?','Articles de blog, fiches services, pages locales — moteur principal du SEO','radio','["1 contenu par mois","4 contenus par mois","8 contenus par mois"]',2),
     (13,'referencement-seo','needs_link_building','Stratégie de backlinks (link building) ?','Obtenir des liens depuis d''autres sites pour booster votre autorité','radio','["Oui","Non"]',3),
     (14,'referencement-seo','needs_pr','Relations presse digitale (RP) ?','Publications dans la presse en ligne pour gagner en notoriété','radio','["Oui","Non"]',4),
     (15,'referencement-seo','geo_scope','Périmètre géographique ciblé ?','Local = Auvergne / quelques départements ; National = France entière','radio','["Local","National"]',5)`,
+  /* Force le passage aux questions type "number" si on re-init après un seed
+     antérieur où elles étaient en "radio". Idempotent. */
+  `UPDATE estimator_questions SET question_type='number',
+    question_label='Combien de pages exactement ?',
+    question_help='Une page = une section indépendante (Accueil, À propos, Services, Contact…). Saisissez le nombre estimé.',
+    options_json='{"min":1,"max":100,"step":1,"default":5,"unit":"pages"}'
+   WHERE service='site-vitrine' AND question_key='pages_count'`,
+  `UPDATE estimator_questions SET question_type='number',
+    question_label='Combien de produits exactement ?',
+    question_help='Estimez votre catalogue à terme (1ère année). Saisissez le nombre.',
+    options_json='{"min":1,"max":5000,"step":1,"default":50,"unit":"produits"}'
+   WHERE service='site-ecommerce' AND question_key='products_count'`,
+  `UPDATE estimator_questions SET question_type='number',
+    question_label='Combien de mots-clés cibler exactement ?',
+    question_help='Plus de mots-clés = plus de trafic potentiel. Saisissez le nombre visé.',
+    options_json='{"min":1,"max":100,"step":1,"default":5,"unit":"mots-clés"}'
+   WHERE service='referencement-seo' AND question_key='keywords_count'`,
   `INSERT OR IGNORE INTO pricing_features (plan_id,feature_text,sort_order) VALUES
     (1,"5 Go d''espace disque",1),(1,'SSL inclus',2),(1,'Sauvegardes hebdomadaires',3),(1,'Support email',4),(1,'1 compte email professionnel',5),
     (2,"20 Go d''espace disque",1),(2,'SSL premium',2),(2,'Sauvegardes quotidiennes',3),(2,'Support prioritaire',4),(2,'5 comptes email',5),(2,'Monitoring uptime 24h/24',6),(2,'Mises à jour incluses',7),

@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
 import PriceEstimator from '@components/sections/PriceEstimator.astro';
 import CtaBand from '@components/sections/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
@@ -47,6 +48,8 @@ const frontmatter: SeoFrontmatter = {
     { value: '24 h', label: 'devis ferme' },
   ]}
 >
+  <PageIllustration slot="illustration" type="estimateur" />
+
   <!-- Estimateur (composant principal de la page) -->
   <PriceEstimator id="estimateur" />
 

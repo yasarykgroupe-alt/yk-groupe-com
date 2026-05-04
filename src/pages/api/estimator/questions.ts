@@ -9,7 +9,11 @@ import { SUPPORTED_SERVICES, type EstimatorService } from '@lib/estimator-classi
 //  GET /api/estimator/questions/?service=site-vitrine
 //
 //  Renvoie la liste ordonnée des questions publiées pour un service donné.
-//  Cache HTTP 5 min côté CDN car les questions changent rarement.
+//  Cache HTTP 5 min côté CDN.
+//
+//  Format renvoyé pour chaque question selon son type :
+//   - 'radio'  : { type:'radio',  options: string[] }
+//   - 'number' : { type:'number', config: { min, max, step, default, unit } }
 // ─────────────────────────────────────────────────────────────────────────────
 
 interface QuestionRow {
@@ -23,13 +27,22 @@ interface QuestionRow {
   sort_order: number;
 }
 
+export interface NumberConfig {
+  min: number;
+  max: number;
+  step: number;
+  default: number;
+  unit: string;
+}
+
 export interface QuestionPublic {
   id: number;
   key: string;
   label: string;
   help: string | null;
-  type: string;
-  options: string[];
+  type: 'radio' | 'number';
+  options?: string[];      // type === 'radio'
+  config?: NumberConfig;   // type === 'number'
   required: boolean;
 }
 
@@ -51,11 +64,7 @@ export const GET: APIRoute = async ({ url, locals }) => {
   }
 
   let db;
-  try {
-    db = getDb(locals);
-  } catch {
-    return json({ error: 'DB non configurée' }, 503);
-  }
+  try { db = getDb(locals); } catch { return json({ error: 'DB non configurée' }, 503); }
 
   try {
     const rows = await db
@@ -70,26 +79,39 @@ export const GET: APIRoute = async ({ url, locals }) => {
       .all<QuestionRow>();
 
     const questions: QuestionPublic[] = (rows.results ?? []).map((r) => {
-      let options: string[] = [];
-      try {
-        const parsed = JSON.parse(r.options_json) as unknown;
-        if (Array.isArray(parsed) && parsed.every((v) => typeof v === 'string')) {
-          options = parsed as string[];
-        }
-      } catch {
-        // options_json invalide → on renvoie un tableau vide, le composant
-        // gérera (ne devrait pas arriver, garde-fou).
-        logger.warn('estimator_options_json_invalid', { question_id: r.id });
-      }
-      return {
+      const type: 'radio' | 'number' = r.question_type === 'number' ? 'number' : 'radio';
+      const base = {
         id: r.id,
         key: r.question_key,
         label: r.question_label,
         help: r.question_help,
-        type: r.question_type,
-        options,
+        type,
         required: r.is_required === 1,
       };
+      try {
+        const parsed = JSON.parse(r.options_json) as unknown;
+        if (type === 'radio' && Array.isArray(parsed) && parsed.every((v) => typeof v === 'string')) {
+          return { ...base, options: parsed as string[] };
+        }
+        if (type === 'number' && parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          const cfg = parsed as Partial<NumberConfig>;
+          return {
+            ...base,
+            config: {
+              min: typeof cfg.min === 'number' ? cfg.min : 1,
+              max: typeof cfg.max === 'number' ? cfg.max : 100,
+              step: typeof cfg.step === 'number' ? cfg.step : 1,
+              default: typeof cfg.default === 'number' ? cfg.default : 1,
+              unit: typeof cfg.unit === 'string' ? cfg.unit : '',
+            },
+          };
+        }
+      } catch {
+        logger.warn('estimator_options_json_invalid', { question_id: r.id });
+      }
+      return type === 'number'
+        ? { ...base, config: { min: 1, max: 100, step: 1, default: 1, unit: '' } }
+        : { ...base, options: [] };
     });
 
     return json({ service, questions }, 200, 300);

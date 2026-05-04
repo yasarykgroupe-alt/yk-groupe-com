@@ -138,21 +138,21 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
             <button
               type="button"
               id={`${id}-q-back`}
-              class="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-yk-text-muted hover:bg-yk-surface-2 hover:text-yk-text transition-colors"
+              class="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-semibold text-yk-text-muted hover:bg-yk-surface-2 hover:text-yk-text transition-colors min-h-[44px]"
             >
               <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
               </svg>
-              Précédent
+              <span class="hidden sm:inline">Précédent</span>
             </button>
             <button
               type="button"
               id={`${id}-q-next`}
               disabled
-              class="inline-flex items-center gap-2 rounded-xl bg-yk-accent px-6 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+              class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-yk-accent px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 min-h-[44px]"
             >
-              Suivant
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <span class="estimator-next-label">Suivant</span>
+              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
               </svg>
             </button>
@@ -272,10 +272,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
               <button
                 type="submit"
                 id={`${id}-contact-submit`}
-                class="inline-flex items-center justify-center gap-2 rounded-xl bg-yk-accent px-6 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-yk-accent px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 min-h-[48px] sm:min-w-[260px]"
               >
-                <span class="estimator-btn-label">Recevoir mon estimation</span>
-                <svg class="estimator-btn-spinner hidden h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <span class="estimator-btn-label whitespace-nowrap">Recevoir mon estimation</span>
+                <svg class="estimator-btn-spinner hidden h-4 w-4 animate-spin shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-opacity="0.3"/>
                   <path d="M22 12a10 10 0 0 1-10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
                 </svg>
@@ -301,13 +301,27 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
               </svg>
             </div>
             <p class="mb-1 text-xs font-bold uppercase tracking-widest text-yk-text-muted">Plan recommandé</p>
-            <h3 id={`${id}-result-plan`} class="mb-1 text-3xl font-black tracking-tight text-yk-accent sm:text-4xl">—</h3>
-            <p id={`${id}-result-price`} class="text-2xl font-bold text-yk-text">—</p>
-            <p id={`${id}-result-detail`} class="mt-1 text-sm text-yk-text-muted"></p>
-            <p id={`${id}-result-reason`} class="mx-auto mt-4 max-w-md text-sm italic text-yk-text-2"></p>
+            <h3 id={`${id}-result-plan`} class="mb-2 text-2xl font-black tracking-tight text-yk-accent sm:text-3xl">—</h3>
+            <p id={`${id}-result-price`} class="text-3xl sm:text-4xl font-black tabular-nums text-yk-text leading-none">—</p>
+            <p id={`${id}-result-detail`} class="mt-1.5 text-sm font-medium text-yk-text-muted"></p>
+            <p id={`${id}-result-reason`} class="mx-auto mt-4 max-w-md text-sm italic leading-relaxed text-yk-text-2"></p>
           </div>
 
-          <div id={`${id}-result-features-wrap`} class="mt-8 hidden rounded-xl border border-yk-border bg-yk-surface-2 p-5 sm:p-6">
+          <!-- Breakdown détaillé du calcul -->
+          <div class="mt-8 rounded-xl border border-yk-border bg-yk-surface-2 p-5 sm:p-6">
+            <p class="mb-4 text-xs font-bold uppercase tracking-widest text-yk-text-muted">Détail du calcul</p>
+            <table class="w-full border-collapse">
+              <tbody id={`${id}-result-breakdown`}></tbody>
+            </table>
+          </div>
+
+          <!-- Note "Projet ambitieux" si applicable -->
+          <div id={`${id}-result-expert`} class="mt-4 hidden rounded-xl border-l-4 p-4 text-sm" style="border-color: var(--yk-warning); background: color-mix(in srgb, var(--yk-warning) 6%, var(--yk-surface));">
+            <p class="font-semibold text-yk-text">📞 Projet ambitieux détecté</p>
+            <p class="mt-1 leading-relaxed text-yk-text-2">Cette estimation chiffre les composantes que vous avez sélectionnées. Pour un projet de cette envergure, un échange court avec notre équipe permettra d'affiner ce devis avec votre contexte précis.</p>
+          </div>
+
+          <div id={`${id}-result-features-wrap`} class="mt-4 hidden rounded-xl border border-yk-border bg-yk-surface p-5 sm:p-6">
             <p class="mb-3 text-xs font-bold uppercase tracking-widest text-yk-text-muted">Inclus dans ce plan</p>
             <ul id={`${id}-result-features`} class="space-y-2"></ul>
           </div>
@@ -320,22 +334,22 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
           <div class="mt-6 grid gap-3 sm:grid-cols-3">
             <a
               href="/contact/?tab=booking"
-              class="inline-flex items-center justify-center gap-2 rounded-xl bg-yk-accent px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-yk-accent px-4 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 min-h-[48px] text-center leading-tight"
             >
-              📅 Réserver un RDV
+              <span aria-hidden="true">📅</span> Réserver un RDV
             </a>
             <a
               href="/contact/"
-              class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-yk-accent bg-yk-surface px-5 py-3 text-sm font-bold text-yk-accent transition-all hover:bg-yk-accent/10"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-yk-accent bg-yk-surface px-4 py-3 text-sm font-bold text-yk-accent transition-all hover:bg-yk-accent/10 min-h-[48px] text-center leading-tight"
             >
-              💬 Envoyer un message
+              <span aria-hidden="true">💬</span> Envoyer un message
             </a>
             <button
               type="button"
               id={`${id}-restart`}
-              class="inline-flex items-center justify-center gap-2 rounded-xl border border-yk-border bg-yk-surface px-5 py-3 text-sm font-bold text-yk-text-muted transition-all hover:border-yk-border-2 hover:text-yk-text"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-yk-border bg-yk-surface px-4 py-3 text-sm font-bold text-yk-text-muted transition-all hover:border-yk-border-2 hover:text-yk-text min-h-[48px] text-center leading-tight"
             >
-              🔁 Refaire une estimation
+              <span aria-hidden="true">🔁</span> Refaire une estimation
             </button>
           </div>
         </div>
@@ -355,16 +369,17 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
   .estimator-service-btn[data-active="true"] {
     border-color: var(--yk-accent);
     background: var(--yk-surface);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--yk-accent) 15%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--yk-accent) 20%, transparent),
+                0 6px 16px color-mix(in srgb, var(--yk-accent) 14%, transparent);
   }
   .estimator-option-btn {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     width: 100%;
-    padding: 14px 18px;
+    padding: 16px 20px;
     border: 2px solid var(--yk-border);
-    border-radius: 12px;
+    border-radius: 14px;
     background: var(--yk-surface-2);
     color: var(--yk-text);
     font-size: 15px;
@@ -372,15 +387,27 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     text-align: left;
     cursor: pointer;
     transition: all 0.18s ease;
+    min-height: 56px;
   }
   .estimator-option-btn:hover {
     border-color: color-mix(in srgb, var(--yk-accent) 50%, var(--yk-border));
     background: var(--yk-surface);
+    transform: translateY(-1px);
   }
+  .estimator-option-btn:active { transform: translateY(0); }
   .estimator-option-btn[data-active="true"] {
     border-color: var(--yk-accent);
-    background: color-mix(in srgb, var(--yk-accent) 8%, var(--yk-surface));
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--yk-accent) 15%, transparent);
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--yk-accent) 6%, var(--yk-surface)) 0%,
+      color-mix(in srgb, var(--yk-accent) 14%, var(--yk-surface)) 100%);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--yk-accent) 22%, transparent),
+                0 6px 16px color-mix(in srgb, var(--yk-accent) 14%, transparent);
+    transform: translateY(-1px);
+    color: var(--yk-text);
+  }
+  .estimator-option-btn[data-active="true"] .estimator-option-label {
+    color: var(--yk-accent);
+    font-weight: 700;
   }
   .estimator-option-btn[data-active="true"] .estimator-option-radio {
     border-color: var(--yk-accent);
@@ -398,25 +425,148 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     flex-shrink: 0;
     border: 2px solid var(--yk-border-2);
     border-radius: 50%;
     background: var(--yk-surface);
     transition: all 0.18s ease;
   }
+  .estimator-option-label {
+    flex: 1;
+  }
+  .estimator-option-check {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--yk-accent);
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .estimator-option-btn[data-active="true"] .estimator-option-check {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* ── Input number (pages, produits, mots-clés) ── */
+  .estimator-number-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 2px solid var(--yk-border);
+    border-radius: 14px;
+    background: var(--yk-surface-2);
+  }
+  .estimator-number-wrap:focus-within {
+    border-color: var(--yk-accent);
+    background: var(--yk-surface);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--yk-accent) 15%, transparent);
+  }
+  .estimator-number-btn {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--yk-border-2);
+    background: var(--yk-surface);
+    color: var(--yk-text);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .estimator-number-btn:hover {
+    border-color: var(--yk-accent);
+    background: color-mix(in srgb, var(--yk-accent) 8%, var(--yk-surface));
+    color: var(--yk-accent);
+  }
+  .estimator-number-btn:active { transform: scale(0.95); }
+  .estimator-number-input {
+    flex: 1;
+    min-width: 0;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--yk-text);
+    text-align: center;
+    background: transparent;
+    border: none;
+    outline: none;
+    -moz-appearance: textfield;
+    appearance: textfield;
+    font-variant-numeric: tabular-nums;
+  }
+  .estimator-number-input::-webkit-outer-spin-button,
+  .estimator-number-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .estimator-number-unit {
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--yk-text-muted);
+    text-transform: lowercase;
+  }
+  .estimator-number-range {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--yk-text-muted);
+  }
+
+  /* ── Breakdown table dans le résultat ── */
+  .estim-bd-label { padding: 10px 0; color: var(--yk-text-2); font-size: 14px; line-height: 1.4; padding-right: 12px; }
+  .estim-bd-amount { padding: 10px 0; color: var(--yk-text); font-weight: 700; font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .estim-bd-mod { border-top: 1px solid var(--yk-border); }
+  .estim-bd-subtotal { padding: 14px 0 8px; color: var(--yk-text); font-weight: 700; font-size: 14px; border-top: 2px solid var(--yk-text); }
+  .estim-bd-discount { padding: 8px 0; color: var(--yk-success); font-weight: 700; font-size: 14px; }
+  .estim-bd-total { padding: 16px 0 0; color: var(--yk-accent); font-weight: 800; font-size: 18px; }
+
+  /* ── Responsive ── */
+  @media (max-width: 480px) {
+    .estimator-option-btn { padding: 14px 16px; font-size: 14px; min-height: 52px; }
+    .estimator-number-input { font-size: 26px; }
+    .estimator-number-btn { width: 40px; height: 40px; font-size: 20px; }
+    .estimator-number-wrap { gap: 8px; padding: 12px; }
+    .estim-bd-label { font-size: 13px; }
+    .estim-bd-amount { font-size: 13px; }
+    .estim-bd-total { font-size: 16px; }
+  }
+
+  /* ── Reduced motion ── */
+  @media (prefers-reduced-motion: reduce) {
+    .estimator-option-btn,
+    .estimator-option-btn:hover,
+    .estimator-option-btn[data-active="true"],
+    .estimator-number-btn,
+    .estimator-option-check { transition: none; transform: none; }
+  }
 </style>
 
 <script>
   /* eslint-disable @typescript-eslint/no-explicit-any */
+  interface NumberConfig {
+    min: number;
+    max: number;
+    step: number;
+    default: number;
+    unit: string;
+  }
   interface Question {
     id: number;
     key: string;
     label: string;
     help: string | null;
-    type: string;
-    options: string[];
+    type: 'radio' | 'number';
+    options?: string[];
+    config?: NumberConfig;
     required: boolean;
   }
 
@@ -425,12 +575,21 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     questions: Question[];
   }
 
+  interface BreakdownItem {
+    label: string;
+    amount: number;
+  }
   interface PlanResult {
     name: string;
-    price: string;
-    priceDetail: string | null;
-    idealFor: string;
+    basePrice: number;
+    modifiers: BreakdownItem[];
+    totalRaw: number;
+    totalFinal: number;
+    discountPct: number;
+    isMonthly: boolean;
+    needsExpertReview: boolean;
     reason: string;
+    priceLabel: string;
     features: string[];
   }
 
@@ -554,27 +713,83 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       qLabel.textContent = q.label;
       if (qHelpText) qHelpText.textContent = q.help ?? '';
 
-      qOptions.innerHTML = q.options.map((opt) => `
-        <button type="button" class="estimator-option-btn" data-option="${escapeAttr(opt)}">
-          <span class="estimator-option-radio" aria-hidden="true"></span>
-          <span class="flex-1">${escapeHtml(opt)}</span>
-        </button>
-      `).join('');
+      if (q.type === 'number' && q.config) {
+        // Pré-remplir avec la valeur précédente OU le défaut
+        const prev = choices[q.key];
+        const initialValue = prev && /^\d+$/.test(prev) ? prev : String(q.config.default);
+        // Validation au moment du render
+        choices[q.key] = initialValue;
 
-      qOptions.querySelectorAll<HTMLButtonElement>('.estimator-option-btn').forEach((btn) => {
-        const opt = btn.dataset.option ?? '';
-        if (choices[q.key] === opt) btn.dataset.active = 'true';
-        btn.addEventListener('click', () => {
-          qOptions.querySelectorAll<HTMLButtonElement>('.estimator-option-btn').forEach((b) => delete b.dataset.active);
-          btn.dataset.active = 'true';
-          choices[q.key] = opt;
-          if (qNext) qNext.disabled = false;
+        qOptions.innerHTML = `
+          <div class="estimator-number-wrap">
+            <button type="button" class="estimator-number-btn" data-step="-1" aria-label="Diminuer">−</button>
+            <input type="number"
+                   class="estimator-number-input"
+                   id="${id}-num-${q.key}"
+                   min="${q.config.min}"
+                   max="${q.config.max}"
+                   step="${q.config.step}"
+                   value="${initialValue}"
+                   inputmode="numeric"
+                   aria-label="${escapeAttr(q.label)}"/>
+            <button type="button" class="estimator-number-btn" data-step="+1" aria-label="Augmenter">+</button>
+            ${q.config.unit ? `<span class="estimator-number-unit">${escapeHtml(q.config.unit)}</span>` : ''}
+          </div>
+          <p class="estimator-number-range">Min ${q.config.min} · Max ${q.config.max}</p>
+        `;
+
+        const input = document.getElementById(`${id}-num-${q.key}`) as HTMLInputElement | null;
+        if (input) {
+          const validate = (): void => {
+            let n = parseInt(input.value, 10);
+            if (!Number.isFinite(n)) n = q.config!.default;
+            n = Math.max(q.config!.min, Math.min(q.config!.max, n));
+            input.value = String(n);
+            choices[q.key] = String(n);
+            if (qNext) qNext.disabled = false;
+          };
+          input.addEventListener('input', validate);
+          input.addEventListener('blur', validate);
+          // boutons +/-
+          qOptions.querySelectorAll<HTMLButtonElement>('.estimator-number-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const step = parseInt(btn.dataset.step ?? '0', 10);
+              const cur = parseInt(input.value, 10) || q.config!.default;
+              input.value = String(Math.max(q.config!.min, Math.min(q.config!.max, cur + step * q.config!.step)));
+              validate();
+            });
+          });
+        }
+        if (qNext) qNext.disabled = false; // input number a toujours une valeur
+      } else {
+        // Type radio (par défaut)
+        const opts = q.options ?? [];
+        qOptions.innerHTML = opts.map((opt) => `
+          <button type="button" class="estimator-option-btn" data-option="${escapeAttr(opt)}">
+            <span class="estimator-option-radio" aria-hidden="true"></span>
+            <span class="estimator-option-label">${escapeHtml(opt)}</span>
+            <svg class="estimator-option-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 13l4 4L19 7"/>
+            </svg>
+          </button>
+        `).join('');
+
+        qOptions.querySelectorAll<HTMLButtonElement>('.estimator-option-btn').forEach((btn) => {
+          const opt = btn.dataset.option ?? '';
+          if (choices[q.key] === opt) btn.dataset.active = 'true';
+          btn.addEventListener('click', () => {
+            qOptions.querySelectorAll<HTMLButtonElement>('.estimator-option-btn').forEach((b) => delete b.dataset.active);
+            btn.dataset.active = 'true';
+            choices[q.key] = opt;
+            if (qNext) qNext.disabled = false;
+          });
         });
-      });
+
+        if (qNext) qNext.disabled = !choices[q.key];
+      }
 
       if (qBack) qBack.disabled = currentQ === 0 && !root.dataset.presetService;
       if (qNext) {
-        qNext.disabled = !choices[q.key];
         qNext.textContent = currentQ === questions.length - 1 ? 'Voir mon estimation' : 'Suivant';
       }
       updateProgress();
@@ -707,12 +922,46 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       turnstileToken = '';
     }
 
+    function fmtNum(n: number): string {
+      return n.toLocaleString('fr-FR').replace(/,/g, ' ');
+    }
+
     function renderResult(plan: PlanResult): void {
       if (resultPlan) resultPlan.textContent = plan.name;
-      if (resultPrice) resultPrice.textContent = plan.price;
-      if (resultDetail) resultDetail.textContent = plan.priceDetail ?? '';
+      if (resultPrice) resultPrice.textContent = plan.priceLabel;
+      if (resultDetail) resultDetail.textContent = plan.isMonthly ? 'mensuel · sans engagement' : 'projet unique · paiement échelonné possible';
       if (resultReason) resultReason.textContent = plan.reason;
 
+      // Breakdown table
+      const breakdownEl = document.getElementById(`${id}-result-breakdown`);
+      if (breakdownEl) {
+        const suffix = plan.isMonthly ? ' €/mois' : ' €';
+        const baseRow = `<tr><td class="estim-bd-label">Forfait de base</td><td class="estim-bd-amount">${fmtNum(plan.basePrice)}${suffix}</td></tr>`;
+        const modRows = plan.modifiers.map((m) => `
+          <tr><td class="estim-bd-label estim-bd-mod">${escapeHtml(m.label)}</td>
+              <td class="estim-bd-amount estim-bd-mod">+${fmtNum(m.amount)}${suffix}</td></tr>
+        `).join('');
+        const subtotalRow = plan.modifiers.length > 0 ? `
+          <tr><td class="estim-bd-subtotal">Sous-total</td>
+              <td class="estim-bd-subtotal estim-bd-amount">${fmtNum(plan.totalRaw)}${suffix}</td></tr>
+        ` : '';
+        const discountRow = plan.discountPct > 0 ? `
+          <tr><td class="estim-bd-discount">💚 Effort gros projet</td>
+              <td class="estim-bd-discount estim-bd-amount">−${plan.discountPct} %</td></tr>
+        ` : '';
+        const totalRow = `<tr><td class="estim-bd-total">Total estimé</td>
+                              <td class="estim-bd-total estim-bd-amount">${escapeHtml(plan.priceLabel)}</td></tr>`;
+        breakdownEl.innerHTML = baseRow + modRows + subtotalRow + discountRow + totalRow;
+      }
+
+      // Note "Projet ambitieux"
+      const expertEl = document.getElementById(`${id}-result-expert`);
+      if (expertEl) {
+        if (plan.needsExpertReview) expertEl.classList.remove('hidden');
+        else expertEl.classList.add('hidden');
+      }
+
+      // Features
       if (plan.features.length > 0 && resultFeatWrap && resultFeatures) {
         resultFeatures.innerHTML = plan.features.map((f) => `
           <li class="flex items-start gap-2 text-sm text-yk-text-2">
@@ -723,6 +972,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
           </li>
         `).join('');
         resultFeatWrap.classList.remove('hidden');
+      } else if (resultFeatWrap) {
+        resultFeatWrap.classList.add('hidden');
       }
     }
 
