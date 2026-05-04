@@ -250,6 +250,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
                   data-theme="light"
                   data-size="flexible"
                 ></div>
+                <p id={`${id}-ts-hint`} class="mt-1 text-xs text-yk-text-muted">Validez le CAPTCHA pour recevoir votre estimation.</p>
                 <script is:inline defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
               </>
             )}
@@ -272,6 +273,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
               <button
                 type="submit"
                 id={`${id}-contact-submit`}
+                disabled={!!turnstileSiteKey || undefined}
                 class="inline-flex items-center justify-center gap-2 rounded-xl bg-yk-accent px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 min-h-[48px] sm:min-w-[260px]"
               >
                 <span class="estimator-btn-label whitespace-nowrap">Recevoir mon estimation</span>
@@ -691,20 +693,31 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     let currentQ = 0;
     const choices: Record<string, string> = {};
     let turnstileToken = '';
+    const hasTurnstile = !!document.getElementById(`${id}-turnstile`);
     // Flag pour skipper le scroll au tout premier render (évite le scroll
     // automatique qui amenait l'utilisateur sous le hero quand on arrive
     // sur la page via un lien direct).
     let isFirstRender = true;
 
     // Turnstile callbacks (uniques par instance via id préfixe)
-    (window as any)[`${id}TurnstileSet`] = (t: string) => { turnstileToken = t; };
-    (window as any)[`${id}TurnstileReset`] = () => { turnstileToken = ''; };
+    (window as any)[`${id}TurnstileSet`] = (t: string) => { turnstileToken = t; syncContactSubmitBtn(); };
+    (window as any)[`${id}TurnstileReset`] = () => { turnstileToken = ''; syncContactSubmitBtn(); };
 
     // ── Helpers UI ─────────────────────────────────────────────────────
+    function syncContactSubmitBtn(): void {
+      if (!contactSubmit) return;
+      const locked = hasTurnstile && !turnstileToken;
+      contactSubmit.disabled = locked;
+      contactSubmit.setAttribute('aria-disabled', String(locked));
+      const hint = document.getElementById(`${id}-ts-hint`);
+      if (hint) hint.style.display = locked ? '' : 'none';
+    }
+
     function showStep(step: 'service' | 'question' | 'contact' | 'result'): void {
       [stepService, stepQuestion, stepContact, stepResult].forEach((s) => s?.classList.add('hidden'));
       const map = { service: stepService, question: stepQuestion, contact: stepContact, result: stepResult };
       map[step]?.classList.remove('hidden');
+      if (step === 'contact') syncContactSubmitBtn();
 
       // Progress bar visible uniquement sur question + contact
       if (step === 'question' || step === 'contact') {
@@ -903,6 +916,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!service) { showError('Service non sélectionné.'); return; }
+      if (hasTurnstile && !turnstileToken) { showError('Validez le CAPTCHA pour continuer.'); return; }
 
       const formData = new FormData(contactForm);
       const payload = {
@@ -962,7 +976,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     // ── Helpers ──────────────────────────────────────────────────────
     function setLoading(on: boolean): void {
       if (!contactSubmit) return;
-      contactSubmit.disabled = on;
+      contactSubmit.disabled = on || (hasTurnstile && !turnstileToken);
       const label = contactSubmit.querySelector('.estimator-btn-label');
       const spin  = contactSubmit.querySelector('.estimator-btn-spinner');
       if (label) label.textContent = on ? 'Envoi en cours…' : 'Recevoir mon estimation';
@@ -984,6 +998,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       const tsApi = (window as any).turnstile;
       if (tsApi && tsEl) tsApi.reset(tsEl);
       turnstileToken = '';
+      syncContactSubmitBtn();
     }
 
     function fmtNum(n: number): string {

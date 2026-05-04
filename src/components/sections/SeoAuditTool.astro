@@ -58,6 +58,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
           <button
             id="audit-submit"
             type="submit"
+            disabled={!!turnstileSiteKey || undefined}
             class="inline-flex items-center justify-center gap-2 rounded-xl bg-yk-accent px-6 py-3.5 text-base font-bold text-white shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
           >
             <span class="audit-btn-label">Lancer l'audit</span>
@@ -80,6 +81,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
               data-theme="light"
               data-size="flexible"
             ></div>
+            <p id="audit-ts-hint" class="mt-1 text-xs text-yk-text-muted">Validez le CAPTCHA pour lancer l'audit.</p>
             <script is:inline defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
           </>
         )}
@@ -276,8 +278,19 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
   // Turnstile callbacks globaux
   let auditTurnstileToken = '';
-  (window as unknown as Record<string, unknown>).auditTurnstileSet = (t: string) => { auditTurnstileToken = t; };
-  (window as unknown as Record<string, unknown>).auditTurnstileReset = () => { auditTurnstileToken = ''; };
+  const hasTurnstile = !!document.getElementById('audit-turnstile');
+
+  function syncAuditSubmitBtn(): void {
+    if (!submitBtn) return;
+    const locked = hasTurnstile && !auditTurnstileToken;
+    submitBtn.disabled = locked;
+    submitBtn.setAttribute('aria-disabled', String(locked));
+    const hint = document.getElementById('audit-ts-hint');
+    if (hint) hint.style.display = locked ? '' : 'none';
+  }
+
+  (window as unknown as Record<string, unknown>).auditTurnstileSet = (t: string) => { auditTurnstileToken = t; syncAuditSubmitBtn(); };
+  (window as unknown as Record<string, unknown>).auditTurnstileReset = () => { auditTurnstileToken = ''; syncAuditSubmitBtn(); };
 
   const form        = document.getElementById('audit-form')          as HTMLFormElement | null;
   const input       = document.getElementById('audit-url')           as HTMLInputElement | null;
@@ -344,7 +357,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     }
 
     function setLoading(on: boolean): void {
-      submitBtn!.disabled = on;
+      submitBtn!.disabled = on || (hasTurnstile && !auditTurnstileToken);
       const label   = submitBtn!.querySelector('.audit-btn-label');
       const spinner = submitBtn!.querySelector('.audit-btn-spinner');
       if (label) label.textContent = on ? 'Analyse en cours…' : "Lancer l'audit";
@@ -424,6 +437,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       const tsApi = (window as unknown as { turnstile?: { reset: (el: Element) => void } }).turnstile;
       if (tsApi && tsEl) tsApi.reset(tsEl);
       auditTurnstileToken = '';
+      syncAuditSubmitBtn();
     }
 
     // Construit l'URL Google PageSpeed Insights (mobile + locale fr + 4 catégories)
@@ -440,6 +454,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       e.preventDefault();
       const url = input.value.trim();
       if (!url) return;
+      if (hasTurnstile && !auditTurnstileToken) { showError('Validez le CAPTCHA pour lancer l\'audit.'); return; }
 
       errorBox!.hidden = true;
       setLoading(true);
