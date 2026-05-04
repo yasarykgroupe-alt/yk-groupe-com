@@ -323,10 +323,6 @@ table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: colla
 img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; max-width: 100%; }
 a { text-decoration: none; }
 
-/* Logo swap : par défaut on cache la version dark */
-.yk-logo-dark { display: none !important; max-height: 0 !important; max-width: 0 !important; overflow: hidden !important; mso-hide: all; }
-.yk-logo-light { display: inline-block !important; }
-
 /* ═══ MOBILE (<= 600px) ═══ */
 @media only screen and (max-width: 600px) {
   .yk-container { width: 100% !important; max-width: 100% !important; }
@@ -351,11 +347,8 @@ a { text-decoration: none; }
 /* ═══ DARK MODE (Apple Mail, iOS, Yahoo) ═══ */
 @media (prefers-color-scheme: dark) {
   .yk-body-bg { background: #0A0E27 !important; }
-  /* Header logo : passe en sombre, le logo white prend le relais via swap */
-  .yk-logo-header { background: #161B33 !important; border-color: #1F2541 !important; }
-  /* Logo swap : dark visible / light caché */
-  .yk-logo-light { display: none !important; max-height: 0 !important; max-width: 0 !important; overflow: hidden !important; mso-hide: all; }
-  .yk-logo-dark { display: inline-block !important; max-height: none !important; max-width: 100% !important; overflow: visible !important; }
+  /* Header logo : reste en bleu brand — Gmail dark n'inverse pas les couleurs
+     saturées, donc bg + logo white restent stables peu importe le thème. */
   /* Cards content (sous le hero) : passent en sombre */
   .yk-card-bg { background: #161B33 !important; border-color: #1F2541 !important; }
   .yk-card-bottom { background: #161B33 !important; border-color: #1F2541 !important; }
@@ -386,9 +379,6 @@ a { text-decoration: none; }
 
 /* ═══ Outlook.com / Hotmail dark mode (selector data-ogsc) ═══ */
 [data-ogsc] .yk-body-bg { background: #0A0E27 !important; }
-[data-ogsc] .yk-logo-header { background: #161B33 !important; border-color: #1F2541 !important; }
-[data-ogsc] .yk-logo-light { display: none !important; max-height: 0 !important; max-width: 0 !important; overflow: hidden !important; }
-[data-ogsc] .yk-logo-dark { display: inline-block !important; max-height: none !important; max-width: 100% !important; overflow: visible !important; }
 [data-ogsc] .yk-card-bg, [data-ogsc] .yk-card-bottom { background: #161B33 !important; border-color: #1F2541 !important; }
 [data-ogsc] .yk-text-primary, [data-ogsc] .yk-text-primary strong { color: #FFFFFF !important; }
 [data-ogsc] .yk-text-secondary { color: #D1D5DB !important; }
@@ -399,20 +389,17 @@ a { text-decoration: none; }
 `;
 
 function logoBlock(): string {
-  // Swap SVG : logo noir par défaut (light mode) / logo blanc en dark mode.
-  // Compatible Apple Mail, iOS, Outlook.com (data-ogsc), Yahoo. Gmail ignore
-  // prefers-color-scheme : le logo black reste, mais le bleu YK + "YK" restent
-  // lisibles sur l'inversion sombre Gmail (compromis assumé).
-  return `<img class="yk-logo-light yk-logo-img"
-     src="https://yk-groupe.com/images/logo-yk-groupe-black.svg"
-     alt="YK Groupe — Agence digitale Auvergne"
-     width="180" height="56"
-     style="display:inline-block;border:0;outline:none;text-decoration:none;height:56px;width:auto;max-width:180px;"/>
-<img class="yk-logo-dark yk-logo-img"
+  // Logo white SVG sur fond brand accent (#0047FF). Cette approche est utilisée
+  // par les newsletters premium (Stripe, Linear, Notion…) pour garantir le
+  // rendu universel cross-client. Gmail dark mode N'INVERSE PAS les couleurs
+  // déjà saturées comme le bleu brand → le fond reste bleu, le logo white
+  // reste lisible peu importe le thème système. Plus simple, plus robuste,
+  // plus cohérent avec le hero gradient bleu qui suit.
+  return `<img class="yk-logo-img"
      src="https://yk-groupe.com/images/logo-yk-groupe-white.svg"
      alt="YK Groupe — Agence digitale Auvergne"
      width="180" height="56"
-     style="display:none;border:0;outline:none;text-decoration:none;height:56px;width:auto;max-width:180px;"/>`;
+     style="display:inline-block;border:0;outline:none;text-decoration:none;height:56px;width:auto;max-width:180px;"/>`;
 }
 
 function bulletproofCta(href: string, label: string, primary: boolean): string {
@@ -478,18 +465,13 @@ function renderProspectEmail(d: ProspectEmailData): string {
 
     <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="yk-container" width="600" style="width:600px;max-width:600px;">
 
-      <!-- Header logo : fond blanc forcé même en dark mode.
-           bgcolor HTML attribute = seul truc respecté par Gmail dark mode
-           (qui ignore prefers-color-scheme et [data-ogsc]).
-           background-color !important = fallback Apple Mail / Outlook web.
-           Wrapping table interne supplémentaire = double couche pour forcer
-           Gmail à laisser le bg blanc passer. -->
-      <tr><td bgcolor="#FFFFFF" class="yk-logo-header" style="background-color:#FFFFFF !important;border-radius:16px 16px 0 0;border:1px solid #E5E7EE;border-bottom:0;padding:0;text-align:center;line-height:0;">
-        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#FFFFFF" style="background-color:#FFFFFF !important;border-radius:16px 16px 0 0;">
-          <tr><td bgcolor="#FFFFFF" align="center" style="background-color:#FFFFFF !important;padding:32px 32px 24px;text-align:center;line-height:0;">
-            ${logoBlock()}
-          </td></tr>
-        </table>
+      <!-- Header logo sur fond brand bleu (#0047FF) — solution standard utilisée
+           par les newsletters premium pour garantir un rendu universel.
+           Gmail dark n'inverse pas les couleurs saturées brand → bg + logo
+           white restent stables sur tous les clients, tous les thèmes.
+           Continuité visuelle directe avec le hero gradient bleu qui suit. -->
+      <tr><td bgcolor="#0047FF" style="background-color:#0047FF;border-radius:16px 16px 0 0;padding:32px 32px 24px;text-align:center;line-height:0;">
+        ${logoBlock()}
       </td></tr>
 
       <!-- Hero gradient -->
@@ -664,13 +646,9 @@ function renderTeamNotifEmail(d: TeamNotifEmailData): string {
 
     <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="yk-container" width="600" style="width:600px;max-width:600px;">
 
-      <!-- Header logo compact : fond blanc forcé même en Gmail dark mode -->
-      <tr><td bgcolor="#FFFFFF" class="yk-logo-header" style="background-color:#FFFFFF !important;border-radius:14px 14px 0 0;border:1px solid #E5E7EE;border-bottom:0;padding:0;text-align:center;line-height:0;">
-        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#FFFFFF" style="background-color:#FFFFFF !important;border-radius:14px 14px 0 0;">
-          <tr><td bgcolor="#FFFFFF" align="center" style="background-color:#FFFFFF !important;padding:24px 28px 20px;text-align:center;line-height:0;">
-            ${logoBlock()}
-          </td></tr>
-        </table>
+      <!-- Header logo compact sur fond brand bleu (universel cross-client) -->
+      <tr><td bgcolor="#0047FF" style="background-color:#0047FF;border-radius:14px 14px 0 0;padding:24px 28px 20px;text-align:center;line-height:0;">
+        ${logoBlock()}
       </td></tr>
 
       <!-- Body lead -->
