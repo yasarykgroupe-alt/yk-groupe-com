@@ -16,7 +16,13 @@ export default {
         'yk-text-2':    'var(--yk-text-2)',
         'yk-text-muted':'var(--yk-text-muted)',
         'yk-text-dim':  'var(--yk-text-dim)',
-        'yk-accent':    'rgba(var(--yk-accent-rgb), <alpha-value>)',
+        // Fonction (et non string) car la variable CSS --yk-accent-rgb est en
+        // format virgules ("0, 71, 255"). Tailwind 3.4 génère par défaut la
+        // syntaxe slash `rgb(R G B / A)` qui produirait `rgb(0, 71, 255 / 1)`
+        // — invalide → bouton sans fond. La fonction force le format rgba(…, A)
+        // compatible avec la variable existante (et les classes /opacity).
+        'yk-accent': ({ opacityValue = '1' }: { opacityValue?: string }) =>
+          `rgba(var(--yk-accent-rgb), ${opacityValue})`,
         'yk-error':         'var(--yk-error)',
         'yk-error-bg':      'var(--yk-error-bg)',
         'yk-error-border':  'var(--yk-error-border)',
