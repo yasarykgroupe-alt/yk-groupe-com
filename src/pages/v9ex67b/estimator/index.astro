@@ -105,9 +105,15 @@ const SERVICE_COLOR: Record<string, string> = {
   )}
 
   {dbConfigured && dbError && (
-    <div class="alert alert-warn">
-      <strong>Erreur de chargement des leads</strong> — {dbError}<br/>
-      <small>Exécutez <code>/api/admin/init-db</code> pour créer la table <code>estimator_leads</code> si elle n'existe pas encore.</small>
+    <div class="alert alert-warn" style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;">
+      <div style="flex:1;min-width:200px;">
+        <strong>Erreur de chargement des leads</strong> — {dbError}<br/>
+        <small>Si la table <code>estimator_leads</code> n'existe pas encore, cliquez sur le bouton pour la créer.</small>
+      </div>
+      <button type="button" id="btn-create-estimator-table"
+        style="flex-shrink:0;padding:8px 16px;background:#0047FF;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
+        Créer la table
+      </button>
     </div>
   )}
 
@@ -182,8 +188,8 @@ const SERVICE_COLOR: Record<string, string> = {
           {leads.map((l) => (
             <tr data-id={l.id} data-service={l.service} data-contacted={l.contacted_at ? '1' : '0'} data-search={`${l.email} ${l.name ?? ''}`.toLowerCase()}>
               <td>
-                <div class="cell-primary">{fmtDate(l.created_at.split('T')[0] ?? l.created_at)}</div>
-                <div class="cell-meta">{(l.created_at.split('T')[1] ?? '').slice(0, 5)}</div>
+                <div class="cell-primary">{fmtDate(l.created_at.slice(0, 10))}</div>
+                <div class="cell-meta">{l.created_at.slice(11, 16)}</div>
               </td>
               <td>
                 <div class="cell-primary">{l.name ?? '—'}</div>
@@ -528,8 +534,6 @@ const SERVICE_COLOR: Record<string, string> = {
   }
 
   // ── Hydratation des données lignes pour le modal ────────────────────
-  // Pour avoir les détails (choices, message, notes) sans re-fetch, on hydrate
-  // une fois au load via API.
   (async () => {
     try {
       const res = await fetch('/api/admin/estimator-leads/?limit=200');
@@ -542,4 +546,25 @@ const SERVICE_COLOR: Record<string, string> = {
       (window as any).__leadsData = map;
     } catch { /* fail-soft : modal fonctionne en mode dégradé */ }
   })();
+
+  // ── Création de la table estimator_leads si manquante ───────────────
+  document.getElementById('btn-create-estimator-table')?.addEventListener('click', async function() {
+    const btn = this as HTMLButtonElement;
+    btn.disabled = true;
+    btn.textContent = 'Création…';
+    try {
+      const res = await fetch('/api/admin/estimator-table-init/', { method: 'POST' });
+      const data = await res.json() as { success?: boolean; message?: string; error?: string };
+      if (res.ok && data.success) {
+        btn.textContent = '✓ Créée — rechargement…';
+        setTimeout(() => location.reload(), 800);
+      } else {
+        btn.textContent = 'Erreur : ' + (data.error ?? 'inconnue');
+        btn.disabled = false;
+      }
+    } catch {
+      btn.textContent = 'Erreur réseau';
+      btn.disabled = false;
+    }
+  });
 </script>

@@ -172,6 +172,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const formattedName = formatPersonName(data.name);
   const priceLabel = formatPriceLabel(result);
   let leadSaved = false;
+  let leadError: string | undefined;
   try {
     const ins = await db
       .prepare(
@@ -199,14 +200,16 @@ export const POST: APIRoute = async ({ request, locals }) => {
       .run();
     leadSaved = (ins.meta?.changes ?? 0) > 0;
     if (!leadSaved) {
+      leadError = 'INSERT n\'a affecté aucune ligne';
       logger.warn('estimator_lead_insert_no_changes', { email: data.email, service });
     }
   } catch (e) {
+    leadError = e instanceof Error ? e.message : String(e);
     logger.error('estimator_lead_insert_error', {
-      error: e instanceof Error ? e.message : String(e),
+      error: leadError,
       email: data.email,
       service,
-      hint: 'Vérifiez que /api/admin/init-db a été exécuté pour créer la table estimator_leads',
+      hint: 'Vérifiez que /api/admin/init-db a été exécuté (avec ALLOW_DB_INIT_IN_PROD=1 en prod) pour créer la table estimator_leads',
     });
   }
 
@@ -267,10 +270,13 @@ export const POST: APIRoute = async ({ request, locals }) => {
     });
   }
 
-  // 6. Réponse — emailStatus permet au frontend d'avertir le prospect si
-  // l'envoi a échoué (cas rare mais traçable).
+  // 6. Réponse — leadSaved/leadError permettent au dashboard de diagnostiquer
+  // les problèmes d'insertion (table manquante, contrainte…) sans avoir accès
+  // aux logs Cloudflare.
   return json({
     ok: true,
+    leadSaved,
+    ...(leadError ? { leadError } : {}),
     plan: {
       name: result.plan,
       basePrice: result.basePrice,
