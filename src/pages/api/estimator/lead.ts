@@ -297,120 +297,312 @@ interface ProspectEmailData {
   choices: Record<string, string>;
 }
 
-// Logo officiel YK Groupe — SVG hébergé sur le site, référencé via <img>.
-// `text-align:center` sur le wrapper + `display:inline-block` sur l'img =
-// recette qui fonctionne universellement (Gmail/Outlook/Apple Mail/Yahoo).
-// `border:0; outline:none` indispensable pour Outlook qui ajoute un border
-// par défaut sur les images.
-const LOGO_HTML = `
-<div style="text-align:center;line-height:0;">
-  <img src="https://yk-groupe.com/images/logo-yk-groupe-black.svg"
-       alt="YK Groupe — Agence digitale Auvergne"
-       width="180"
-       height="56"
-       style="display:inline-block;border:0;outline:none;text-decoration:none;height:56px;width:auto;max-width:180px;"/>
-</div>`;
+// ─────────────────────────────────────────────────────────────────────────────
+//  Templates emails YK Groupe — niveau premium agence
+//
+//  Architecture :
+//   - Tables nested (compatibilité Outlook desktop, Yahoo, Outlook.com)
+//   - <style> head pour media queries (mobile + dark mode)
+//   - Inline styles fallback pour clients qui strippent les <style>
+//   - 2 logos (light/dark) avec switch via CSS — supporte Apple Mail,
+//     Outlook.com (data-ogsc), iOS Mail. Gmail force light mode (acceptable).
+//   - Preheader (preview list email) pour accroche immédiate
+//   - Bulletproof CTA buttons (pattern <table><td><a>)
+//
+//  Couleurs adaptables :
+//    Light : bg #F6F7FB · card #FFFFFF · text #0A0E27 · accent #0047FF
+//    Dark  : bg #0A0E27 · card #161B33 · text #FFFFFF · accent #4F8AFF
+// ─────────────────────────────────────────────────────────────────────────────
+
+const FONT_STACK = `-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif`;
+
+const EMAIL_STYLES = `
+/* Reset email clients */
+body { margin: 0 !important; padding: 0 !important; width: 100% !important; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse !important; }
+img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; max-width: 100%; }
+a { text-decoration: none; }
+
+/* Logo : par défaut on cache la version dark */
+.yk-logo-dark { display: none !important; max-height: 0 !important; max-width: 0 !important; overflow: hidden !important; mso-hide: all; }
+.yk-logo-light { display: inline-block !important; }
+
+/* ═══ MOBILE (<= 600px) ═══ */
+@media only screen and (max-width: 600px) {
+  .yk-container { width: 100% !important; max-width: 100% !important; }
+  .yk-card-padding { padding: 24px 20px !important; }
+  .yk-hero-padding { padding: 28px 20px !important; }
+  .yk-plan-padding { padding: 26px 18px !important; }
+  .yk-h1 { font-size: 22px !important; line-height: 1.25 !important; }
+  .yk-h2 { font-size: 14px !important; }
+  .yk-plan-name { font-size: 26px !important; }
+  .yk-plan-price { font-size: 30px !important; }
+  .yk-body-text { font-size: 14px !important; }
+  .yk-small-text { font-size: 13px !important; }
+  .yk-cta-button { width: auto !important; display: block !important; margin: 0 auto 10px !important; padding: 14px 22px !important; font-size: 14px !important; }
+  .yk-bd-label, .yk-bd-amount { font-size: 13px !important; }
+  .yk-bd-total { font-size: 15px !important; }
+  .yk-bd-total-amount { font-size: 17px !important; }
+  .yk-trust-strip { font-size: 11px !important; }
+  .yk-trust-strip strong { display: inline; }
+  .yk-logo-img { height: 48px !important; }
+}
+
+/* ═══ DARK MODE (Apple Mail, iOS, Yahoo) ═══ */
+@media (prefers-color-scheme: dark) {
+  .yk-body-bg { background: #0A0E27 !important; }
+  .yk-card-bg { background: #161B33 !important; border-color: #1F2541 !important; }
+  .yk-card-bottom { background: #161B33 !important; border-color: #1F2541 !important; }
+  .yk-text-primary, .yk-text-primary strong { color: #FFFFFF !important; }
+  .yk-text-secondary { color: #D1D5DB !important; }
+  .yk-text-muted { color: #94A3B8 !important; }
+  .yk-text-accent { color: #4F8AFF !important; }
+  .yk-plan-card { background: #1F2541 !important; }
+  .yk-bd-divider { border-color: #2A2E48 !important; }
+  .yk-bd-mod-row { border-color: #2A2E48 !important; }
+  .yk-bd-subtotal { border-color: #FFFFFF !important; color: #FFFFFF !important; }
+  .yk-choices-bg { background: #1F2541 !important; }
+  .yk-choices-row td { border-color: #2A2E48 !important; }
+  .yk-choices-key { color: #94A3B8 !important; }
+  .yk-choices-val { color: #FFFFFF !important; }
+  .yk-feature-item { color: #D1D5DB !important; }
+  .yk-secondary-cta { background: #161B33 !important; border-color: #4F8AFF !important; color: #4F8AFF !important; }
+  .yk-secondary-cta a { color: #4F8AFF !important; }
+  .yk-trust-strip { color: #94A3B8 !important; border-color: #2A2E48 !important; }
+  .yk-footer-text { color: #94A3B8 !important; }
+  .yk-footer-strong { color: #FFFFFF !important; }
+  .yk-footer-link { color: #4F8AFF !important; }
+  .yk-warning-card { background: #2D2410 !important; border-color: #92400E !important; }
+  .yk-warning-text { color: #FCD34D !important; }
+  .yk-discount-text { color: #34D399 !important; }
+  .yk-bd-total-text { color: #4F8AFF !important; }
+
+  /* Logo swap : dark visible / light caché */
+  .yk-logo-light { display: none !important; max-height: 0 !important; max-width: 0 !important; overflow: hidden !important; mso-hide: all; }
+  .yk-logo-dark { display: inline-block !important; max-height: none !important; max-width: 100% !important; overflow: visible !important; }
+}
+
+/* ═══ Outlook.com / Hotmail dark mode (selector data-ogsc) ═══ */
+[data-ogsc] .yk-body-bg { background: #0A0E27 !important; }
+[data-ogsc] .yk-card-bg, [data-ogsc] .yk-card-bottom { background: #161B33 !important; border-color: #1F2541 !important; }
+[data-ogsc] .yk-text-primary, [data-ogsc] .yk-text-primary strong { color: #FFFFFF !important; }
+[data-ogsc] .yk-text-secondary { color: #D1D5DB !important; }
+[data-ogsc] .yk-text-muted { color: #94A3B8 !important; }
+[data-ogsc] .yk-plan-card { background: #1F2541 !important; }
+[data-ogsc] .yk-choices-bg { background: #1F2541 !important; }
+[data-ogsc] .yk-trust-strip, [data-ogsc] .yk-footer-text { color: #94A3B8 !important; }
+[data-ogsc] .yk-logo-light { display: none !important; }
+[data-ogsc] .yk-logo-dark { display: inline-block !important; max-height: none !important; max-width: 100% !important; overflow: visible !important; }
+`;
+
+function logoBlock(): string {
+  return `
+<img class="yk-logo-light yk-logo-img"
+     src="https://yk-groupe.com/images/logo-yk-groupe-black.svg"
+     alt="YK Groupe — Agence digitale Auvergne"
+     width="180" height="56"
+     style="display:inline-block;border:0;outline:none;text-decoration:none;height:56px;width:auto;max-width:180px;"/>
+<img class="yk-logo-dark yk-logo-img"
+     src="https://yk-groupe.com/images/logo-yk-groupe-white.svg"
+     alt="YK Groupe — Agence digitale Auvergne"
+     width="180" height="56"
+     style="display:none;border:0;outline:none;text-decoration:none;height:56px;width:auto;max-width:180px;"/>`;
+}
+
+function bulletproofCta(href: string, label: string, primary: boolean): string {
+  // Bulletproof button : table>td>a — fonctionne dans Outlook desktop + tous
+  // les autres clients. Border + background gérés par td et class.
+  if (primary) {
+    return `
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="margin:0 auto;">
+  <tr><td bgcolor="#0047FF" align="center" style="border-radius:10px;background:#0047FF;mso-padding-alt:0;">
+    <a href="${href}" target="_blank" class="yk-cta-button"
+       style="display:inline-block;padding:16px 30px;color:#FFFFFF;font-weight:700;font-size:15px;text-decoration:none;font-family:${FONT_STACK};border-radius:10px;mso-padding-alt:16px 30px;line-height:1;">${label}</a>
+  </td></tr>
+</table>`;
+  }
+  return `
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="margin:0 auto;">
+  <tr><td bgcolor="#FFFFFF" align="center" class="yk-secondary-cta" style="border:2px solid #0047FF;border-radius:10px;background:#FFFFFF;mso-padding-alt:0;">
+    <a href="${href}" target="_blank" class="yk-cta-button"
+       style="display:inline-block;padding:14px 28px;color:#0047FF;font-weight:700;font-size:15px;text-decoration:none;font-family:${FONT_STACK};border-radius:10px;mso-padding-alt:14px 28px;line-height:1;">${label}</a>
+  </td></tr>
+</table>`;
+}
 
 function renderProspectEmail(d: ProspectEmailData): string {
   const breakdownHtml = renderBreakdownHtml(d.result, d.priceLabel);
   const featuresHtml = d.features
-    .map((f) => `<li style="margin:6px 0;color:#3B4168;line-height:1.5;">${escapeHtml(f)}</li>`)
+    .map((f) => `<tr><td style="padding:8px 0;font-family:${FONT_STACK};">
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr>
+        <td valign="top" style="padding-right:12px;line-height:1;"><span style="display:inline-block;width:18px;height:18px;background:#0047FF;border-radius:50%;color:#FFFFFF;font-size:11px;font-weight:900;text-align:center;line-height:18px;">✓</span></td>
+        <td valign="middle" class="yk-text-secondary yk-feature-item" style="color:#3B4168;font-size:14px;line-height:1.5;">${escapeHtml(f)}</td>
+      </tr></table>
+    </td></tr>`)
     .join('');
   const choicesHtml = Object.entries(d.choices)
-    .map(([k, v]) => `<tr><td style="padding:6px 12px;color:#5E6480;border-bottom:1px solid #E5E7EE;font-size:12px;">${escapeHtml(labelForChoice(k))}</td><td style="padding:6px 12px;color:#0A0E27;font-weight:600;border-bottom:1px solid #E5E7EE;font-size:13px;">${escapeHtml(v)}</td></tr>`)
-    .join('');
+    .map(([k, v]) => `<tr class="yk-choices-row">
+      <td class="yk-choices-key" style="padding:9px 14px;color:#5E6480;border-bottom:1px solid #E5E7EE;font-size:12px;font-family:${FONT_STACK};">${escapeHtml(labelForChoice(k))}</td>
+      <td class="yk-choices-val" style="padding:9px 14px;color:#0A0E27;font-weight:600;border-bottom:1px solid #E5E7EE;font-size:13px;font-family:${FONT_STACK};text-align:right;">${escapeHtml(v)}</td>
+    </tr>`).join('');
 
-  return `<!DOCTYPE html>
-<html lang="fr">
-<head><meta charset="utf-8"><title>Votre estimation YK Groupe</title></head>
-<body style="margin:0;background:#F6F7FB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0A0E27;">
-  <div style="max-width:600px;margin:0 auto;padding:32px 24px;">
-    <!-- Header brand : logo centré -->
-    <div style="background:#fff;padding:28px 32px 24px;border-radius:16px 16px 0 0;border:1px solid #E5E7EE;border-bottom:0;text-align:center;">
-      ${LOGO_HTML}
-    </div>
-    <div style="background:linear-gradient(135deg,#0047FF 0%,#1d4ed8 100%);padding:28px 32px;text-align:center;border-left:1px solid #E5E7EE;border-right:1px solid #E5E7EE;">
-      <h1 style="margin:0;color:#fff;font-size:22px;font-weight:800;letter-spacing:-0.3px;">Votre estimation est prête ✨</h1>
-      <p style="margin:8px 0 0;color:rgba(255,255,255,0.88);font-size:13px;">Personnalisée selon vos besoins exacts</p>
-    </div>
-    <div style="background:#fff;padding:32px;border-radius:0 0 16px 16px;border:1px solid #E5E7EE;border-top:0;">
-      <p style="margin:0 0 20px;font-size:16px;line-height:1.6;">Bonjour <strong>${escapeHtml(d.name)}</strong>,</p>
-      <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#3B4168;">Merci d'avoir utilisé notre estimateur. Voici votre recommandation personnalisée pour votre projet de <strong>${escapeHtml(d.serviceLabel.toLowerCase())}</strong> :</p>
+  // Preheader : 1ère ligne de preview dans la liste mails
+  const preheader = `Votre estimation ${d.serviceLabel.toLowerCase()} — ${d.priceLabel} (plan ${d.result.plan}). Récap détaillé inclus.`;
 
-      <div style="background:linear-gradient(135deg,#F0F2F8 0%,#E5E7EE 100%);border-radius:14px;padding:28px;margin:0 0 24px;text-align:center;">
-        <p style="margin:0 0 4px;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#5E6480;text-transform:uppercase;">Plan recommandé</p>
-        <h2 style="margin:0 0 12px;font-size:30px;font-weight:800;color:#0047FF;letter-spacing:-0.5px;">${escapeHtml(d.result.plan)}</h2>
-        <p style="margin:0;font-size:32px;font-weight:800;color:#0A0E27;">${escapeHtml(d.priceLabel)}</p>
-        <p style="margin:14px 0 0;font-size:13px;color:#3B4168;font-style:italic;">${escapeHtml(d.result.reason)}</p>
-      </div>
+  return `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="x-apple-disable-message-reformatting"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="supported-color-schemes" content="light dark"/>
+<title>Votre estimation YK Groupe</title>
+<!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
+<style type="text/css">${EMAIL_STYLES}</style>
+</head>
+<body class="yk-body-bg" style="margin:0;padding:0;width:100%;background:#F6F7FB;font-family:${FONT_STACK};color:#0A0E27;">
 
-      ${breakdownHtml}
+<!-- Preheader (preview list, hidden visuellement) -->
+<div style="display:none;font-size:1px;color:#F6F7FB;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">${escapeHtml(preheader)}</div>
 
-      ${featuresHtml ? `
-      <h3 style="margin:24px 0 12px;font-size:14px;font-weight:700;color:#0A0E27;text-transform:uppercase;letter-spacing:0.5px;">Inclus dans ce plan</h3>
-      <ul style="margin:0 0 24px;padding:0 0 0 20px;font-size:14px;">${featuresHtml}</ul>
-      ` : ''}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" class="yk-body-bg" style="background:#F6F7FB;">
+  <tr><td align="center" style="padding:32px 16px;">
 
-      ${d.result.needsExpertReview ? `
-      <div style="background:#FEF3C7;border-left:3px solid #F59E0B;border-radius:6px;padding:14px 16px;margin:0 0 24px;">
-        <p style="margin:0;font-size:13px;color:#92400E;line-height:1.6;">
-          📞 <strong>Projet ambitieux détecté.</strong> Un échange rapide nous permettra
-          d'affiner ce chiffrage et de vous proposer un devis sur mesure adapté à votre
-          contexte. Contactez-nous via le bouton ci-dessous.
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="yk-container" width="600" style="width:600px;max-width:600px;">
+
+      <!-- Header logo -->
+      <tr><td class="yk-card-bg" style="background:#FFFFFF;border-radius:16px 16px 0 0;border:1px solid #E5E7EE;border-bottom:0;padding:32px 32px 24px;text-align:center;line-height:0;">
+        ${logoBlock()}
+      </td></tr>
+
+      <!-- Hero gradient -->
+      <tr><td class="yk-hero-padding" style="background:#0047FF;background:linear-gradient(135deg,#0047FF 0%,#1d4ed8 100%);padding:36px 32px;text-align:center;">
+        <h1 class="yk-h1" style="margin:0;color:#FFFFFF;font-size:26px;font-weight:800;font-family:${FONT_STACK};line-height:1.2;letter-spacing:-0.4px;">Votre estimation est prête</h1>
+        <p class="yk-small-text" style="margin:10px 0 0;color:#DBE5FF;font-size:14px;font-family:${FONT_STACK};line-height:1.5;">Préparée selon vos besoins exacts</p>
+      </td></tr>
+
+      <!-- Body -->
+      <tr><td class="yk-card-bottom yk-card-padding" style="background:#FFFFFF;border-radius:0 0 16px 16px;border:1px solid #E5E7EE;border-top:0;padding:36px 36px 32px;font-family:${FONT_STACK};">
+
+        <!-- Greeting -->
+        <p class="yk-text-primary yk-body-text" style="margin:0 0 16px;color:#0A0E27;font-size:16px;line-height:1.6;font-family:${FONT_STACK};">Bonjour <strong>${escapeHtml(d.name)}</strong>,</p>
+        <p class="yk-text-secondary yk-body-text" style="margin:0 0 28px;color:#3B4168;font-size:15px;line-height:1.65;font-family:${FONT_STACK};">Merci d'avoir utilisé notre estimateur. Voici votre recommandation personnalisée pour votre projet de <strong style="color:#0A0E27;" class="yk-text-primary">${escapeHtml(d.serviceLabel.toLowerCase())}</strong>.</p>
+
+        <!-- Plan recommandé (carte hero) -->
+        <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="yk-plan-card" style="background:#F0F2F8;border-radius:14px;margin:0 0 28px;">
+          <tr><td class="yk-plan-padding" style="padding:32px 24px;text-align:center;">
+            <p class="yk-text-muted" style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#5E6480;text-transform:uppercase;font-family:${FONT_STACK};">Plan recommandé</p>
+            <h2 class="yk-plan-name yk-text-accent" style="margin:0 0 14px;font-size:32px;font-weight:800;color:#0047FF;letter-spacing:-0.6px;line-height:1.1;font-family:${FONT_STACK};">${escapeHtml(d.result.plan)}</h2>
+            <p class="yk-plan-price yk-text-primary" style="margin:0;font-size:36px;font-weight:800;color:#0A0E27;letter-spacing:-0.5px;line-height:1.1;font-family:${FONT_STACK};">${escapeHtml(d.priceLabel)}</p>
+            <p class="yk-text-secondary yk-small-text" style="margin:14px 0 0;font-size:14px;color:#3B4168;font-style:italic;line-height:1.5;font-family:${FONT_STACK};">${escapeHtml(d.result.reason)}</p>
+          </td></tr>
+        </table>
+
+        ${breakdownHtml}
+
+        ${featuresHtml ? `
+        <h3 class="yk-h2 yk-text-primary" style="margin:32px 0 12px;font-size:14px;font-weight:700;color:#0A0E27;text-transform:uppercase;letter-spacing:0.6px;font-family:${FONT_STACK};">Inclus dans ce plan</h3>
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 24px;">${featuresHtml}</table>
+        ` : ''}
+
+        ${d.result.needsExpertReview ? `
+        <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="yk-warning-card" style="background:#FEF3C7;border-radius:8px;margin:0 0 24px;">
+          <tr><td style="padding:16px 18px;border-left:4px solid #F59E0B;border-radius:8px;">
+            <p class="yk-warning-text" style="margin:0;font-size:13px;color:#92400E;line-height:1.6;font-family:${FONT_STACK};">
+              📞 <strong>Projet ambitieux détecté.</strong> Un échange rapide nous permettra d'affiner ce chiffrage et de vous proposer un devis sur mesure adapté à votre contexte.
+            </p>
+          </td></tr>
+        </table>` : ''}
+
+        <!-- Vos choix -->
+        <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="yk-choices-bg" style="background:#F0F2F8;border-radius:12px;margin:0 0 28px;">
+          <tr><td style="padding:18px 16px 8px;">
+            <h3 class="yk-text-muted" style="margin:0 0 12px;font-size:12px;font-weight:700;color:#5E6480;text-transform:uppercase;letter-spacing:0.6px;font-family:${FONT_STACK};">Vos choix</h3>
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">${choicesHtml}</table>
+          </td></tr>
+        </table>
+
+        <!-- CTAs Bulletproof -->
+        <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+          <tr><td align="center" style="padding:8px 0 12px;">
+            ${bulletproofCta('https://yk-groupe.com/contact/?tab=booking', '📅 Réserver un RDV gratuit', true)}
+          </td></tr>
+          <tr><td align="center" style="padding:0 0 4px;">
+            ${bulletproofCta('https://yk-groupe.com/contact/', '💬 Envoyer un message', false)}
+          </td></tr>
+        </table>
+
+        <!-- Trust strip -->
+        <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+          <tr><td align="center" class="yk-trust-strip" style="padding:24px 0 4px;border-top:1px solid #E5E7EE;margin-top:24px;font-family:${FONT_STACK};font-size:12px;color:#5E6480;line-height:1.6;">
+            <strong style="color:#0A0E27;" class="yk-text-primary">150+ clients accompagnés</strong> &middot;
+            <strong style="color:#0A0E27;" class="yk-text-primary">Devis ferme sous 24h</strong> &middot;
+            <strong style="color:#0A0E27;" class="yk-text-primary">Local Auvergne</strong>
+          </td></tr>
+        </table>
+
+        <!-- Note bas -->
+        <p class="yk-text-muted" style="margin:18px 0 0;font-size:12px;color:#5E6480;line-height:1.6;text-align:center;font-family:${FONT_STACK};">
+          Cette estimation est indicative et basée sur la grille tarifaire publique YK Groupe.<br/>
+          Notre équipe vous recontacte sous 24h pour affiner votre devis selon vos besoins exacts.
         </p>
-      </div>` : ''}
 
-      <div style="background:#F0F2F8;border-radius:12px;padding:16px;margin:0 0 24px;">
-        <h3 style="margin:0 0 12px;font-size:12px;font-weight:700;color:#5E6480;text-transform:uppercase;letter-spacing:0.5px;">Vos choix</h3>
-        <table style="width:100%;border-collapse:collapse;">${choicesHtml}</table>
-      </div>
+      </td></tr>
 
-      <div style="text-align:center;margin:32px 0 16px;">
-        <a href="https://yk-groupe.com/contact/?tab=booking" style="display:inline-block;background:#0047FF;color:#fff;padding:14px 28px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;margin:0 4px 8px;">📅 Réserver un RDV gratuit</a>
-        <a href="https://yk-groupe.com/contact/" style="display:inline-block;border:2px solid #0047FF;color:#0047FF;padding:12px 26px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;margin:0 4px 8px;background:#fff;">💬 Envoyer un message</a>
-      </div>
+      <!-- Footer -->
+      <tr><td align="center" class="yk-footer-text" style="padding:24px 16px 0;color:#5E6480;font-size:12px;line-height:1.6;font-family:${FONT_STACK};">
+        <p style="margin:0 0 6px;">
+          <strong class="yk-footer-strong" style="color:#0A0E27;">YK Groupe</strong> — Agence digitale Auvergne
+        </p>
+        <p style="margin:0 0 4px;">61 Rue des Martyrs, 63360 Gerzat</p>
+        <p style="margin:0;">
+          <a href="https://yk-groupe.com" class="yk-footer-link" style="color:#0047FF;text-decoration:none;font-weight:600;">yk-groupe.com</a>
+          &nbsp;&middot;&nbsp;
+          <a href="mailto:contact@yk-groupe.com" class="yk-footer-link" style="color:#0047FF;text-decoration:none;font-weight:600;">contact@yk-groupe.com</a>
+        </p>
+      </td></tr>
 
-      <p style="margin:24px 0 0;font-size:13px;color:#5E6480;line-height:1.6;text-align:center;">
-        Cette estimation est indicative et basée sur la grille tarifaire publique YK Groupe.<br>
-        Notre équipe vous recontacte sous 24h pour affiner votre devis selon vos besoins exacts.
-      </p>
-    </div>
-    <div style="margin:20px 0 0;text-align:center;color:#5E6480;font-size:12px;">
-      <p style="margin:0 0 6px;">
-        <strong style="color:#0A0E27;">YK Groupe</strong> — Agence digitale Auvergne
-      </p>
-      <p style="margin:0 0 4px;">61 Rue des Martyrs, 63360 Gerzat</p>
-      <p style="margin:0;">
-        <a href="https://yk-groupe.com" style="color:#0047FF;text-decoration:none;font-weight:600;">yk-groupe.com</a>
-        &nbsp;·&nbsp;
-        <a href="mailto:contact@yk-groupe.com" style="color:#0047FF;text-decoration:none;font-weight:600;">contact@yk-groupe.com</a>
-      </p>
-    </div>
-  </div>
+    </table>
+
+  </td></tr>
+</table>
+
 </body>
 </html>`;
 }
 
 function renderBreakdownHtml(r: EstimateResult, priceLabel: string): string {
   const suffix = r.isMonthly ? ' €/mois' : ' €';
-  const baseRow = `<tr><td style="padding:8px 0;color:#3B4168;font-size:13px;">Forfait de base</td><td style="padding:8px 0;color:#0A0E27;font-weight:600;font-size:13px;text-align:right;">${fmt(r.basePrice)}${suffix}</td></tr>`;
+  const baseRow = `<tr>
+    <td class="yk-bd-label yk-text-secondary" style="padding:10px 0;color:#3B4168;font-size:13px;font-family:${FONT_STACK};">Forfait de base</td>
+    <td class="yk-bd-amount yk-text-primary" style="padding:10px 0;color:#0A0E27;font-weight:700;font-size:13px;text-align:right;font-family:${FONT_STACK};white-space:nowrap;">${fmt(r.basePrice)}${suffix}</td>
+  </tr>`;
   const modRows = r.modifiers
-    .map((m) => `<tr><td style="padding:8px 0;color:#3B4168;font-size:13px;border-top:1px solid #E5E7EE;">${escapeHtml(m.label)}</td><td style="padding:8px 0;color:#0A0E27;font-weight:600;font-size:13px;text-align:right;border-top:1px solid #E5E7EE;">+${fmt(m.amount)}${suffix}</td></tr>`)
-    .join('');
-  const subtotalRow = `<tr><td style="padding:10px 0 6px;color:#0A0E27;font-weight:700;font-size:14px;border-top:2px solid #0A0E27;">Sous-total</td><td style="padding:10px 0 6px;color:#0A0E27;font-weight:700;font-size:14px;text-align:right;border-top:2px solid #0A0E27;">${fmt(r.totalRaw)}${suffix}</td></tr>`;
+    .map((m) => `<tr class="yk-bd-mod-row">
+      <td class="yk-bd-label yk-text-secondary" style="padding:10px 0;color:#3B4168;font-size:13px;border-top:1px solid #E5E7EE;font-family:${FONT_STACK};">${escapeHtml(m.label)}</td>
+      <td class="yk-bd-amount yk-text-primary" style="padding:10px 0;color:#0A0E27;font-weight:700;font-size:13px;text-align:right;border-top:1px solid #E5E7EE;font-family:${FONT_STACK};white-space:nowrap;">+${fmt(m.amount)}${suffix}</td>
+    </tr>`).join('');
+  const subtotalRow = `<tr>
+    <td class="yk-bd-subtotal" style="padding:14px 0 8px;color:#0A0E27;font-weight:700;font-size:14px;border-top:2px solid #0A0E27;font-family:${FONT_STACK};">Sous-total</td>
+    <td class="yk-bd-subtotal yk-bd-amount" style="padding:14px 0 8px;color:#0A0E27;font-weight:700;font-size:14px;text-align:right;border-top:2px solid #0A0E27;font-family:${FONT_STACK};white-space:nowrap;">${fmt(r.totalRaw)}${suffix}</td>
+  </tr>`;
   const discountRow = r.discountPct > 0
-    ? `<tr><td style="padding:6px 0;color:#16A34A;font-weight:700;font-size:13px;">Effort gros projet</td><td style="padding:6px 0;color:#16A34A;font-weight:700;font-size:13px;text-align:right;">−${r.discountPct} %</td></tr>`
+    ? `<tr>
+        <td class="yk-discount-text" style="padding:8px 0;color:#16A34A;font-weight:700;font-size:13px;font-family:${FONT_STACK};">Effort gros projet</td>
+        <td class="yk-discount-text yk-bd-amount" style="padding:8px 0;color:#16A34A;font-weight:700;font-size:13px;text-align:right;font-family:${FONT_STACK};white-space:nowrap;">−${r.discountPct} %</td>
+      </tr>`
     : '';
-  const totalRow = `<tr><td style="padding:12px 0 0;color:#0047FF;font-weight:800;font-size:16px;">Total estimé</td><td style="padding:12px 0 0;color:#0047FF;font-weight:800;font-size:18px;text-align:right;">${escapeHtml(priceLabel)}</td></tr>`;
+  const totalRow = `<tr>
+    <td class="yk-bd-total yk-bd-total-text yk-text-accent" style="padding:14px 0 0;color:#0047FF;font-weight:800;font-size:16px;font-family:${FONT_STACK};">Total estimé</td>
+    <td class="yk-bd-total-amount yk-bd-total-text yk-text-accent yk-bd-amount" style="padding:14px 0 0;color:#0047FF;font-weight:800;font-size:19px;text-align:right;font-family:${FONT_STACK};white-space:nowrap;">${escapeHtml(priceLabel)}</td>
+  </tr>`;
 
   return `
-    <h3 style="margin:0 0 12px;font-size:14px;font-weight:700;color:#0A0E27;text-transform:uppercase;letter-spacing:0.5px;">Détail du calcul</h3>
-    <table style="width:100%;border-collapse:collapse;margin:0 0 8px;">
-      ${baseRow}
-      ${modRows}
-      ${subtotalRow}
-      ${discountRow}
-      ${totalRow}
+    <h3 class="yk-h2 yk-text-primary" style="margin:0 0 12px;font-size:14px;font-weight:700;color:#0A0E27;text-transform:uppercase;letter-spacing:0.6px;font-family:${FONT_STACK};">Détail du calcul</h3>
+    <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="margin:0 0 8px;">
+      ${baseRow}${modRows}${subtotalRow}${discountRow}${totalRow}
     </table>
   `;
 }
@@ -428,41 +620,90 @@ interface TeamNotifEmailData {
 
 function renderTeamNotifEmail(d: TeamNotifEmailData): string {
   const choicesHtml = Object.entries(d.choices)
-    .map(([k, v]) => `<tr><td style="padding:6px 12px;color:#5E6480;border-bottom:1px solid #E5E7EE;font-size:12px;">${escapeHtml(labelForChoice(k))}</td><td style="padding:6px 12px;color:#0A0E27;font-weight:600;border-bottom:1px solid #E5E7EE;font-size:13px;">${escapeHtml(v)}</td></tr>`)
-    .join('');
+    .map(([k, v]) => `<tr class="yk-choices-row">
+      <td class="yk-choices-key" style="padding:9px 14px;color:#5E6480;border-bottom:1px solid #E5E7EE;font-size:12px;font-family:${FONT_STACK};">${escapeHtml(labelForChoice(k))}</td>
+      <td class="yk-choices-val" style="padding:9px 14px;color:#0A0E27;font-weight:600;border-bottom:1px solid #E5E7EE;font-size:13px;font-family:${FONT_STACK};text-align:right;">${escapeHtml(v)}</td>
+    </tr>`).join('');
   const breakdownHtml = renderBreakdownHtml(d.result, d.priceLabel);
 
-  return `<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"></head>
-<body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0A0E27;background:#F6F7FB;">
-  <div style="max-width:600px;margin:0 auto;padding:24px;">
-    <div style="background:#fff;border-radius:12px;padding:28px;border:1px solid #E5E7EE;">
-      <div style="margin:0 0 20px;text-align:center;">${LOGO_HTML}</div>
-      <h2 style="margin:0 0 4px;color:#0047FF;font-size:18px;">🎯 Nouveau lead — Estimateur</h2>
-      <p style="margin:0 0 20px;font-size:13px;color:#5E6480;">${escapeHtml(d.serviceLabel)} → <strong>${escapeHtml(d.result.plan)}</strong> · <strong>${escapeHtml(d.priceLabel)}</strong>${d.result.discountPct > 0 ? ` (incl. -${d.result.discountPct}% effort)` : ''}${d.result.needsExpertReview ? ' · ⚠️ projet ambitieux à affiner' : ''}</p>
+  const preheader = `${d.serviceLabel} → ${d.result.plan} (${d.priceLabel}) · ${d.name}${d.result.needsExpertReview ? ' · projet ambitieux' : ''}`;
 
-      <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:20px;">
-        <tr><td style="padding:8px 0;color:#5E6480;width:120px;">Nom</td><td style="padding:8px 0;font-weight:600;">${escapeHtml(d.name)}</td></tr>
-        <tr><td style="padding:8px 0;color:#5E6480;">Email</td><td style="padding:8px 0;"><a href="mailto:${escapeHtml(d.email)}" style="color:#0047FF;">${escapeHtml(d.email)}</a></td></tr>
-        ${d.phone ? `<tr><td style="padding:8px 0;color:#5E6480;">Téléphone</td><td style="padding:8px 0;"><a href="tel:${escapeHtml(d.phone)}" style="color:#0047FF;">${escapeHtml(d.phone)}</a></td></tr>` : ''}
-        <tr><td style="padding:8px 0;color:#5E6480;">Raison</td><td style="padding:8px 0;font-style:italic;">${escapeHtml(d.result.reason)}</td></tr>
-      </table>
+  return `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="x-apple-disable-message-reformatting"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="supported-color-schemes" content="light dark"/>
+<title>Nouveau lead estimateur</title>
+<!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
+<style type="text/css">${EMAIL_STYLES}</style>
+</head>
+<body class="yk-body-bg" style="margin:0;padding:0;width:100%;background:#F6F7FB;font-family:${FONT_STACK};color:#0A0E27;">
 
-      ${breakdownHtml}
+<div style="display:none;font-size:1px;color:#F6F7FB;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">${escapeHtml(preheader)}</div>
 
-      <div style="background:#F0F2F8;border-radius:8px;padding:14px;margin:20px 0 16px;">
-        <p style="margin:0 0 8px;font-size:12px;font-weight:700;color:#5E6480;text-transform:uppercase;letter-spacing:0.5px;">Choix prospect</p>
-        <table style="width:100%;border-collapse:collapse;">${choicesHtml}</table>
-      </div>
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" class="yk-body-bg" style="background:#F6F7FB;">
+  <tr><td align="center" style="padding:24px 16px;">
 
-      ${d.message ? `
-      <div style="background:#FFFBEB;border-left:3px solid #F59E0B;border-radius:6px;padding:14px;margin:0 0 16px;">
-        <p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#92400E;text-transform:uppercase;letter-spacing:0.5px;">Message du prospect</p>
-        <p style="margin:0;font-size:14px;line-height:1.5;white-space:pre-wrap;">${escapeHtml(d.message)}</p>
-      </div>` : ''}
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="yk-container" width="600" style="width:600px;max-width:600px;">
 
-      <p style="margin:20px 0 0;font-size:12px;color:#5E6480;text-align:center;">Lead capturé via l'estimateur — répondre sous 24h pour conversion optimale.</p>
-    </div>
-  </div>
-</body></html>`;
+      <!-- Header logo compact -->
+      <tr><td class="yk-card-bg" style="background:#FFFFFF;border-radius:14px 14px 0 0;border:1px solid #E5E7EE;border-bottom:0;padding:24px 28px 20px;text-align:center;line-height:0;">
+        ${logoBlock()}
+      </td></tr>
+
+      <!-- Body lead -->
+      <tr><td class="yk-card-bottom yk-card-padding" style="background:#FFFFFF;border-radius:0 0 14px 14px;border:1px solid #E5E7EE;border-top:0;padding:28px 32px 28px;font-family:${FONT_STACK};">
+
+        <!-- Badge + titre -->
+        <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="margin:0 0 6px;">
+          <tr><td>
+            <span class="yk-text-accent" style="display:inline-block;padding:5px 12px;background:#0047FF;background:rgba(0,71,255,0.10);border-radius:999px;color:#0047FF;font-size:11px;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;font-family:${FONT_STACK};">🎯 Nouveau lead estimateur</span>
+          </td></tr>
+        </table>
+        <h2 class="yk-text-primary" style="margin:10px 0 6px;color:#0A0E27;font-size:20px;font-weight:800;line-height:1.25;font-family:${FONT_STACK};">${escapeHtml(d.serviceLabel)} &rarr; <span class="yk-text-accent" style="color:#0047FF;">${escapeHtml(d.result.plan)}</span></h2>
+        <p class="yk-text-muted" style="margin:0 0 22px;color:#5E6480;font-size:13px;font-family:${FONT_STACK};">
+          <strong class="yk-text-primary" style="color:#0A0E27;">${escapeHtml(d.priceLabel)}</strong>${d.result.discountPct > 0 ? ` <span style="opacity:0.75;">(incl. -${d.result.discountPct}% effort)</span>` : ''}${d.result.needsExpertReview ? ' &middot; <span style="color:#92400E;" class="yk-warning-text">⚠️ projet ambitieux</span>' : ''}
+        </p>
+
+        <!-- Coordonnées -->
+        <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="margin:0 0 22px;">
+          <tr><td class="yk-text-muted" style="padding:8px 0;color:#5E6480;width:100px;font-size:13px;font-family:${FONT_STACK};">Nom</td><td class="yk-text-primary" style="padding:8px 0;font-weight:600;color:#0A0E27;font-size:14px;font-family:${FONT_STACK};">${escapeHtml(d.name)}</td></tr>
+          <tr><td class="yk-text-muted" style="padding:8px 0;color:#5E6480;font-size:13px;font-family:${FONT_STACK};">Email</td><td style="padding:8px 0;font-size:14px;font-family:${FONT_STACK};"><a href="mailto:${escapeHtml(d.email)}" class="yk-footer-link" style="color:#0047FF;text-decoration:none;font-weight:600;">${escapeHtml(d.email)}</a></td></tr>
+          ${d.phone ? `<tr><td class="yk-text-muted" style="padding:8px 0;color:#5E6480;font-size:13px;font-family:${FONT_STACK};">Téléphone</td><td style="padding:8px 0;font-size:14px;font-family:${FONT_STACK};"><a href="tel:${escapeHtml(d.phone)}" class="yk-footer-link" style="color:#0047FF;text-decoration:none;font-weight:600;">${escapeHtml(d.phone)}</a></td></tr>` : ''}
+          <tr><td class="yk-text-muted" style="padding:8px 0;color:#5E6480;font-size:13px;font-family:${FONT_STACK};vertical-align:top;">Raison</td><td class="yk-text-secondary" style="padding:8px 0;font-style:italic;color:#3B4168;font-size:13px;font-family:${FONT_STACK};line-height:1.5;">${escapeHtml(d.result.reason)}</td></tr>
+        </table>
+
+        ${breakdownHtml}
+
+        <!-- Choix prospect -->
+        <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="yk-choices-bg" style="background:#F0F2F8;border-radius:10px;margin:24px 0 16px;">
+          <tr><td style="padding:14px 14px 4px;">
+            <h3 class="yk-text-muted" style="margin:0 0 8px;font-size:11px;font-weight:700;color:#5E6480;text-transform:uppercase;letter-spacing:0.6px;font-family:${FONT_STACK};">Choix prospect</h3>
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">${choicesHtml}</table>
+          </td></tr>
+        </table>
+
+        ${d.message ? `
+        <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="yk-warning-card" style="background:#FFFBEB;border-radius:8px;margin:0 0 16px;">
+          <tr><td style="padding:14px 16px;border-left:3px solid #F59E0B;border-radius:8px;">
+            <p class="yk-warning-text" style="margin:0 0 6px;font-size:11px;font-weight:700;color:#92400E;text-transform:uppercase;letter-spacing:0.5px;font-family:${FONT_STACK};">Message du prospect</p>
+            <p class="yk-text-primary" style="margin:0;font-size:14px;color:#0A0E27;line-height:1.5;white-space:pre-wrap;font-family:${FONT_STACK};">${escapeHtml(d.message)}</p>
+          </td></tr>
+        </table>` : ''}
+
+        <p class="yk-text-muted" style="margin:18px 0 0;font-size:12px;color:#5E6480;text-align:center;font-family:${FONT_STACK};">Lead capturé via l'estimateur — répondre sous 24h pour conversion optimale.</p>
+
+      </td></tr>
+
+    </table>
+
+  </td></tr>
+</table>
+
+</body>
+</html>`;
 }
+
