@@ -75,7 +75,7 @@ export const villes: VilleData[] = [
           {
             question: 'Quel est le tarif pour un site vitrine à Aubière ?',
             answer:
-              'Nos sites vitrine démarrent à 1 200€. Le tarif final dépend du nombre de pages, des fonctionnalités et du niveau de personnalisation graphique. Toutes nos offres incluent SEO on-page, responsive mobile, formulaire de contact sécurisé et 3 mois de suivi SEO. Devis gratuit sous 24h.',
+              'Nos sites vitrine démarrent à 590 €. Le tarif final dépend du nombre de pages, des fonctionnalités et du niveau de personnalisation graphique. Toutes nos offres incluent SEO on-page, responsive mobile, formulaire de contact sécurisé et 3 mois de suivi SEO. Devis gratuit sous 24h.',
           },
         ],
       },
@@ -184,7 +184,7 @@ export const villes: VilleData[] = [
           {
             question: 'Quel est le tarif pour un site vitrine à Chamalières ?',
             answer:
-              'Nos sites vitrine démarrent à 1 200€. Le tarif final dépend du nombre de pages, des fonctionnalités (formulaires sécurisés, prise de rendez-vous Doctolib, galerie, blog) et du niveau de personnalisation graphique. Toutes nos offres incluent SEO on-page, responsive mobile, formulaire RGPD et 3 mois de suivi SEO. Devis gratuit sous 24h.',
+              'Nos sites vitrine démarrent à 590 €. Le tarif final dépend du nombre de pages, des fonctionnalités (formulaires sécurisés, prise de rendez-vous Doctolib, galerie, blog) et du niveau de personnalisation graphique. Toutes nos offres incluent SEO on-page, responsive mobile, formulaire RGPD et 3 mois de suivi SEO. Devis gratuit sous 24h.',
           },
         ],
       },
@@ -294,7 +294,7 @@ export const villes: VilleData[] = [
           {
             question: "Quel est le tarif pour un site vitrine à Cournon-d'Auvergne ?",
             answer:
-              "Nos sites vitrine démarrent à 1 200€. Le tarif final dépend du nombre de pages, des fonctionnalités (formulaires, galerie, blog, réservation) et du niveau de personnalisation. Toutes nos offres incluent SEO on-page, responsive mobile, formulaire sécurisé et 3 mois de suivi SEO. Devis gratuit sous 24h.",
+              "Nos sites vitrine démarrent à 590 €. Le tarif final dépend du nombre de pages, des fonctionnalités (formulaires, galerie, blog, réservation) et du niveau de personnalisation. Toutes nos offres incluent SEO on-page, responsive mobile, formulaire sécurisé et 3 mois de suivi SEO. Devis gratuit sous 24h.",
           },
         ],
       },
@@ -402,7 +402,7 @@ export const villes: VilleData[] = [
           {
             question: 'Quel est le tarif pour un site vitrine à Issoire ?',
             answer:
-              'Nos sites vitrine démarrent à 1 200€. Le tarif varie selon le nombre de pages, les fonctionnalités et le niveau de personnalisation. Tous nos projets incluent le SEO on-page, la version mobile, le formulaire de contact sécurisé et 3 mois de suivi SEO. Devis gratuit sous 24h.',
+              'Nos sites vitrine démarrent à 590 €. Le tarif varie selon le nombre de pages, les fonctionnalités et le niveau de personnalisation. Tous nos projets incluent le SEO on-page, la version mobile, le formulaire de contact sécurisé et 3 mois de suivi SEO. Devis gratuit sous 24h.',
           },
         ],
       },
@@ -510,7 +510,7 @@ export const villes: VilleData[] = [
           {
             question: 'Quel est le tarif pour un site vitrine à Riom ?',
             answer:
-              'Nos sites vitrine démarrent à 1 200€ pour les structures simples. Le tarif final dépend du nombre de pages, des fonctionnalités souhaitées (formulaires, galerie, blog, réservation) et du niveau de personnalisation graphique. Devis gratuit et sans engagement sous 24h.',
+              'Nos sites vitrine démarrent à 590 € pour les structures simples. Le tarif final dépend du nombre de pages, des fonctionnalités souhaitées (formulaires, galerie, blog, réservation) et du niveau de personnalisation graphique. Devis gratuit et sans engagement sous 24h.',
           },
         ],
       },
@@ -618,7 +618,7 @@ export const villes: VilleData[] = [
           {
             question: 'Quel est le tarif pour un site vitrine à Thiers ?',
             answer:
-              "Nos sites vitrine démarrent à 1 200€. Un site e-commerce avec catalogue produits, paiement en ligne et gestion des commandes est tarifé à partir de 2 500€. Tous les projets incluent SEO on-page, responsive mobile et 3 mois de suivi. Devis gratuit sous 24h.",
+              "Nos sites vitrine démarrent à 590 €. Un site e-commerce avec catalogue produits, paiement en ligne et gestion des commandes est tarifé à partir de 1 900 €. Tous les projets incluent SEO on-page, responsive mobile et 3 mois de suivi. Devis gratuit sous 24h.",
           },
         ],
       },
@@ -727,7 +727,7 @@ export const villes: VilleData[] = [
           {
             question: 'Quel est le tarif pour un site vitrine à Vichy ?',
             answer:
-              'Nos sites vitrine démarrent à 1 200€. Un site hôtel ou restaurant avec galerie, menus et système de réservation est tarifé sur devis selon les fonctionnalités. Tous nos projets incluent SEO on-page, responsive mobile, formulaire sécurisé et 3 mois de suivi SEO. Devis gratuit sous 24h.',
+              'Nos sites vitrine démarrent à 590 €. Un site hôtel ou restaurant avec galerie, menus et système de réservation est tarifé sur devis selon les fonctionnalités. Tous nos projets incluent SEO on-page, responsive mobile, formulaire sécurisé et 3 mois de suivi SEO. Devis gratuit sous 24h.',
           },
         ],
       },
@@ -925,7 +925,7 @@ export const villes: VilleData[] = [
           {
             question: 'Quel budget prévoir pour un site internet à Clermont-Ferrand ?',
             answer:
-              'Un site vitrine professionnel démarre à partir de 1 500 €. Un e-commerce débute à 2 500 €. Chaque projet fait l\'objet d\'un devis personnalisé gratuit.',
+              'Un site vitrine professionnel démarre à partir de 590 €. Un e-commerce débute à 1 900 €. Chaque projet fait l\'objet d\'un devis personnalisé gratuit.',
           },
           {
             question: 'Combien de temps pour apparaître sur Google à Clermont-Ferrand ?',
@@ -1029,7 +1029,7 @@ export const villes: VilleData[] = [
           {
             question: 'Combien coûte un site vitrine pour une PME à Beaumont ?',
             answer:
-              'Nos sites vitrines professionnels démarrent à 1 500 €, tout compris (design, développement, SEO de base, hébergement). Devis gratuit sous 24h.',
+              'Nos sites vitrines professionnels démarrent à 590 €, tout compris (design, développement, SEO de base, hébergement). Devis gratuit sous 24h.',
           },
           {
             question: 'Comment améliorer le référencement de mon site à Beaumont ?',
@@ -1120,7 +1120,7 @@ export const villes: VilleData[] = [
           {
             question: 'Quel est le coût d\'un site e-commerce pour une boutique à Ceyrat ?',
             answer:
-              'Un site e-commerce professionnel démarre à 2 500 € chez YK Groupe. Paiement en ligne, gestion des stocks, livraison — tout est inclus dans notre offre sur-mesure.',
+              'Un site e-commerce professionnel démarre à 1 900 € chez YK Groupe. Paiement en ligne, gestion des stocks, livraison — tout est inclus dans notre offre sur-mesure.',
           },
           {
             question: 'Le SEO est-il efficace pour les entreprises situées à Ceyrat ?',
@@ -1315,7 +1315,7 @@ export const villes: VilleData[] = [
           {
             question: 'Quel est le prix d\'un site internet pour une PME à Pont-du-Château ?',
             answer:
-              'Nos offres démarrent à 1 500 € pour un site vitrine professionnel. Chaque projet fait l\'objet d\'un devis personnalisé gratuit, sans engagement.',
+              'Nos offres démarrent à 590 € pour un site vitrine professionnel. Chaque projet fait l\'objet d\'un devis personnalisé gratuit, sans engagement.',
           },
           {
             question: 'Pouvez-vous améliorer le référencement de mon site existant à Pont-du-Château ?',
@@ -1522,7 +1522,7 @@ export const villes: VilleData[] = [
           {
             question: 'Combien coûte un site internet professionnel à Aulnat ?',
             answer:
-              'Nos sites vitrines démarrent à 1 500 €. Devis personnalisé gratuit sous 24h pour tout projet, quelle que soit sa taille.',
+              'Nos sites vitrines démarrent à 590 €. Devis personnalisé gratuit sous 24h pour tout projet, quelle que soit sa taille.',
           },
         ],
       },
@@ -1707,7 +1707,7 @@ export const villes: VilleData[] = [
           {
             question: 'Quel est le tarif d\'un site internet pour une TPE à Mozac ?',
             answer:
-              'Nos sites vitrines professionnels démarrent à 1 500 € tout compris. Devis personnalisé gratuit adapté à votre activité et vos objectifs.',
+              'Nos sites vitrines professionnels démarrent à 590 € tout compris. Devis personnalisé gratuit adapté à votre activité et vos objectifs.',
           },
           {
             question: 'Le référencement SEO est-il utile pour une petite entreprise à Mozac ?',
@@ -1816,7 +1816,7 @@ export const villes: VilleData[] = [
           {
             question: 'Quel budget prévoir pour un site internet à Ambert ?',
             answer:
-              'Nos offres démarrent à 1 500 € pour un site vitrine complet. Devis personnalisé gratuit sous 24h, sans engagement.',
+              'Nos offres démarrent à 590 € pour un site vitrine complet. Devis personnalisé gratuit sous 24h, sans engagement.',
           },
         ],
       },
@@ -2014,7 +2014,7 @@ export const villes: VilleData[] = [
           {
             question: 'Quel budget pour un site internet d\'hôtel à La Bourboule ?',
             answer:
-              'Un site hôtelier avec réservation en ligne démarre à 2 500 €. Devis personnalisé gratuit sous 24h selon vos besoins spécifiques.',
+              'Un site hôtelier avec réservation en ligne démarre à 1 900 €. Devis personnalisé gratuit sous 24h selon vos besoins spécifiques.',
           },
         ],
       },
@@ -2113,7 +2113,7 @@ export const villes: VilleData[] = [
           {
             question: 'Quel est le tarif d\'un site vitrine pour une entreprise à Saint-Flour ?',
             answer:
-              'Nos sites vitrines démarrent à 1 500 €. Devis personnalisé gratuit sous 24h, adapté à votre activité et votre budget.',
+              'Nos sites vitrines démarrent à 590 €. Devis personnalisé gratuit sous 24h, adapté à votre activité et votre budget.',
           },
         ],
       },
@@ -2212,7 +2212,7 @@ export const villes: VilleData[] = [
           {
             question: 'Quel est le tarif pour un site vitrine à Billom ?',
             answer:
-              'Nos sites vitrines professionnels démarrent à 1 500 € tout compris. Devis personnalisé gratuit sous 24h, sans engagement.',
+              'Nos sites vitrines professionnels démarrent à 590 € tout compris. Devis personnalisé gratuit sous 24h, sans engagement.',
           },
         ],
       },
