@@ -4,7 +4,7 @@ import type { APIRoute } from 'astro';
 import { z } from 'zod';
 import { getDb, getAvailableSlots, createBooking, getSettings } from '@lib/db';
 import { sendBookingEmails } from '@lib/booking-email';
-import { checkOrigin, checkRateLimit } from '@lib/security';
+import { checkOrigin, checkRateLimit, verifyTurnstile } from '@lib/security';
 import { logger } from '@lib/logger';
 
 const BookingSchema = z.object({
@@ -15,6 +15,7 @@ const BookingSchema = z.object({
   client_phone: z.string().regex(/^[+\d\s\-().]{0,20}$/).optional(),
   service: z.string().max(100).optional(),
   message: z.string().max(1000).optional(),
+  turnstile: z.string().optional(),
 });
 
 export const POST: APIRoute = async ({ request, locals }) => {
@@ -52,6 +53,19 @@ export const POST: APIRoute = async ({ request, locals }) => {
     body = await request.json();
   } catch {
     return json({ error: 'Corps de requête invalide' }, 400);
+  }
+
+  // Turnstile — si secret configuré, le token est obligatoire (fail-closed)
+  const turnstileSecret = locals.runtime?.env?.TURNSTILE_SECRET_KEY;
+  if (turnstileSecret) {
+    const tsToken = (body as Record<string, unknown>)?.turnstile;
+    if (!tsToken || typeof tsToken !== 'string') {
+      return json({ error: 'Validation anti-spam requise. Veuillez réessayer.' }, 422);
+    }
+    const valid = await verifyTurnstile(tsToken, turnstileSecret);
+    if (!valid) {
+      return json({ error: 'Validation anti-spam échouée. Veuillez réessayer.' }, 422);
+    }
   }
 
   const parsed = BookingSchema.safeParse(body);

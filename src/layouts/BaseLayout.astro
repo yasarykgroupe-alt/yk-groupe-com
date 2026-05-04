@@ -148,7 +148,7 @@ const needsGoogleMaps = path === '/';
               setTimeout(process, 0);
             }
           });
-          mutObs.observe(document.body, { childList: true, subtree: true });
+          mutObs.observe(document.body, { childList: true, subtree: true, attributes: false });
         }
         if (document.readyState === 'loading') {
           document.addEventListener('DOMContentLoaded', init);

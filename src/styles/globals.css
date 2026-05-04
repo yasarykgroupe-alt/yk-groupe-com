@@ -656,6 +656,39 @@
   [data-reveal] { transition-duration: 0.18s !important; }
   [data-reveal-delay="5"] { transition-delay: 0.12s; }
   [data-reveal-delay="6"] { transition-delay: 0.16s; }
+
+  /* Désactive scroll smooth — améliore la fluidité de navigation iOS */
+  html { scroll-behavior: auto; }
+
+  /* Supprime le flash bleu iOS au tap + élimine le délai 300ms (touch-action:manipulation) */
+  a, button, [role="button"], summary {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* Feedback visuel léger au tap (remplace le flash iOS supprimé) */
+  a:active, button:active { opacity: 0.8; }
+
+  /* Shimmer separator & pulse dot — animations continues désactivées */
+  .yk-shimmer-border { animation: none !important; }
+  .animate-pulse-slow { animation: none !important; }
+
+  /* yk-btn-primary hover — transform désactivé (recomposite GPU inutile au hover sur touch) */
+  .yk-btn-primary:hover,
+  [data-theme="dark"] .yk-btn-primary:hover { transform: none; }
+
+  /* Internal link pills — touch target minimum 44px */
+  .yk-internal-link { min-height: 44px; }
+
+  /* Footer orbs — filter:blur() force un GPU layer même sans animation */
+  .yk-footer-orb { display: none; }
+
+  /* Hero hero-fade-in inline — évite animation au détriment du LCP sur mobile */
+  [style*="hero-fade-in"] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* ══════════════════════════════════════════════════════════

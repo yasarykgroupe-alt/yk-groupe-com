@@ -4,9 +4,10 @@ interface Props {
   advanceDays: number;
   minNoticeHours: number;
   services: string[];
+  turnstileSiteKey?: string;
 }
 
-const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
+const { activeDays, advanceDays, minNoticeHours, services, turnstileSiteKey } = Astro.props;
 ---
 
 <div id="bookingWidget" class="w-full">
@@ -65,7 +66,7 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
         <span class="text-xl" aria-hidden="true">📅</span>
         <div>
           <p id="summaryText" class="text-sm font-semibold text-yk-text"></p>
-          <button id="btnChangeCreneau" class="text-xs text-yk-accent hover:text-yk-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent rounded">
+          <button id="btnChangeCreneau" class="inline-flex items-center min-h-[44px] text-xs text-yk-accent hover:text-yk-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent rounded">
             Modifier le créneau →
           </button>
         </div>
@@ -113,9 +114,25 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
             class="yk-form-input resize-none"></textarea>
         </div>
 
+        {turnstileSiteKey && (
+          <div class="overflow-hidden max-w-full" role="group" aria-label="CAPTCHA anti-spam">
+            <div
+              class="cf-turnstile"
+              data-sitekey={turnstileSiteKey}
+              data-callback="bkTurnstileOk"
+              data-error-callback="bkTurnstileReset"
+              data-expired-callback="bkTurnstileReset"
+              data-theme="light"
+              data-language="fr"
+              data-size="flexible"
+            ></div>
+            <p id="bk-ts-hint" class="mt-2 text-xs text-yk-text-muted">Validez le CAPTCHA pour confirmer votre rendez-vous.</p>
+          </div>
+        )}
+
         <div id="bkFormError" class="hidden rounded-lg border border-yk-error-border bg-yk-error-bg px-4 py-3 text-sm text-yk-error" role="alert" aria-live="assertive"></div>
 
-        <button type="submit" id="btnSubmit" class="yk-btn-primary w-full !justify-center !text-sm">
+        <button type="submit" id="btnSubmit" class="yk-btn-primary w-full !justify-center !text-sm disabled:opacity-60 disabled:cursor-not-allowed disabled:shadow-none disabled:translate-y-0">
           Confirmer le rendez-vous →
         </button>
       </form>
@@ -136,10 +153,40 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
 
 </div>
 
-<script is:inline define:vars={{ activeDays, advanceDays, minNoticeHours }}>
+<script is:inline define:vars={{ activeDays, advanceDays, minNoticeHours, turnstileSiteKey }}>
   const ACTIVE_DAYS = activeDays;
   const ADVANCE_DAYS = advanceDays;
   const MIN_NOTICE_H = minNoticeHours;
+
+  // ── Turnstile token lifecycle ──────────────────────────────────────────
+  const hasBkTurnstile = !!turnstileSiteKey;
+  var _bkTsToken = '';
+
+  window.bkTurnstileOk = function(token) {
+    _bkTsToken = token;
+    syncBkSubmitBtn();
+  };
+  window.bkTurnstileReset = function() {
+    _bkTsToken = '';
+    syncBkSubmitBtn();
+  };
+
+  function syncBkSubmitBtn() {
+    var btn = document.getElementById('btnSubmit');
+    var hint = document.getElementById('bk-ts-hint');
+    if (!btn) return;
+    var locked = hasBkTurnstile && !_bkTsToken;
+    btn.disabled = locked;
+    btn.setAttribute('aria-disabled', String(locked));
+    if (hint) hint.style.display = locked ? '' : 'none';
+  }
+
+  function resetBkTurnstile() {
+    var tsEl = document.querySelector('#bookingForm .cf-turnstile');
+    if (tsEl && window.turnstile) window.turnstile.reset(tsEl);
+    _bkTsToken = '';
+    syncBkSubmitBtn();
+  }
 
   let curYear = new Date().getFullYear();
   let curMonth = new Date().getMonth();
@@ -236,7 +283,7 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
       var b = document.createElement('button');
       b.type = 'button';
       b.textContent = slot;
-      b.className = 'rounded-lg border border-yk-border bg-yk-surface-2 py-3 text-sm font-semibold text-yk-text transition hover:border-yk-accent/50 hover:bg-yk-border';
+      b.className = 'flex items-center justify-center rounded-lg border border-yk-border bg-yk-surface-2 py-3 min-h-[44px] text-sm font-semibold text-yk-text transition hover:border-yk-accent/50 hover:bg-yk-border';
       b.addEventListener('click', function() { onSlotSelect(slot); });
       g.appendChild(b);
     });
@@ -263,8 +310,14 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
     document.getElementById('stepCalendar').style.display = 'block';
   });
 
+  // Init état initial du bouton (disabled si Turnstile présent et token absent)
+  document.addEventListener('DOMContentLoaded', function() { syncBkSubmitBtn(); });
+  // Si DOM déjà prêt
+  if (document.readyState !== 'loading') syncBkSubmitBtn();
+
   document.getElementById('bookingForm')?.addEventListener('submit', async function(e) {
     e.preventDefault();
+    if (hasBkTurnstile && !_bkTsToken) return;
     var form = e.target;
     var btn = document.getElementById('btnSubmit');
     var errDiv = document.getElementById('bkFormError');
@@ -274,18 +327,21 @@ const { activeDays, advanceDays, minNoticeHours, services } = Astro.props;
     errDiv.classList.add('hidden');
 
     try {
+      var payload = {
+        date: selectedDate,
+        time: selectedTime,
+        client_name: form['client_name'].value.trim(),
+        client_email: form['client_email'].value.trim(),
+        client_phone: form['client_phone'].value.trim() || undefined,
+        service: form['service'].value || undefined,
+        message: form['message'].value.trim() || undefined,
+      };
+      if (hasBkTurnstile) payload.turnstile = _bkTsToken;
+
       var res = await fetch('/api/book', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          date: selectedDate,
-          time: selectedTime,
-          client_name: form['client_name'].value.trim(),
-          client_email: form['client_email'].value.trim(),
-          client_phone: form['client_phone'].value.trim() || undefined,
-          service: form['service'].value || undefined,
-          message: form['message'].value.trim() || undefined,
-        }),
+        body: JSON.stringify(payload),
       });
       var data = await res.json();
       if (res.ok) {
