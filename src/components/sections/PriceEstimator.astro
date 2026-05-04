@@ -720,9 +720,11 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       map[step]?.classList.remove('hidden');
       if (step === 'contact') {
         syncContactSubmitBtn();
-        const tsEl = document.getElementById(`${id}-turnstile`);
-        const tsApi = (window as any).turnstile;
-        if (hasTurnstile && tsEl && tsApi) tsApi.execute(tsEl);
+        // Turnstile se déclenche uniquement quand nom + email sont valides
+        const nameEl  = document.getElementById(`${id}-name`)  as HTMLInputElement | null;
+        const emailEl = document.getElementById(`${id}-email`) as HTMLInputElement | null;
+        nameEl?.addEventListener('input',  checkAndTriggerTs);
+        emailEl?.addEventListener('input', checkAndTriggerTs);
       }
 
       // Progress bar visible uniquement sur question + contact
@@ -999,13 +1001,23 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       if (errorBox) errorBox.hidden = true;
     }
 
-    function resetTurnstile(): void {
-      const tsEl = document.getElementById(`${id}-turnstile`);
-      const tsApi = (window as any).turnstile;
-      if (tsApi && tsEl) {
-        tsApi.reset(tsEl);
-        if (stepContact && !stepContact.classList.contains('hidden')) tsApi.execute(tsEl);
+    function checkAndTriggerTs(): void {
+      if (!hasTurnstile || turnstileToken) return;
+      const nameEl  = document.getElementById(`${id}-name`)  as HTMLInputElement | null;
+      const emailEl = document.getElementById(`${id}-email`) as HTMLInputElement | null;
+      const nameOk  = (nameEl?.value.trim().length ?? 0) >= 2;
+      const emailOk = !!(emailEl?.value.trim()) && (emailEl?.checkValidity() ?? false);
+      if (nameOk && emailOk) {
+        const tsEl  = document.getElementById(`${id}-turnstile`);
+        const tsApi = (window as any).turnstile;
+        if (tsEl && tsApi) tsApi.execute(tsEl);
       }
+    }
+
+    function resetTurnstile(): void {
+      const tsEl  = document.getElementById(`${id}-turnstile`);
+      const tsApi = (window as any).turnstile;
+      if (tsApi && tsEl) tsApi.reset(tsEl);
       turnstileToken = '';
       syncContactSubmitBtn();
     }
