@@ -37,3 +37,6 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
+
+# Screenshots de tests responsive (générés via scripts/screenshot-*.mjs)
+screenshots-iphone15/

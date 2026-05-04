@@ -80,20 +80,22 @@ const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 
     <Footer />
 
-    <!-- Sticky CTA mobile (masqué sur md+, apparaît après 400px de scroll) -->
+    <!-- Sticky CTA mobile (masqué sur md+, apparaît après 400px de scroll).
+         Floating card avec marges latérales pour ne pas toucher les bords —
+         feel premium, plus moderne que la barre full-width. -->
     <div
       id="sticky-cta"
-      class="fixed bottom-0 inset-x-0 z-40 md:hidden translate-y-full transition-transform duration-300"
+      class="fixed bottom-3 left-3 right-3 z-40 md:hidden translate-y-[calc(100%+1rem)] transition-transform duration-300"
       aria-hidden="true"
     >
-      <div class="border-t border-gray-100 bg-white/95 backdrop-blur-sm px-4 py-3 flex items-center gap-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+      <div class="rounded-2xl border border-gray-200 bg-white/97 backdrop-blur-sm px-3 py-2.5 flex items-center gap-2.5 shadow-[0_8px_24px_rgba(10,14,39,0.18),0_2px_6px_rgba(10,14,39,0.06)]">
         <div class="flex-1 min-w-0">
-          <p class="text-xs font-bold text-gray-900 truncate">Devis gratuit en 24h</p>
-          <p class="text-[10px] text-gray-500">Sans engagement · YK Groupe Gerzat</p>
+          <p class="text-xs font-bold text-gray-900 truncate leading-tight">Devis gratuit en 24h</p>
+          <p class="text-[10px] text-gray-500 truncate leading-tight mt-0.5">Sans engagement · YK Groupe Gerzat</p>
         </div>
         <a
           href="/contact/"
-          class="flex-shrink-0 yk-btn-primary !py-2.5 !px-4 !text-xs !rounded-xl !min-h-[44px]"
+          class="flex-shrink-0 yk-btn-primary !py-2.5 !px-4 !text-xs !rounded-xl !min-h-[44px] !whitespace-nowrap"
           tabindex="-1"
           aria-label="Demander un devis gratuit"
         >
@@ -105,14 +107,24 @@ const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 </html>
 
 <script>
-  // Affiche le sticky CTA après 400px de scroll, masque si on est en haut ou en bas de page
+  // Affiche le sticky CTA après 400px de scroll, masque si on est en haut ou en bas de page.
+  // Pages où le sticky CTA est inutile/parasite (déjà en flow conversion ou outil) :
+  //   - /contact/ : déjà sur la page de contact
+  //   - /estimer-mon-projet/ : outil interactif, le sticky chevauche le formulaire
+  // On retire complètement l'élément du DOM sur ces pages pour libérer le viewport.
+  const SKIP_STICKY_PATHS = ['/contact/', '/estimer-mon-projet/'];
   const stickyCta = document.getElementById('sticky-cta');
-  if (stickyCta && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const onSkipPage = SKIP_STICKY_PATHS.some(p => window.location.pathname.startsWith(p));
+
+  if (stickyCta && onSkipPage) {
+    stickyCta.remove();
+  } else if (stickyCta && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const HIDDEN_CLASS = 'translate-y-[calc(100%+1rem)]';
     const show = () => {
       const scrolled = window.scrollY > 400;
       const nearBottom = window.scrollY + window.innerHeight >= document.body.scrollHeight - 100;
       const visible = scrolled && !nearBottom;
-      stickyCta.classList.toggle('translate-y-full', !visible);
+      stickyCta.classList.toggle(HIDDEN_CLASS, !visible);
       stickyCta.setAttribute('aria-hidden', String(!visible));
       stickyCta.querySelectorAll('a').forEach(a => {
         a.setAttribute('tabindex', visible ? '0' : '-1');

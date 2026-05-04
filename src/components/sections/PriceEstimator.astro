@@ -138,18 +138,18 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
             <button
               type="button"
               id={`${id}-q-back`}
-              class="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-semibold text-yk-text-muted hover:bg-yk-surface-2 hover:text-yk-text transition-colors min-h-[44px]"
+              class="inline-flex shrink-0 items-center gap-1.5 rounded-xl border-2 border-yk-border bg-yk-surface px-4 py-2.5 text-sm font-semibold text-yk-text-2 hover:border-yk-border-2 hover:bg-yk-surface-2 hover:text-yk-text transition-colors min-h-[44px] disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
               </svg>
-              <span class="hidden sm:inline">Précédent</span>
+              <span>Retour</span>
             </button>
             <button
               type="button"
               id={`${id}-q-next`}
               disabled
-              class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-yk-accent px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 min-h-[44px]"
+              class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-yk-accent px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 min-h-[44px]"
             >
               <span class="estimator-next-label">Suivant</span>
               <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -262,12 +262,12 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
               <button
                 type="button"
                 id={`${id}-contact-back`}
-                class="inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-semibold text-yk-text-muted hover:bg-yk-surface-2 hover:text-yk-text transition-colors"
+                class="inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-yk-border bg-yk-surface px-4 py-2.5 text-sm font-semibold text-yk-text-2 hover:border-yk-border-2 hover:bg-yk-surface-2 hover:text-yk-text transition-colors min-h-[44px]"
               >
-                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
                 </svg>
-                Précédent
+                Retour aux questions
               </button>
               <button
                 type="submit"
