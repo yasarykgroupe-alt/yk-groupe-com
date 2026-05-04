@@ -85,6 +85,78 @@ const needsGoogleMaps = path === '/';
         />
       )
     }
+
+    <!-- Scroll-reveal : init dans le <head> pour révéler les éléments viewport
+         au premier paint, sans attendre le bundle JS du footer (deferred module).
+         Les éléments déjà visibles sont affichés sans transition (0ms) ;
+         les éléments sous le fold sont révélés progressivement au scroll. -->
+    <script is:inline>
+      (function () {
+        function init() {
+          var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var els = document.querySelectorAll('[data-reveal]');
+          if (reduced) {
+            els.forEach(function (el) { el.classList.add('is-visible'); });
+            return;
+          }
+          var vpH = window.innerHeight || 800;
+          // Éléments dans le viewport initial → visibles sans transition
+          els.forEach(function (el) {
+            var rect = el.getBoundingClientRect();
+            if (rect.top < vpH && rect.bottom > 0) {
+              el.style.transitionDuration = '0s';
+              el.classList.add('is-visible');
+              requestAnimationFrame(function () {
+                requestAnimationFrame(function () { el.style.transitionDuration = ''; });
+              });
+            }
+          });
+          if (!('IntersectionObserver' in window)) {
+            els.forEach(function (el) { el.classList.add('is-visible'); });
+            return;
+          }
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -10px 0px' }
+          );
+          els.forEach(function (el) {
+            if (!el.classList.contains('is-visible')) io.observe(el);
+          });
+          // Éléments injectés dynamiquement (avis API, etc.)
+          var mutObs = new MutationObserver(function (mutations) {
+            var process = function () {
+              mutations.forEach(function (mut) {
+                mut.addedNodes.forEach(function (node) {
+                  if (node instanceof HTMLElement) {
+                    node.querySelectorAll('[data-reveal]').forEach(function (el) {
+                      if (!el.classList.contains('is-visible')) io.observe(el);
+                    });
+                  }
+                });
+              });
+            };
+            if ('requestIdleCallback' in window) {
+              requestIdleCallback(process, { timeout: 200 });
+            } else {
+              setTimeout(process, 0);
+            }
+          });
+          mutObs.observe(document.body, { childList: true, subtree: true });
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', init);
+        } else {
+          init();
+        }
+      })();
+    </script>
   </head>
   <body>
     <!-- Skip link pour accessibilité clavier / lecteurs d'écran -->
