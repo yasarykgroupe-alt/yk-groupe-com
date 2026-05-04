@@ -323,6 +323,10 @@ table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: colla
 img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; max-width: 100%; }
 a { text-decoration: none; }
 
+/* Logo swap : par défaut on cache la version dark */
+.yk-logo-dark { display: none !important; max-height: 0 !important; max-width: 0 !important; overflow: hidden !important; mso-hide: all; }
+.yk-logo-light { display: inline-block !important; }
+
 /* ═══ MOBILE (<= 600px) ═══ */
 @media only screen and (max-width: 600px) {
   .yk-container { width: 100% !important; max-width: 100% !important; }
@@ -347,8 +351,11 @@ a { text-decoration: none; }
 /* ═══ DARK MODE (Apple Mail, iOS, Yahoo) ═══ */
 @media (prefers-color-scheme: dark) {
   .yk-body-bg { background: #0A0E27 !important; }
-  /* Header logo : reste blanc en dark — logo noir doit rester lisible */
-  .yk-logo-header { background: #FFFFFF !important; border-color: #E5E7EE !important; }
+  /* Header logo : passe en sombre, le logo white prend le relais via swap */
+  .yk-logo-header { background: #161B33 !important; border-color: #1F2541 !important; }
+  /* Logo swap : dark visible / light caché */
+  .yk-logo-light { display: none !important; max-height: 0 !important; max-width: 0 !important; overflow: hidden !important; mso-hide: all; }
+  .yk-logo-dark { display: inline-block !important; max-height: none !important; max-width: 100% !important; overflow: visible !important; }
   /* Cards content (sous le hero) : passent en sombre */
   .yk-card-bg { background: #161B33 !important; border-color: #1F2541 !important; }
   .yk-card-bottom { background: #161B33 !important; border-color: #1F2541 !important; }
@@ -379,10 +386,10 @@ a { text-decoration: none; }
 
 /* ═══ Outlook.com / Hotmail dark mode (selector data-ogsc) ═══ */
 [data-ogsc] .yk-body-bg { background: #0A0E27 !important; }
-[data-ogsc] .yk-logo-header { background: #FFFFFF !important; border-color: #E5E7EE !important; }
-[data-ogsc] .yk-logo-header .yk-logo-light { display: inline-block !important; max-height: none !important; max-width: 100% !important; overflow: visible !important; }
-[data-ogsc] .yk-logo-header .yk-logo-dark { display: none !important; max-height: 0 !important; max-width: 0 !important; overflow: hidden !important; }
-[data-ogsc] .yk-card-bg:not(.yk-logo-header), [data-ogsc] .yk-card-bottom { background: #161B33 !important; border-color: #1F2541 !important; }
+[data-ogsc] .yk-logo-header { background: #161B33 !important; border-color: #1F2541 !important; }
+[data-ogsc] .yk-logo-light { display: none !important; max-height: 0 !important; max-width: 0 !important; overflow: hidden !important; }
+[data-ogsc] .yk-logo-dark { display: inline-block !important; max-height: none !important; max-width: 100% !important; overflow: visible !important; }
+[data-ogsc] .yk-card-bg, [data-ogsc] .yk-card-bottom { background: #161B33 !important; border-color: #1F2541 !important; }
 [data-ogsc] .yk-text-primary, [data-ogsc] .yk-text-primary strong { color: #FFFFFF !important; }
 [data-ogsc] .yk-text-secondary { color: #D1D5DB !important; }
 [data-ogsc] .yk-text-muted { color: #94A3B8 !important; }
@@ -392,16 +399,20 @@ a { text-decoration: none; }
 `;
 
 function logoBlock(): string {
-  // PNG (480x192) avec halo blanc gravé dans l'image. Gmail dark inverse
-  // les couleurs CSS (bgcolor, background), mais NE PEUT PAS inverser les
-  // pixels d'un bitmap. Le rectangle blanc autour du logo fait partie de
-  // l'image elle-même → indélébile, peu importe le thème.
-  // Aspect ratio image = 480/192 = 2.5 ; affiché à 180px de large = 72px haut.
-  return `<img class="yk-logo-img"
-     src="https://yk-groupe.com/email/logo-yk-on-white.png"
+  // Swap SVG : logo noir par défaut (light mode) / logo blanc en dark mode.
+  // Compatible Apple Mail, iOS, Outlook.com (data-ogsc), Yahoo. Gmail ignore
+  // prefers-color-scheme : le logo black reste, mais le bleu YK + "YK" restent
+  // lisibles sur l'inversion sombre Gmail (compromis assumé).
+  return `<img class="yk-logo-light yk-logo-img"
+     src="https://yk-groupe.com/images/logo-yk-groupe-black.svg"
      alt="YK Groupe — Agence digitale Auvergne"
-     width="180" height="72"
-     style="display:inline-block;border:0;outline:none;text-decoration:none;width:180px;height:auto;max-width:180px;"/>`;
+     width="180" height="56"
+     style="display:inline-block;border:0;outline:none;text-decoration:none;height:56px;width:auto;max-width:180px;"/>
+<img class="yk-logo-dark yk-logo-img"
+     src="https://yk-groupe.com/images/logo-yk-groupe-white.svg"
+     alt="YK Groupe — Agence digitale Auvergne"
+     width="180" height="56"
+     style="display:none;border:0;outline:none;text-decoration:none;height:56px;width:auto;max-width:180px;"/>`;
 }
 
 function bulletproofCta(href: string, label: string, primary: boolean): string {
