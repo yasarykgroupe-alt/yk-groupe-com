@@ -691,6 +691,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     let currentQ = 0;
     const choices: Record<string, string> = {};
     let turnstileToken = '';
+    // Flag pour skipper le scroll au tout premier render (évite le scroll
+    // automatique qui amenait l'utilisateur sous le hero quand on arrive
+    // sur la page via un lien direct).
+    let isFirstRender = true;
 
     // Turnstile callbacks (uniques par instance via id préfixe)
     (window as any)[`${id}TurnstileSet`] = (t: string) => { turnstileToken = t; };
@@ -709,7 +713,17 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         progressEl?.classList.add('hidden');
       }
 
-      card?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Skip le scroll au boot initial (l'utilisateur arrive depuis un lien
+      // direct ou navigation, le browser place déjà la page au top du hero).
+      // On scroll uniquement sur les transitions d'étape (clic suivant /
+      // précédent / sélection service).
+      if (!isFirstRender) {
+        const headerH = document.querySelector('header')?.offsetHeight ?? 68;
+        const cardTop = card?.getBoundingClientRect().top ?? 0;
+        const targetY = window.scrollY + cardTop - headerH - 16;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+      isFirstRender = false;
     }
 
     function updateProgress(): void {
@@ -833,7 +847,12 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         if (qNext) qNext.disabled = !choices[q.key];
       }
 
-      if (qBack) qBack.disabled = currentQ === 0 && !root.dataset.presetService;
+      // Le bouton "Précédent" :
+      //   - Si presetService (preset URL ou prop) → on désactive à la Q1
+      //     (rien avant, l'utilisateur n'a pas choisi le service ici).
+      //   - Si pas de preset (l'utilisateur a choisi à l'étape 0) → activé
+      //     à la Q1 pour permettre de revenir à la sélection de service.
+      if (qBack) qBack.disabled = currentQ === 0 && !!root.dataset.presetService;
       if (qNext) {
         qNext.textContent = currentQ === questions.length - 1 ? 'Voir mon estimation' : 'Suivant';
       }
@@ -1044,6 +1063,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     }
 
     if (bootService) {
+      // Critique : sans cette assignation, la variable `service` reste vide,
+      // et au submit le formulaire renvoie "Service non sélectionné" alors
+      // que l'utilisateur a bien rempli toutes les questions du service.
+      service = bootService;
       void loadQuestions(bootService);
     } else {
       showStep('service');
