@@ -34,8 +34,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         <span class="yk-gradient-text">de votre site web</span>
       </h2>
       <p class="mt-5 text-base leading-relaxed text-yk-text-muted">
-        Entrez votre URL, recevez en 30 secondes un rapport Google Lighthouse
-        complet — performance, SEO, accessibilité, bonnes pratiques.
+        Entrez votre URL, recevez un rapport Google Lighthouse complet —
+        performance, SEO, accessibilité, bonnes pratiques.
       </p>
     </div>
 
@@ -103,7 +103,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
       <!-- Info timing -->
       <p class="mt-3 text-center text-xs text-yk-text-muted">
-        Analyse en 15–30 s · Résultats mis en cache 24 h · Mobile-first indexing
+        Analyse jusqu'à 2 min selon le site · Résultats mis en cache 24 h · Mobile-first indexing
       </p>
     </div>
 
@@ -230,17 +230,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 </section>
 
 <style>
-  /* Animation de progression simulée sur 28 s — décélération naturelle */
-  @keyframes audit-bar-run {
-    0%   { width: 0%; }
-    8%   { width: 28%; }
-    30%  { width: 52%; }
-    55%  { width: 70%; }
-    80%  { width: 84%; }
-    100% { width: 93%; }
-  }
-  #audit-progress-bar.is-running {
-    animation: audit-bar-run 28s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  /* Progression pilotée en JS pour s'adapter à la durée variable de PSI
+     (peut prendre de 10 s à 2 min selon le site cible). */
+  #audit-progress-bar {
+    transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
   #audit-progress {
     transition: opacity 0.4s ease;
@@ -251,7 +244,11 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 </style>
 
 <script>
-  interface AuditResponse {
+  // Clé API Google PageSpeed Insights — exposée au browser, restreinte par
+  // referrer côté Google Cloud Console (cf. .env.example).
+  const PSI_API_KEY = import.meta.env.PUBLIC_PSI_API_KEY ?? '';
+
+  interface AuditResult {
     scores: { performance: number; accessibility: number; seo: number; bestPractices: number };
     overall: number;
     finalUrl: string;
@@ -262,6 +259,12 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       impact: 'high' | 'medium' | 'low';
       category: 'performance' | 'accessibility' | 'seo' | 'best-practices';
     }>;
+  }
+  interface InitResponse {
+    cached: boolean;
+    result?: AuditResult;
+    token?: string;
+    normalizedUrl?: string;
   }
 
   // Turnstile callbacks globaux
@@ -282,24 +285,41 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
   const progressEl  = document.getElementById('audit-progress');
   const progressBar = document.getElementById('audit-progress-bar')   as HTMLElement | null;
 
-  // ── Barre de progression ──────────────────────────────────────────────────
+  // ── Barre de progression asymptotique (durée PSI imprévisible) ────────────
+  // Plutôt qu'une animation à durée fixe, on avance par paliers : très vite au
+  // début (init côté serveur), puis ralentissement asymptotique vers 90% pendant
+  // l'attente PSI (qui peut durer 10 s à 2 min). Jamais bloqué visuellement.
+  let progressTick: ReturnType<typeof setInterval> | null = null;
+  let progressValue = 0;
+
+  function setProgress(pct: number): void {
+    if (!progressBar) return;
+    progressValue = Math.max(progressValue, Math.min(100, pct));
+    progressBar.style.width = `${progressValue}%`;
+  }
+
   function startProgress(): void {
     if (!progressEl || !progressBar) return;
-    progressBar.classList.remove('is-running');
-    progressBar.style.transition = 'none';
+    progressValue = 0;
     progressBar.style.width = '0%';
     progressEl.classList.remove('is-fading');
     progressEl.classList.remove('hidden');
-    // Force reflow pour relancer l'animation depuis 0
     void progressBar.offsetWidth;
-    progressBar.classList.add('is-running');
+    setProgress(8); // amorce visible immédiate
+
+    if (progressTick) clearInterval(progressTick);
+    // Toutes les 1.2 s, avance vers 90% en grignotant 12% du restant.
+    // Ex: 8 → 18 → 27 → 35 → 42 → … → asymptote vers 90.
+    progressTick = setInterval(() => {
+      const remaining = 90 - progressValue;
+      if (remaining > 0.5) setProgress(progressValue + remaining * 0.12);
+    }, 1200);
   }
 
   function completeProgress(): void {
+    if (progressTick) { clearInterval(progressTick); progressTick = null; }
     if (!progressEl || !progressBar) return;
-    progressBar.classList.remove('is-running');
-    progressBar.style.transition = 'width 0.25s ease';
-    progressBar.style.width = '100%';
+    setProgress(100);
     setTimeout(() => {
       progressEl.classList.add('is-fading');
       setTimeout(() => progressEl.classList.add('hidden'), 420);
@@ -343,16 +363,14 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       return { bg: 'var(--yk-surface-2)', color: 'var(--yk-text-muted)' };
     }
 
-    function renderResult(data: AuditResponse): void {
+    function renderResult(data: AuditResult): void {
       finalUrlEl!.textContent = data.finalUrl;
 
-      // Score global — arc SVG (r=42, C=263.9)
       const overall = Math.max(0, Math.min(100, data.overall));
       overallVal!.textContent = String(overall);
       overallArc!.style.color = colorFor(overall);
       overallArc!.style.strokeDashoffset = String(+(263.9 - (overall / 100) * 263.9).toFixed(2));
 
-      // Sous-scores
       const subs: Record<string, number> = {
         performance:   data.scores.performance,
         seo:           data.scores.seo,
@@ -371,7 +389,6 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         el.style.borderColor = `color-mix(in srgb, ${color} 25%, var(--yk-border))`;
       });
 
-      // Recommandations
       if (data.recommendations.length === 0) {
         recosBox!.classList.add('hidden');
       } else {
@@ -395,6 +412,23 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       setTimeout(() => resultBox!.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
     }
 
+    function resetTurnstile(): void {
+      const tsEl  = document.getElementById('audit-turnstile');
+      const tsApi = (window as unknown as { turnstile?: { reset: (el: Element) => void } }).turnstile;
+      if (tsApi && tsEl) tsApi.reset(tsEl);
+      auditTurnstileToken = '';
+    }
+
+    // Construit l'URL Google PageSpeed Insights (mobile + locale fr + 4 catégories)
+    function buildPsiUrl(targetUrl: string): string {
+      const params = new URLSearchParams({ url: targetUrl, strategy: 'mobile', locale: 'fr' });
+      for (const cat of ['PERFORMANCE', 'ACCESSIBILITY', 'SEO', 'BEST_PRACTICES']) {
+        params.append('category', cat);
+      }
+      if (PSI_API_KEY) params.append('key', PSI_API_KEY);
+      return `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?${params}`;
+    }
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const url = input.value.trim();
@@ -405,24 +439,82 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       startProgress();
 
       try {
-        const res  = await fetch('/api/audit', {
+        // 1) Pré-vol côté serveur : Turnstile + URL + rate limit + cache
+        const initRes = await fetch('/api/audit/init', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ url, turnstile: auditTurnstileToken || undefined }),
         });
-        const data = await res.json() as AuditResponse | { error: string };
+        const initData = await initRes.json() as InitResponse | { error: string };
 
-        if (!res.ok || 'error' in data) {
-          showError('error' in data ? data.error : 'Audit échoué. Réessayez dans quelques instants.');
+        if (!initRes.ok || 'error' in initData) {
+          showError('error' in initData ? initData.error : 'Audit indisponible. Réessayez dans quelques instants.');
+          resetTurnstile();
           return;
         }
 
-        renderResult(data);
+        // 2a) Cache hit → on affiche tout de suite
+        if (initData.cached && initData.result) {
+          setProgress(95);
+          renderResult(initData.result);
+          resetTurnstile();
+          return;
+        }
 
-        const tsEl  = document.getElementById('audit-turnstile');
-        const tsApi = (window as unknown as { turnstile?: { reset: (el: Element) => void } }).turnstile;
-        if (tsApi && tsEl) tsApi.reset(tsEl);
-        auditTurnstileToken = '';
+        // 2b) Cache miss → appel direct PSI depuis le browser (pas de timeout CF)
+        if (!initData.token || !initData.normalizedUrl) {
+          showError('Réponse serveur incomplète. Réessayez.');
+          resetTurnstile();
+          return;
+        }
+        setProgress(15);
+
+        const psiRes = await fetch(buildPsiUrl(initData.normalizedUrl));
+        if (!psiRes.ok) {
+          let psiMsg = '';
+          try {
+            const errBody = await psiRes.json() as { error?: { message?: string } };
+            psiMsg = errBody.error?.message ?? '';
+          } catch { /* ignore */ }
+          if (psiRes.status === 429) {
+            showError('Quota Google PageSpeed dépassé. Réessayez dans quelques minutes.');
+          } else if (psiRes.status === 400) {
+            showError(`URL inaccessible pour PageSpeed Insights${psiMsg ? ` : ${psiMsg}` : '. Vérifiez que le site est public.'}`);
+          } else {
+            showError(psiMsg || `Erreur PageSpeed (${psiRes.status}). Réessayez plus tard.`);
+          }
+          resetTurnstile();
+          return;
+        }
+
+        const psiData = await psiRes.json() as { lighthouseResult?: unknown; error?: { message?: string } };
+        if (psiData.error || !psiData.lighthouseResult) {
+          showError(psiData.error?.message ?? 'Réponse PageSpeed inattendue. Réessayez.');
+          resetTurnstile();
+          return;
+        }
+        setProgress(92);
+
+        // 3) Sauvegarde côté serveur (parsing + cache 24h) — renvoie le résultat compact
+        const saveRes = await fetch('/api/audit/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            token: initData.token,
+            normalizedUrl: initData.normalizedUrl,
+            lighthouseResult: psiData.lighthouseResult,
+          }),
+        });
+        const saveData = await saveRes.json() as { result?: AuditResult; error?: string };
+
+        if (!saveRes.ok || saveData.error || !saveData.result) {
+          showError(saveData.error ?? 'Erreur lors de l\'enregistrement du résultat.');
+          resetTurnstile();
+          return;
+        }
+
+        renderResult(saveData.result);
+        resetTurnstile();
 
       } catch {
         showError('Erreur réseau. Vérifiez votre connexion et réessayez.');

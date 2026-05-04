@@ -60,8 +60,10 @@ interface CloudflareRuntimeEnv {
   PUBLIC_GOOGLE_MAPS_API_KEY: string;
   /** ID widget Trustindex (cf. https://trustindex.io/). Public. Vide → pas de widget injecté. */
   PUBLIC_TRUSTINDEX_WIDGET_ID?: string;
-  /** Clé API Google PageSpeed Insights (optionnel — sans clé : 25 000 req/jour). */
-  PAGESPEED_API_KEY?: string;
+  /** Clé API Google PageSpeed Insights — exposée au browser (referrer-restricted Google Cloud). */
+  PUBLIC_PSI_API_KEY: string;
+  /** Secret HMAC server-only pour signer les tokens d'audit entre /init et /save. */
+  AUDIT_TOKEN_SECRET: string;
   ALLOWED_ORIGINS?: string;
   ALLOW_DB_INIT_IN_PROD?: string;
   NODE_ENV?: string;
@@ -92,7 +94,8 @@ interface ImportMetaEnv {
   readonly ADMIN_TOKEN: string;
   readonly PUBLIC_GOOGLE_MAPS_API_KEY: string;
   readonly PUBLIC_TRUSTINDEX_WIDGET_ID: string;
-  readonly PAGESPEED_API_KEY: string;
+  readonly PUBLIC_PSI_API_KEY: string;
+  readonly AUDIT_TOKEN_SECRET: string;
 }
 
 interface ImportMeta {
