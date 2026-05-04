@@ -202,38 +202,60 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const emailFrom = env?.CONTACT_EMAIL_FROM ?? import.meta.env.CONTACT_EMAIL_FROM;
   const emailTo = env?.CONTACT_EMAIL_TO ?? import.meta.env.CONTACT_EMAIL_TO;
 
+  let prospectEmailOk = false;
+  let teamEmailOk = false;
+
   if (resendKey && emailFrom && emailTo) {
     const resend = new Resend(resendKey);
     const serviceLabel = SERVICE_LABELS[service];
 
+    // ── Email prospect (récap personnalisé) ──
+    // Le SDK Resend ne throw PAS sur erreur API : il renvoie { data, error }.
+    // Le bug précédent ignorait silencieusement les erreurs (rejet DKIM,
+    // domaine non vérifié, quota dépassé…) → l'API répondait 200 sans
+    // qu'aucun email ne soit parti. Pattern aligné sur /api/contact.ts.
     try {
-      await resend.emails.send({
+      const { error: prospectErr } = await resend.emails.send({
         from: emailFrom,
         to: data.email,
         replyTo: emailTo,
         subject: `Votre estimation YK Groupe — ${serviceLabel} (${result.plan})`,
         html: renderProspectEmail({ name: formattedName, serviceLabel, result, priceLabel, features, choices: data.choices }),
       });
+      if (prospectErr) {
+        logger.error('estimator_prospect_email_error', { error: JSON.stringify(prospectErr), to: data.email });
+      } else {
+        prospectEmailOk = true;
+      }
     } catch (e) {
-      logger.error('estimator_prospect_email_error', { error: e instanceof Error ? e.message : String(e) });
+      logger.error('estimator_prospect_email_throw', { error: e instanceof Error ? e.message : String(e) });
     }
 
+    // ── Notif équipe YK ──
     try {
-      await resend.emails.send({
+      const { error: teamErr } = await resend.emails.send({
         from: emailFrom,
         to: emailTo,
         replyTo: data.email,
         subject: `[Estimateur] ${formattedName} — ${serviceLabel} → ${result.plan} (${priceLabel})`,
         html: renderTeamNotifEmail({ name: formattedName, email: data.email, phone: data.phone, serviceLabel, result, priceLabel, message: data.message, choices: data.choices }),
       });
+      if (teamErr) {
+        logger.error('estimator_team_email_error', { error: JSON.stringify(teamErr) });
+      } else {
+        teamEmailOk = true;
+      }
     } catch (e) {
-      logger.error('estimator_team_email_error', { error: e instanceof Error ? e.message : String(e) });
+      logger.error('estimator_team_email_throw', { error: e instanceof Error ? e.message : String(e) });
     }
   } else {
-    logger.warn('estimator_email_not_configured', {});
+    logger.warn('estimator_email_not_configured', {
+      hasKey: !!resendKey, hasFrom: !!emailFrom, hasTo: !!emailTo,
+    });
   }
 
-  // 6. Réponse
+  // 6. Réponse — emailStatus permet au frontend d'avertir le prospect si
+  // l'envoi a échoué (cas rare mais traçable).
   return json({
     ok: true,
     plan: {
@@ -249,6 +271,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       priceLabel,
       features,
     },
+    emailStatus: { prospect: prospectEmailOk, team: teamEmailOk },
   });
 };
 
