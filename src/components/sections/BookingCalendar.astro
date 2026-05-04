@@ -133,7 +133,7 @@ const { activeDays, advanceDays, minNoticeHours, services, turnstileSiteKey } = 
 
         <div id="bkFormError" class="hidden rounded-lg border border-yk-error-border bg-yk-error-bg px-4 py-3 text-sm text-yk-error" role="alert" aria-live="assertive"></div>
 
-        <button type="submit" id="btnSubmit" class="yk-btn-primary w-full !justify-center !text-sm disabled:opacity-60 disabled:cursor-not-allowed disabled:shadow-none disabled:translate-y-0">
+        <button type="submit" id="btnSubmit" disabled={!!turnstileSiteKey || undefined} class="yk-btn-primary w-full !justify-center !text-sm disabled:opacity-60 disabled:cursor-not-allowed disabled:shadow-none disabled:translate-y-0">
           Confirmer le rendez-vous →
         </button>
       </form>
@@ -190,7 +190,11 @@ const { activeDays, advanceDays, minNoticeHours, services, turnstileSiteKey } = 
     var emailOk = emailEl && emailEl.value.trim() !== '' && emailEl.checkValidity();
     if (nameOk && emailOk) {
       var tsEl = document.querySelector('#bookingForm .cf-turnstile');
-      if (tsEl && window.turnstile) window.turnstile.execute(tsEl);
+      if (tsEl && window.turnstile) window.turnstile.execute(tsEl, {
+        callback: function(token) { _bkTsToken = token; syncBkSubmitBtn(); },
+        'error-callback': function() { _bkTsToken = ''; syncBkSubmitBtn(); },
+        'expired-callback': function() { _bkTsToken = ''; syncBkSubmitBtn(); },
+      });
     }
   }
 

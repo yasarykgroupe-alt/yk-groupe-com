@@ -1010,7 +1010,11 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       if (nameOk && emailOk) {
         const tsEl  = document.getElementById(`${id}-turnstile`);
         const tsApi = (window as any).turnstile;
-        if (tsEl && tsApi) tsApi.execute(tsEl);
+        if (tsEl && tsApi) tsApi.execute(tsEl, {
+          callback: (t: string) => { turnstileToken = t; syncContactSubmitBtn(); },
+          'error-callback': () => { turnstileToken = ''; syncContactSubmitBtn(); },
+          'expired-callback': () => { turnstileToken = ''; syncContactSubmitBtn(); },
+        });
       }
     }
 
