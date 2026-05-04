@@ -465,9 +465,18 @@ function renderProspectEmail(d: ProspectEmailData): string {
 
     <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="yk-container" width="600" style="width:600px;max-width:600px;">
 
-      <!-- Header logo (toujours fond blanc, même en dark mode) -->
-      <tr><td class="yk-logo-header" style="background:#FFFFFF;border-radius:16px 16px 0 0;border:1px solid #E5E7EE;border-bottom:0;padding:32px 32px 24px;text-align:center;line-height:0;">
-        ${logoBlock()}
+      <!-- Header logo : fond blanc forcé même en dark mode.
+           bgcolor HTML attribute = seul truc respecté par Gmail dark mode
+           (qui ignore prefers-color-scheme et [data-ogsc]).
+           background-color !important = fallback Apple Mail / Outlook web.
+           Wrapping table interne supplémentaire = double couche pour forcer
+           Gmail à laisser le bg blanc passer. -->
+      <tr><td bgcolor="#FFFFFF" class="yk-logo-header" style="background-color:#FFFFFF !important;border-radius:16px 16px 0 0;border:1px solid #E5E7EE;border-bottom:0;padding:0;text-align:center;line-height:0;">
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#FFFFFF" style="background-color:#FFFFFF !important;border-radius:16px 16px 0 0;">
+          <tr><td bgcolor="#FFFFFF" align="center" style="background-color:#FFFFFF !important;padding:32px 32px 24px;text-align:center;line-height:0;">
+            ${logoBlock()}
+          </td></tr>
+        </table>
       </td></tr>
 
       <!-- Hero gradient -->
@@ -642,9 +651,13 @@ function renderTeamNotifEmail(d: TeamNotifEmailData): string {
 
     <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="yk-container" width="600" style="width:600px;max-width:600px;">
 
-      <!-- Header logo compact (fond blanc forcé) -->
-      <tr><td class="yk-logo-header" style="background:#FFFFFF;border-radius:14px 14px 0 0;border:1px solid #E5E7EE;border-bottom:0;padding:24px 28px 20px;text-align:center;line-height:0;">
-        ${logoBlock()}
+      <!-- Header logo compact : fond blanc forcé même en Gmail dark mode -->
+      <tr><td bgcolor="#FFFFFF" class="yk-logo-header" style="background-color:#FFFFFF !important;border-radius:14px 14px 0 0;border:1px solid #E5E7EE;border-bottom:0;padding:0;text-align:center;line-height:0;">
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#FFFFFF" style="background-color:#FFFFFF !important;border-radius:14px 14px 0 0;">
+          <tr><td bgcolor="#FFFFFF" align="center" style="background-color:#FFFFFF !important;padding:24px 28px 20px;text-align:center;line-height:0;">
+            ${logoBlock()}
+          </td></tr>
+        </table>
       </td></tr>
 
       <!-- Body lead -->
