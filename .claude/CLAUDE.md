@@ -1,4 +1,4 @@
-# CLAUDE.md — Projet Full Code · yk-groupe.com (refonte totale)
+# CLAUDE.md — Projet Full Code · yk-groupe.com
 
 > 🎯 **MISSION** : livrer la meilleure version possible du site YK Groupe en full code. Claude est l'**ingénieur full-stack responsable** : frontend, backend, SEO technique, Schema.org, performance, accessibilité, sécurité, déploiement. L'utilisateur est **product owner** : il valide le résultat, donne des retours sur le contenu et l'UX, ne touche pas au code.
 
@@ -7,21 +7,20 @@
 ## 🎯 Objectifs
 
 ### Projet
-Refonte complète du site public **yk-groupe.com** (actuellement WordPress/Avada) en full code moderne.
+Site public **yk-groupe.com** en full code moderne (Astro 5), finalisé et déployé en production.
 **Positionnement** : site vitrine premium de l'agence digitale YK Groupe (Gerzat / Clermont-Ferrand), cible TPE/PME d'Auvergne, 150+ clients existants à convaincre + nouveaux prospects à convertir.
 
 ### Cibles chiffrées (non négociables)
 - **Lighthouse** : 100/100/100/100 (Performance / A11y / Best Practices / SEO)
 - **Core Web Vitals** : LCP < 1s / CLS < 0.05 / INP < 100ms
-- **HTML délivré** : < 80 KB par page (vs 1.28 MB en WordPress actuel)
+- **HTML délivré** : < 80 KB par page
 - **Time to First Byte** : < 200 ms (CDN edge)
 - **Score PageSpeed Insights mobile 4G** : > 95
 - **SEO** : positionnement top 3 Google sur "agence web Clermont-Ferrand" à 6 mois
 
 ### Non-buts
-- ❌ Pas de migration des 150 clients WordPress (ils restent sur leur stack)
 - ❌ Pas de plugins SEO externes (Yoast, RankMath…) — on fait tout nativement
-- ❌ Pas de CMS externe (pour un site de 15 pages, Markdown suffit — on ajoutera un CMS headless si YK Groupe veut publier un blog régulier plus tard)
+- ❌ Pas de CMS externe (le blog est géré dans D1 + admin dédié — pas de Strapi/Sanity à maintenir)
 - ❌ Pas d'over-engineering (microservices, Redis, Kubernetes, Turborepo — tout ça inutile ici)
 
 ---
@@ -220,7 +219,7 @@ Matrice de mots-clés par page, avec intent transactionnel/informationnel/naviga
 - `lang="fr-FR"` sur `<html>`
 - 1 seul H1 par page, hiérarchie H2/H3 logique
 - Contraste texte / fond : minimum 4.5:1 pour texte corps, 3:1 pour texte large
-- `:focus-visible` visible sur tous éléments interactifs (outline 3px rouge clair)
+- `:focus-visible` visible sur tous éléments interactifs (outline 2px `var(--yk-accent)` + offset 2px)
 - `prefers-reduced-motion` respecté (animations désactivées)
 - Alt text descriptif sur toutes images (sauf décoratives = `alt=""`)
 - `aria-label` sur boutons icône-seulement
@@ -347,18 +346,27 @@ yk-groupe.com-fullcode/
 
 ---
 
-## 📐 Design system YK Groupe (hérité WP)
+## 📐 Design system YK Groupe
 
-### Couleurs
+### Couleurs — charte Électrique (light, par défaut)
+Tokens CSS définis dans `src/styles/globals.css` (`:root`) :
 ```
---rouge: #B2353B       (accent principal)
---rouge-sombre: #8b1a1e
---rouge-clair: #e06070
---noir: #282828
---noir-111: #111111    (fonds hero)
---noir-1a: #1a1a1a     (fonds sections)
---blanc: #FFFFFF
+--yk-bg:        #F6F7FB    (fond page)
+--yk-surface:   #FFFFFF    (cards, modales)
+--yk-surface-2: #F0F2F8    (sections alternées)
+--yk-border:    #E5E7EE
+--yk-border-2:  #CBD0DC
+--yk-text:      #0A0E27    (titres, ~noir bleuté)
+--yk-text-2:    #3B4168    (corps)
+--yk-text-muted:#5E6480    (≥4.5:1 WCAG AA)
+--yk-accent:    #0047FF    (bleu électrique — primary)
+--yk-error:     #B91C1C    (rouge sémantique uniquement, pas brand)
+--yk-success:   #16A34A
+--yk-warning:   #B45309
 ```
+**Important** : la marque est **bleu électrique (#0047FF) + noir bleuté (#0A0E27)**. Le rouge n'est utilisé **que** comme couleur sémantique d'erreur (`--yk-error`). Ne jamais introduire un rouge en tant que couleur d'accent ou décor.
+
+Le bloc `[data-theme="dark"]` (charte Nuit) est défini dans le même fichier mais n'est plus activé sur le site public depuis le commit `9cf1dd6` (toggle retiré). Il reste appliqué uniquement au dashboard admin `/v9ex67b/`.
 
 ### Typographie
 - **Montserrat** variable (weights 300-900)
@@ -366,9 +374,6 @@ yk-groupe.com-fullcode/
 - H2 : 36-48px desktop / 24-32px mobile
 - H3 : 20-24px
 - Body : 16-17px / line-height 1.7
-
-### Patterns UI (portés depuis WordPress)
-Les patterns visuels conçus sur WP (hero blob morphing, cards services, timeline éditoriale, CTA band, founder portrait) seront **réimplémentés proprement** en Astro + Tailwind, avec code 10× plus court et plus maintenable.
 
 ---
 
@@ -408,7 +413,7 @@ Les patterns visuels conçus sur WP (hero blob morphing, cards services, timelin
 4. Test responsive sur toutes tailles
 
 ### Phase 5 — Switch domaine production (15 min)
-Quand validé, on repoint yk-groupe.com du WordPress vers Cloudflare Pages.
+DNS apex `yk-groupe.com` pointé sur Cloudflare Pages, redirect `www → apex` actif.
 
 ---
 
@@ -426,14 +431,13 @@ Quand validé, on repoint yk-groupe.com du WordPress vers Cloudflare Pages.
 
 ## 🚫 Anti-patterns à éviter
 
-1. **Copier le code WordPress** : on repart à zéro avec des composants propres, pas en portant du shortcode Avada.
-2. **Sur-hydrater** : chaque île React = coût. Hydrater uniquement ce qui bouge (menu mobile, form, carousel).
-3. **Dépendances gratuites** : avant d'ajouter un package, se demander "est-ce que 15 lignes custom suffisent ?".
-4. **Optimisation prématurée** : coder proprement d'abord, optimiser quand on voit une métrique qui dérive.
-5. **Images non optimisées** : tout passer par `<Image>` d'Astro, jamais de `<img src>` brut.
-6. **Inline JS inutile** : Astro = static, pas besoin de JS pour afficher du texte.
-7. **Ignorer Lighthouse warnings** : chaque warning = dette technique qui grandit.
-8. **Commits fourre-tout** : 1 commit = 1 changement cohérent.
+1. **Sur-hydrater** : chaque île React = coût. Hydrater uniquement ce qui bouge (menu mobile, form, carousel).
+2. **Dépendances gratuites** : avant d'ajouter un package, se demander "est-ce que 15 lignes custom suffisent ?".
+3. **Optimisation prématurée** : coder proprement d'abord, optimiser quand on voit une métrique qui dérive.
+4. **Images non optimisées** : tout passer par `<Image>` d'Astro, jamais de `<img src>` brut.
+5. **Inline JS inutile** : Astro = static, pas besoin de JS pour afficher du texte.
+6. **Ignorer Lighthouse warnings** : chaque warning = dette technique qui grandit.
+7. **Commits fourre-tout** : 1 commit = 1 changement cohérent.
 
 ---
 
@@ -468,7 +472,7 @@ Source : <https://github.com/forrestchang/andrej-karpathy-skills>
 - ⚡ HTML < 80 KB, CSS < 15 KB, JS 0 KB par défaut
 - 🔍 SEO natif, jamais Yoast, jamais plugin
 - 🗺️ Schema.org injecté automatiquement depuis frontmatter typé
-- 🎨 Design system YK (rouge + noir + Montserrat) cohérent partout
+- 🎨 Design system YK (bleu électrique #0047FF + noir bleuté #0A0E27 + Montserrat) cohérent partout
 - ♿ WCAG 2.1 AA minimum, testé axe-core
 - 🔐 Headers sécurité configurés dans `_headers` Cloudflare
 - 📦 Dépendances minimales
