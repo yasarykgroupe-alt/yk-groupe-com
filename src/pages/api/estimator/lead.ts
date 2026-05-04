@@ -121,9 +121,14 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return json({ ok: true }, 200);
   }
 
-  // Turnstile
+  // Turnstile — si secret configuré côté serveur, le token est OBLIGATOIRE.
+  // Pattern aligné sur /api/contact (fail-closed : pas de bypass si Turnstile
+  // est censé être actif). Fail-open uniquement en dev local sans secret.
   const turnstileSecret = env?.TURNSTILE_SECRET_KEY ?? import.meta.env.TURNSTILE_SECRET_KEY;
-  if (turnstileSecret && data.turnstile) {
+  if (turnstileSecret) {
+    if (!data.turnstile) {
+      return json({ error: 'Validation anti-spam requise. Veuillez réessayer.' }, 422);
+    }
     const verified = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -131,7 +136,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     })
       .then((r) => r.json() as Promise<{ success: boolean }>)
       .catch(() => ({ success: false }));
-    if (!verified.success) return json({ error: 'Validation anti-bot échouée' }, 422);
+    if (!verified.success) return json({ error: 'Validation anti-spam échouée. Veuillez réessayer.' }, 422);
   }
 
   // 3. Calcul mathématique

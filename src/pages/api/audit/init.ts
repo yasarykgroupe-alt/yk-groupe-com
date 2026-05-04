@@ -94,9 +94,14 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return json({ error: 'URL non autorisée (domaine privé/local)' }, 422);
   }
 
+  // Turnstile — si secret configuré, token OBLIGATOIRE (fail-closed).
+  // Pattern aligné sur /api/contact pour cohérence.
   const turnstileSecret =
     locals.runtime?.env?.TURNSTILE_SECRET_KEY ?? import.meta.env.TURNSTILE_SECRET_KEY;
-  if (turnstileSecret && turnstile) {
+  if (turnstileSecret) {
+    if (!turnstile) {
+      return json({ error: 'Validation anti-spam requise. Veuillez réessayer.' }, 422);
+    }
     const verified = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -104,7 +109,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     })
       .then((r) => r.json() as Promise<{ success: boolean }>)
       .catch(() => ({ success: false }));
-    if (!verified.success) return json({ error: 'Validation anti-bot échouée' }, 422);
+    if (!verified.success) return json({ error: 'Validation anti-spam échouée. Veuillez réessayer.' }, 422);
   }
 
   const normalizedUrl = parsedUrl.toString();
