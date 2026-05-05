@@ -66,6 +66,8 @@ const LeadSchema = z.object({
   message: z.string().trim().max(2000).optional().or(z.literal('')),
   turnstile: z.string().optional(),
   hp_website: z.string().max(0).optional().or(z.literal('')),
+  lead_source: z.string().trim().max(100).optional().or(z.literal('')),
+  utm_campaign: z.string().trim().max(100).optional().or(z.literal('')),
 });
 
 interface PricingFeatureRow {
@@ -139,6 +141,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
     if (!verified.success) return json({ error: 'Validation anti-spam échouée. Veuillez réessayer.' }, 422);
   }
 
+  // Attribution — read server-side Referer header + client-sent UTM params
+  const referrerUrl = request.headers.get('Referer') ?? null;
+  const leadSource = data.lead_source || (referrerUrl && !referrerUrl.includes('yk-groupe.com') ? 'referral' : 'direct');
+
   // 3. Calcul mathématique
   const service = data.service as EstimatorService;
   const result = estimate(service, data.choices);
@@ -179,8 +185,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
         `INSERT INTO estimator_leads
            (email, name, phone, service, choices_json, recommended_plan,
             recommended_price, total_raw, total_final, discount_pct, is_monthly,
-            breakdown_json, message)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            breakdown_json, message, lead_source, referrer_url, utm_campaign)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .bind(
         data.email,
@@ -195,7 +201,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
         result.discountPct,
         result.isMonthly ? 1 : 0,
         JSON.stringify({ basePrice: result.basePrice, modifiers: result.modifiers }),
-        data.message || null
+        data.message || null,
+        leadSource || null,
+        referrerUrl || null,
+        data.utm_campaign || null
       )
       .run();
     // Pour un INSERT standard (non INSERT OR IGNORE), si .run() ne throw pas

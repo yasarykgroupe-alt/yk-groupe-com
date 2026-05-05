@@ -237,12 +237,32 @@ const SCHEMA = [
     is_monthly        INTEGER DEFAULT 0,
     breakdown_json    TEXT,
     message           TEXT,
+    lead_source       TEXT,
+    referrer_url      TEXT,
+    utm_campaign      TEXT,
     contacted_at      TEXT,
     notes             TEXT,
     created_at        TEXT    NOT NULL DEFAULT (datetime('now'))
   )`,
   `CREATE INDEX IF NOT EXISTS idx_estimator_leads_created ON estimator_leads(created_at DESC)`,
   `CREATE INDEX IF NOT EXISTS idx_estimator_leads_service ON estimator_leads(service)`,
+  /* ── Contrats clients — MRR tracking (Agent 3 R2 + Agent 7 R1) ───────────
+     Permet de calculer le MRR réel, l'ARPU, et d'activer le lifecycle N1→N3.
+     Le champ delivered_at déclenche le template Resend post-livraison J+30.  */
+  `CREATE TABLE IF NOT EXISTS client_contracts (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    client_name    TEXT    NOT NULL,
+    contract_type  TEXT    NOT NULL DEFAULT 'one-shot' CHECK(contract_type IN ('one-shot','recurring')),
+    service        TEXT,
+    amount_monthly INTEGER,
+    status         TEXT    NOT NULL DEFAULT 'active' CHECK(status IN ('active','paused','churned')),
+    start_date     TEXT,
+    delivered_at   TEXT,
+    notes          TEXT,
+    created_at     TEXT    NOT NULL DEFAULT (datetime('now')),
+    updated_at     TEXT    NOT NULL DEFAULT (datetime('now'))
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_client_contracts_status ON client_contracts(contract_type, status)`,
   /* Seed des questions par défaut. Les options_json sont des arrays JSON
      ["1-5 pages","6-12 pages","13+ pages"]. La logique de classification
      (besoins → plan recommandé) est dans src/lib/estimator-classifier.ts. */
@@ -300,6 +320,15 @@ const SCHEMA = [
     (18,'Tout du plan Pro',1),(18,'Campagnes payantes incluses',2),(18,'Partenariats influenceurs locaux',3),(18,'24 publications/mois',4),(18,'Shooting photo mensuel',5),(18,'Rapport analytique détaillé',6)`,
 ];
 
+// ALTER TABLE migrations — run individually after main batch (idempotent: ignore "duplicate column" errors)
+const MIGRATIONS = [
+  `ALTER TABLE estimator_leads ADD COLUMN lead_source TEXT`,
+  `ALTER TABLE estimator_leads ADD COLUMN referrer_url TEXT`,
+  `ALTER TABLE estimator_leads ADD COLUMN utm_campaign TEXT`,
+  `ALTER TABLE bookings ADD COLUMN lead_source TEXT`,
+  `ALTER TABLE bookings ADD COLUMN referrer_url TEXT`,
+];
+
 export const POST: APIRoute = async ({ request, locals, cookies }) => {
   const json = (data: unknown, status = 200) =>
     new Response(JSON.stringify(data), {
@@ -335,6 +364,14 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
 
   try {
     await db.batch(SCHEMA.map((sql) => db.prepare(sql)));
+    // Run ALTER TABLE migrations individually — column-already-exists errors are safe to ignore
+    for (const sql of MIGRATIONS) {
+      try {
+        await db.prepare(sql).run();
+      } catch {
+        // duplicate column name → migration already applied, continue
+      }
+    }
     return json({ success: true, message: 'Base de données initialisée avec succès.' });
   } catch (err) {
     logger.error('init_db_error', { error: err instanceof Error ? err.message : String(err) });
