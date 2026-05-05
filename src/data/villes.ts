@@ -77,6 +77,16 @@ export const villes: VilleData[] = [
             answer:
               'Nos sites vitrine démarrent à 590 €. Le tarif final dépend du nombre de pages, des fonctionnalités et du niveau de personnalisation graphique. Toutes nos offres incluent SEO on-page, responsive mobile, formulaire de contact sécurisé et 3 mois de suivi SEO. Devis gratuit sous 24h.',
           },
+          {
+            question: "Intervenez-vous pour les entreprises situées dans la zone universitaire et le Biopôle d'Aubière ?",
+            answer:
+              "Oui. La zone universitaire d'Aubière (Polytech Clermont, IUT, laboratoires de recherche) et le Biopôle accueillent de nombreuses entreprises innovantes et prestataires B2B. Nous créons des sites web adaptés à ces secteurs : présentation technique, recrutement, veille concurrentielle — des projets digitaux qui parlent à un public de professionnels et de décideurs.",
+          },
+          {
+            question: "Le SEO local est-il efficace pour les entreprises qui ciblent à la fois Aubière et Clermont-Ferrand ?",
+            answer:
+              "C'est même la stratégie optimale. Aubière étant limitrophe de Clermont-Ferrand, une page bien optimisée sur 'agence web Aubière' capte les recherches locales d'Aubière tout en remontant sur les requêtes de la métropole. Nous travaillons un maillage de pages SEO qui couvre les deux communes — et les zones d'activités comme La Pardieu, Le Brézet et les secteurs universitaires.",
+          },
         ],
       },
     },
@@ -84,9 +94,9 @@ export const villes: VilleData[] = [
       "YK Groupe accompagne les TPE et PME d'Aubière dans leur transformation digitale. Création de site internet, SEO local et Google Ads — à 15 min de chez vous, depuis Gerzat.",
     servicesSubheading: "entreprises d'Aubière",
     servicesDesc:
-      "Création de site internet, référencement SEO et campagnes Google Ads — une offre digitale complète pour les TPE et PME d'Aubière et de l'agglomération de Clermont-Ferrand.",
+      "Aubière abrite un tissu économique dense et diversifié : zone universitaire (Polytech Clermont, IUT, laboratoires CNRS), Biopôle Clermont-Limagne, zone commerciale de la Plaine et nombreux artisans et commerçants de proximité. Nous créons des sites internet adaptés à chaque profil — du prestataire B2B technologique à la boutique de quartier — et pilotez votre visibilité Google pour capter les clients d'Aubière, Clermont-Ferrand et Cournon-d'Auvergne.",
     argumentsDesc:
-      "Nous intervenons dans toute la zone Aubière, Clermont-Ferrand, Cournon-d'Auvergne, Chamalières et le Puy-de-Dôme. Agence de proximité, réactive et orientée résultats.",
+      "Nous intervenons dans toute la zone Aubière, Clermont-Ferrand, Cournon-d'Auvergne, Chamalières et le Puy-de-Dôme. Agence de proximité, réactive et orientée résultats. Nos clients d'Aubière bénéficient du même niveau d'expertise que ceux de la métropole clermontoise — à deux pas de leurs bureaux.",
     ctaCardStrong: 'PME ou artisan à Aubière ?',
     ctaCardBody:
       "Votre concurrence à Clermont-Ferrand est déjà bien positionnée sur Google. Agir maintenant sur le SEO local d'Aubière, c'est capter un trafic qualifié avant que la concurrence s'en empare.",
@@ -937,6 +947,16 @@ export const villes: VilleData[] = [
             answer:
               'Non, nous couvrons tout le Puy-de-Dôme et l\'Auvergne. Clermont-Ferrand est notre principale zone d\'intervention, mais nous travaillons avec des clients dans toute la région.',
           },
+          {
+            question: 'Travaillez-vous avec des entreprises des zones d\'activités clermontoises comme La Pardieu ou le Brezet ?',
+            answer:
+              'Oui, c\'est une partie importante de notre clientèle. La ZAC de La Pardieu, la ZI du Brezet et les Carmes concentrent de nombreuses PME, prestataires B2B et activités tertiaires. Nous créons des sites web orientés génération de leads professionnels pour ces secteurs — avec des stratégies SEO ciblant les décideurs locaux et les prescripteurs du bassin clermontois.',
+          },
+          {
+            question: 'Comment YK Groupe se différencie des autres agences web de Clermont-Ferrand ?',
+            answer:
+              'Trois différences concrètes : (1) Transparence tarifaire totale — notre grille de prix est publique sur /tarifs/, ce qu\'aucun concurrent local n\'affiche. (2) Estimateur interactif — obtenez une estimation de projet en 3 minutes sans RDV. (3) Lighthouse 100/100 garanti — chaque site livré est audité et certifié avant mise en ligne. Nous ne promettons que ce que nous livrons, vérifiable et mesuré.',
+          },
         ],
       },
     },
@@ -944,7 +964,7 @@ export const villes: VilleData[] = [
       'L\'agence web de référence en Auvergne, à votre service à Clermont-Ferrand. Sites performants, SEO local, Google Ads — votre croissance digitale commence ici.',
     servicesSubheading: 'entreprises clermontoises',
     servicesDesc:
-      'Clermont-Ferrand est notre terrain de jeu. De la Zac du Brezet aux Carmes, nous connaissons votre marché et vos concurrents locaux. Votre site va les dépasser.',
+      'Clermont-Ferrand est notre terrain de jeu. De la ZAC de La Pardieu au Brezet, des Carmes au quartier Saint-Jacques, nous connaissons votre marché et vos concurrents locaux. Michelin, CHU Gabriel-Montpied, Limagrain, IFMA, Université Clermont Auvergne — la capitale auvergnate est un écosystème économique dense que nous servons depuis Gerzat. Votre site va dépasser vos concurrents.',
     argumentsDesc:
       'Choisir YK Groupe à Clermont-Ferrand c\'est bénéficier de l\'expertise d\'une agence locale engagée, avec des résultats mesurables et un interlocuteur dédié.',
     ctaCardStrong: 'Top agence web à Clermont-Ferrand',
@@ -1718,6 +1738,16 @@ export const villes: VilleData[] = [
             question: 'Proposez-vous la refonte de site internet pour des entreprises de Mozac ?',
             answer:
               'Absolument. Nous analysons votre site actuel, identifions les points d\'amélioration et proposons une refonte complète ou partielle selon vos besoins.',
+          },
+          {
+            question: 'Mozac est une petite commune — est-ce vraiment pertinent d\'avoir une page SEO dédiée ?',
+            answer:
+              'Très pertinent, et c\'est même un avantage compétitif. Les recherches "agence web Mozac" ou "création site Mozac" sont moins concurrentielles que pour Clermont-Ferrand — ce qui permet de se positionner en top 3 plus rapidement et pour moins cher. De plus, être visible à Mozac renforce votre autorité locale sur toute la zone Riom / bassin nord, où nos clients décrochent régulièrement des positions top 3 en moins de 4 mois.',
+          },
+          {
+            question: 'Est-ce que YK Groupe intervient pour des artisans ou des commerçants installés dans la zone artisanale de Mozac ?',
+            answer:
+              'Oui. La zone artisanale et commerciale de Mozac concentre de nombreux artisans du bâtiment, prestataires de services et PME locales. Nous créons des sites vitrine adaptés à ces profils — rapides à livrer (3 à 4 semaines), optimisés pour Google et calibrés pour générer des contacts qualifiés sur Mozac, Riom, Châtel-Guyon et l\'ensemble du bassin nord.',
           },
         ],
       },

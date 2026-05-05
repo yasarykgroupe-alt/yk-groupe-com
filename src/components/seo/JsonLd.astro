@@ -58,13 +58,80 @@ if (pathname.startsWith('/agence-web-')) {
   });
 }
 
+// Page tarifs → OfferCatalog Level 2 Schema.org
+if (pathname === '/tarifs/' || pathname === '/tarifs') {
+  entities.push({
+    '@type': 'OfferCatalog',
+    '@id': 'https://yk-groupe.com/tarifs/#offercatalog',
+    name: 'Tarifs YK Groupe — Sites internet, SEO et Google Ads',
+    description: 'Grille tarifaire complète pour les services de création de site internet, référencement SEO et Google Ads en Auvergne.',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        name: 'Site vitrine Essentiel',
+        description: "Création site vitrine jusqu'à 5 pages, SEO on-page, responsive, SSL, 3 mois suivi SEO inclus.",
+        price: '590',
+        priceCurrency: 'EUR',
+        availability: 'https://schema.org/InStock',
+        validFrom: '2025-01-01',
+        seller: { '@id': 'https://yk-groupe.com/#organization' },
+      },
+      {
+        '@type': 'Offer',
+        name: 'Site vitrine Pro',
+        description: "Création site vitrine jusqu'à 12 pages, blog, galerie, SEO avancé, suivi mensuel.",
+        price: '1300',
+        priceCurrency: 'EUR',
+        availability: 'https://schema.org/InStock',
+        validFrom: '2025-01-01',
+        seller: { '@id': 'https://yk-groupe.com/#organization' },
+      },
+      {
+        '@type': 'Offer',
+        name: 'Référencement SEO Essentiel',
+        description: '5 mots-clés ciblés, optimisation on-page, rapport mensuel, sans engagement.',
+        price: '190',
+        priceCurrency: 'EUR',
+        availability: 'https://schema.org/InStock',
+        validFrom: '2025-01-01',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: '190',
+          priceCurrency: 'EUR',
+          unitCode: 'MON',
+        },
+        seller: { '@id': 'https://yk-groupe.com/#organization' },
+      },
+      {
+        '@type': 'Offer',
+        name: 'Google Ads Starter',
+        description: 'Gestion campagnes Google Ads, budget publicitaire 200-500 €/mois, rapport ROI.',
+        price: '290',
+        priceCurrency: 'EUR',
+        availability: 'https://schema.org/InStock',
+        validFrom: '2025-01-01',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: '290',
+          priceCurrency: 'EUR',
+          unitCode: 'MON',
+        },
+        seller: { '@id': 'https://yk-groupe.com/#organization' },
+      },
+    ],
+  });
+}
+
 // Pages services principales → AggregateRating sur le LocalBusiness
 const SERVICE_PATHS = [
   '/creation-de-site-internet/',
   '/creation-de-site-internet/site-vitrine/',
   '/creation-de-site-internet/site-e-commerce/',
+  '/creation-de-site-internet/hebergement-web/',
+  '/strategie-digitale/',
   '/strategie-digitale/referencement-seo/',
   '/strategie-digitale/google-ads/',
+  '/strategie-digitale/reseaux-sociaux/',
   '/tarifs/',
 ];
 if (SERVICE_PATHS.some((p) => pathname === p || pathname === p.slice(0, -1))) {
