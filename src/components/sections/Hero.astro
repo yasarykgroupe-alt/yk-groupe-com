@@ -4,7 +4,7 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
 ---
 
 <section
-  class="relative overflow-hidden min-h-[calc(100svh-68px)] sm:min-h-[calc(100dvh-68px)] flex items-center py-8 sm:py-12 lg:py-16"
+  class="relative overflow-hidden h-[calc(100svh-68px)] flex items-center py-5 sm:py-8 lg:py-12"
   style="background: linear-gradient(135deg, #07080D 0%, #0D1524 60%, #07080D 100%);"
   data-theme="dark"
 >
@@ -61,7 +61,7 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
 
         <!-- H1 -->
         <h1
-          class="text-hero-sm font-extrabold leading-[1.05] tracking-tight text-white sm:text-hero-xl md:text-hero-md lg:text-hero-lg"
+          class="[font-size:clamp(1.3rem,4.5vw,3.25rem)] font-extrabold leading-[1.05] tracking-tight text-white"
           style="animation: hero-fade-in 0.7s ease 0.1s both;"
         >
           Agence web <span class="whitespace-nowrap">Clermont-Ferrand</span> qui génère
@@ -75,14 +75,14 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
 
         <!-- Accroche -->
         <p
-          class="mt-8 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg"
+          class="mt-4 sm:mt-6 lg:mt-8 max-w-xl [font-size:clamp(0.8rem,1.4vw,1.0625rem)] leading-relaxed text-white/75"
           style="animation: hero-fade-in 0.7s ease 0.2s both;"
         >
           Depuis 2022, YK Groupe accompagne les TPE/PME d'Auvergne avec une présence durable à leurs côtés — en transformant leur site en leur meilleur commercial. Agence digitale à Gerzat, Clermont-Ferrand : création de site, SEO local et Google Ads. Devis gratuit sous 24h.
         </p>
 
         <!-- CTAs -->
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4" style="animation: hero-fade-in 0.7s ease 0.3s both;">
+        <div class="mt-4 sm:mt-6 lg:mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4" style="animation: hero-fade-in 0.7s ease 0.3s both;">
           <Button href="/contact/" variant="primary" class="whitespace-nowrap">
             Demander un devis gratuit
             <span aria-hidden="true">→</span>
@@ -95,7 +95,7 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
 
         <!-- Trust strip -->
         <div
-          class="mt-7 flex flex-wrap items-center gap-x-2 gap-y-2 sm:gap-x-3 sm:gap-y-2.5"
+          class="mt-4 sm:mt-5 lg:mt-7 flex flex-wrap items-center gap-x-2 gap-y-2 sm:gap-x-3 sm:gap-y-2.5"
           style="animation: hero-fade-in 0.7s ease 0.4s both;"
           aria-label="Indicateurs de confiance"
         >
@@ -126,7 +126,7 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
         </div>
 
         <!-- Stats -->
-        <div class="mt-10 border-t border-white/10 pt-7 sm:mt-12 sm:pt-8 md:mt-14 md:pt-10" id="hero-stats">
+        <div class="mt-5 border-t border-white/10 pt-4 sm:mt-8 sm:pt-6 md:mt-10 md:pt-7" id="hero-stats">
           <dl class="grid grid-cols-3 gap-0">
             <div class="group cursor-default pr-3 sm:pr-6 md:pr-8">
               <dt class="text-[10px] uppercase tracking-wide text-white/70 sm:text-[11px]">
