@@ -44,6 +44,13 @@ const YK_AREA_SERVED = [
   'Aulnat',
   'Cébazat',
   'Mozac',
+  'Thiers',
+  'Vichy',
+  'Ambert',
+  'Brioude',
+  'La Bourboule',
+  'Saint-Flour',
+  'Billom',
   'Puy-de-Dôme',
   'Auvergne',
 ];
