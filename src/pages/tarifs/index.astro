@@ -1,0 +1,227 @@
+---
+export const prerender = true;
+
+import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
+import PricingSection from '@components/sections/PricingSection.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Tarifs agence web Clermont-Ferrand — Sites, SEO, Google Ads | YK Groupe',
+  description:
+    "Tarifs transparents pour votre site internet, référencement SEO et Google Ads à Clermont-Ferrand. Sites vitrine dès 590 €, SEO dès 190 €/mois. Devis gratuit sous 24h.",
+  ogImage: '/og/default.jpg',
+  keywords: [
+    'tarif agence web Clermont-Ferrand',
+    'prix site internet Clermont-Ferrand',
+    'tarif création site web Auvergne',
+    'prix SEO Clermont-Ferrand',
+    'tarif Google Ads Auvergne',
+    'combien coûte un site internet Puy-de-Dôme',
+    'prix agence digitale Clermont-Ferrand',
+    'tarif site e-commerce Auvergne',
+  ],
+  noindex: false,
+  schema: {
+    type: 'WebPage',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Tarifs', url: '/tarifs/' },
+    ],
+    faq: [
+      {
+        question: 'Combien coûte un site vitrine à Clermont-Ferrand ?',
+        answer:
+          "Nos sites vitrine démarrent à 590 € (plan Essentiel, jusqu'à 5 pages) et 1 300 € (plan Pro, jusqu'à 12 pages). Le tarif final dépend du nombre de pages, des fonctionnalités souhaitées et du niveau de personnalisation graphique. Devis gratuit sous 24h.",
+      },
+      {
+        question: 'Quel est le tarif pour le référencement SEO à Clermont-Ferrand ?',
+        answer:
+          "Nos forfaits SEO démarrent à 190 €/mois (plan Essentiel, 5 mots-clés ciblés) et 390 €/mois (plan Pro, 15 mots-clés + link building). Sans engagement minimum. Les premiers résultats Google apparaissent généralement en 6 à 12 semaines.",
+      },
+      {
+        question: 'Quel est le coût de gestion Google Ads pour une PME en Auvergne ?',
+        answer:
+          "La gestion de campagnes Google Ads commence à 290 €/mois (plan Starter, pour un budget publicitaire de 200 à 500 €/mois). Le budget publicitaire Google est facturé séparément, directement par Google.",
+      },
+      {
+        question: 'Combien coûte un site e-commerce à Clermont-Ferrand ?',
+        answer:
+          "Nos sites e-commerce démarrent à 1 900 € (plan Boutique, jusqu'à 50 produits) et 2 900 € (plan E-commerce Pro, jusqu'à 500 produits). Chaque projet inclut WooCommerce configuré, paiement CB Stripe et fiches produits optimisées SEO.",
+      },
+      {
+        question: 'Les tarifs sont-ils tout compris ?',
+        answer:
+          "Oui. Nos tarifs incluent le design, le développement, l'intégration du contenu que vous nous fournissez, le SEO on-page, la mise en ligne et 3 mois de suivi SEO. Aucun frais caché. Devis détaillé et gratuit sous 24h après échange.",
+      },
+    ],
+  },
+};
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Tarifs transparents"
+  title="Nos tarifs — clairs, sans frais cachés"
+  subtitle="Sites internet, référencement SEO et Google Ads pour les TPE et PME d'Auvergne. Tous les prix sont indicatifs — votre devis personnalisé est gratuit et remis sous 24h."
+  trustItems={[
+    { value: 'Dès 590 €', label: 'site vitrine' },
+    { value: 'Dès 190 €', label: 'SEO / mois' },
+    { value: '24 h', label: 'délai devis' },
+    { value: '0 €', label: 'devis gratuit' },
+  ]}
+>
+  <PageIllustration slot="illustration" type="estimateur" />
+
+  <!-- Création de site vitrine -->
+  <PricingSection
+    service="site-vitrine"
+    id="site-vitrine"
+    heading="Création de site vitrine"
+    subheading="Sites professionnels mobile-first, SEO-ready, livrés en 3-4 semaines."
+    note="Les prix indiqués sont des tarifs de départ. Votre devis final est remis sous 24h après échange sur votre projet."
+  />
+
+  <!-- Création de site e-commerce -->
+  <PricingSection
+    service="site-ecommerce"
+    id="site-ecommerce"
+    heading="Création de site e-commerce"
+    subheading="Boutiques en ligne WooCommerce, paiement CB Stripe inclus, optimisées pour convertir."
+  />
+
+  <!-- Référencement SEO -->
+  <PricingSection
+    service="referencement-seo"
+    id="referencement-seo"
+    heading="Référencement SEO local"
+    subheading="Positionnement top 3 Google pour votre marché auvergnat, sans engagement."
+  />
+
+  <!-- Google Ads -->
+  <PricingSection
+    service="google-ads"
+    id="google-ads"
+    heading="Gestion Google Ads"
+    subheading="Campagnes Search et Display pilotées au ROI. Budget publicitaire facturé séparément par Google."
+  />
+
+  <!-- Réseaux sociaux -->
+  <PricingSection
+    service="reseaux-sociaux"
+    id="reseaux-sociaux"
+    heading="Community management"
+    subheading="Gestion de vos réseaux sociaux, création de contenus et engagement communauté."
+  />
+
+  <!-- Estimateur — CTA générique multi-services -->
+  <section class="bg-yk-surface py-14 lg:py-20">
+    <div class="yk-container">
+      <div class="mx-auto max-w-3xl rounded-2xl border border-yk-border bg-yk-surface-2 p-8 text-center md:p-12" data-reveal>
+        <p class="yk-section-label mb-4">Votre projet</p>
+        <h2 class="text-2xl font-extrabold tracking-tight text-yk-text md:text-3xl">
+          Pas sûr du bon plan&nbsp;?<br />
+          <span class="yk-gradient-text">Estimez votre projet en 2 minutes.</span>
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-yk-text-muted">
+          Notre outil gratuit vous oriente vers la solution adaptée à votre activité, votre budget et vos objectifs à Clermont-Ferrand.
+        </p>
+        <div class="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <a href="/estimer-mon-projet/" class="yk-btn-primary">
+            Estimer mon projet
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+          <a href="/contact/" class="yk-btn-outline">
+            Devis gratuit sous 24h
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ prix -->
+  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="faq-tarifs-heading">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="yk-container">
+      <div class="mx-auto max-w-3xl">
+        <div class="mb-10" data-reveal>
+          <p class="yk-section-label mb-4">Vos questions</p>
+          <h2
+            id="faq-tarifs-heading"
+            class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+          >
+            Questions fréquentes<br />
+            <span class="yk-gradient-text">sur nos tarifs</span>
+          </h2>
+        </div>
+        <div class="space-y-3">
+          {frontmatter.schema.faq?.map((item, idx) => (
+            <details class="faq-tarif group rounded-xl border border-yk-border bg-yk-surface transition-all duration-300">
+              <summary aria-expanded="false" class="flex cursor-pointer items-start justify-between gap-4 p-5 marker:content-none">
+                <div class="flex items-start gap-3 min-w-0">
+                  <span class="mt-0.5 flex-shrink-0 text-[11px] font-black tabular-nums" style="color: var(--yk-accent);">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span class="text-sm font-semibold leading-snug text-yk-text">{item.question}</span>
+                </div>
+                <span class="faq-tarif-icon flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-yk-border text-yk-text-muted transition-all" aria-hidden="true">
+                  <svg class="h-3.5 w-3.5 transition-transform group-open:rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                  </svg>
+                </span>
+              </summary>
+              <p class="px-5 pb-5 pt-1 text-sm leading-relaxed text-yk-text-muted">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Maillage interne -->
+  <section class="bg-yk-bg py-12">
+    <div class="yk-container">
+      <p class="mb-5 text-xs font-bold uppercase tracking-[2px] text-yk-text-dim">Détail de nos services</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/creation-de-site-internet/site-vitrine/" class="yk-internal-link">Site vitrine <span aria-hidden="true">→</span></a>
+        <a href="/creation-de-site-internet/site-e-commerce/" class="yk-internal-link">Site e-commerce <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/referencement-seo/" class="yk-internal-link">Référencement SEO <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/google-ads/" class="yk-internal-link">Google Ads <span aria-hidden="true">→</span></a>
+        <a href="/estimer-mon-projet/" class="yk-internal-link">Estimer mon projet <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Votre devis personnalisé — gratuit, sous 24h"
+    ctaLabel="Demander un devis gratuit"
+    ctaHref="/contact/"
+    secondaryCta={{ label: 'Estimer mon projet', href: '/estimer-mon-projet/' }}
+  />
+</PageLayout>
+
+<style>
+  .faq-tarif[open] {
+    border-color: color-mix(in srgb, var(--yk-accent) 30%, transparent);
+    background: color-mix(in srgb, var(--yk-accent) 2%, var(--yk-surface));
+  }
+  .faq-tarif[open] .faq-tarif-icon {
+    border-color: color-mix(in srgb, var(--yk-accent) 40%, transparent);
+    background: color-mix(in srgb, var(--yk-accent) 10%, transparent);
+    color: var(--yk-accent);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('details.faq-tarif').forEach((det) => {
+    const summary = det.querySelector('summary');
+    if (!summary) return;
+    summary.setAttribute('aria-expanded', det.open ? 'true' : 'false');
+    det.addEventListener('toggle', () => {
+      summary.setAttribute('aria-expanded', det.open ? 'true' : 'false');
+    });
+  });
+</script>
