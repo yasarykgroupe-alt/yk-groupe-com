@@ -42,7 +42,5 @@ originSessionId: 3edf3fbb-22e1-411a-b79f-329e76f8829f
 ## Références
 - [Références assets](reference_assets.md) — logos, images, repo GitHub, URLs, contact
 
-## Équipe agents
-- [Agents équipe](agents_team.md) — 10 membres : Léa (Mémoire), Yasar (Coord), Alexia (UI/UX), Jeremy (Dev), Cléa (SEO), Michel (Tech Audit), Jean (SEO Audit), Pierre (UI/UX Audit), Noélia (Images — P1 brief + P2 intégration), Christelle (Audit images post-Noélia P2)
-- Personnalités documentées dans agents.md (racine projet) — 9 traits + tics verbaux
-- Engagements d'équipe : apprentissage rétroactif systématique, audit après chaque correction, zéro tolérance erreurs
+## Constellation agents stratégiques
+9 skills dans `.claude/skills/` : master-orchestrator · competitor-intelligence · premium-benchmark · business-analytics · strategic-conversion · local-seo · brand-storytelling · upsell-lifecycle · pricing-packaging
