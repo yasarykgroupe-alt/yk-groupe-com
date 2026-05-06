@@ -112,30 +112,35 @@ const staticTestimonials = [
     </div>
 
     {/* Widget Trustindex — progressive enhancement : chargé en lazy si l'env var est configurée.
-        Si le widget ne s'injecte pas dans les 5s (CDN down, ID invalide, compte expiré),
-        la grille statique ci-dessous reste visible → zéro risque de section vide. */}
+        Mount = <div class="trustindex-widget"> que loader.js reconnaît nativement.
+        Si le widget ne s'injecte pas dans les 8s, la grille statique reste visible. */}
     {trustindexWidgetId && (
-      <div id="yk-trustindex-mount" data-widget-id={trustindexWidgetId}>
+      <Fragment>
+        <div
+          id="yk-trustindex-mount"
+          class="trustindex-widget"
+          data-url={`https://cdn.trustindex.io/loader.html?${trustindexWidgetId}`}
+        ></div>
         <script is:inline define:vars={{ trustindexWidgetId }}>
           (function () {
             var mount = document.getElementById('yk-trustindex-mount');
             var fallback = document.getElementById('yk-testimonials-fallback');
-            if (!mount) return;
+            if (!mount || !fallback) return;
             var loaded = false;
             function loadTrustindex() {
               if (loaded) return;
               loaded = true;
+              // mount démarre vide : dès qu'un enfant apparaît, le widget a chargé
               var mutObs = new MutationObserver(function () {
-                if (mount.children.length > 1) {
+                if (mount.children.length > 0) {
                   mutObs.disconnect();
-                  if (fallback) fallback.style.display = 'none';
+                  fallback.style.display = 'none';
                 }
               });
-              mutObs.observe(mount, { childList: true, subtree: false });
-              setTimeout(function () { mutObs.disconnect(); }, 5000);
+              mutObs.observe(mount, { childList: true, subtree: true });
+              setTimeout(function () { mutObs.disconnect(); }, 8000);
               var s = document.createElement('script');
               s.src = 'https://cdn.trustindex.io/loader.js?' + trustindexWidgetId;
-              s.defer = true;
               document.head.appendChild(s);
             }
             if ('IntersectionObserver' in window) {
@@ -148,7 +153,7 @@ const staticTestimonials = [
             }
           })();
         </script>
-      </div>
+      </Fragment>
     )}
 
     {/* Grille statique — toujours rendue au build, masquée seulement si Trustindex charge avec succès */}
