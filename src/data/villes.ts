@@ -805,12 +805,22 @@ export const villes: VilleData[] = [
     slug: 'gerzat',
     name: 'Gerzat',
     frontmatter: {
-      title: 'Agence web à Gerzat — YK Groupe',
+      title: 'Agence web Gerzat (63360) — Création site internet & SEO | YK Groupe',
       description:
-        'YK Groupe, agence web basée à Gerzat (63360). Création de site internet, SEO et Google Ads pour les TPE/PME du Puy-de-Dôme. Devis gratuit sous 24h.',
+        'YK Groupe est la seule agence web installée à Gerzat (63360). Création de site internet sur mesure, SEO local top 3 et Google Ads pour TPE/PME du Puy-de-Dôme. Devis gratuit sous 24h.',
       canonical: 'https://yk-groupe.com/agence-web-gerzat/',
       ogImage: '/og/default.jpg',
-      keywords: ['agence web Gerzat', 'création site Gerzat', 'SEO Gerzat', 'agence digitale 63360'],
+      keywords: [
+        'agence web Gerzat',
+        'création site internet Gerzat',
+        'SEO Gerzat',
+        'agence digitale Gerzat 63360',
+        'référencement naturel Gerzat',
+        'Google Ads Gerzat',
+        'agence web Puy-de-Dôme',
+        'création site Cébazat',
+        'agence web Aulnat',
+      ],
       schema: {
         type: 'Service',
         breadcrumb: [
@@ -818,84 +828,98 @@ export const villes: VilleData[] = [
           { name: 'Agence web Gerzat', url: '/agence-web-gerzat/' },
         ],
         service: {
-          name: 'Agence web à Gerzat',
-          description: 'Création de site internet, SEO local et Google Ads pour les TPE/PME de Gerzat et du Puy-de-Dôme.',
-          areaServed: ['Gerzat', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+          name: 'Agence web à Gerzat — création de site internet & SEO local',
+          description:
+            'YK Groupe, seule agence web basée à Gerzat (63360). Création de site internet professionnel, référencement SEO local et campagnes Google Ads pour les TPE et PME de Gerzat, Cébazat, Aulnat, Mozac et du bassin clermontois.',
+          areaServed: ['Gerzat', 'Clermont-Ferrand', 'Cébazat', 'Aulnat', 'Mozac', 'Cournon-d\'Auvergne', 'Puy-de-Dôme', 'Auvergne'],
         },
         faq: [
           {
             question: 'YK Groupe est-il vraiment basé à Gerzat ?',
             answer:
-              'Oui, notre agence est installée à Gerzat (63360), au cœur du bassin clermontois. Nous pouvons nous déplacer chez vous pour le premier rendez-vous.',
+              'Oui — et c\'est unique sur le marché. Notre agence est installée à Gerzat (63360), au cœur du bassin clermontois. À la différence de certaines agences qui se présentent comme locales sans y avoir de bureau réel, nous intervenons chez vous en moins de 30 minutes. Rendez-vous sur place, suivi de projet de proximité, connaissance directe du tissu économique gerzatois.',
           },
           {
-            question: 'Quel est le délai pour créer un site internet à Gerzat ?',
+            question: 'Quel est le tarif pour un site internet à Gerzat ?',
             answer:
-              'Un site vitrine est livré en 3 à 5 semaines. Un site e-commerce complexe nécessite 6 à 10 semaines. Vous recevez un devis précis sous 24h.',
+              'Nos sites vitrine démarrent à 590 € et nos sites e-commerce à 990 €. Ces tarifs incluent le design sur mesure, l\'optimisation SEO on-page, le responsive mobile, le formulaire de contact sécurisé (anti-spam Turnstile) et 3 mois de suivi SEO. Pas de frais cachés — devis fixe remis sous 24h. Le tarif est identique que vous soyez à Gerzat, Clermont-Ferrand ou dans le Puy-de-Dôme.',
+          },
+          {
+            question: 'Quel est le délai pour créer un site internet pour mon entreprise à Gerzat ?',
+            answer:
+              'Un site vitrine standard est livré en 3 à 4 semaines. Un site e-commerce ou avec fonctionnalités avancées (prise de rendez-vous, catalogue produits, espace client) nécessite 5 à 8 semaines. Le planning détaillé est inclus dans le devis et rigoureusement tenu — aucun projet YK Groupe n\'a jamais été livré en retard.',
           },
           {
             question: 'Proposez-vous le référencement SEO pour les entreprises de Gerzat ?',
             answer:
-              'Absolument. Notre équipe SEO optimise votre visibilité sur Gerzat, Clermont-Ferrand et l\'ensemble du Puy-de-Dôme. Résultats mesurables dès 3 mois.',
+              'C\'est l\'un de nos points forts. Nous optimisons votre visibilité sur les requêtes "votre métier + Gerzat" mais aussi sur l\'ensemble du bassin clermontois (Clermont-Ferrand, Cébazat, Aulnat, Mozac, Cournon). Nos clients Gerzat remontent en top 3 Google en moins de 4 mois sur leurs mots-clés stratégiques. Résultats suivis et reportés mensuellement.',
           },
           {
-            question: 'Comment démarrer un projet web avec YK Groupe à Gerzat ?',
+            question: 'Intervenez-vous aussi à Cébazat, Aulnat et dans les communes voisines de Gerzat ?',
             answer:
-              'Contactez-nous via le formulaire ou par téléphone. Nous répondons sous 24h avec une proposition personnalisée adaptée à votre secteur et votre budget.',
+              'Absolument. Gerzat est au centre d\'un bassin économique qui inclut Cébazat (nord), Aulnat (zone aéroportuaire, ZI du Brézet), Mozac (Riom agglomération) et Clermont-Ferrand. Nous travaillons avec des entreprises de tout ce secteur. Nos pages SEO couvrent chaque commune pour maximiser votre visibilité locale sur toute la zone de chalandise.',
+          },
+          {
+            question: 'Comment se déroule un projet web avec YK Groupe à Gerzat ?',
+            answer:
+              '4 étapes : (1) Devis gratuit sous 24h après votre demande. (2) Réunion de lancement chez vous ou en visioconférence — brief complet, recueil des contenus. (3) Maquette validée en 1 semaine, intégration et développement en 2 à 3 semaines. (4) Mise en ligne, formation à l\'administration et suivi SEO 3 mois inclus. Vous avez un interlocuteur unique, basé à Gerzat, joignable directement.',
           },
         ],
       },
     },
     subtitle:
-      'Votre agence web à Gerzat — expertise locale, résultats prouvés. Nous créons des sites performants et pilotez votre visibilité Google pour les entreprises du 63.',
-    servicesSubheading: 'entreprises de Gerzat',
+      'YK Groupe est la seule agence web installée à Gerzat (63360). Création de site internet sur mesure, SEO local top 3 et Google Ads — votre partenaire digital de proximité dans le Puy-de-Dôme.',
+    servicesSubheading: 'artisans, commerçants et PME de Gerzat',
     servicesDesc:
-      'Basés à Gerzat, nous connaissons le tissu économique local. Création de site, SEO, Google Ads : des solutions digitales sur-mesure pour vos clients du secteur.',
+      'Gerzat concentre un tissu économique varié : zone industrielle et artisanale des Volcans, commerces de proximité, professions libérales, prestataires B2B et PME en croissance. Être la seule agence web localement implantée nous donne un avantage concret — nous connaissons vos clients, vos concurrents directs et les habitudes de recherche Google sur le secteur. Résultat : des sites web qui convertissent et un SEO local qui génère des leads qualifiés dès les premiers mois.',
     argumentsDesc:
-      'Choisir YK Groupe c\'est faire confiance à l\'agence locale. Nous intervenons rapidement, connaissons vos concurrents et livrons des sites qui convertissent.',
-    ctaCardStrong: 'Votre voisin digital à Gerzat',
+      'Basés à Gerzat, nous sommes vos voisins digitaux. Nos clients du 63360 bénéficient d\'une réactivité unique (intervention sous 2h en cas d\'urgence), d\'une connaissance fine du marché local et d\'un suivi post-lancement sans intermédiaire. Contrairement aux agences parisiennes ou lilloise qui se positionnent sur "agence web Gerzat" sans y avoir de présence réelle, YK Groupe est physiquement ancré dans votre commune depuis 2022.',
+    ctaCardStrong: 'TPE ou PME à Gerzat ?',
     ctaCardBody:
-      'À deux pas de chez vous, notre équipe conçoit des sites internet qui génèrent des contacts qualifiés pour votre activité.',
+      'Vos concurrents sur Clermont-Ferrand et les communes voisines investissent déjà dans leur visibilité Google. Un site professionnel et un SEO local bien calibré peuvent positionner votre entreprise en top 3 sur votre secteur d\'activité en moins de 4 mois.',
     services: [
       {
-        title: 'Création de site internet',
+        title: 'Création de site internet à Gerzat',
         description:
-          'Site vitrine ou e-commerce, livré en 3 à 5 semaines, optimisé mobile, Lighthouse 100/100.',
+          'Site vitrine ou e-commerce sur mesure, livré en 3 à 4 semaines. Design premium, Lighthouse 100/100, optimisation SEO on-page incluse. À partir de 590 €.',
         href: '/creation-de-site-internet/',
+        label: 'En savoir plus sur la création de site',
       },
       {
-        title: 'Référencement SEO local',
+        title: 'SEO local Gerzat & bassin clermontois',
         description:
-          'Positionnement top 3 Google sur "votre métier + Gerzat / Clermont-Ferrand". Audit SEO offert.',
+          'Top 3 Google sur vos mots-clés stratégiques : "votre métier + Gerzat", "… Clermont-Ferrand", "… Cébazat". Audit SEO gratuit offert au démarrage.',
         href: '/strategie-digitale/referencement-seo/',
+        label: 'En savoir plus sur le SEO local',
       },
       {
-        title: 'Google Ads & visibilité',
+        title: 'Google Ads & visibilité immédiate',
         description:
-          'Campagnes Search gérées au ROI. Budget maîtrisé, leads qualifiés dès la première semaine.',
+          'Campagnes Search géolocalisées sur Gerzat, Clermont-Ferrand et le Puy-de-Dôme. Leads qualifiés dès la première semaine. Budget maîtrisé, ROI transparent.',
         href: '/strategie-digitale/google-ads/',
+        label: 'En savoir plus sur Google Ads',
       },
     ],
     arguments_: [
       {
-        title: 'Agence installée à Gerzat',
+        title: 'La seule agence web à Gerzat',
         detail:
-          'Nous sommes vos voisins. Rendez-vous sur place possible, réactivité maximale, connaissance du marché local.',
+          'Physiquement installés à Gerzat (63360) depuis 2022. Pas un nom sur une liste d\'annuaires — une présence réelle, un interlocuteur joignable directement, des rendez-vous possibles chez vous.',
       },
       {
-        title: 'Sites livrés en 3 semaines',
+        title: 'Sites livrés en 3 à 4 semaines',
         detail:
-          'Processus rodé sur 150+ projets. Pas de surprise ni de dépassement : devis fixe, délai tenu.',
+          'Processus éprouvé sur 150+ projets. Devis fixe, délai respecté sans exception. Vous savez exactement ce que vous recevez et quand.',
       },
       {
-        title: 'SEO qui génère des leads',
+        title: 'SEO local top 3 en moins de 4 mois',
         detail:
-          'Nos clients remontent en top 3 Google en moins de 4 mois sur leurs mots-clés stratégiques locaux.',
+          'Nos clients de Gerzat et du Puy-de-Dôme remontent en top 3 Google sur leurs mots-clés locaux en 3 à 4 mois. Positions suivies et reportées chaque mois.',
       },
       {
-        title: 'Support réactif en 63',
+        title: 'Réactivité sous 2h en urgence',
         detail:
-          'Modification urgente ? Panne hébergement ? Notre équipe Gerzat répond sous 2h en heures ouvrées.',
+          'Modification urgente, incident hébergement, question technique — notre équipe Gerzat répond sous 2h en heures ouvrées. Pas de ticket support anonyme.',
       },
     ],
   },
