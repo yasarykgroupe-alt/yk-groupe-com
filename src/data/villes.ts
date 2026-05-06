@@ -369,9 +369,9 @@ export const villes: VilleData[] = [
     slug: 'issoire',
     name: 'Issoire',
     frontmatter: {
-      title: 'Agence web Issoire — Création site & SEO | YK Groupe',
+      title: 'Agence web Issoire (63500) — Création site internet & SEO | YK Groupe',
       description:
-        'Issoire : création site internet professionnel, SEO local et Google Ads avec YK Groupe, agence digitale à Gerzat. Devis gratuit sous 24h.',
+        'Issoire : création site internet professionnel, SEO local et Google Ads pour TPE/PME et sous-traitants industriels avec YK Groupe, agence digitale à Gerzat. Devis gratuit sous 24h.',
       ogImage: '/og/default.jpg',
       keywords: [
         'agence web Issoire',
@@ -391,7 +391,7 @@ export const villes: VilleData[] = [
           name: 'Agence web à Issoire — création de site & SEO local',
           description:
             "Création de site internet, SEO local et Google Ads pour les TPE/PME, artisans et industriels d'Issoire et du bassin Puy-de-Dôme. YK Groupe, agence digitale à Gerzat.",
-          areaServed: ['Issoire', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+          areaServed: ['Issoire', 'Brioude', 'Sauxillanges', 'Brassac-les-Mines', 'La Roche-Blanche', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
         },
         faq: [
           {
@@ -413,6 +413,16 @@ export const villes: VilleData[] = [
             question: 'Quel est le tarif pour un site vitrine à Issoire ?',
             answer:
               'Nos sites vitrine démarrent à 590 €. Le tarif varie selon le nombre de pages, les fonctionnalités et le niveau de personnalisation. Tous nos projets incluent le SEO on-page, la version mobile, le formulaire de contact sécurisé et 3 mois de suivi SEO. Devis gratuit sous 24h.',
+          },
+          {
+            question: 'Quelles communes du bassin d’Issoire couvrez-vous ?',
+            answer:
+              "YK Groupe intervient à Issoire et dans les communes voisines : Brioude, Sauxillanges, Brassac-les-Mines, La Roche-Blanche, Le Breuil-sur-Couze et l'ensemble du sud du Puy-de-Dôme. Les réunions peuvent se tenir à Issoire ou en visioconférence selon vos préférences.",
+          },
+          {
+            question: 'Comment se déroule un projet de site internet avec YK Groupe depuis Issoire ?',
+            answer:
+              "Le projet se déroule en 5 étapes claires : (1) appel découverte gratuit de 30 min pour cadrer votre besoin, (2) devis détaillé sous 24h, (3) réunion de lancement à Issoire ou en visio, (4) validations intermédiaires sans surprise, (5) mise en ligne et prise en main. Aucune compétence technique requise de votre côté.",
           },
         ],
       },
@@ -477,9 +487,9 @@ export const villes: VilleData[] = [
     slug: 'riom',
     name: 'Riom',
     frontmatter: {
-      title: 'Agence web à Riom — Création site & SEO | YK Groupe',
+      title: 'Agence web Riom (63200) — Création site internet & SEO | YK Groupe',
       description:
-        'Riom : création site internet professionnel, SEO local et Google Ads avec YK Groupe, agence digitale à Gerzat. Devis gratuit sous 24h.',
+        'Riom : création site internet professionnel, SEO local et Google Ads pour artisans, commerçants et PME avec YK Groupe, agence digitale à Gerzat. Devis gratuit sous 24h.',
       ogImage: '/og/default.jpg',
       keywords: [
         'agence web Riom',
@@ -499,7 +509,7 @@ export const villes: VilleData[] = [
           name: 'Agence web à Riom — création de site & SEO local',
           description:
             "Création de site internet, SEO local et Google Ads pour les artisans, commerçants et PME de Riom et du bassin clermontois. YK Groupe, agence digitale à Gerzat.",
-          areaServed: ['Riom', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+          areaServed: ['Riom', 'Mozac', 'Ennezat', 'Châtel-Guyon', 'Volvic', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
         },
         faq: [
           {
@@ -521,6 +531,16 @@ export const villes: VilleData[] = [
             question: 'Quel est le tarif pour un site vitrine à Riom ?',
             answer:
               'Nos sites vitrine démarrent à 590 € pour les structures simples. Le tarif final dépend du nombre de pages, des fonctionnalités souhaitées (formulaires, galerie, blog, réservation) et du niveau de personnalisation graphique. Devis gratuit et sans engagement sous 24h.',
+          },
+          {
+            question: 'Quelles communes autour de Riom intervenez-vous ?',
+            answer:
+              "YK Groupe intervient à Riom et dans les communes voisines : Mozac, Ennezat, Châtel-Guyon, Volvic, Lempdes et l'ensemble du bassin nord de Clermont-Ferrand. Pour les projets plus éloignés (Vichy, Moulins), nous travaillons en visioconférence sans surcoût.",
+          },
+          {
+            question: 'Comment se déroule un projet de site internet avec YK Groupe depuis Riom ?',
+            answer:
+              "Le projet se déroule en 5 étapes : (1) appel découverte gratuit de 30 min pour cadrer votre besoin, (2) devis détaillé sous 24h, (3) réunion de lancement à Riom ou en visio, (4) livrables intermédiaires pour validation, (5) mise en ligne et formation à la prise en main. Vous êtes impliqué à chaque étape clé, sans jargon technique.",
           },
         ],
       },
