@@ -19,7 +19,7 @@ interface Props {
 }
 
 const { ville } = Astro.props;
-const { name, frontmatter, subtitle, services, arguments_ } = ville;
+const { name, frontmatter, subtitle, services, arguments_, voisines } = ville;
 ---
 
 <PageLayout
@@ -194,6 +194,22 @@ const { name, frontmatter, subtitle, services, arguments_ } = ville;
       </div>
     </div>
   </section>
+
+  <!-- Maillage inter-villes — visible uniquement si voisines définies -->
+  {voisines && voisines.length > 0 && (
+    <section class="bg-yk-surface-2 py-12" aria-label={`Agence web dans les communes voisines de ${name}`}>
+      <div class="yk-container">
+        <p class="mb-5 text-xs font-bold uppercase tracking-[2px] text-yk-text-dim">Communes voisines</p>
+        <div class="flex flex-wrap gap-3">
+          {voisines.map((v) => (
+            <a href={`/agence-web-${v.slug}/`} class="yk-internal-link">
+              Agence web {v.name} <span aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- Maillage interne — yk-internal-link -->
   <section class="bg-yk-bg py-12">

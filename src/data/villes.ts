@@ -12,6 +12,11 @@ export interface ArgumentItem {
   detail: string;
 }
 
+export interface VilleVoisine {
+  name: string;
+  slug: string;
+}
+
 export interface VilleData {
   slug: string;
   name: string;
@@ -24,6 +29,7 @@ export interface VilleData {
   ctaCardBody: string;
   services: ServiceItem[];
   arguments_: ArgumentItem[];
+  voisines?: readonly VilleVoisine[];
 }
 
 export const villes: VilleData[] = [
@@ -145,14 +151,20 @@ export const villes: VilleData[] = [
           'Positions Google, trafic organique, taux de conversion — chaque indicateur est suivi et reporté mensuellement. Vous mesurez le retour concret de votre investissement digital.',
       },
     ],
+    voisines: [
+      { name: 'Royat', slug: 'royat' },
+      { name: "Cournon-d'Auvergne", slug: 'cournon-dauvergne' },
+      { name: 'Beaumont', slug: 'beaumont' },
+      { name: 'Clermont-Ferrand', slug: 'clermont-ferrand' },
+    ],
   },
   {
     slug: 'chamalieres',
     name: 'Chamalières',
     frontmatter: {
-      title: 'Agence web Chamalières — Site & SEO | YK Groupe',
+      title: 'Agence web Chamalières (63400) — Création site internet & SEO | YK Groupe',
       description:
-        "Chamalières : création site internet, SEO local et Google Ads pour professions libérales, commerces et PME. YK Groupe, agence digitale à Gerzat. Devis 24h.",
+        "Chamalières : création site internet, SEO local et Google Ads pour professions libérales, commerces et PME. YK Groupe, agence digitale à Gerzat, à 20 min. Devis 24h.",
       ogImage: '/og/default.jpg',
       keywords: [
         'agence web Chamalières',
@@ -173,7 +185,7 @@ export const villes: VilleData[] = [
           name: 'Agence web à Chamalières — création de site & SEO local',
           description:
             "Création de site internet, SEO local et Google Ads pour professions libérales, commerces et PME de Chamalières et de la métropole clermontoise. YK Groupe, agence digitale à Gerzat.",
-          areaServed: ['Chamalières', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+          areaServed: ['Chamalières', 'Royat', 'Beaumont', 'Ceyrat', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
         },
         faq: [
           {
@@ -195,6 +207,16 @@ export const villes: VilleData[] = [
             question: 'Quel est le tarif pour un site vitrine à Chamalières ?',
             answer:
               'Nos sites vitrine démarrent à 590 €. Le tarif final dépend du nombre de pages, des fonctionnalités (formulaires sécurisés, prise de rendez-vous Doctolib, galerie, blog) et du niveau de personnalisation graphique. Toutes nos offres incluent SEO on-page, responsive mobile, formulaire RGPD et 3 mois de suivi SEO. Devis gratuit sous 24h.',
+          },
+          {
+            question: 'Quelles communes voisines de Chamalières couvrez-vous ?',
+            answer:
+              "YK Groupe intervient à Chamalières et dans les communes limitrophes : Royat, Beaumont, Ceyrat et l'ensemble de la métropole clermontoise ouest. Pour les professions libérales de Chamalières qui reçoivent des patients de Royat ou du centre de Clermont-Ferrand, nous optimisons votre référencement sur l'ensemble de cette zone de chalandise.",
+          },
+          {
+            question: 'Comment se déroule un projet de site internet avec YK Groupe depuis Chamalières ?',
+            answer:
+              "Le projet se déroule en 5 étapes claires : (1) appel découverte gratuit de 30 min pour cadrer votre besoin, (2) devis détaillé sous 24h, (3) réunion de lancement à Chamalières ou en visio, (4) validations intermédiaires sans surprise, (5) mise en ligne et formation à la prise en main. Aucune compétence technique requise de votre côté.",
           },
         ],
       },
@@ -253,6 +275,12 @@ export const villes: VilleData[] = [
         detail:
           'Positions Google, trafic organique, prises de rendez-vous, demandes de contact — chaque indicateur est suivi et reporté mensuellement. Vous mesurez le ROI réel de votre investissement digital.',
       },
+    ],
+    voisines: [
+      { name: 'Royat', slug: 'royat' },
+      { name: 'Beaumont', slug: 'beaumont' },
+      { name: 'Ceyrat', slug: 'ceyrat' },
+      { name: 'Clermont-Ferrand', slug: 'clermont-ferrand' },
     ],
   },
   {
@@ -482,6 +510,11 @@ export const villes: VilleData[] = [
           "Tableau de bord SEO, rapports mensuels, positions Google suivies. Vous mesurez le retour sur investissement de chaque euro dépensé en digital.",
       },
     ],
+    voisines: [
+      { name: 'Brioude', slug: 'brioude' },
+      { name: "Cournon-d'Auvergne", slug: 'cournon-dauvergne' },
+      { name: 'Clermont-Ferrand', slug: 'clermont-ferrand' },
+    ],
   },
   {
     slug: 'riom',
@@ -600,6 +633,11 @@ export const villes: VilleData[] = [
           "Chaque mission inclut un suivi des positions SEO et du trafic. Vous voyez l'impact réel de votre investissement mois après mois.",
       },
     ],
+    voisines: [
+      { name: 'Mozac', slug: 'mozac' },
+      { name: 'Cébazat', slug: 'cebazat' },
+      { name: 'Clermont-Ferrand', slug: 'clermont-ferrand' },
+    ],
   },
   {
     slug: 'thiers',
@@ -713,9 +751,9 @@ export const villes: VilleData[] = [
     slug: 'vichy',
     name: 'Vichy',
     frontmatter: {
-      title: 'Agence web Vichy — Création site & SEO | YK Groupe',
+      title: 'Agence web Vichy (03200) — Création site internet & SEO | YK Groupe',
       description:
-        'Vichy : création site internet, SEO local et Google Ads pour hôtels, restaurants et commerces. YK Groupe, agence digitale Auvergne. Devis sous 24h.',
+        'Vichy : création site internet, SEO local et Google Ads pour hôtels thermaux, restaurants et commerces. YK Groupe, agence digitale Auvergne, à 45 min. Devis sous 24h.',
       ogImage: '/og/default.jpg',
       keywords: [
         'agence web Vichy',
@@ -736,7 +774,7 @@ export const villes: VilleData[] = [
           name: 'Agence web à Vichy — création de site & SEO local',
           description:
             "Création de site internet, SEO local et Google Ads pour hôtels, restaurants, spas et commerces de Vichy et de l'Allier. YK Groupe, agence digitale à Gerzat.",
-          areaServed: ['Vichy', 'Clermont-Ferrand', 'Allier', 'Auvergne'],
+          areaServed: ['Vichy', 'Riom', 'Cusset', 'Bellerive-sur-Allier', 'Clermont-Ferrand', 'Allier', 'Auvergne'],
         },
         faq: [
           {
@@ -758,6 +796,16 @@ export const villes: VilleData[] = [
             question: 'Quel est le tarif pour un site vitrine à Vichy ?',
             answer:
               'Nos sites vitrine démarrent à 590 €. Un site hôtel ou restaurant avec galerie, menus et système de réservation est tarifé sur devis selon les fonctionnalités. Tous nos projets incluent SEO on-page, responsive mobile, formulaire sécurisé et 3 mois de suivi SEO. Devis gratuit sous 24h.',
+          },
+          {
+            question: 'Quelles communes du bassin vichyssois couvrez-vous ?',
+            answer:
+              "YK Groupe intervient à Vichy et dans les communes de l'agglomération : Cusset, Bellerive-sur-Allier, Abrest, Saint-Yorre et l'ensemble du bassin allier. Pour les établissements thermaux ou touristiques qui accueillent des visiteurs de toute la région, nous adaptons la stratégie SEO à votre zone de notoriété réelle.",
+          },
+          {
+            question: "Comment se déroule la création d'un site internet avec YK Groupe depuis Vichy ?",
+            answer:
+              "Le projet se déroule en 5 étapes : (1) appel découverte gratuit de 30 min, (2) devis détaillé sous 24h, (3) réunion de lancement à Vichy ou en visio, (4) validations intermédiaires (maquette, contenu, fonctionnalités), (5) mise en ligne et formation à la prise en main. Vichy est à 45 min de notre agence — nous nous déplaçons sans surcoût.",
           },
         ],
       },
@@ -816,6 +864,11 @@ export const villes: VilleData[] = [
         detail:
           'Positions Google suivies, trafic analysé, leads comptabilisés. Vous savez exactement ce que votre investissement digital vous rapporte, mois après mois.',
       },
+    ],
+    voisines: [
+      { name: 'Riom', slug: 'riom' },
+      { name: 'Thiers', slug: 'thiers' },
+      { name: 'Clermont-Ferrand', slug: 'clermont-ferrand' },
     ],
   },
 
@@ -941,6 +994,12 @@ export const villes: VilleData[] = [
         detail:
           'Modification urgente, incident hébergement, question technique — notre équipe Gerzat répond sous 2h en heures ouvrées. Pas de ticket support anonyme.',
       },
+    ],
+    voisines: [
+      { name: 'Cébazat', slug: 'cebazat' },
+      { name: 'Aulnat', slug: 'aulnat' },
+      { name: 'Mozac', slug: 'mozac' },
+      { name: 'Clermont-Ferrand', slug: 'clermont-ferrand' },
     ],
   },
 
@@ -1847,6 +1906,11 @@ export const villes: VilleData[] = [
         detail:
           'Maintenance, nouveaux contenus, rapports SEO mensuels — nous restons à vos côtés après la mise en ligne.',
       },
+    ],
+    voisines: [
+      { name: 'Riom', slug: 'riom' },
+      { name: 'Cébazat', slug: 'cebazat' },
+      { name: 'Clermont-Ferrand', slug: 'clermont-ferrand' },
     ],
   },
 
