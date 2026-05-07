@@ -323,6 +323,7 @@ export type ReviewItem = {
   author: string;
   reviewBody: string;
   ratingValue?: number;
+  datePublished?: string;
 };
 
 export function buildReviewSchema(reviews: ReviewItem[]) {
@@ -334,9 +335,25 @@ export function buildReviewSchema(reviews: ReviewItem[]) {
       '@type': 'Rating',
       ratingValue: r.ratingValue ?? 5,
       bestRating: 5,
+      worstRating: 1,
     },
+    ...(r.datePublished ? { datePublished: r.datePublished } : {}),
+    itemReviewed: { '@id': `${SITE_URL}/#localbusiness` },
   }));
 }
+
+// ─── Reviews statiques YK Groupe (Schema.org Review[] pour rich snippet
+//     étoiles SERP). Source : src/data/reviews.ts (single source of truth
+//     partagée avec TestimonialsGrid.astro). ────────────────────────────
+import { REVIEWS } from '@/data/reviews';
+export const reviewSchemas = buildReviewSchema(
+  REVIEWS.map((r) => ({
+    author: r.name,
+    reviewBody: r.text,
+    ratingValue: r.rating,
+    datePublished: r.datePublished,
+  })),
+);
 
 // ─── FAQPage ────────────────────────────────────────────────
 export function buildFaqSchema(items: FaqItem[]) {

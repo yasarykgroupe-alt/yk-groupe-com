@@ -11,6 +11,7 @@ import {
   localBusinessSchema,
   websiteSchema,
   aggregateRatingSchema,
+  reviewSchemas,
   founderPersonSchema,
   buildBreadcrumbSchema,
   buildPageSchema,
@@ -38,6 +39,7 @@ if (pathname === '/' || pathname === '') {
   entities.push({
     ...localBusinessSchema,
     aggregateRating: aggregateRatingSchema,
+    review: reviewSchemas,
   });
 }
 // Page contact → ajouter LocalBusiness sans AggregateRating
@@ -55,6 +57,7 @@ if (pathname.startsWith('/agence-web-')) {
   entities.push({
     ...localBusinessSchema,
     aggregateRating: aggregateRatingSchema,
+    review: reviewSchemas,
   });
 }
 
@@ -138,6 +141,7 @@ if (SERVICE_PATHS.some((p) => pathname === p || pathname === p.slice(0, -1))) {
   entities.push({
     ...localBusinessSchema,
     aggregateRating: aggregateRatingSchema,
+    review: reviewSchemas,
   });
 }
 

@@ -83,13 +83,22 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
           Création web, SEO local et Google Ads pour les TPE/PME d'Auvergne. Basés à Gerzat depuis 2022, on transforme votre site en commercial qui travaille pour vous, 24h sur 24.
         </p>
 
-        <!-- CTAs -->
-        <div class="mt-4 sm:mt-6 lg:mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4" style="animation: hero-fade-in 0.7s ease 0.3s both;">
+        <!-- CTAs hiérarchisés : devis (engagement principal) > visio (qualif live) > réalisations (exploratoire) -->
+        <div class="mt-4 sm:mt-6 lg:mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4" style="animation: hero-fade-in 0.7s ease 0.3s both;">
           <Button href="/contact/" variant="primary" class="whitespace-nowrap">
             Demander un devis gratuit
             <span aria-hidden="true">→</span>
           </Button>
-          <a href="/nos-realisations/" class="text-sm font-semibold text-white/70 hover:text-white transition-colors duration-200 flex items-center gap-2 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50 rounded">
+          <a
+            href="/contact/?intent=visio#booking"
+            class="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition-all hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
+          >
+            <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+            </svg>
+            Réservez 30 min en visio
+          </a>
+          <a href="/nos-realisations/" class="text-sm font-semibold text-white/65 hover:text-white transition-colors duration-200 flex items-center gap-2 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50 rounded">
             <span aria-hidden="true">▶</span>
             Voir nos réalisations
           </a>
