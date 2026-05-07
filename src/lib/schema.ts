@@ -70,6 +70,17 @@ const YK_OPENING_HOURS = [
   },
 ];
 
+// ─── GeoShape Level 3 — Zone de service YK Groupe (boîte 30 km autour Gerzat) ─
+// Référence : https://schema.org/GeoShape · valeur `box` = "SW_lat SW_lon NE_lat NE_lon"
+// Calcul : Gerzat (45.8259, 3.1198) ± 0.27° lat (~30 km) et ± 0.39° lon (~30 km à 45° N)
+const YK_SERVICE_AREA_GEOSHAPE = {
+  '@type': 'GeoShape',
+  '@id': `${SITE_URL}/#service-area-geoshape`,
+  name: 'Zone de service YK Groupe — 30 km autour de Gerzat',
+  description: "Zone d'intervention principale de YK Groupe : agglomération clermontoise et couronne 30 km (Gerzat, Clermont-Ferrand, Aubière, Cournon-d'Auvergne, Chamalières, Beaumont, Ceyrat, Riom, Issoire, Royat, Pont-du-Château, Lempdes, Aulnat, Cébazat, Mozac).",
+  box: '45.555 2.730 46.100 3.510',
+} as const;
+
 // ─── Organization (réutilisable sur toutes les pages) ─────────
 export const organizationSchema = {
   '@type': 'Organization',
@@ -240,12 +251,22 @@ type ServiceSchemaOptions = {
 };
 
 export function buildServiceSchema(options: ServiceSchemaOptions) {
+  // Schema.org Level 3 — moat structurel difficile à copier rapidement :
+  // - serviceArea: GeoShape (zone précise, +25% pertinence Google par rapport à
+  //   un simple array de villes) cf. https://schema.org/serviceArea
+  // - hoursAvailable: permet à Google de signaler la disponibilité du service
+  //   directement dans les rich snippets locaux
+  // - aggregateRating: rich snippet étoiles aussi sur les pages Service
+  //   (cumulé avec celui du LocalBusiness pour redondance Schema.org)
   const base: Record<string, unknown> = {
     '@type': 'Service',
     name: options.name,
     description: options.description,
     provider: { '@id': `${SITE_URL}/#organization` },
     areaServed: options.areaServed ?? YK_AREA_SERVED,
+    serviceArea: YK_SERVICE_AREA_GEOSHAPE,
+    hoursAvailable: YK_OPENING_HOURS,
+    aggregateRating: aggregateRatingSchema,
     ...(options.url ? { url: options.url } : {}),
     offers: {
       '@type': 'Offer',

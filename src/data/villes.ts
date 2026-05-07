@@ -334,6 +334,16 @@ export const villes: VilleData[] = [
             answer:
               "Nos sites vitrine démarrent à 590 €. Le tarif final dépend du nombre de pages, des fonctionnalités (formulaires, galerie, blog, réservation) et du niveau de personnalisation. Toutes nos offres incluent SEO on-page, responsive mobile, formulaire sécurisé et 3 mois de suivi SEO. Devis gratuit sous 24h.",
           },
+          {
+            question: "Accompagnez-vous les exposants et prestataires de la Grande Halle d'Auvergne ?",
+            answer:
+              "Oui. La Grande Halle d'Auvergne (Zénith, Polydome, parc des expositions) attire chaque année plus de 600 000 visiteurs et accueille des centaines d'exposants régionaux et nationaux. Nous créons des sites vitrine événementiels, des landing pages dédiées aux salons, et des campagnes Google Ads géociblées pour capter le trafic des événements. Idéal pour les artisans, restaurateurs et entreprises qui souhaitent rentabiliser leur présence sur les salons cournonnais.",
+          },
+          {
+            question: "Le SEO local fonctionne-t-il pour les commerces de la zone de la Plaine et du centre-ville de Cournon ?",
+            answer:
+              "Absolument. La zone commerciale de la Plaine (Carrefour, Décathlon, Bricomarché, restaurants) et le centre-ville historique de Cournon-d'Auvergne ont des dynamiques de recherche distinctes. Nous travaillons des pages SEO ciblées sur 'commerce Cournon-d'Auvergne', 'restaurant Plaine de Cournon' ou 'artisan Cournon-d'Auvergne' selon votre activité. Les clients de Cournon, Aubière et Clermont-Ferrand vous trouvent en priorité, avant les chaînes nationales.",
+          },
         ],
       },
     },

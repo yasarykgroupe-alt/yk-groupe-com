@@ -232,6 +232,86 @@ const villesAutres = villes.filter((v) => v.slug !== 'clermont-ferrand');
     </div>
   </section>
 
+  <!-- ── Contexte économique + comparatif quartiers ──
+       Profondeur topique : densité KW "agence web Clermont-Ferrand" + entités
+       économiques locales (Michelin, université, ZAC) pour atteindre seuil pilier. -->
+  <section class="relative overflow-hidden bg-yk-bg py-20 lg:py-28" aria-labelledby="economy-heading">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -left-32 bottom-0 h-[400px] w-[400px] rounded-full opacity-[0.04]" style="background: radial-gradient(circle, var(--yk-accent), transparent 70%); filter: blur(70px);" aria-hidden="true"></div>
+    <div class="yk-container">
+      <div class="mx-auto mb-12 max-w-3xl text-center" data-reveal>
+        <p class="yk-section-label mb-4">Le tissu économique clermontois</p>
+        <h2 id="economy-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+          Une agence web à Clermont-Ferrand<br />
+          <span class="yk-gradient-text">qui parle votre marché</span>
+        </h2>
+        <div class="mt-6 space-y-4 text-left text-sm leading-relaxed text-yk-text-muted">
+          <p>
+            <strong class="text-yk-text">Clermont-Ferrand</strong>, capitale de l'Auvergne, concentre un tissu
+            économique singulier : siège mondial de Michelin (24 000 emplois sur le bassin), Université Clermont
+            Auvergne (35 000 étudiants), pôles de santé, agroalimentaire, banque-assurance, écosystème tech
+            (Le Bivouac, French Tech Auvergne) et un commerce de centre-ville actif. Une <strong class="text-yk-text">agence web à Clermont-Ferrand</strong> qui ignore cette diversité passe à côté de l'essentiel.
+          </p>
+          <p>
+            YK Groupe accompagne les TPE et PME clermontoises avec une lecture précise des enjeux locaux.
+            Vos clients à Clermont-Ferrand cherchent des prestataires de proximité, qui parlent leur langue
+            et connaissent leurs concurrents. Un site internet bien référencé localement génère des appels
+            entrants qualifiés, sans surenchère publicitaire. C'est le métier d'une <strong class="text-yk-text">agence web Clermont-Ferrand</strong> ancrée dans le 63.
+          </p>
+        </div>
+      </div>
+
+      <!-- Comparatif des 4 zones d'activité majeures -->
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4" data-reveal>
+        {[
+          {
+            quartier: 'Centre-ville · Carmes · Jaude',
+            profile: 'Commerces, professions libérales, cabinets de conseil, restaurants',
+            seoFocus: '"commerce centre Clermont-Ferrand", "cabinet Carmes 63"',
+            tip: 'GMB photographies + horaires précis + mots-clés de quartier',
+          },
+          {
+            quartier: 'La Pardieu · ZAC Aéroport',
+            profile: 'ESN, prestataires B2B, PME technologiques, sièges régionaux',
+            seoFocus: '"prestataire B2B Clermont-Ferrand", "ESN La Pardieu"',
+            tip: 'Pages de cas client + vocabulaire technique + LinkedIn Ads',
+          },
+          {
+            quartier: 'Le Brezet · Cataroux',
+            profile: 'Activités industrielles, logistique, BTP, grossistes auto',
+            seoFocus: '"BTP Clermont-Ferrand", "logistique 63"',
+            tip: 'Galerie photos chantiers + zone de chalandise + Google Ads search',
+          },
+          {
+            quartier: 'Aubière · Cournon · Couronne sud',
+            profile: 'Zone universitaire, commerces de la Plaine, artisans',
+            seoFocus: '"artisan Cournon-d\\u2019Auvergne", "Polytech Aubière"',
+            tip: 'Pages géo dédiées + maillage inter-villes + témoignages locaux',
+          },
+        ].map((q) => (
+          <div class="yk-card-glow rounded-2xl border border-yk-border bg-yk-surface p-6 transition-all hover:border-yk-border-2">
+            <div class="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-lg" style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent);">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <h3 class="mb-2 text-sm font-bold text-yk-text">{q.quartier}</h3>
+            <p class="mb-3 text-xs leading-relaxed text-yk-text-muted">{q.profile}</p>
+            <p class="mb-2 text-[11px] font-semibold uppercase tracking-wide text-yk-text-dim">SEO ciblé</p>
+            <p class="mb-3 text-xs leading-snug text-yk-text-muted">{q.seoFocus}</p>
+            <p class="rounded-lg bg-yk-surface-2 px-3 py-2 text-[11px] leading-snug text-yk-text-2"><strong>Stratégie :</strong> {q.tip}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="mx-auto mt-10 max-w-2xl text-center text-xs text-yk-text-dim">
+        YK Groupe travaille pour des entreprises de chacun de ces 4 secteurs depuis 2022.
+        Chaque <strong class="text-yk-text-muted">agence web à Clermont-Ferrand</strong> a son terrain de prédilection :
+        le nôtre, c'est la métropole clermontoise et sa couronne.
+      </p>
+    </div>
+  </section>
+
   <!-- ── Nos pages locales en Auvergne ── -->
   <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="local-heading">
     <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
