@@ -188,10 +188,12 @@
     @apply mx-auto w-full max-w-content px-6 md:px-10;
   }
 
-  /* ── Bouton principal ── */
-  /* Électrique (light) : bleu #0047FF — Nuit (dark) : cyan #00E0FF */
+  /* ── Bouton principal ──
+     Électrique (light) : bleu #0047FF — Nuit (dark) : cyan #00E0FF.
+     Tailles responsive : compact sur mobile (< 640px) pour proportion lisible
+     dans les CTA, retour aux dimensions normales sur sm+ pour le poids visuel. */
   .yk-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-8 py-4 font-bold tracking-wide transition-all focus-visible:outline-2 focus-visible:outline-offset-2;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold tracking-wide transition-all focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-8 sm:py-4 sm:text-base;
     background: linear-gradient(135deg, #0047FF 0%, #0036CC 100%);
     color: #FFFFFF;
     box-shadow: 0 8px 32px rgba(0,71,255,0.28);
@@ -215,9 +217,10 @@
     filter: brightness(1.06);
   }
 
-  /* ── Bouton outline — bord accent visible, adaptatif au thème ── */
+  /* ── Bouton outline — bord accent visible, adaptatif au thème.
+     Tailles responsive alignées sur yk-btn-primary pour cohérence visuelle. */
   .yk-btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border bg-transparent px-8 py-4 font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border bg-transparent px-5 py-3 text-sm font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-8 sm:py-4 sm:text-base;
     border-color: color-mix(in srgb, var(--yk-accent) 60%, var(--yk-border-2));
     color: var(--yk-accent);
   }
