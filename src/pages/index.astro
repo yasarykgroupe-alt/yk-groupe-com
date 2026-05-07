@@ -8,7 +8,6 @@ import Services from '@components/sections/Services.astro';
 import About from '@components/sections/About.astro';
 import Process from '@components/sections/Process.astro';
 import TestimonialsGrid from '@components/sections/TestimonialsGrid.astro';
-import SeoAuditTool from '@components/sections/SeoAuditTool.astro';
 import BlogTeaser from '@components/sections/BlogTeaser.astro';
 import PortfolioTeaser from '@components/sections/PortfolioTeaser.astro';
 import ClientsMap from '@components/sections/ClientsMap.astro';
@@ -90,6 +89,7 @@ const frontmatter: SeoFrontmatter = {
   <Hero />
   <ClientLogos clients={logoClients} />
   <Services />
+  <PortfolioTeaser projects={portfolioProjects} />
 
   <!-- ─── Pourquoi YK Groupe ─────────────────────────────────────────────── -->
   <section class="relative bg-yk-surface border-y border-yk-border py-14 lg:py-20" aria-label="Pourquoi choisir YK Groupe">
@@ -99,7 +99,7 @@ const frontmatter: SeoFrontmatter = {
         {[
           {
             title: 'Vous battez vos concurrents sur Google',
-            desc: 'Basé à Gerzat, on connaît votre marché et ceux de vos concurrents. Chaque décision SEO est calibrée pour la réalité auvergnate — pas pour un marché générique.',
+            desc: 'Basé à Gerzat, on connaît votre marché et ceux de vos concurrents. Chaque décision SEO est calibrée pour la réalité auvergnate, pas pour un marché générique.',
             icon: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z',
           },
           {
@@ -138,10 +138,8 @@ const frontmatter: SeoFrontmatter = {
 
   <About />
   <Process />
-  <SeoAuditTool />
   <TestimonialsGrid />
   <BlogTeaser />
-  <PortfolioTeaser projects={portfolioProjects} />
   <ClientsMap />
   <FaqTeaser />
   <CtaBand

@@ -9,7 +9,7 @@ import type { SeoFrontmatter } from '@lib/seo';
 import portfolio1 from '@/assets/portfolio-1.webp';
 
 const frontmatter: SeoFrontmatter = {
-  title: 'Réalisations agence web Auvergne — 150+ projets | YK',
+  title: 'Réalisations agence web Auvergne : 150+ projets | YK',
   description:
     'Portfolio YK Groupe : sites vitrine, e-commerce et SEO pour 150+ clients à Clermont-Ferrand, Gerzat, Riom et dans tout le Puy-de-Dôme. Résultats concrets.',
   keywords: [
@@ -41,7 +41,7 @@ const frontmatter: SeoFrontmatter = {
       },
       {
         question: 'Les résultats présentés dans votre portfolio sont-ils vérifiables ?',
-        answer: "Tous les résultats affichés (positions Google, croissance de trafic, leads générés) sont issus de projets réels. Nous communiquons des métriques précises et mesurables — positions Google Search Console, Analytics, tableaux de bord SEO — que nous partageons avec nos clients dans des rapports mensuels.",
+        answer: "Tous les résultats affichés (positions Google, croissance de trafic, leads générés) sont issus de projets réels. Nous communiquons des métriques précises et mesurables (positions Google Search Console, Analytics, tableaux de bord SEO) que nous partageons avec nos clients dans des rapports mensuels.",
       },
       {
         question: 'Puis-je voir un site réalisé dans mon secteur d\'activité avant de commander ?',
@@ -137,7 +137,7 @@ const sectors = ['Tous', ...Array.from(new Set(projects.map((p) => p.sector)))];
           <span class="yk-gradient-text">à Clermont-Ferrand et en Auvergne</span>
         </h2>
         <p class="mt-5 text-sm leading-relaxed text-yk-text-muted">
-          Sites vitrine, boutiques en ligne, refontes SEO et campagnes Google Ads — un aperçu des
+          Sites vitrine, boutiques en ligne, refontes SEO et campagnes Google Ads : un aperçu des
           projets livrés à des TPE et PME du Puy-de-Dôme.
         </p>
         <p class="mt-3 text-sm leading-relaxed text-yk-text-muted">
@@ -200,7 +200,7 @@ const sectors = ['Tous', ...Array.from(new Set(projects.map((p) => p.sector)))];
                 {typeof p.img === 'string' ? (
                   <img
                     src={p.img}
-                    alt={`${p.client} — réalisation YK Groupe`}
+                    alt={`${p.client}, réalisation YK Groupe`}
                     width="640"
                     height="640"
                     class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -210,7 +210,7 @@ const sectors = ['Tous', ...Array.from(new Set(projects.map((p) => p.sector)))];
                 ) : (
                   <Image
                     src={p.img}
-                    alt={`${p.client} — réalisation YK Groupe`}
+                    alt={`${p.client}, réalisation YK Groupe`}
                     widths={[400, 640, 800]}
                     sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 33vw"
                     width={640}

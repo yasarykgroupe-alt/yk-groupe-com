@@ -1,5 +1,5 @@
 ---
-type PageType = 'notre-histoire' | 'nos-realisations' | 'faq' | 'contact' | 'creation-web' | 'site-vitrine' | 'site-ecommerce' | 'hebergement' | 'strategie-digitale' | 'seo' | 'google-ads' | 'reseaux-sociaux' | 'agence-web' | 'estimateur';
+type PageType = 'notre-histoire' | 'nos-realisations' | 'faq' | 'contact' | 'creation-web' | 'site-vitrine' | 'site-ecommerce' | 'hebergement' | 'strategie-digitale' | 'seo' | 'google-ads' | 'reseaux-sociaux' | 'agence-web' | 'estimateur' | 'audit-seo';
 
 interface Props { type: PageType }
 const { type } = Astro.props;
@@ -48,7 +48,7 @@ const { type } = Astro.props;
      NOTRE HISTOIRE — Timeline 2022 → 2025
 ═══════════════════════════════════════════════ -->
 {type === 'notre-histoire' && (
-  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[520px] xl:max-w-[680px] 2xl:max-w-[820px]" aria-hidden="true" focusable="false">
     <!-- Ligne timeline fond -->
     <line x1="170" y1="18" x2="170" y2="248" stroke="var(--yk-border-2)" stroke-width="1.5" stroke-dasharray="5 4"/>
     <!-- Progression animée -->
@@ -101,11 +101,11 @@ const { type } = Astro.props;
     <text x="200" y="214" font-size="8" font-weight="700" fill="var(--yk-text)" font-family="system-ui">150+ clients · top agence</text>
     <text x="200" y="224" font-size="7" fill="var(--yk-text-muted)" font-family="system-ui">Clermont-Ferrand · Auvergne</text>
 
-    <!-- 2026 → futur (dashed styling) -->
+    <!-- 2026 → futur (dashed styling) — rect élargi à 110px pour contenir le texte "2026 → Blog + CRM" sans débordement -->
     <line x1="170" y1="235" x2="170" y2="248" stroke="color-mix(in srgb,var(--yk-accent) 30%,transparent)" stroke-width="1.5" stroke-dasharray="3 4"/>
     <circle cx="170" cy="248" r="5" fill="none" stroke="color-mix(in srgb,var(--yk-accent) 45%,transparent)" stroke-width="1.5" stroke-dasharray="3 3"/>
-    <rect x="178" y="242" width="55" height="13" rx="5" fill="none" stroke="color-mix(in srgb,var(--yk-accent) 25%,transparent)" stroke-width="0.75"/>
-    <text x="205" y="252" text-anchor="middle" font-size="7" fill="color-mix(in srgb,var(--yk-accent) 55%,transparent)" font-family="system-ui" font-style="italic">2026 → Blog + CRM</text>
+    <rect x="178" y="240" width="110" height="16" rx="5" fill="color-mix(in srgb,var(--yk-accent) 4%,transparent)" stroke="color-mix(in srgb,var(--yk-accent) 30%,transparent)" stroke-width="0.75"/>
+    <text x="233" y="251" text-anchor="middle" font-size="7.5" font-weight="600" fill="color-mix(in srgb,var(--yk-accent) 70%,transparent)" font-family="system-ui" font-style="italic">2026 · Blog + CRM</text>
   </svg>
 )}
 
@@ -113,7 +113,7 @@ const { type } = Astro.props;
      NOS RÉALISATIONS — Grille portfolio
 ═══════════════════════════════════════════════ -->
 {type === 'nos-realisations' && (
-  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[520px] xl:max-w-[680px] 2xl:max-w-[820px]" aria-hidden="true" focusable="false">
     <!-- Barre filtre en haut -->
     <rect x="10" y="10" width="380" height="28" rx="8" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1"/>
     <rect x="20" y="18" width="60" height="12" rx="6" fill="var(--yk-accent)" opacity=".9"/>
@@ -198,7 +198,7 @@ const { type } = Astro.props;
      FAQ — Accordéons & bulles Q/R
 ═══════════════════════════════════════════════ -->
 {type === 'faq' && (
-  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[520px] xl:max-w-[680px] 2xl:max-w-[820px]" aria-hidden="true" focusable="false">
     <!-- Barre de recherche -->
     <rect x="20" y="10" width="300" height="32" rx="10" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1.5"/>
     <circle cx="42" cy="26" r="7" stroke="var(--yk-text-dim)" stroke-width="1.5" fill="none"/>
@@ -252,7 +252,7 @@ const { type } = Astro.props;
      CONTACT — Carte & canaux de communication
 ═══════════════════════════════════════════════ -->
 {type === 'contact' && (
-  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[520px] xl:max-w-[680px] 2xl:max-w-[820px]" aria-hidden="true" focusable="false">
     <!-- Fond carte stylisée -->
     <rect x="20" y="20" width="240" height="220" rx="16" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1.5"/>
     <!-- Grille cartographique -->
@@ -325,7 +325,7 @@ const { type } = Astro.props;
      CRÉATION WEB — Code → Navigateur
 ═══════════════════════════════════════════════ -->
 {type === 'creation-web' && (
-  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[520px] xl:max-w-[680px] 2xl:max-w-[820px]" aria-hidden="true" focusable="false">
     <!-- Éditeur de code (gauche) -->
     <rect x="10" y="14" width="170" height="232" rx="12" fill="#0F172A" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
     <!-- Barre titre éditeur -->
@@ -410,7 +410,7 @@ const { type } = Astro.props;
      SITE VITRINE — Mockup navigateur premium
 ═══════════════════════════════════════════════ -->
 {type === 'site-vitrine' && (
-  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[520px] xl:max-w-[680px] 2xl:max-w-[820px]" aria-hidden="true" focusable="false">
     <!-- Navigateur principal -->
     <rect x="20" y="10" width="280" height="210" rx="14" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1.5"/>
     <rect x="20" y="10" width="280" height="36" rx="14" fill="var(--yk-surface-2)"/>
@@ -471,7 +471,7 @@ const { type } = Astro.props;
      SITE E-COMMERCE — Boutique & produits
 ═══════════════════════════════════════════════ -->
 {type === 'site-ecommerce' && (
-  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[520px] xl:max-w-[680px] 2xl:max-w-[820px]" aria-hidden="true" focusable="false">
     <!-- 3 fiches produit -->
     {[10, 134, 258].map((x, i) => (
       <>
@@ -527,7 +527,7 @@ const { type } = Astro.props;
      HÉBERGEMENT — Infrastructure serveur
 ═══════════════════════════════════════════════ -->
 {type === 'hebergement' && (
-  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[520px] xl:max-w-[680px] 2xl:max-w-[820px]" aria-hidden="true" focusable="false">
     <!-- Rack serveur principal -->
     <rect x="60" y="10" width="180" height="220" rx="12" fill="#0F172A" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
     <!-- Unités de rack (6) -->
@@ -543,13 +543,10 @@ const { type } = Astro.props;
         <rect x="208" y={27 + i*34} width="14" height="14" rx="3" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
       </>
     ))}
-    <!-- Labels rack unités -->
-    <text x="135" y="37" font-size="5.5" fill="rgba(148,163,184,0.5)" font-family="ui-monospace,monospace">WEB-01 · nginx</text>
-    <text x="135" y="71" font-size="5.5" fill="rgba(148,163,184,0.5)" font-family="ui-monospace,monospace">DB-01 · mariadb</text>
-    <text x="135" y="105" font-size="5.5" fill="rgba(148,163,184,0.5)" font-family="ui-monospace,monospace">MAIL · smtp</text>
-    <text x="135" y="139" font-size="5.5" fill="rgba(148,163,184,0.5)" font-family="ui-monospace,monospace">BAK-01 · backup</text>
-    <!-- Logo serveur -->
-    <text x="150" y="218" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.2)" font-family="ui-monospace,monospace">YK-SRV-01</text>
+    <!-- Labels rack unités retirés : ils chevauchaient les barres d'activité (text à x=135, bars à x=92-191).
+         Le label "YK-SRV-01" plus bas suffit comme identification du rack.
+         Logo serveur déplacé à y=226 (gap de 12px entre fin du dernier rack à y=218 et fond du rack à y=230) pour ne plus chevaucher les barres d'activité du rack 6. -->
+    <text x="150" y="226" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,0.25)" font-family="ui-monospace,monospace" letter-spacing="1">YK-SRV-01</text>
 
     <!-- Nuage cloud (droite) -->
     <g class="pi-float">
@@ -591,7 +588,7 @@ const { type } = Astro.props;
      STRATÉGIE DIGITALE — Cible & canaux
 ═══════════════════════════════════════════════ -->
 {type === 'strategie-digitale' && (
-  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[520px] xl:max-w-[680px] 2xl:max-w-[820px]" aria-hidden="true" focusable="false">
     <!-- Cible centrale -->
     <circle cx="190" cy="130" r="90" stroke="var(--yk-border)" stroke-width="1" fill="none" stroke-dasharray="8 6" class="pi-spin-slow"/>
     <circle cx="190" cy="130" r="65" stroke="color-mix(in srgb,var(--yk-accent) 18%,transparent)" stroke-width="1" fill="none" stroke-dasharray="5 8" class="pi-spin-slow" style="animation-direction:reverse;animation-duration:22s"/>
@@ -628,11 +625,11 @@ const { type } = Astro.props;
       <text x="190" y="242" text-anchor="middle" font-size="7" fill="#A78BFA" font-weight="600" font-family="system-ui">+62% engagement</text>
     </g>
 
-    <!-- Badge résultat (gauche) — animé -->
+    <!-- Badge résultat (gauche) — animé : font-size 13→11 pour tenir confortablement dans rect 88px -->
     <g class="pi-float3 pi-stagger-2">
       <rect x="8" y="109" width="88" height="42" rx="10" fill="var(--yk-accent)"/>
       <text x="52" y="128" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.8)" font-family="system-ui">Objectif</text>
-      <text x="52" y="142" text-anchor="middle" font-size="13" font-weight="900" fill="white" font-family="system-ui">Top 3 Google</text>
+      <text x="52" y="142" text-anchor="middle" font-size="11" font-weight="900" fill="white" font-family="system-ui">Top 3 Google</text>
     </g>
   </svg>
 )}
@@ -641,7 +638,7 @@ const { type } = Astro.props;
      SEO — SERP Google stylisé
 ═══════════════════════════════════════════════ -->
 {type === 'seo' && (
-  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[520px] xl:max-w-[680px] 2xl:max-w-[820px]" aria-hidden="true" focusable="false">
     <!-- Barre de recherche Google -->
     <rect x="10" y="10" width="330" height="36" rx="18" fill="var(--yk-surface)" stroke="var(--yk-border-2)" stroke-width="1.5"/>
     <circle cx="38" cy="28" r="8" stroke="var(--yk-text-dim)" stroke-width="1.5" fill="none"/>
@@ -661,7 +658,7 @@ const { type } = Astro.props;
     <rect x="18" y="64" width="22" height="14" rx="4" fill="var(--yk-accent)"/>
     <text x="29" y="75" text-anchor="middle" font-size="8" fill="white" font-weight="900" font-family="system-ui">#1</text>
     <text x="50" y="74" font-size="8" fill="var(--yk-text-dim)" font-family="system-ui">yk-groupe.com › agence-web</text>
-    <text x="18" y="92" font-size="11" fill="var(--yk-accent)" font-weight="700" font-family="system-ui">Agence Web Clermont-Ferrand — YK Groupe</text>
+    <text x="18" y="92" font-size="11" fill="var(--yk-accent)" font-weight="700" font-family="system-ui">Agence Web Clermont-Ferrand · YK Groupe</text>
     <text x="18" y="107" font-size="8" fill="var(--yk-text-muted)" font-family="system-ui">Agence digitale à Gerzat · 150+ clients · Devis gratuit sous 24h</text>
     <!-- Étoiles + Schema.org badge -->
     {[0,1,2,3,4].map(i => (
@@ -676,7 +673,7 @@ const { type } = Astro.props;
     <rect x="18" y="142" width="22" height="14" rx="4" fill="var(--yk-border-2)"/>
     <text x="29" y="153" text-anchor="middle" font-size="8" fill="var(--yk-text-muted)" font-weight="700" font-family="system-ui">#2</text>
     <text x="50" y="152" font-size="8" fill="var(--yk-text-dim)" font-family="system-ui">concurrent-agence.fr</text>
-    <text x="18" y="170" font-size="10" fill="var(--yk-text-2)" font-family="system-ui">Agence web locale — Clermont-Ferrand</text>
+    <text x="18" y="170" font-size="10" fill="var(--yk-text-2)" font-family="system-ui">Agence web locale · Clermont-Ferrand</text>
     <text x="18" y="181" font-size="8" fill="var(--yk-text-muted)" font-family="system-ui">Design sur mesure, délais 6-8 semaines…</text>
 
     <!-- Résultat #3 (concurrent 2 - flou) -->
@@ -706,7 +703,7 @@ const { type } = Astro.props;
      GOOGLE ADS — Dashboard campagne
 ═══════════════════════════════════════════════ -->
 {type === 'google-ads' && (
-  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[520px] xl:max-w-[680px] 2xl:max-w-[820px]" aria-hidden="true" focusable="false">
     <!-- Carte principale dashboard -->
     <rect x="10" y="10" width="240" height="240" rx="14" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1.5"/>
     <!-- Titre -->
@@ -777,7 +774,7 @@ const { type } = Astro.props;
      RÉSEAUX SOCIAUX — Constellation sociale
 ═══════════════════════════════════════════════ -->
 {type === 'reseaux-sociaux' && (
-  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[520px] xl:max-w-[680px] 2xl:max-w-[820px]" aria-hidden="true" focusable="false">
     <!-- Lignes de connexion — flux animé accent -->
     <line x1="120" y1="80" x2="200" y2="130" stroke="color-mix(in srgb,var(--yk-accent) 40%,transparent)" stroke-width="1.5" stroke-dasharray="5 3" class="pi-dash-flow"/>
     <line x1="280" y1="80" x2="200" y2="130" stroke="color-mix(in srgb,var(--yk-accent) 40%,transparent)" stroke-width="1.5" stroke-dasharray="5 3" class="pi-dash-flow pi-stagger-3"/>
@@ -847,7 +844,7 @@ const { type } = Astro.props;
      AGENCE WEB [VILLE] — Carte locale + SERP
 ═══════════════════════════════════════════════ -->
 {type === 'agence-web' && (
-  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[520px] xl:max-w-[680px] 2xl:max-w-[820px]" aria-hidden="true" focusable="false">
     <!-- ── Fond carte stylisé (grille + rues) ── -->
     <rect x="10" y="10" width="240" height="240" rx="14" fill="var(--yk-surface-2)" stroke="var(--yk-border)" stroke-width="1.5"/>
     <!-- Rues horizontales -->
@@ -959,7 +956,7 @@ const { type } = Astro.props;
      ESTIMATEUR — Questions → Calcul → Plan recommandé
 ═══════════════════════════════════════════════ -->
 {type === 'estimateur' && (
-  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[420px]" aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[520px] xl:max-w-[680px] 2xl:max-w-[820px]" aria-hidden="true" focusable="false">
     <!-- Carte gauche : formulaire choix -->
     <rect x="14" y="20" width="170" height="220" rx="14" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1.5"/>
     <text x="28" y="40" font-size="9" font-weight="700" fill="var(--yk-text)" font-family="system-ui">Vos choix</text>
@@ -1032,11 +1029,11 @@ const { type } = Astro.props;
     <!-- Séparateur -->
     <line x1="240" y1="148" x2="370" y2="148" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
 
-    <!-- Total -->
+    <!-- Total — symbole € repositionné à x=308 pour laisser respirer "1 260" en font-size 22 -->
     <g class="pi-bar pi-stagger-5" style="transform-box: fill-box; transform-origin: left center;">
       <text x="240" y="172" font-size="7" font-weight="700" fill="rgba(255,255,255,0.85)" letter-spacing="0.6" font-family="system-ui">TOTAL ESTIMÉ</text>
       <text x="240" y="200" font-size="22" font-weight="800" fill="white" font-family="system-ui">1 260</text>
-      <text x="298" y="200" font-size="14" font-weight="800" fill="white" opacity="0.8" font-family="system-ui">€</text>
+      <text x="308" y="200" font-size="14" font-weight="800" fill="white" opacity="0.8" font-family="system-ui">€</text>
     </g>
 
     <!-- Badge validation animé -->
@@ -1049,4 +1046,104 @@ const { type } = Astro.props;
     <!-- Tagline bas -->
     <text x="240" y="222" font-size="6.5" fill="rgba(255,255,255,0.65)" font-family="system-ui">Devis ferme sous 24h</text>
   </svg>
+)}
+
+<!-- ═══════════════════════════════════════════════
+     AUDIT SEO — Score donut + 3 chips Lighthouse + loupe
+═══════════════════════════════════════════════ -->
+{type === 'audit-seo' && (
+<svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[520px] xl:max-w-[680px] 2xl:max-w-[820px]" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="audit-arc-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--yk-accent)"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="audit-card-glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="color-mix(in srgb, var(--yk-accent) 8%, transparent)"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Carte navigateur centrale -->
+  <rect x="20" y="22" width="260" height="216" rx="14" fill="var(--yk-surface)" stroke="var(--yk-border)" stroke-width="1.4"/>
+  <rect x="20" y="22" width="260" height="80" rx="14" fill="url(#audit-card-glow)"/>
+
+  <!-- Chrome bar -->
+  <rect x="20" y="22" width="260" height="30" rx="14" fill="color-mix(in srgb, var(--yk-text) 4%, transparent)"/>
+  <rect x="20" y="40" width="260" height="12" fill="color-mix(in srgb, var(--yk-text) 4%, transparent)"/>
+  <circle cx="34" cy="37" r="3.4" fill="#FF5F57"/>
+  <circle cx="46" cy="37" r="3.4" fill="#FFBD2E"/>
+  <circle cx="58" cy="37" r="3.4" fill="#27C840"/>
+
+  <!-- URL bar -->
+  <rect x="78" y="31" width="184" height="14" rx="7" fill="color-mix(in srgb, var(--yk-text) 5%, transparent)" stroke="var(--yk-border)" stroke-width="0.5"/>
+  <text x="150" y="40.5" text-anchor="middle" font-size="6.5" fill="var(--yk-text-muted)" font-family="ui-monospace,monospace">votre-site.com</text>
+  <!-- Cadenas HTTPS -->
+  <rect x="244" y="34" width="8" height="7" rx="1" fill="rgba(74,222,128,0.2)"/>
+  <circle cx="248" cy="38" r="1.2" fill="#4ade80"/>
+
+  <!-- Label "ANALYSE LIGHTHOUSE" -->
+  <text x="150" y="68" text-anchor="middle" font-size="6" fill="var(--yk-text-muted)" font-weight="700" letter-spacing="2" font-family="system-ui,sans-serif">ANALYSE LIGHTHOUSE</text>
+  <line x1="32" y1="72" x2="268" y2="72" stroke="var(--yk-border)" stroke-width="0.5"/>
+
+  <!-- ── Donut score géant central (87/100) ── -->
+  <g transform="translate(150, 150)">
+    <!-- Cercle de fond -->
+    <circle cx="0" cy="0" r="44" fill="none" stroke="var(--yk-border)" stroke-width="7"/>
+    <!-- Arc score animé : 87% = 0.87 × 276.46 ≈ 240.5 dasharray, offset = 35.96 -->
+    <circle cx="0" cy="0" r="44" fill="none" stroke="url(#audit-arc-grad)" stroke-width="7" stroke-linecap="round"
+      stroke-dasharray="276.46 276.46" stroke-dashoffset="35.96" transform="rotate(-90)"
+      class="pi-draw" style="--dl:276.46;animation-delay:0.5s"/>
+    <!-- Score chiffré -->
+    <text x="0" y="4" text-anchor="middle" font-size="30" font-weight="900" fill="var(--yk-text)" font-family="system-ui,sans-serif">87</text>
+    <text x="0" y="20" text-anchor="middle" font-size="7" fill="var(--yk-text-muted)" font-weight="700" letter-spacing="1.5" font-family="system-ui,sans-serif">/ 100</text>
+  </g>
+
+  <!-- Label sous le donut -->
+  <text x="150" y="225" text-anchor="middle" font-size="6.5" fill="var(--yk-text-muted)" font-weight="700" letter-spacing="2" font-family="system-ui,sans-serif">SCORE GLOBAL</text>
+
+  <!-- ── 3 chips flottants à droite (Performance, SEO, A11y) ── -->
+
+  <!-- Chip 1 : Performance (cyan, top) -->
+  <g class="pi-float">
+    <rect x="296" y="32" width="92" height="46" rx="11" fill="var(--yk-surface)" stroke="rgba(0,224,255,0.32)" stroke-width="1.2"/>
+    <text x="306" y="46" font-size="6" fill="var(--yk-text-muted)" font-weight="700" letter-spacing="1.2" font-family="system-ui,sans-serif">PERFORMANCE</text>
+    <text x="306" y="68" font-size="18" font-weight="900" fill="#00E0FF" font-family="system-ui,sans-serif">100</text>
+    <circle cx="376" cy="55" r="7" fill="rgba(0,224,255,0.14)" stroke="rgba(0,224,255,0.4)" stroke-width="0.8"/>
+    <path d="M372 55 L375 58 L380 53" stroke="#00E0FF" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Chip 2 : SEO (violet, milieu) -->
+  <g class="pi-float2">
+    <rect x="296" y="106" width="92" height="46" rx="11" fill="var(--yk-surface)" stroke="rgba(167,139,250,0.32)" stroke-width="1.2"/>
+    <text x="306" y="120" font-size="6" fill="var(--yk-text-muted)" font-weight="700" letter-spacing="1.2" font-family="system-ui,sans-serif">SEO</text>
+    <text x="306" y="142" font-size="18" font-weight="900" fill="#A78BFA" font-family="system-ui,sans-serif">100</text>
+    <circle cx="376" cy="129" r="7" fill="rgba(167,139,250,0.14)" stroke="rgba(167,139,250,0.4)" stroke-width="0.8"/>
+    <path d="M372 129 L375 132 L380 127" stroke="#A78BFA" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Chip 3 : Accessibilité (amber, bas) -->
+  <g class="pi-float3">
+    <rect x="296" y="180" width="92" height="46" rx="11" fill="var(--yk-surface)" stroke="rgba(251,191,36,0.32)" stroke-width="1.2"/>
+    <text x="306" y="194" font-size="6" fill="var(--yk-text-muted)" font-weight="700" letter-spacing="1.2" font-family="system-ui,sans-serif">A11Y · BP</text>
+    <text x="306" y="216" font-size="18" font-weight="900" fill="#FBBF24" font-family="system-ui,sans-serif">100</text>
+    <circle cx="376" cy="203" r="7" fill="rgba(251,191,36,0.14)" stroke="rgba(251,191,36,0.4)" stroke-width="0.8"/>
+    <path d="M372 203 L375 206 L380 201" stroke="#FBBF24" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ── Loupe stylisée en bas-gauche (symbole audit) ── -->
+  <g class="pi-float pi-stagger-3" style="transform-box: fill-box; transform-origin: center;">
+    <circle cx="42" cy="208" r="16" fill="var(--yk-surface)" stroke="var(--yk-accent)" stroke-width="2.2"/>
+    <circle cx="42" cy="208" r="10" fill="none" stroke="var(--yk-accent)" stroke-width="1.4" opacity="0.55"/>
+    <line x1="51" y1="217" x2="62" y2="228" stroke="var(--yk-accent)" stroke-width="3" stroke-linecap="round"/>
+    <!-- Reflet sur la loupe -->
+    <circle cx="38" cy="204" r="2" fill="var(--yk-accent)" opacity="0.32"/>
+  </g>
+
+  <!-- ── Particules flottantes (humaniser) ── -->
+  <circle cx="76" cy="92" r="2" fill="var(--yk-accent)" class="pi-pulse" opacity="0.55"/>
+  <circle cx="232" cy="78" r="1.5" fill="#A78BFA" class="pi-pulse pi-stagger-2" opacity="0.5"/>
+  <circle cx="248" cy="195" r="1.8" fill="#FBBF24" class="pi-pulse pi-stagger-3" opacity="0.5"/>
+  <circle cx="78" cy="170" r="1.6" fill="#4ade80" class="pi-ping" opacity="0.45"/>
+</svg>
 )}

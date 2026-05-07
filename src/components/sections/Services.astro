@@ -85,7 +85,7 @@ const services = [
       </div>
       <div data-reveal data-reveal-delay="1">
         <p class="text-base leading-relaxed text-yk-text-muted lg:max-w-md">
-          Création web, référencement SEO et marketing digital à Clermont-Ferrand — tout ce dont
+          Création web, référencement SEO et marketing digital à Clermont-Ferrand. Tout ce dont
           votre entreprise a besoin pour croître en ligne en Auvergne.
         </p>
         <div class="mt-5 flex flex-wrap gap-2">
@@ -155,9 +155,9 @@ const services = [
               </a>
             </div>
 
-            {/* Numéro décoratif — masqué sur mobile, visible desktop uniquement */}
+            {/* Numéro décoratif top-right (desktop uniquement) */}
             <span
-              class="yk-deco-num pointer-events-none absolute bottom-8 right-10 hidden select-none md:block"
+              class="yk-deco-num pointer-events-none absolute right-8 top-6 hidden select-none md:block"
               data-num={service.num}
               aria-hidden="true"
             />
@@ -168,8 +168,8 @@ const services = [
 
     <!-- Inclus dans chaque projet -->
     <div class="mt-12 rounded-2xl border border-yk-border bg-yk-surface p-6 md:p-8" data-reveal>
-      <p class="mb-4 text-[11px] font-bold uppercase tracking-widest text-yk-text-dim">Inclus dans chaque projet</p>
-      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+      <p class="mb-5 text-[11px] font-bold uppercase tracking-widest text-yk-text-dim">Inclus dans chaque projet</p>
+      <ul class="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6">
         {[
           'Audit initial gratuit',
           'SEO on-page inclus',
@@ -178,12 +178,12 @@ const services = [
           'Formation incluse',
           'Support 30 jours',
         ].map((item) => (
-          <div class="flex items-center gap-2 text-xs font-medium text-yk-text-muted">
+          <li class="flex min-h-[28px] items-center gap-2.5 text-xs font-medium text-yk-text-muted">
             <span class="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[9px] font-black" style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent);">✓</span>
-            {item}
-          </div>
+            <span class="leading-tight">{item}</span>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </div>
 </section>

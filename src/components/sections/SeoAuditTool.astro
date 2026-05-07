@@ -1,11 +1,20 @@
 ---
+interface Props {
+  /** Mode page dédiée (sous PageLayout) : skip le header interne (yk-section-label
+      + H2 + paragraphe d'intro) qui ferait doublon avec le H1 + subtitle du Hero. */
+  embedded?: boolean;
+}
+const { embedded = false } = Astro.props;
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 ---
 
 <section
   id="audit-seo"
-  class="relative overflow-hidden bg-yk-bg py-20 lg:py-28"
-  aria-labelledby="audit-seo-heading"
+  class:list={[
+    'relative overflow-hidden bg-yk-bg',
+    embedded ? 'pt-8 pb-20 lg:pt-10 lg:pb-28' : 'py-20 lg:py-28',
+  ]}
+  aria-labelledby={embedded ? undefined : 'audit-seo-heading'}
 >
   <!-- Barre de progression loading (fixed en haut du viewport pendant l'analyse) -->
   <div id="audit-progress" class="pointer-events-none fixed inset-x-0 top-0 z-[9999] hidden" aria-hidden="true">
@@ -23,21 +32,23 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
   <div class="yk-container relative z-10">
 
-    <!-- En-tête -->
-    <div class="mx-auto mb-12 max-w-2xl text-center" data-reveal>
-      <p class="yk-section-label mb-4">Outil gratuit</p>
-      <h2
-        id="audit-seo-heading"
-        class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
-      >
-        Audit SEO instantané<br />
-        <span class="yk-gradient-text">de votre site web</span>
-      </h2>
-      <p class="mt-5 text-base leading-relaxed text-yk-text-muted">
-        Entrez votre URL, recevez un rapport Google Lighthouse complet —
-        performance, SEO, accessibilité, bonnes pratiques.
-      </p>
-    </div>
+    {!embedded && (
+      <!-- En-tête (caché en mode page dédiée : doublon avec H1 PageLayout) -->
+      <div class="mx-auto mb-12 max-w-2xl text-center" data-reveal>
+        <p class="yk-section-label mb-4">Outil gratuit</p>
+        <h2
+          id="audit-seo-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+        >
+          Audit SEO instantané<br />
+          <span class="yk-gradient-text">de votre site web</span>
+        </h2>
+        <p class="mt-5 text-base leading-relaxed text-yk-text-muted">
+          Entrez votre URL, recevez un rapport Google Lighthouse complet :
+          performance, SEO, accessibilité, bonnes pratiques.
+        </p>
+      </div>
+    )}
 
     <!-- Formulaire -->
     <div class="mx-auto max-w-2xl" data-reveal data-reveal-delay="1">
@@ -59,7 +70,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
             id="audit-submit"
             type="submit"
             disabled={!!turnstileSiteKey || undefined}
-            class="inline-flex items-center justify-center gap-2 rounded-xl bg-yk-accent px-6 py-3.5 text-base font-bold text-white shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+            class="audit-submit-btn inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base font-bold transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+            style="background: var(--yk-accent); color: #FFFFFF; box-shadow: 0 4px 12px rgba(var(--yk-accent-rgb), 0.28);"
           >
             <span class="audit-btn-label">Lancer l'audit</span>
             <svg class="audit-btn-spinner hidden h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -244,7 +256,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         </div>
         <a
           href="/contact/"
-          class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-yk-accent px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90"
+          class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-yk-accent px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
         >
           Discuter avec l'équipe
           <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -268,6 +280,14 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
   }
   #audit-progress.is-fading {
     opacity: 0;
+  }
+
+  /* Disabled state lisible : gris dim + texte blanc 90% (visible, distingue
+     bien de l'état actif sans devenir invisible comme avec opacity-60). */
+  .audit-submit-btn:disabled {
+    background: var(--yk-text-dim) !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    box-shadow: none !important;
   }
 </style>
 

@@ -59,7 +59,7 @@ const row2 = [...reversed, ...reversed, ...reversed, ...reversed];
 
   <!-- Liste accessible sr-only — évite la répétition ×4 dans les lecteurs d'écran -->
   <ul class="sr-only" aria-label="Liste de nos clients">
-    {clients.map((c) => <li>{c.name} — {c.sector}</li>)}
+    {clients.map((c) => <li>{c.name}, {c.sector}</li>)}
   </ul>
 
   <!-- Tickers animés — aria-hidden car les données sont dans la liste sr-only ci-dessus -->
@@ -147,11 +147,11 @@ const row2 = [...reversed, ...reversed, ...reversed, ...reversed];
   }
 
   .logo-ticker-ltr {
-    animation: ticker-ltr 28s linear infinite;
+    animation: ticker-ltr 60s linear infinite;
     will-change: transform;
   }
   .logo-ticker-rtl {
-    animation: ticker-rtl 24s linear infinite;
+    animation: ticker-rtl 55s linear infinite;
     will-change: transform;
   }
 

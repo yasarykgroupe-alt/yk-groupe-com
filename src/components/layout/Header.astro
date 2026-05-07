@@ -18,8 +18,8 @@ const navItems: NavItem[] = [
     label: 'Création web',
     href:  '/creation-de-site-internet/',
     children: [
-      { label: 'Estimer mon projet', href: '/estimer-mon-projet/', desc: 'Calculez votre tarif en 2 min — gratuit.', icon: '€' },
-      { label: 'Site vitrine',    href: '/creation-de-site-internet/site-vitrine/',   desc: 'Design sur mesure, livré en 3-4 semaines.', icon: '◻' },
+      { label: 'Estimer mon projet', href: '/estimer-mon-projet/', desc: 'Calculez votre tarif en 2 min, gratuit.', icon: '€' },
+      { label: 'Site vitrine',    href: '/creation-de-site-internet/site-vitrine/',   desc: 'Design sur mesure, livré en 3 à 4 semaines.', icon: '◻' },
       { label: 'Site e-commerce', href: '/creation-de-site-internet/site-e-commerce/', desc: 'Boutique WooCommerce performante et sécurisée.', icon: '◈' },
       { label: 'Hébergement web', href: '/creation-de-site-internet/hebergement-web/', desc: 'Serveurs rapides, SSL, sauvegardes auto.', icon: '◉' },
     ],
@@ -28,10 +28,11 @@ const navItems: NavItem[] = [
     label: 'Stratégie digitale',
     href:  '/strategie-digitale/',
     children: [
-      { label: 'Estimer mon projet', href: '/estimer-mon-projet/?service=referencement-seo', desc: 'Calculez votre tarif SEO en 2 min — gratuit.', icon: '€' },
-      { label: 'Référencement SEO', href: '/strategie-digitale/referencement-seo/', desc: 'Top 3 Google — SEO local Auvergne.', icon: '◎' },
+      { label: 'Audit SEO gratuit', href: '/audit-seo-gratuit/', desc: 'Score Lighthouse en 60 sec, sans inscription.', icon: '⌕' },
+      { label: 'Estimer mon projet', href: '/estimer-mon-projet/?service=referencement-seo', desc: 'Calculez votre tarif SEO en 2 min, gratuit.', icon: '€' },
+      { label: 'Référencement SEO', href: '/strategie-digitale/referencement-seo/', desc: 'Top 3 Google, SEO local Auvergne.', icon: '◎' },
       { label: 'Google Ads',        href: '/strategie-digitale/google-ads/',        desc: 'Campagnes Search, Display, Shopping.', icon: '◇' },
-      { label: 'Réseaux sociaux',   href: '/strategie-digitale/reseaux-sociaux/',   desc: 'Instagram, Facebook, LinkedIn — gestion complète.', icon: '◈' },
+      { label: 'Réseaux sociaux',   href: '/strategie-digitale/reseaux-sociaux/',   desc: 'Instagram, Facebook, LinkedIn, gestion complète.', icon: '◈' },
     ],
   },
   { label: 'Réalisations', href: '/nos-realisations/' },
@@ -50,10 +51,10 @@ const currentPath = Astro.url.pathname;
   <div class="yk-container flex h-[68px] items-center gap-3">
 
     <!-- ── Logo ── -->
-    <a href="/" aria-label="Accueil — YK Groupe" class="flex-shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yk-accent rounded-md">
+    <a href="/" aria-label="Accueil YK Groupe" class="flex-shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yk-accent rounded-md">
       <img
         src="/images/logo-yk-groupe-black.svg"
-        alt="YK Groupe — Impactez, Connectez"
+        alt="YK Groupe : Impactez, Connectez"
         width="220"
         height="68"
         class="h-14 w-auto"
@@ -136,7 +137,7 @@ const currentPath = Astro.url.pathname;
                       role="menuitem"
                       class="flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold text-yk-accent transition-colors hover:bg-yk-accent/10"
                     >
-                      Voir tout — {item.label}
+                      Voir tout : {item.label}
                       <svg
                         class="h-3 w-3"
                         fill="none"
@@ -290,7 +291,7 @@ const currentPath = Astro.url.pathname;
         }
         <li class="mt-2 pt-2 border-t border-yk-border">
           <a href="/contact/" class="yk-btn-primary block !rounded-xl !px-3 !py-3.5 !text-sm text-center min-h-[44px]">
-            Devis gratuit — 24h
+            Devis gratuit en 24h
           </a>
         </li>
       </ul>

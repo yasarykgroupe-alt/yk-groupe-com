@@ -49,7 +49,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         <span class="yk-gradient-text">en 2 minutes</span>
       </h2>
       <p class="mt-5 text-base leading-relaxed text-yk-text-muted">
-        Quelques questions pour identifier le plan adapté à votre besoin —
+        Quelques questions pour identifier le plan adapté à votre besoin,
         recevez votre estimation par email immédiatement.
       </p>
     </div>
@@ -149,7 +149,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
               type="button"
               id={`${id}-q-next`}
               disabled
-              class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-yk-accent px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 min-h-[44px]"
+              class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-yk-accent px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
             >
               <span class="estimator-next-label">Suivant</span>
               <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -275,7 +275,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
                 type="submit"
                 id={`${id}-contact-submit`}
                 disabled={!!turnstileSiteKey || undefined}
-                class="inline-flex items-center justify-center gap-2 rounded-xl bg-yk-accent px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 min-h-[48px] sm:min-w-[260px]"
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-yk-accent px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 min-h-[48px] sm:min-w-[260px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
               >
                 <span class="estimator-btn-label whitespace-nowrap">Recevoir mon estimation</span>
                 <svg class="estimator-btn-spinner hidden h-4 w-4 animate-spin shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -337,20 +337,20 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
           <div class="mt-6 grid gap-3 sm:grid-cols-3">
             <a
               href="/contact/?tab=booking"
-              class="inline-flex items-center justify-center gap-2 rounded-xl bg-yk-accent px-4 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 min-h-[48px] text-center leading-tight"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-yk-accent px-4 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 min-h-[48px] text-center leading-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
             >
               <span aria-hidden="true">📅</span> Réserver un RDV
             </a>
             <a
               href="/contact/"
-              class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-yk-accent bg-yk-surface px-4 py-3 text-sm font-bold text-yk-accent transition-all hover:bg-yk-accent/10 min-h-[48px] text-center leading-tight"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-yk-accent bg-yk-surface px-4 py-3 text-sm font-bold text-yk-accent transition-all hover:bg-yk-accent/10 min-h-[48px] text-center leading-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
             >
               <span aria-hidden="true">💬</span> Envoyer un message
             </a>
             <button
               type="button"
               id={`${id}-restart`}
-              class="inline-flex items-center justify-center gap-2 rounded-xl border border-yk-border bg-yk-surface px-4 py-3 text-sm font-bold text-yk-text-muted transition-all hover:border-yk-border-2 hover:text-yk-text min-h-[48px] text-center leading-tight"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-yk-border bg-yk-surface px-4 py-3 text-sm font-bold text-yk-text-muted transition-all hover:border-yk-border-2 hover:text-yk-text min-h-[48px] text-center leading-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
             >
               <span aria-hidden="true">🔁</span> Refaire une estimation
             </button>
@@ -963,7 +963,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
           console.error('[Estimateur] Lead non sauvegardé en base:', msg);
           const warn = document.createElement('p');
           warn.style.cssText = 'font-size:11px;color:#F59E0B;text-align:center;margin-top:12px;padding:8px;background:rgba(245,158,11,0.08);border-radius:6px;border:1px solid rgba(245,158,11,0.3);';
-          warn.textContent = '⚠ Lead non sauvegardé — ' + msg;
+          warn.textContent = '⚠ Lead non sauvegardé : ' + msg;
           document.getElementById(`${id}-step-result`)?.appendChild(warn);
         }
         showStep('result');

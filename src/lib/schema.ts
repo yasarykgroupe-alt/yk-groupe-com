@@ -104,7 +104,7 @@ export const organizationSchema = {
 export const localBusinessSchema = {
   '@type': ['LocalBusiness', 'ProfessionalService'],
   '@id': `${SITE_URL}/#localbusiness`,
-  name: `${SITE_NAME} — Agence web & digitale à Clermont-Ferrand`,
+  name: `${SITE_NAME} | Agence web & digitale à Clermont-Ferrand`,
   description: "YK Groupe est une agence web et digitale basée à Gerzat, près de Clermont-Ferrand. Spécialisée dans la création de sites internet, le référencement SEO local et les campagnes Google Ads pour les TPE et PME d'Auvergne.",
   image: `${SITE_URL}/images/about-team.webp`,
   priceRange: '€€',
@@ -169,7 +169,7 @@ export const websiteSchema = {
   '@id': `${SITE_URL}/#website`,
   url: SITE_URL,
   name: SITE_NAME,
-  alternateName: 'YK Groupe — Agence web Clermont-Ferrand',
+  alternateName: 'YK Groupe | Agence web Clermont-Ferrand',
   inLanguage: 'fr-FR',
   publisher: { '@id': `${SITE_URL}/#organization` },
   potentialAction: {

@@ -64,7 +64,7 @@ const fallbackLocations: { name: string; city: string; sector: string; lat: numb
         class="h-[300px] w-full sm:h-[420px] lg:h-[580px]"
         data-key={mapsKey}
         data-fallback={JSON.stringify(fallbackLocations)}
-        aria-label="Carte Google Maps — clients YK Groupe en France"
+        aria-label="Carte Google Maps : clients YK Groupe en France"
         role="img"
       >
         <div id="yk-gmap-placeholder" class="flex h-full w-full items-center justify-center bg-yk-surface-3">
@@ -204,7 +204,7 @@ const fallbackLocations: { name: string; city: string; sector: string; lat: numb
         scaledSize: new google.maps.Size(28, 28),
         anchor: new google.maps.Point(14, 14),
       },
-      title: 'YK Groupe — Gerzat', zIndex: 100,
+      title: 'YK Groupe, Gerzat', zIndex: 100,
     });
 
     locs.forEach(function (loc) {
