@@ -17,7 +17,6 @@ import {
   resolveCanonical,
   resolveOgImage,
   SITE_LOCALE,
-  SITE_LANG,
   SITE_NAME,
 } from '@lib/seo';
 
@@ -56,10 +55,8 @@ const articleMeta = frontmatter.schema.blogPosting;
 <title>{frontmatter.title}</title>
 <meta name="description" content={frontmatter.description} />
 
-<!-- Canonical + hreflang (site monolingue FR : x-default = fr-FR, même URL) -->
+<!-- Canonical (site monolingue FR — hreflang non nécessaire) -->
 <link rel="canonical" href={canonical} />
-<link rel="alternate" hreflang={SITE_LANG} href={canonical} />
-<link rel="alternate" hreflang="x-default" href={canonical} />
 
 <!-- Robots -->
 <meta name="robots" content={robots} />

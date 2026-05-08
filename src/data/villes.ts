@@ -162,7 +162,7 @@ export const villes: VilleData[] = [
     slug: 'chamalieres',
     name: 'Chamalières',
     frontmatter: {
-      title: 'Agence web Chamalières (63400) : Création site internet & SEO | YK Groupe',
+      title: 'Agence web Chamalières (63400) — Création site & SEO | YK',
       description:
         "Chamalières : création site internet, SEO local et Google Ads pour professions libérales, commerces et PME. YK Groupe, agence digitale à Gerzat, à 20 min. Devis 24h.",
       ogImage: '/og/default.jpg',
@@ -418,7 +418,7 @@ export const villes: VilleData[] = [
     slug: 'issoire',
     name: 'Issoire',
     frontmatter: {
-      title: 'Agence web Issoire (63500) : Création site internet & SEO | YK Groupe',
+      title: 'Agence web Issoire (63500) — Création site & SEO | YK Groupe',
       description:
         'Issoire : création site internet professionnel, SEO local et Google Ads pour TPE/PME et sous-traitants industriels avec YK Groupe, agence digitale à Gerzat. Devis gratuit sous 24h.',
       ogImage: '/og/default.jpg',
@@ -772,7 +772,7 @@ export const villes: VilleData[] = [
     slug: 'vichy',
     name: 'Vichy',
     frontmatter: {
-      title: 'Agence web Vichy (03200) : Création site internet & SEO | YK Groupe',
+      title: 'Agence web Vichy (03200) — Création site & SEO | YK Groupe',
       description:
         'Vichy : création site internet, SEO local et Google Ads pour hôtels thermaux, restaurants et commerces. YK Groupe, agence digitale Auvergne, à 45 min. Devis sous 24h.',
       ogImage: '/og/default.jpg',
@@ -899,7 +899,7 @@ export const villes: VilleData[] = [
     slug: 'gerzat',
     name: 'Gerzat',
     frontmatter: {
-      title: 'Agence web Gerzat (63360) : Création site internet & SEO | YK Groupe',
+      title: 'Agence web Gerzat (63360) — Création site & SEO | YK Groupe',
       description:
         'YK Groupe est la seule agence web installée à Gerzat (63360). Création de site internet sur mesure, SEO local top 3 et Google Ads pour TPE/PME du Puy-de-Dôme. Devis gratuit sous 24h.',
       canonical: 'https://yk-groupe.com/agence-web-gerzat/',
@@ -2383,7 +2383,7 @@ export const villes: VilleData[] = [
     slug: 'billom',
     name: 'Billom',
     frontmatter: {
-      title: 'Agence web Billom (63160) — Création site internet & SEO | YK Groupe',
+      title: 'Agence web Billom (63160) — Création site & SEO | YK Groupe',
       description:
         'Billom (63160) : création site internet, SEO local et Google Ads pour artisans, commerçants et TPE du Billomois. Faible concurrence = top Google rapide. Devis gratuit 24h.',
       canonical: 'https://yk-groupe.com/agence-web-billom/',
