@@ -363,7 +363,7 @@ export function buildReviewSchema(reviews: ReviewItem[]) {
       worstRating: 1,
     },
     ...(r.datePublished ? { datePublished: r.datePublished } : {}),
-    itemReviewed: { '@id': `${SITE_URL}/#localbusiness` },
+    // itemReviewed omis : interdit sur les Review imbriquées dans un parent (Google Rich Results)
   }));
 }
 
