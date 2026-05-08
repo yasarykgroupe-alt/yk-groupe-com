@@ -310,7 +310,7 @@ export const villes: VilleData[] = [
           name: "Agence web à Cournon-d'Auvergne : création de site & SEO local",
           description:
             "Création de site internet, SEO local et Google Ads pour les TPE/PME, commerces et artisans de Cournon-d'Auvergne et de l'agglomération clermontoise. YK Groupe, agence digitale à Gerzat.",
-          areaServed: ["Cournon-d'Auvergne", 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+          areaServed: ["Cournon-d'Auvergne", 'Clermont-Ferrand', 'Pérignat-lès-Sarliève', 'Les Martres-d\'Artière', 'Lempdes', 'Aubière', 'Puy-de-Dôme', 'Auvergne'],
         },
         faq: [
           {
@@ -344,6 +344,11 @@ export const villes: VilleData[] = [
             answer:
               "Absolument. La zone commerciale de la Plaine (Carrefour, Décathlon, Bricomarché, restaurants) et le centre-ville historique de Cournon-d'Auvergne ont des dynamiques de recherche distinctes. Nous travaillons des pages SEO ciblées sur 'commerce Cournon-d'Auvergne', 'restaurant Plaine de Cournon' ou 'artisan Cournon-d'Auvergne' selon votre activité. Les clients de Cournon, Aubière et Clermont-Ferrand vous trouvent en priorité, avant les chaînes nationales.",
           },
+          {
+            question: "Comment améliorer la visibilité de mon entreprise à Cournon sur Google Maps ?",
+            answer:
+              "Pour apparaître dans le Pack Local Google Maps sur des requêtes comme 'agence web Cournon-d'Auvergne' ou '[votre activité] Cournon', trois leviers sont indispensables : un Google Business Profile complet et actif (photos récentes, réponses aux avis, publications régulières), une page web optimisée avec Schema.org LocalBusiness pointant vers votre adresse à Cournon, et des citations cohérentes sur les annuaires locaux (Pagesjaunes, Kompass, annuaire Cournon). YK Groupe déploie ces trois leviers simultanément pour un positionnement durable.",
+          },
         ],
       },
     },
@@ -351,9 +356,9 @@ export const villes: VilleData[] = [
       "YK Groupe accompagne les TPE, PME et commerces de Cournon-d'Auvergne dans leur transformation digitale. Création de site internet, SEO local et Google Ads, à 15 min de chez vous, depuis Gerzat.",
     servicesSubheading: "entreprises de Cournon-d'Auvergne",
     servicesDesc:
-      "Création de site internet, référencement SEO et campagnes Google Ads : une offre digitale complète pour les TPE, PME et commerces de Cournon-d'Auvergne et de la métropole clermontoise.",
+      "Cournon-d'Auvergne abrite un tissu économique varié et dense : la ZI Artière-Moissat avec ses PME industrielles et logistiques, la ZA du Brezet, les exposants de la Grande Halle d'Auvergne, et les commerces de proximité du centre-ville. Nous créons des sites internet adaptés à chaque profil — du sous-traitant industriel au commerce de détail — et pilotons votre référencement SEO pour capter les clients de Cournon, de Pérignat-lès-Sarliève, de Les Martres-d'Artière et de l'ensemble du bassin sud-est clermontois.",
     argumentsDesc:
-      "Nous intervenons dans toute la zone Cournon-d'Auvergne, Clermont-Ferrand, Aubière, Lempdes et le Puy-de-Dôme. Agence de proximité, réactive et orientée résultats.",
+      "Nous intervenons dans toute la zone Cournon-d'Auvergne, Aubière, Lempdes, Pérignat-lès-Sarliève et le Puy-de-Dôme. Agence de proximité, réactive et orientée résultats.",
     ctaCardStrong: "Commerce, artisan ou PME à Cournon-d'Auvergne ?",
     ctaCardBody:
       "La concurrence dans la métropole clermontoise est dense. Un site internet professionnel et un référencement local soigné font la différence pour capter les clients de Cournon, de la Plaine et de tout le bassin.",
@@ -401,6 +406,12 @@ export const villes: VilleData[] = [
         detail:
           "Tableau de bord SEO, rapports mensuels, positions Google suivies. Vous mesurez le retour sur investissement de chaque euro dépensé en digital.",
       },
+    ],
+    voisines: [
+      { name: 'Aubière', slug: 'aubiere' },
+      { name: 'Lempdes', slug: 'lempdes' },
+      { name: 'Billom', slug: 'billom' },
+      { name: 'Issoire', slug: 'issoire' },
     ],
   },
   {
@@ -1323,12 +1334,12 @@ export const villes: VilleData[] = [
     slug: 'royat',
     name: 'Royat',
     frontmatter: {
-      title: 'Agence web à Royat (63) : YK Groupe',
+      title: 'Agence web Royat (63130) — Création site & SEO tourisme | YK Groupe',
       description:
-        'Agence web à Royat : création de site internet haut de gamme, SEO local et Google Ads. YK Groupe accompagne les professionnels de Royat et du 63. Devis gratuit.',
+        'Royat (63130) : création de site internet pour hôtels thermaux, spas et commerces. SEO local, Google Ads saisonnier. YK Groupe, agence Auvergne à 15 min. Devis gratuit 24h.',
       canonical: 'https://yk-groupe.com/agence-web-royat/',
       ogImage: '/og/default.jpg',
-      keywords: ['agence web Royat', 'création site Royat 63', 'SEO Royat', 'site internet Royat'],
+      keywords: ['agence web Royat', 'création site Royat 63130', 'SEO Royat', 'site internet établissement thermal Royat', 'agence web Chamalières'],
       schema: {
         type: 'Service',
         breadcrumb: [
@@ -1361,11 +1372,21 @@ export const villes: VilleData[] = [
             answer:
               'Oui, nous pouvons intégrer une version anglaise ou bilingue de votre site pour attirer une clientèle internationale curiste ou touristique.',
           },
+          {
+            question: 'Un site internet peut-il aider à remplir un planning de cures ou de soins à Royat ?',
+            answer:
+              "Oui, c'est même l'un des cas d'usage les plus rentables que nous traitons à Royat. Les curistes et les touristes recherchent 'cure thermale Royat', 'spa Clermont-Ferrand', 'hôtel Royat Puy-de-Dôme' sur Google avant de réserver. Un site rapide, bien référencé, avec un module de réservation ou un lien vers votre agenda en ligne peut multiplier vos réservations directes — sans commission d'intermédiaire. Devis gratuit sous 24h.",
+          },
+          {
+            question: 'Quelles communes proches de Royat desservez-vous ?',
+            answer:
+              "YK Groupe accompagne les professionnels de Royat et des communes limitrophes : Chamalières, Beaumont, Ceyrat, Orcines et l'ensemble de la métropole clermontoise ouest. Pour les établissements thermaux ou les hôtels de Royat qui accueillent une clientèle de Chamalières ou du centre de Clermont-Ferrand, nous optimisons votre référencement sur l'ensemble de cette zone de chalandise — pas seulement sur 'Royat'.",
+          },
         ],
       },
     },
     subtitle:
-      'Royat, ville thermale et touristique du Puy-de-Dôme, mérite une vitrine digitale à la hauteur. YK Groupe crée des sites haut de gamme pour vos établissements locaux.',
+      'Royat (63130), ville thermale et touristique du Puy-de-Dôme, mérite une vitrine digitale à la hauteur. YK Groupe crée des sites haut de gamme pour vos établissements locaux.',
     servicesSubheading: 'professionnels de Royat',
     servicesDesc:
       'De l\'établissement thermal à l\'hôtel boutique, nous concevons des sites internet élégants et performants pour mettre en valeur l\'offre touristique et bien-être de Royat.',
@@ -1415,6 +1436,12 @@ export const villes: VilleData[] = [
         detail:
           'À 15 minutes de Royat, notre équipe peut vous rencontrer sur place pour un brief complet de votre projet.',
       },
+    ],
+    voisines: [
+      { name: 'Chamalières', slug: 'chamalieres' },
+      { name: 'Beaumont', slug: 'beaumont' },
+      { name: 'Ceyrat', slug: 'ceyrat' },
+      { name: 'Clermont-Ferrand', slug: 'clermont-ferrand' },
     ],
   },
 
@@ -2324,12 +2351,12 @@ export const villes: VilleData[] = [
     slug: 'billom',
     name: 'Billom',
     frontmatter: {
-      title: 'Agence web à Billom (63) | YK Groupe',
+      title: 'Agence web Billom (63160) — Création site internet & SEO | YK Groupe',
       description:
-        'Agence web à Billom : création site internet, SEO local et Google Ads pour TPE/PME du Puy-de-Dôme. Expertise Auvergne, devis gratuit sous 24h.',
+        'Billom (63160) : création site internet, SEO local et Google Ads pour artisans, commerçants et TPE du Billomois. Faible concurrence = top Google rapide. Devis gratuit 24h.',
       canonical: 'https://yk-groupe.com/agence-web-billom/',
       ogImage: '/og/default.jpg',
-      keywords: ['agence web Billom', 'création site Billom 63', 'SEO Billom', 'agence digitale 63160'],
+      keywords: ['agence web Billom', 'création site Billom 63160', 'SEO Billom', 'agence digitale Billomois', 'création site web Billom'],
       schema: {
         type: 'Service',
         breadcrumb: [
@@ -2339,7 +2366,7 @@ export const villes: VilleData[] = [
         service: {
           name: 'Agence web à Billom',
           description: 'Création de site internet, SEO local et Google Ads pour les TPE/PME de Billom et du Billomois.',
-          areaServed: ['Billom', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+          areaServed: ['Billom', 'Thiers', 'Ambert', 'Lempdes', 'Clermont-Ferrand', 'Billomois', 'Livradois-Forez', 'Puy-de-Dôme', 'Auvergne'],
         },
         faq: [
           {
@@ -2362,16 +2389,26 @@ export const villes: VilleData[] = [
             answer:
               'Nos sites vitrines professionnels démarrent à 590 € tout compris. Devis personnalisé gratuit sous 24h, sans engagement.',
           },
+          {
+            question: "Quelles entreprises du Billomois et de la zone Billom-Thiers accompagnez-vous ?",
+            answer:
+              "YK Groupe accompagne les entreprises du Billomois et du corridor Billom-Thiers : artisans des métiers d'art proches de Thiers (coutellerie, tabletterie), producteurs de la plaine de la Limagne (vignerons de Billom, maraîchers AOC), commerçants du centre-ville médiéval, prestataires de services locaux et TPE industrielles. La faible densité concurrentielle de cette zone permet une montée en tête de Google sur vos mots-clés locaux souvent en moins de 4 à 8 semaines.",
+          },
+          {
+            question: 'Comment vous déplacez-vous jusqu\'à Billom pour un projet de site internet ?',
+            answer:
+              "Billom est à environ 40 minutes de notre agence à Gerzat (63360). Nous nous déplaçons sur place pour le brief initial et la présentation des maquettes. Les réunions de suivi se font en visioconférence pour plus d'efficacité. Vous pouvez aussi nous appeler directement au 06 35 06 10 66 — réponse garantie sous 24h, intervention possible la semaine même.",
+          },
         ],
       },
     },
     subtitle:
-      'Billom, ville médiévale du Puy-de-Dôme. YK Groupe crée votre site internet et développe votre visibilité Google pour attirer plus de clients locaux et régionaux.',
-    servicesSubheading: 'entreprises de Billom',
+      'Billom (63160), ville médiévale du Billomois — YK Groupe crée votre site internet et développe votre visibilité Google pour attirer plus de clients locaux et régionaux depuis Clermont-Ferrand.',
+    servicesSubheading: 'entreprises de Billom et du Billomois',
     servicesDesc:
-      'Commerce, artisanat, agriculture, tourisme : Billom est une ville diverse. Nous créons des sites web qui mettent en valeur votre activité et attirent vos clients idéaux.',
+      "Billom est au carrefour entre la plaine de la Limagne et les premières pentes du Livradois-Forez. Artisans des métiers d'art, producteurs locaux (Billom est célèbre pour son ail et son vignoble AOC Côtes d'Auvergne), commerçants du centre médiéval, et PME de service — nous créons des sites internet qui valorisent chaque activité et attirent les clients de tout le Billomois, de Thiers et d'Ambert.",
     argumentsDesc:
-      'YK Groupe intervient dans tout le Puy-de-Dôme, y compris à Billom. Même rigueur, même qualité, même engagement que pour nos clients de Clermont-Ferrand.',
+      'YK Groupe intervient dans tout le Puy-de-Dôme, de Billom à Thiers et Ambert. Même rigueur, même qualité, même engagement que pour nos clients de Clermont-Ferrand.',
     ctaCardStrong: 'Votre site internet à Billom, prêt en 3 semaines',
     ctaCardBody:
       'Devis gratuit sous 24h, livraison rapide, résultats mesurables. Votre développement digital commence maintenant.',
@@ -2416,6 +2453,12 @@ export const villes: VilleData[] = [
         detail:
           'Maintenance, mises à jour, suivi SEO mensuel : nous restons votre partenaire digital bien après la mise en ligne.',
       },
+    ],
+    voisines: [
+      { name: 'Thiers', slug: 'thiers' },
+      { name: 'Ambert', slug: 'ambert' },
+      { name: 'Issoire', slug: 'issoire' },
+      { name: 'Clermont-Ferrand', slug: 'clermont-ferrand' },
     ],
   },
 ];

@@ -113,7 +113,7 @@ export const organizationSchema = {
 
 // ─── LocalBusiness (page d'accueil et contact) ────────────────
 export const localBusinessSchema = {
-  '@type': ['LocalBusiness', 'ProfessionalService'],
+  '@type': 'LocalBusiness',
   '@id': `${SITE_URL}/#localbusiness`,
   name: `${SITE_NAME} | Agence web & digitale à Clermont-Ferrand`,
   description: "YK Groupe est une agence web et digitale basée à Gerzat, près de Clermont-Ferrand. Spécialisée dans la création de sites internet, le référencement SEO local et les campagnes Google Ads pour les TPE et PME d'Auvergne.",
@@ -231,6 +231,7 @@ export function buildPageSchema(options: PageSchemaOptions) {
 export type OfferCatalogPlan = {
   name: string;
   description: string;
+  price?: number;
   features?: string[];
 };
 
@@ -285,6 +286,9 @@ export function buildServiceSchema(options: ServiceSchemaOptions) {
         position: i + 1,
         name: `Plan ${plan.name}`,
         description: plan.description,
+        ...(plan.price !== undefined
+          ? { price: plan.price, priceCurrency: 'EUR', availability: 'https://schema.org/InStock' }
+          : {}),
         itemOffered: {
           '@type': 'Service',
           name: `${options.name} ${plan.name}`,

@@ -97,15 +97,36 @@ const staticTestimonials = REVIEWS;
             function loadTrustindex() {
               if (loaded) return;
               loaded = true;
+              // Snapshot des JSON-LD statiques avant injection Trustindex
+              var existingJsonLd = new Set(
+                Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
+              );
+              // Guard : supprime tout JSON-LD injecté dynamiquement par des tiers
+              var headGuard = new MutationObserver(function (mutations) {
+                mutations.forEach(function (mutation) {
+                  mutation.addedNodes.forEach(function (node) {
+                    if (node.tagName === 'SCRIPT' &&
+                        node.getAttribute('type') === 'application/ld+json' &&
+                        !existingJsonLd.has(node)) {
+                      node.remove();
+                    }
+                  });
+                });
+              });
+              headGuard.observe(document.head, { childList: true });
               // mount démarre vide : dès qu'un enfant apparaît, le widget a chargé
               var mutObs = new MutationObserver(function () {
                 if (mount.children.length > 0) {
                   mutObs.disconnect();
+                  headGuard.disconnect();
                   fallback.style.display = 'none';
                 }
               });
               mutObs.observe(mount, { childList: true, subtree: true });
-              setTimeout(function () { mutObs.disconnect(); }, 8000);
+              setTimeout(function () {
+                mutObs.disconnect();
+                headGuard.disconnect();
+              }, 8000);
               var s = document.createElement('script');
               s.src = 'https://cdn.trustindex.io/loader.js?' + trustindexWidgetId;
               document.head.appendChild(s);

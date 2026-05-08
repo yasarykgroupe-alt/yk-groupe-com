@@ -45,6 +45,7 @@ export type BlogPostingMeta = z.infer<typeof BlogPostingMetaSchema>;
 export const OfferCatalogPlanSchema = z.object({
   name: z.string().min(1),
   description: z.string().min(1),
+  price: z.number().optional(),
   features: z.array(z.string()).optional(),
 });
 export type OfferCatalogPlanInput = z.infer<typeof OfferCatalogPlanSchema>;
