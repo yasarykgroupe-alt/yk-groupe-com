@@ -1464,34 +1464,50 @@ export const villes: VilleData[] = [
         service: {
           name: 'Agence web à Pont-du-Château',
           description: 'Création de site internet, SEO local et Google Ads pour les entreprises de Pont-du-Château et du Puy-de-Dôme.',
-          areaServed: ['Pont-du-Château', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+          areaServed: ['Pont-du-Château', 'Clermont-Ferrand', 'Lempdes', 'Aulnat', 'Gerzat', 'Puy-de-Dôme', 'Auvergne'],
         },
         faq: [
           {
             question: 'Intervenez-vous à Pont-du-Château pour la création de sites internet ?',
             answer:
-              'Oui, nous accompagnons les entreprises de Pont-du-Château (63430) et de l\'agglomération clermontoise. Rendez-vous sur place ou en visio.',
+              'Oui, nous accompagnons les entreprises de Pont-du-Château (63430) et de l\'agglomération clermontoise. Rendez-vous sur place ou en visio selon votre préférence.',
           },
           {
             question: 'Quel est le prix d\'un site internet pour une PME à Pont-du-Château ?',
             answer:
-              'Nos offres démarrent à 590 € pour un site vitrine professionnel. Chaque projet fait l\'objet d\'un devis personnalisé gratuit, sans engagement.',
+              'Nos offres démarrent à 590 € pour un site vitrine professionnel jusqu\'à 5 pages, et 1 300 € pour un site complet avec blog. Chaque projet fait l\'objet d\'un devis personnalisé gratuit, sans engagement.',
           },
           {
             question: 'Pouvez-vous améliorer le référencement de mon site existant à Pont-du-Château ?',
             answer:
-              'Absolument. Nous réalisons un audit SEO complet et mettons en œuvre les corrections et optimisations pour améliorer votre positionnement Google.',
+              'Absolument. Nous réalisons un audit SEO complet (technique, on-page, SEO local) et mettons en œuvre les corrections pour améliorer votre positionnement sur Pont-du-Château, Lempdes et l\'agglomération. Résultats visibles en 6 à 12 semaines.',
           },
           {
             question: 'Proposez-vous la gestion des réseaux sociaux pour les entreprises de Pont-du-Château ?',
             answer:
-              'Oui, notre service de community management couvre Facebook, Instagram et LinkedIn. Nous créons les contenus et gérons votre présence sociale.',
+              'Oui, notre service de community management couvre Facebook, Instagram et LinkedIn. Nous créons les contenus, gérons votre présence sociale et pouvons lancer des campagnes publicitaires ciblées sur Pont-du-Château et l\'agglomération clermontoise.',
+          },
+          {
+            question: 'Pont-du-Château est-il bien couvert par votre zone d\'intervention ?',
+            answer:
+              'Oui. Pont-du-Château (63430) fait partie de l\'agglomération Clermont Auvergne Métropole, à moins de 15 km de notre agence à Gerzat. Nous intervenons régulièrement auprès des PME industrielles, des artisans et des commerces de la zone d\'activités de la Plaine et du centre-bourg. Les communes voisines — Lempdes, Aulnat, Gerzat — sont également couvertes.',
+          },
+          {
+            question: 'Pourquoi les entreprises de Pont-du-Château ont-elles intérêt à soigner leur SEO local ?',
+            answer:
+              'Pont-du-Château est un pôle secondaire à l\'est de Clermont-Ferrand avec un tissu d\'entreprises industrielles, artisanales et commerciales dense. La concurrence SEO y est moins intense qu\'en centre-ville : il est souvent possible d\'atteindre le top 3 Google sur "votre activité + Pont-du-Château" en moins de 3 mois, là où il faudrait 6 à 12 mois sur des requêtes clermontoise centrales.',
           },
         ],
       },
     },
+    voisines: [
+      { name: 'Lempdes', slug: 'lempdes' },
+      { name: 'Aulnat', slug: 'aulnat' },
+      { name: 'Gerzat', slug: 'gerzat' },
+      { name: 'Clermont-Ferrand', slug: 'clermont-ferrand' },
+    ],
     subtitle:
-      'Pont-du-Château, commune dynamique de l\'est clermontois : YK Groupe crée votre site internet et pilote votre stratégie digitale pour attirer plus de clients locaux.',
+      'Pont-du-Château (63430), commune dynamique à l\'est de Clermont-Ferrand : YK Groupe crée votre site internet et pilote votre stratégie digitale pour attirer plus de clients locaux.',
     servicesSubheading: 'entreprises de Pont-du-Château',
     servicesDesc:
       'PME industrielles, commerces, artisans : nous créons des sites internet adaptés à chaque secteur d\'activité présent à Pont-du-Château et dans l\'agglomération.',
@@ -1646,12 +1662,12 @@ export const villes: VilleData[] = [
     slug: 'aulnat',
     name: 'Aulnat',
     frontmatter: {
-      title: 'Agence web à Aulnat (63) | YK Groupe',
+      title: 'Agence web Aulnat (63510) — Création site, SEO & Ads | YK Groupe',
       description:
-        'Agence web à Aulnat : site internet, SEO et Google Ads pour les professionnels du 63. Proximité Clermont-Ferrand. Devis gratuit sous 24h.',
+        'Agence web à Aulnat (63510) : création site internet, SEO local et Google Ads pour les entreprises de la zone aéroportuaire, ZI du Brézet et agglomération clermontoise. Devis gratuit sous 24h.',
       canonical: 'https://yk-groupe.com/agence-web-aulnat/',
       ogImage: '/og/default.jpg',
-      keywords: ['agence web Aulnat', 'création site Aulnat 63', 'SEO Aulnat', 'agence digitale 63510'],
+      keywords: ['agence web Aulnat', 'création site Aulnat 63510', 'SEO Aulnat', 'agence digitale zone aéroportuaire clermont', 'site internet ZI Brézet', 'agence web 63510'],
       schema: {
         type: 'Service',
         breadcrumb: [
@@ -1659,36 +1675,52 @@ export const villes: VilleData[] = [
           { name: 'Agence web Aulnat', url: '/agence-web-aulnat/' },
         ],
         service: {
-          name: 'Agence web à Aulnat',
-          description: 'Création de site internet, SEO local et Google Ads pour les professionnels d\'Aulnat et de l\'agglomération clermontoise.',
-          areaServed: ['Aulnat', 'Clermont-Ferrand', 'Puy-de-Dôme', 'Auvergne'],
+          name: 'Agence web à Aulnat (63510)',
+          description: 'Création de site internet, SEO local et Google Ads pour les entreprises d\'Aulnat — zone aéroportuaire, ZI du Brézet et agglomération clermontoise.',
+          areaServed: ['Aulnat', 'Clermont-Ferrand', 'Gerzat', 'Lempdes', 'Cournon-d\'Auvergne', 'Puy-de-Dôme', 'Auvergne'],
         },
         faq: [
           {
             question: 'Pouvez-vous créer un site internet pour une entreprise basée à Aulnat ?',
             answer:
-              'Oui, nous accompagnons les entreprises d\'Aulnat (63510), notamment celles liées aux activités de la zone aéroportuaire et de l\'agglomération clermontoise.',
+              'Oui, nous accompagnons les entreprises d\'Aulnat (63510), notamment celles liées aux activités de la zone aéroportuaire Clermont-Ferrand Auvergne, de la ZI du Brézet et de l\'agglomération clermontoise. Rendez-vous sur place ou en visio selon votre préférence.',
           },
           {
             question: 'Quels secteurs d\'activité servez-vous à Aulnat ?',
             answer:
-              'Transport, logistique, commerce, artisanat, services : nous créons des sites internet adaptés à tous les secteurs présents à Aulnat et dans le 63.',
+              'Transport aérien et logistique, maintenance aéronautique, commerce, artisanat, services aux entreprises : nous créons des sites internet adaptés à chaque secteur présent à Aulnat et dans le 63. Notre connaissance de la ZI du Brézet et de la zone aéroportuaire nous permet de cibler précisément vos prospects locaux.',
           },
           {
             question: 'Le SEO est-il pertinent pour les entreprises d\'Aulnat ?',
             answer:
-              'Absolument. Un bon référencement local vous positionne en tête de Google pour vos mots-clés métier sur Aulnat, Clermont-Ferrand et le Puy-de-Dôme.',
+              'Absolument. Les entreprises basées à Aulnat ont souvent une clientèle dans tout le bassin clermontois. Un bon référencement local vous positionne en tête de Google pour vos mots-clés métier sur Aulnat, Gerzat, Lempdes et Clermont-Ferrand. La concurrence SEO sur Aulnat est moins forte qu\'en centre de Clermont — idéal pour atteindre le top 3 rapidement.',
           },
           {
             question: 'Combien coûte un site internet professionnel à Aulnat ?',
             answer:
-              'Nos sites vitrines démarrent à 590 €. Devis personnalisé gratuit sous 24h pour tout projet, quelle que soit sa taille.',
+              'Nos sites vitrines démarrent à 590 €, les sites e-commerce à 1 900 €. Chaque projet fait l\'objet d\'un devis personnalisé gratuit sous 24h. Le délai de livraison est de 3 à 5 semaines pour un site vitrine standard.',
+          },
+          {
+            question: 'Pourquoi choisir YK Groupe plutôt qu\'une agence de Clermont-Ferrand centre ?',
+            answer:
+              'Basés à Gerzat (2 km d\'Aulnat), nous connaissons parfaitement le tissu économique local : entreprises de la zone aéroportuaire, prestataires ZI du Brézet, artisans et commerces de l\'est clermontois. Proximité, réactivité et tarifs compétitifs — sans les frais d\'une grande agence du centre-ville.',
+          },
+          {
+            question: 'Proposez-vous Google Ads pour les entreprises d\'Aulnat ?',
+            answer:
+              'Oui. Nous créons des campagnes Google Ads Search géolocalisées sur Aulnat, Clermont-Ferrand, Gerzat et Lempdes. Budget à partir de 200 €/mois de publicité. Résultats visibles dès la première semaine, rapport de conversions mensuel inclus.',
           },
         ],
       },
     },
+    voisines: [
+      { name: 'Gerzat', slug: 'gerzat' },
+      { name: 'Lempdes', slug: 'lempdes' },
+      { name: "Cournon-d'Auvergne", slug: 'cournon-dauvergne' },
+      { name: 'Clermont-Ferrand', slug: 'clermont-ferrand' },
+    ],
     subtitle:
-      'Agence web à Aulnat et dans l\'agglomération clermontoise. Sites internet performants, SEO local et Google Ads pour développer votre clientèle dans le Puy-de-Dôme.',
+      'Aulnat (63510), porte d\'entrée de la zone aéroportuaire de Clermont-Ferrand : YK Groupe crée votre site internet et pilote votre SEO pour attirer plus de clients dans l\'agglomération clermontoise.',
     servicesSubheading: 'entreprises d\'Aulnat',
     servicesDesc:
       'Zone d\'activités, commerces, artisans et prestataires de services : nous concevons des sites internet qui génèrent des contacts qualifiés pour les entreprises d\'Aulnat.',
