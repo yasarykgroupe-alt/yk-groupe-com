@@ -267,7 +267,8 @@ export function buildServiceSchema(options: ServiceSchemaOptions) {
     areaServed: options.areaServed ?? YK_AREA_SERVED,
     serviceArea: YK_SERVICE_AREA_GEOSHAPE,
     hoursAvailable: YK_OPENING_HOURS,
-    aggregateRating: aggregateRatingSchema,
+    // aggregateRating retiré : Service n'est pas un type valide pour Review Snippets Google
+    // Le rating est porté par LocalBusiness (via JsonLd.astro) qui, lui, est dans la liste autorisée
     ...(options.url ? { url: options.url } : {}),
     offers: {
       '@type': 'Offer',
