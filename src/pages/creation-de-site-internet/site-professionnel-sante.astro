@@ -1,0 +1,239 @@
+---
+export const prerender = true;
+import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
+import PricingSection from '@components/sections/PricingSection.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import FaqAccordion from '@components/ui/FaqAccordion.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Création site médecin & cabinet santé Clermont-Ferrand | YK',
+  description:
+    "Création site internet médecin, cabinet dentaire, kiné à Clermont-Ferrand. RGPD santé, prise de rendez-vous, SEO local. YK Groupe Auvergne. Dès 590 €.",
+  keywords: [
+    'création site internet médecin clermont ferrand',
+    'site internet cabinet médical auvergne',
+    'création site cabinet dentaire clermont ferrand',
+    'site internet kinésithérapeute auvergne',
+    'site web professionnel santé puy-de-dôme',
+    'agence web cabinet médical clermont ferrand',
+    'site internet ostéopathe auvergne',
+    'création site infirmier clermont ferrand',
+    'site internet cabinet dentaire puy-de-dôme',
+    'référencement médecin clermont ferrand',
+  ],
+  ogImage: '/og/site-vitrine.jpg',
+  noindex: false,
+  schema: {
+    type: 'Service',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Création web', url: '/creation-de-site-internet/' },
+      { name: 'Site professionnel de santé', url: '/creation-de-site-internet/site-professionnel-sante/' },
+    ],
+    service: {
+      name: 'Création site internet professionnel de santé Clermont-Ferrand',
+      description:
+        "Création de sites internet conformes RGPD santé pour médecins, dentistes, kinésithérapeutes, ostéopathes et infirmiers à Clermont-Ferrand et en Auvergne. Prise de rendez-vous, présentation équipe, SEO local.",
+      areaServed: [
+        'Clermont-Ferrand', 'Gerzat', 'Puy-de-Dôme', 'Auvergne',
+        'Aubière', "Cournon-d'Auvergne", 'Riom', 'Issoire',
+        'Chamalières', 'Royat', 'Vichy', 'Thiers',
+      ],
+      hasOfferCatalog: {
+        name: 'Offres site professionnel de santé — Clermont-Ferrand & Auvergne',
+        plans: [
+          {
+            name: 'Essentiel Santé',
+            description:
+              "Site cabinet médical jusqu'à 5 pages : présentation praticiens, horaires, prise de RDV, accès & plan, conforme RGPD santé.",
+            price: 590,
+            features: [
+              "590 € HT",
+              "Présentation praticiens & spécialités",
+              "Horaires & informations pratiques",
+              "Formulaire de contact RGPD",
+              "Intégration agenda (Doctolib link)",
+              "Plan d'accès & transports",
+              "Schema.org MedicalBusiness",
+              "Mobile-first responsive",
+            ],
+          },
+          {
+            name: 'Pro Santé',
+            description:
+              "Site cabinet médical complet : pages par praticien, blog santé, multilangue, SEO avancé, suivi mensuel.",
+            price: 1300,
+            features: [
+              "1 300 € HT",
+              "Tout du plan Essentiel",
+              "Pages individuelles par praticien",
+              "Blog conseils santé",
+              "Multilangue FR/EN (patients étrangers)",
+              "Avis patients automatisés",
+              "Suivi SEO mensuel",
+            ],
+          },
+        ],
+      },
+    },
+    faq: [
+      {
+        question: "Pourquoi un médecin ou dentiste a-t-il besoin d'un site internet à Clermont-Ferrand ?",
+        answer:
+          "68% des patients cherchent leur praticien en ligne avant de prendre rendez-vous. Un site bien référencé vous permet d'apparaître sur Google pour 'médecin généraliste Clermont-Ferrand' ou 'dentiste Aubière', d'afficher vos horaires, vos spécialités et vos secteurs de remboursement — et de recevoir des demandes de rendez-vous qualifiées, sans dépendre uniquement des plateformes comme Doctolib.",
+      },
+      {
+        question: "Est-ce que votre site respecte le RGPD pour les professionnels de santé ?",
+        answer:
+          "Oui. Les sites pour professionnels de santé sont soumis à des obligations RGPD renforcées (données de santé = catégorie sensible). Nous configurons : politique de confidentialité adaptée, pas de tracking tiers sur les pages médicales, formulaire de contact sans données médicales, hébergement en France et consentement explicite si vous collectez des informations de santé. Nous ne collectons pas de données médicales — c'est votre logiciel métier qui s'en charge.",
+      },
+      {
+        question: "Peut-on intégrer Doctolib ou Maiia sur le site ?",
+        answer:
+          "Oui. Nous intégrons un bouton ou un lien direct vers votre agenda Doctolib, Maiia, Clickdoc ou tout autre logiciel de prise de rendez-vous que vous utilisez déjà. Pour les praticiens qui ne souhaitent pas payer les frais Doctolib, nous pouvons créer un formulaire de demande de rendez-vous intégré directement sur votre site — conforme RGPD, sans abonnement mensuel.",
+      },
+      {
+        question: "Comment votre site santé est-il référencé sur Google à Clermont-Ferrand ?",
+        answer:
+          "Nous optimisons chaque page pour les requêtes de vos patients potentiels : '[spécialité] Clermont-Ferrand', '[spécialité] [commune]', 'cabinet [spécialité] Puy-de-Dôme'. Nous configurons le Schema.org MedicalBusiness avec vos spécialités, votre secteur de remboursement et votre zone d'intervention. Votre Google Business Profile est également optimisé pour le Pack Local Maps.",
+      },
+      {
+        question: "Mon cabinet est à Chamalières ou Aubière, pas à Clermont-Ferrand centre. Est-ce un problème ?",
+        answer:
+          "Non, c'est même une opportunité. La concurrence SEO est moins forte dans les communes périphériques. Nous ciblons précisément votre commune (Chamalières, Aubière, Cournon, Royat…) et nous y associons votre spécialité. Des patients qui cherchent 'kinésithérapeute Chamalières' ou 'dentiste Aubière' vous trouveront plus facilement que si vous tentez de concurrencer les grands cabinets du centre de Clermont.",
+      },
+      {
+        question: "Peut-on créer un site pour plusieurs praticiens dans un même cabinet ?",
+        answer:
+          "Oui. Pour les cabinets de groupe ou les maisons de santé pluriprofessionnelles, nous créons une page dédiée par praticien (avec photo, spécialités, formation, secteur de remboursement) ainsi qu'une page d'accueil commune. Chaque praticien peut ainsi être référencé individuellement sur Google tout en partageant l'autorité du domaine du cabinet.",
+      },
+      {
+        question: "Quel délai pour créer le site d'un cabinet médical ou dentaire ?",
+        answer:
+          "Comptez 3 à 4 semaines du brief à la mise en ligne pour un site cabinet médical standard. Ce délai inclut la rédaction ou la vérification des textes (mentions légales spécifiques aux professions de santé), l'intégration des photos, le paramétrage de l'agenda et les tests sur mobile. Pour un cabinet multipraticiens, comptez 1 semaine supplémentaire par praticien supplémentaire.",
+      },
+    ],
+  },
+};
+
+const professions = [
+  { label: 'Médecins généralistes', icon: '🩺' },
+  { label: 'Chirurgiens-dentistes', icon: '🦷' },
+  { label: 'Kinésithérapeutes', icon: '💪' },
+  { label: 'Ostéopathes', icon: '🤲' },
+  { label: 'Infirmiers libéraux', icon: '💊' },
+  { label: 'Orthoptistes & ophtalmos', icon: '👁️' },
+  { label: 'Médecins spécialistes', icon: '🔬' },
+  { label: 'Maisons de santé', icon: '🏥' },
+];
+
+const stats = [
+  { metric: '68%', label: 'des patients cherchent leur praticien en ligne', color: 'var(--yk-accent)' },
+  { metric: 'RGPD', label: 'données santé conformes', color: 'var(--yk-stat-green)' },
+  { metric: '3-4 sem.', label: 'délai moyen de livraison', color: 'var(--yk-stat-violet)' },
+  { metric: 'dès 590€', label: 'site cabinet clé en main', color: 'var(--yk-stat-amber)' },
+];
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Niche santé & médical"
+  title="Site internet médecin<br /><span class='yk-gradient-text'>& cabinet de santé</span>"
+  subtitle="Création de sites internet conformes RGPD pour médecins, dentistes, kinésithérapeutes et cabinets pluriprofessionnels à Clermont-Ferrand et dans le Puy-de-Dôme."
+  trustItems={[
+    { value: 'RGPD', label: 'données santé' },
+    { value: 'RDV', label: 'en ligne intégré' },
+    { value: 'SEO', label: 'local patients' },
+    { value: 'Dès 590€', label: 'clé en main' },
+  ]}
+>
+  <PageIllustration slot="illustration" type="site-vitrine" />
+
+  <!-- Stats -->
+  <section class="bg-yk-bg py-14" aria-label="Chiffres clés santé">
+    <div class="yk-container">
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {stats.map((s, idx) => (
+          <div
+            class="yk-stat-card yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center"
+            data-reveal
+            data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
+          >
+            <p class="text-2xl font-black sm:text-3xl" style={`color: ${s.color}`}>{s.metric}</p>
+            <p class="mt-1 text-sm text-yk-text-muted">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Professions -->
+  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="professions-heading">
+    <div class="yk-container">
+      <div class="mb-14" data-reveal>
+        <p class="yk-section-label mb-4">Votre profession, votre site</p>
+        <h2
+          id="professions-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+        >
+          Un site adapté à<br />
+          <span class="yk-gradient-text">chaque profession de santé</span>
+        </h2>
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
+          Chaque profession de santé a ses propres contraintes réglementaires, ses propres mots-clés patients et ses propres besoins fonctionnels. Nous créons des sites spécifiques à votre métier — pas un modèle générique.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {professions.map((p, idx) => (
+          <div
+            class="flex items-center gap-3 rounded-xl border border-yk-border bg-yk-surface p-4"
+            data-reveal
+            data-reveal-delay={String((idx % 4) + 1) as "1" | "2" | "3" | "4"}
+          >
+            <span class="text-2xl" aria-hidden="true">{p.icon}</span>
+            <span class="text-sm font-semibold text-yk-text">{p.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tarifs -->
+  <PricingSection
+    service="site-vitrine"
+    id="tarifs"
+    heading="Nos offres<br /><span class='text-yk-text-muted'>site professionnel de santé</span>"
+    subheading="Sites médicaux clé en main, livrés en 3-4 semaines. Adaptés aux contraintes réglementaires des professions de santé en Auvergne."
+    note="Tarifs hors taxes. Devis personnalisé gratuit sous 24h selon votre spécialité et vos besoins spécifiques."
+  />
+
+  <!-- FAQ -->
+  <FaqAccordion
+    items={frontmatter.schema.faq ?? []}
+    headingId="faq-sante-heading"
+    heading="Questions fréquentes<br /><span class='yk-gradient-text'>site professionnel de santé</span>"
+  />
+
+  <!-- Maillage interne -->
+  <section class="bg-yk-surface-2 py-12">
+    <div class="yk-container">
+      <p class="mb-4 text-sm font-semibold text-yk-text-muted">En complément pour votre cabinet :</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/creation-de-site-internet/site-vitrine/" class="yk-internal-link">Site vitrine professionnel <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/referencement-seo/" class="yk-internal-link">Référencement SEO local <span aria-hidden="true">→</span></a>
+        <a href="/creation-de-site-internet/site-artisan/" class="yk-internal-link">Site pour artisans <span aria-hidden="true">→</span></a>
+        <a href="/tarifs/" class="yk-internal-link">Nos tarifs <span aria-hidden="true">→</span></a>
+        <a href="/contact/" class="yk-internal-link">Nous contacter <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Un site médical conforme RGPD qui attire de nouveaux patients&nbsp;?"
+    ctaLabel="Devis gratuit sous 24h"
+    ctaHref="/contact/"
+    secondaryCta={{ label: 'Voir nos réalisations', href: '/nos-realisations/' }}
+  />
+</PageLayout>

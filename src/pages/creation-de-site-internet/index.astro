@@ -101,6 +101,27 @@ const services = [
   },
 ];
 
+const niches = [
+  {
+    title: 'Site restaurant & bar',
+    description: 'Menu en ligne, réservation directe, Pack Local Google Maps. Zéro commission sur vos réservations.',
+    href: '/creation-de-site-internet/site-restaurant/',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>`,
+  },
+  {
+    title: 'Site artisan & BTP',
+    description: 'Portfolio avant/après, devis en ligne, certifications RGE affichées. Générez des demandes pendant que vous travaillez.',
+    href: '/creation-de-site-internet/site-artisan/',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>`,
+  },
+  {
+    title: 'Site professionnel de santé',
+    description: 'Médecins, dentistes, kinés : RGPD santé, prise de rendez-vous, SEO patients locaux.',
+    href: '/creation-de-site-internet/site-professionnel-sante/',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>`,
+  },
+];
+
 const whyUs = [
   { label: 'Code 100% sur mesure', detail: 'Zéro template générique, chaque site est conçu pour votre activité et vos clients.' },
   { label: 'Lighthouse 100/100', detail: 'Performance maximale dès la livraison. LCP < 1s, CLS < 0.05, INP < 100ms.' },
@@ -168,6 +189,50 @@ const whyUs = [
             </a>
           ))
         }
+      </div>
+    </div>
+  </section>
+
+  <!-- Sites par secteur -->
+  <section class="bg-yk-bg py-16 lg:py-20" aria-labelledby="niches-heading">
+    <div class="yk-container">
+      <div class="mb-10" data-reveal>
+        <p class="yk-section-label mb-4">Sites par secteur</p>
+        <h2
+          id="niches-heading"
+          class="text-2xl font-extrabold leading-tight tracking-tight text-yk-text md:text-3xl"
+        >
+          Votre secteur, votre site<br />
+          <span class="yk-gradient-text">sur mesure</span>
+        </h2>
+        <p class="mt-4 max-w-xl text-sm leading-relaxed text-yk-text-muted">
+          Des sites spécialisés pour les secteurs à forts enjeux numériques en Auvergne.
+        </p>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-3">
+        {niches.map((n, idx) => (
+          <a
+            href={n.href}
+            class="yk-feature-card yk-card-glow group relative flex flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface p-6"
+            data-reveal
+            data-reveal-delay={String(idx + 1) as "1" | "2" | "3"}
+          >
+            <div
+              class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl"
+              style="background: color-mix(in srgb, var(--yk-accent) 10%, transparent); color: var(--yk-accent); border: 1px solid color-mix(in srgb, var(--yk-accent) 20%, transparent);"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" set:html={n.icon} />
+            </div>
+            <h3 class="text-base font-bold text-yk-text">{n.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-yk-text-muted">{n.description}</p>
+            <span class="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-yk-accent transition-opacity group-hover:opacity-80">
+              En savoir plus
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </span>
+          </a>
+        ))}
       </div>
     </div>
   </section>

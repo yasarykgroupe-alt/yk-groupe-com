@@ -1,0 +1,239 @@
+---
+export const prerender = true;
+import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
+import PricingSection from '@components/sections/PricingSection.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import FaqAccordion from '@components/ui/FaqAccordion.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Création site internet artisan Clermont-Ferrand | YK',
+  description:
+    "Création site internet artisan à Clermont-Ferrand : devis en ligne, portfolio travaux, SEO local BTP. YK Groupe, agence Auvergne. Dès 590 €, devis gratuit sous 24h.",
+  keywords: [
+    'création site internet artisan clermont ferrand',
+    'site internet artisan auvergne',
+    'site web artisan btp clermont ferrand',
+    'création site artisan puy-de-dôme',
+    'agence web artisan auvergne',
+    'site internet plombier clermont ferrand',
+    'site internet électricien auvergne',
+    'site internet menuisier clermont ferrand',
+    'site internet maçon puy-de-dôme',
+    'devis en ligne artisan clermont ferrand',
+  ],
+  ogImage: '/og/site-vitrine.jpg',
+  noindex: false,
+  schema: {
+    type: 'Service',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Création web', url: '/creation-de-site-internet/' },
+      { name: 'Site artisan', url: '/creation-de-site-internet/site-artisan/' },
+    ],
+    service: {
+      name: 'Création site internet artisan Clermont-Ferrand',
+      description:
+        "Création de sites internet sur mesure pour artisans et entreprises du BTP à Clermont-Ferrand et en Auvergne. Portfolio travaux, devis en ligne, certifications RGE, SEO local ciblé zone d'intervention.",
+      areaServed: [
+        'Clermont-Ferrand', 'Gerzat', 'Puy-de-Dôme', 'Auvergne',
+        'Aubière', "Cournon-d'Auvergne", 'Riom', 'Issoire',
+        'Chamalières', 'Royat', 'Thiers', 'Vichy',
+      ],
+      hasOfferCatalog: {
+        name: 'Offres site internet artisan — Clermont-Ferrand & Puy-de-Dôme',
+        plans: [
+          {
+            name: 'Essentiel Artisan',
+            description:
+              "Site artisan jusqu'à 5 pages : présentation activité, portfolio travaux, devis en ligne, SEO zone d'intervention, mobile-first.",
+            price: 590,
+            features: [
+              "590 € HT",
+              "Présentation activité & services",
+              "Portfolio avant/après travaux",
+              "Formulaire devis en ligne",
+              "SEO local zone d'intervention",
+              "Affichage certifications (RGE, Qualibat…)",
+              "Schema.org LocalBusiness",
+              "Mobile-first responsive",
+            ],
+          },
+          {
+            name: 'Pro Artisan',
+            description:
+              "Site artisan complet : pages travaux par type, blog chantiers, avis clients automatisés, Google Ads setup, suivi SEO mensuel.",
+            price: 1300,
+            features: [
+              "1 300 € HT",
+              "Tout du plan Essentiel",
+              "Pages par type de prestation",
+              "Blog chantiers & réalisations",
+              "Collecte automatique avis Google",
+              "Google My Business optimisé",
+              "Suivi SEO mensuel",
+            ],
+          },
+        ],
+      },
+    },
+    faq: [
+      {
+        question: "Pourquoi un artisan a-t-il besoin d'un site internet à Clermont-Ferrand ?",
+        answer:
+          "72% des particuliers cherchent un artisan sur Google avant de contacter quiconque. Sans site, vous dépendez des bouches-à-oreilles et du Bon Coin — deux sources imprévisibles et peu qualifiées. Un site bien référencé sur 'plombier Clermont-Ferrand' ou 'électricien Gerzat' vous génère des demandes de devis régulières sans que vous ayez à les chercher.",
+      },
+      {
+        question: "Peut-on intégrer un formulaire de devis en ligne sur le site d'un artisan ?",
+        answer:
+          "Oui, c'est une fonctionnalité standard dans nos sites artisan. Le formulaire collecte le type de prestation, la description du besoin, la localisation (commune dans le Puy-de-Dôme), les coordonnées et la disponibilité. Vous recevez la demande par email instantanément. Résultat : moins de temps au téléphone, plus de devis qualifiés.",
+      },
+      {
+        question: "Comment afficher mon portfolio de travaux sur mon site ?",
+        answer:
+          "Nous créons une galerie avant/après optimisée pour mobile. Chaque réalisation peut inclure une description du chantier, la localisation (ex. 'rénovation salle de bain — Riom'), le type de prestation et des photos optimisées WebP/AVIF qui chargent en moins d'une seconde. Plus vous avez de réalisations localisées, plus Google vous référence sur les requêtes géographiques de votre zone.",
+      },
+      {
+        question: "Est-ce que les certifications RGE, Qualibat ou Qualipac peuvent figurer sur le site ?",
+        answer:
+          "Oui, et c'est recommandé. Nous affichons vos certifications (RGE, QualiPAC, QualiSol, Qualibat, AISNE…) avec leurs logos officiels dans un bloc dédié, visible dès la page d'accueil. Ces certifications sont également intégrées dans le Schema.org de votre activité pour renforcer votre crédibilité aux yeux de Google.",
+      },
+      {
+        question: "Mon site artisan sera-t-il visible dans toute ma zone d'intervention ?",
+        answer:
+          "Oui. Nous ne ciblons pas seulement Clermont-Ferrand, mais toutes vos communes d'intervention dans le Puy-de-Dôme : Gerzat, Aubière, Cournon, Riom, Issoire, Thiers… Chaque commune cible est mentionnée naturellement dans vos pages de service et dans le Schema.org 'areaServed'. Si vous opérez sur 10 communes, Google sait que vous êtes disponible sur ces 10 communes.",
+      },
+      {
+        question: "Combien de temps faut-il pour créer le site d'un artisan ?",
+        answer:
+          "Comptez 3 à 4 semaines du brief à la mise en ligne pour un site artisan standard. Ce délai inclut le design (aux couleurs de votre entreprise), l'intégration de votre portfolio, le formulaire de devis et les tests sur mobile. Si vous souhaitez ajouter un blog chantiers ou des pages par type de prestation, comptez 1 semaine supplémentaire.",
+      },
+      {
+        question: "Google Ads est-il pertinent pour les artisans en Auvergne ?",
+        answer:
+          "Oui, c'est même l'un des outils les plus rentables pour les artisans locaux. Un plombier, électricien ou menuisier peut cibler les personnes qui cherchent ses services dans un rayon précis autour de Clermont-Ferrand et n'apparaître que pour les requêtes à forte intention d'achat ('plombier urgence Clermont', 'isolation combles Riom'). Avec 300 à 500 €/mois, le retour sur investissement dépasse souvent × 3 dès le deuxième mois.",
+      },
+    ],
+  },
+};
+
+const sectors = [
+  { label: 'Plomberie & chauffage', icon: '🔧' },
+  { label: 'Électricité', icon: '⚡' },
+  { label: 'Menuiserie & charpente', icon: '🪵' },
+  { label: 'Maçonnerie & rénovation', icon: '🧱' },
+  { label: 'Peinture & revêtements', icon: '🎨' },
+  { label: 'Isolation & RGE', icon: '🏠' },
+  { label: 'Couverture & toiture', icon: '🏗️' },
+  { label: 'Paysagisme & entretien', icon: '🌿' },
+];
+
+const stats = [
+  { metric: '72%', label: 'des clients cherchent leur artisan sur Google', color: 'var(--yk-accent)' },
+  { metric: '× 3', label: 'ROI moyen Google Ads artisan local', color: 'var(--yk-stat-green)' },
+  { metric: '3-4 sem.', label: 'délai moyen de livraison', color: 'var(--yk-stat-violet)' },
+  { metric: 'dès 590€', label: 'site artisan clé en main', color: 'var(--yk-stat-amber)' },
+];
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Niche artisanat & BTP"
+  title="Site internet artisan<br /><span class='yk-gradient-text'>Clermont-Ferrand</span>"
+  subtitle="Création de sites internet sur mesure pour artisans et entreprises BTP en Auvergne. Portfolio travaux, devis en ligne, certifications RGE, SEO sur toute votre zone d'intervention."
+  trustItems={[
+    { value: 'Devis', label: 'en ligne 24h/24' },
+    { value: 'Portfolio', label: 'avant/après' },
+    { value: 'RGE', label: 'certifications affichées' },
+    { value: 'Dès 590€', label: 'clé en main' },
+  ]}
+>
+  <PageIllustration slot="illustration" type="site-vitrine" />
+
+  <!-- Stats -->
+  <section class="bg-yk-bg py-14" aria-label="Chiffres clés artisanat">
+    <div class="yk-container">
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {stats.map((s, idx) => (
+          <div
+            class="yk-stat-card yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center"
+            data-reveal
+            data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
+          >
+            <p class="text-2xl font-black sm:text-3xl" style={`color: ${s.color}`}>{s.metric}</p>
+            <p class="mt-1 text-sm text-yk-text-muted">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Secteurs artisanaux -->
+  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="sectors-heading">
+    <div class="yk-container">
+      <div class="mb-14" data-reveal>
+        <p class="yk-section-label mb-4">Votre métier, votre site</p>
+        <h2
+          id="sectors-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+        >
+          Un site pour chaque<br />
+          <span class="yk-gradient-text">métier du bâtiment</span>
+        </h2>
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
+          Que vous soyez plombier, électricien ou paysagiste, votre site est conçu pour votre métier : les bons mots-clés, les bonnes pages, les bonnes certifications affichées. Pas un template générique.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {sectors.map((s, idx) => (
+          <div
+            class="flex items-center gap-3 rounded-xl border border-yk-border bg-yk-surface p-4"
+            data-reveal
+            data-reveal-delay={String((idx % 4) + 1) as "1" | "2" | "3" | "4"}
+          >
+            <span class="text-2xl" aria-hidden="true">{s.icon}</span>
+            <span class="text-sm font-semibold text-yk-text">{s.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tarifs -->
+  <PricingSection
+    service="site-vitrine"
+    id="tarifs"
+    heading="Nos offres<br /><span class='text-yk-text-muted'>site artisan</span>"
+    subheading="Sites artisan clé en main, livrés en 3-4 semaines. Adaptés aux indépendants et aux entreprises artisanales du Puy-de-Dôme."
+    note="Tarifs hors taxes. Devis personnalisé gratuit sous 24h selon votre métier et vos besoins spécifiques."
+  />
+
+  <!-- FAQ -->
+  <FaqAccordion
+    items={frontmatter.schema.faq ?? []}
+    headingId="faq-artisan-heading"
+    heading="Questions fréquentes<br /><span class='yk-gradient-text'>site internet artisan</span>"
+  />
+
+  <!-- Maillage interne -->
+  <section class="bg-yk-surface-2 py-12">
+    <div class="yk-container">
+      <p class="mb-4 text-sm font-semibold text-yk-text-muted">En complément pour votre activité :</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/creation-de-site-internet/site-vitrine/" class="yk-internal-link">Site vitrine professionnel <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/referencement-seo/" class="yk-internal-link">Référencement SEO local <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/google-ads/" class="yk-internal-link">Google Ads artisan <span aria-hidden="true">→</span></a>
+        <a href="/tarifs/" class="yk-internal-link">Nos tarifs <span aria-hidden="true">→</span></a>
+        <a href="/nos-realisations/" class="yk-internal-link">Nos réalisations <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Un site artisan qui génère des devis pendant que vous travaillez&nbsp;?"
+    ctaLabel="Devis gratuit sous 24h"
+    ctaHref="/contact/"
+    secondaryCta={{ label: 'Estimer mon projet', href: '/estimer-mon-projet/' }}
+  />
+</PageLayout>
