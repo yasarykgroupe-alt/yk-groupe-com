@@ -266,9 +266,8 @@ export function buildServiceSchema(options: ServiceSchemaOptions) {
     provider: { '@id': `${SITE_URL}/#organization` },
     areaServed: options.areaServed ?? YK_AREA_SERVED,
     serviceArea: YK_SERVICE_AREA_GEOSHAPE,
-    hoursAvailable: YK_OPENING_HOURS,
-    // aggregateRating retiré : Service n'est pas un type valide pour Review Snippets Google
-    // Le rating est porté par LocalBusiness (via JsonLd.astro) qui, lui, est dans la liste autorisée
+    // hoursAvailable retiré : propriété valide uniquement sur ContactPoint/LocationFeatureSpecification,
+    // pas sur Service → erreur GSC "Type d'objet non valide pour le champ <parent_node>"
     ...(options.url ? { url: options.url } : {}),
     offers: {
       '@type': 'Offer',
