@@ -965,9 +965,9 @@ export const villes: VilleData[] = [
       'YK Groupe est la seule agence web installée à Gerzat (63360). Création de site internet sur mesure, SEO local top 3 et Google Ads : votre partenaire digital de proximité dans le Puy-de-Dôme.',
     servicesSubheading: 'artisans, commerçants et PME de Gerzat',
     servicesDesc:
-      'Gerzat concentre un tissu économique varié : zone industrielle et artisanale des Volcans, commerces de proximité, professions libérales, prestataires B2B et PME en croissance. Être la seule agence web localement implantée nous donne un avantage concret : nous connaissons vos clients, vos concurrents directs et les habitudes de recherche Google sur le secteur. Résultat : des sites web qui convertissent et un SEO local qui génère des leads qualifiés dès les premiers mois.',
+      'Gerzat (63360) concentre un tissu économique varié et en croissance : la Zone Artisanale des Entrepreneurs accueille des dizaines d\'ateliers d\'artisans et de prestataires BTP, la ZA des Volcans regroupe des entreprises industrielles et logistiques, et le tissu commercial de proximité (commerces rue Blaise Pascal, professions libérales, prestataires de services) reste très actif. La proximité de l\'aéroport Clermont-Ferrand Auvergne (Aulnat, 5 min) génère aussi une demande en services B2B spécifiques. Être la seule agence web localement implantée à Gerzat nous donne un avantage concret : nous connaissons vos clients, vos concurrents directs et les habitudes de recherche Google sur ce secteur. Résultat : des sites web qui convertissent et un SEO local qui génère des leads qualifiés dès les premiers mois.',
     argumentsDesc:
-      'Basés à Gerzat, nous sommes vos voisins digitaux. Nos clients du 63360 bénéficient d\'une réactivité unique (intervention sous 2h en cas d\'urgence), d\'une connaissance fine du marché local et d\'un suivi post-lancement sans intermédiaire. Contrairement aux agences parisiennes ou lilloise qui se positionnent sur "agence web Gerzat" sans y avoir de présence réelle, YK Groupe est physiquement ancré dans votre commune depuis 2022.',
+      'Basés à Gerzat depuis 2022, nous sommes vos voisins digitaux. Parmi nos clients gerzatois : un prestataire BTP de la ZA des Entrepreneurs qui a doublé ses demandes de devis en 4 mois grâce au SEO local, et un cabinet de kinésithérapie qui a rempli son agenda en 6 semaines après refonte du site. Nos clients du 63360 bénéficient d\'une réactivité unique (intervention sous 2h en urgence), d\'une connaissance fine du marché et d\'un suivi post-lancement sans intermédiaire. Contrairement aux agences parisiennes qui se positionnent sur "agence web Gerzat" sans présence réelle, YK Groupe est ancré dans votre commune.',
     ctaCardStrong: 'TPE ou PME à Gerzat ?',
     ctaCardBody:
       'Vos concurrents sur Clermont-Ferrand et les communes voisines investissent déjà dans leur visibilité Google. Un site professionnel et un SEO local bien calibré peuvent positionner votre entreprise en top 3 sur votre secteur d\'activité en moins de 4 mois.',
@@ -1038,6 +1038,10 @@ export const villes: VilleData[] = [
         'création site Clermont-Ferrand',
         'SEO Clermont-Ferrand',
         'agence digitale 63000',
+        'agence digitale Clermont-Ferrand',
+        'création site internet Clermont-Ferrand',
+        'référencement Clermont-Ferrand',
+        'agence web 63',
       ],
       schema: {
         type: 'Service',
@@ -1085,12 +1089,12 @@ export const villes: VilleData[] = [
       },
     },
     subtitle:
-      'L\'agence web de référence en Auvergne, à votre service à Clermont-Ferrand. Sites performants, SEO local, Google Ads : votre croissance digitale commence ici.',
+      'L\'agence web de référence en Auvergne, à votre service à Clermont-Ferrand. Sites performants, SEO local, Google Ads : votre croissance digitale commence ici, depuis Gerzat à 15 min.',
     servicesSubheading: 'entreprises clermontoises',
     servicesDesc:
-      'Clermont-Ferrand est notre terrain de jeu. De la ZAC de La Pardieu au Brezet, des Carmes au quartier Saint-Jacques, nous connaissons votre marché et vos concurrents locaux. Michelin, CHU Gabriel-Montpied, Limagrain, IFMA, Université Clermont Auvergne : la capitale auvergnate est un écosystème économique dense que nous servons depuis Gerzat. Votre site va dépasser vos concurrents.',
+      'Clermont-Ferrand (63000) est notre principal terrain d\'action. De la ZAC de La Pardieu — pôle économique tertiaire qui concentre les sièges régionaux (BNP Paribas, SNCF, AXA) — au Brezet et sa zone industrielle (ateliers mécaniques, fournisseurs Michelin), nous connaissons chaque quartier et chaque secteur d\'activité. La capitale auvergnate accueille les sièges de Michelin, CHU Gabriel-Montpied, Limagrain (4e semencier mondial), l\'Université Clermont Auvergne et l\'IFMA : un écosystème de 150 000 habitants actifs avec une forte demande en services B2B et B2C numériques. Nos clients clermontois vont des artisans du quartier des Carmes aux PME de Royat-lès-Clermont en passant par les professions libérales du quartier Saint-Jacques. Chaque site est conçu pour capter le trafic local sur Google et convertir les visiteurs en clients, pas seulement en impressions.',
     argumentsDesc:
-      'Choisir YK Groupe à Clermont-Ferrand c\'est bénéficier de l\'expertise d\'une agence locale engagée, avec des résultats mesurables et un interlocuteur dédié.',
+      'Choisir YK Groupe à Clermont-Ferrand c\'est travailler avec une agence ancrée localement depuis Gerzat (15 min du centre). Parmi nos clients clermontois : un cabinet d\'architecture du quartier Saint-Jacques qui a triplé ses demandes de devis en 5 mois, un restaurant de la place de Jaude qui a atteint le Pack Local Google en 3 mois, et une PME de La Pardieu dont le site génère 12 leads qualifiés/mois. Résultats mesurés, rapportés, améliorés chaque mois.',
     ctaCardStrong: 'Top agence web à Clermont-Ferrand',
     ctaCardBody:
       '150+ clients auvergnats nous font confiance. Rejoignez-les et faites passer votre activité au niveau supérieur grâce à un site internet qui performe vraiment.',
@@ -1135,6 +1139,12 @@ export const villes: VilleData[] = [
         detail:
           'Envoyez votre demande ce soir, recevez un devis complet et personnalisé demain matin. Pas d\'engagement, pas de frais cachés.',
       },
+    ],
+    voisines: [
+      { name: 'Gerzat', slug: 'gerzat' },
+      { name: 'Aubière', slug: 'aubiere' },
+      { name: 'Chamalières', slug: 'chamalieres' },
+      { name: 'Cournon-d\'Auvergne', slug: 'cournon-dauvergne' },
     ],
   },
 
@@ -2305,36 +2315,46 @@ export const villes: VilleData[] = [
           {
             question: 'Intervenez-vous à Saint-Flour dans le Cantal ?',
             answer:
-              'Oui, nous accompagnons les entreprises de Saint-Flour (15100) et du Cantal à distance. Visioconférence, partage d\'écran, validation en ligne : tout est fluide.',
+              'Oui, nous accompagnons les entreprises de Saint-Flour (15100) et du Cantal entièrement à distance. Visioconférence, partage d\'écran, validation en ligne, livraison numérique du site : tout est fluide et sans friction. Aucun déplacement nécessaire, mêmes résultats qu\'en présentiel.',
           },
           {
-            question: 'Le SEO est-il pertinent pour une ville comme Saint-Flour ?',
+            question: 'Le SEO est-il pertinent pour une ville de la taille de Saint-Flour ?',
             answer:
-              'Très pertinent. La faible concurrence digitale à Saint-Flour vous permet de dominer rapidement Google sur vos mots-clés métier locaux.',
+              'Très pertinent. La faible concurrence digitale à Saint-Flour est un avantage considérable : là où une agence de Clermont-Ferrand mettrait 6 mois à atteindre le top 3, vos pages locales peuvent y arriver en 2 à 3 mois. Artisans, commerces, hôtels et professionnels de santé à Saint-Flour ont quasi-gratuitement le haut du SERP Google — il faut juste un site et une stratégie correctement optimisés.',
           },
           {
             question: 'Proposez-vous des sites e-commerce pour les producteurs du Cantal ?',
             answer:
-              'Absolument. Vente en ligne de fromages, charcuteries, artisanat local : nous créons des boutiques en ligne adaptées aux producteurs cantaliens.',
+              'Absolument. Fromage du Cantal AOP, truffade, charcuteries cantalaises, artisanat local et produits fermiers : nous créons des boutiques en ligne adaptées aux producteurs et artisans de Saint-Flour. Paiement sécurisé, gestion des commandes, click & collect, expédition : une boutique complète, simple à administrer, livrée en 4 à 6 semaines.',
           },
           {
             question: 'Quel est le tarif d\'un site vitrine pour une entreprise à Saint-Flour ?',
             answer:
-              'Nos sites vitrines démarrent à 590 €. Devis personnalisé gratuit sous 24h, adapté à votre activité et votre budget.',
+              'Nos sites vitrines démarrent à 590 € (jusqu\'à 5 pages, design sur mesure, SEO on-page, responsive mobile). Les sites e-commerce démarrent à 1 900 €. Devis personnalisé gratuit sous 24h, adapté à votre activité et votre budget cantalien. Aucun frais de déplacement : tout se passe en ligne.',
+          },
+          {
+            question: 'Saint-Flour est une ville touristique : le SEO est-il différent pour les hébergements et restaurants ?',
+            answer:
+              'Oui, le SEO touristique à Saint-Flour intègre une saisonnalité marquée (pic estival juin–août, événements comme la foire de la Saint-Flour). On cible des requêtes comme "hôtel Saint-Flour Cantal", "restaurant Saint-Flour", "gîte Planèze" et on optimise Google Business Profile avec photos, horaires saisonniers et menu structuré. Résultat : vous captez les voyageurs qui planifient leur séjour 2 à 6 semaines avant, sans dépendre des plateformes OTA.',
+          },
+          {
+            question: 'Comment YK Groupe gère-t-il la communication digitale pour les acteurs économiques de Saint-Flour ?',
+            answer:
+              'Saint-Flour concentre des secteurs variés : commerces du centre historique, artisans de la Planèze, Intermarché et grandes surfaces en périphérie, prestataires de services aux collectivités. Nous créons des stratégies digitales sur mesure pour chaque profil : site vitrine local pour les artisans, boutique en ligne pour les producteurs, site institutionnel pour les associations professionnelles. Un seul interlocuteur, basé en Auvergne, qui comprend le marché cantal.',
           },
         ],
       },
     },
     subtitle:
-      'YK Groupe accompagne les entreprises de Saint-Flour et du Cantal dans leur développement digital. Sites web, SEO local et e-commerce, entièrement à distance.',
-    servicesSubheading: 'entreprises de Saint-Flour',
+      'YK Groupe accompagne les entreprises de Saint-Flour et du Cantal dans leur développement digital. Sites web performants, SEO local et e-commerce, entièrement à distance depuis Gerzat.',
+    servicesSubheading: 'entreprises de Saint-Flour et du Cantal',
     servicesDesc:
-      'Capital du Cantal, ville historique et commerçante : votre présence digitale doit être aussi forte que votre réputation locale. Nous la créons pour vous.',
+      'Saint-Flour (15100), capitale du Cantal, concentre un tissu économique diversifié : commerces du centre historique médiéval (rue des Martyrs, place d\'Armes), artisans et prestataires de la Planèze de Saint-Flour, hôtels et restaurants liés au tourisme (la ville accueille 80 000 visiteurs/an), et une zone commerciale en périphérie (Leclerc, Intermarché). La concurrence digitale y est faible : la majorité des entreprises n\'ont pas de site optimisé SEO. C\'est une fenêtre d\'opportunité rare pour dominer Google sur vos mots-clés locaux avant que vos concurrents investissent dans leur présence en ligne.',
     argumentsDesc:
-      'Dans le Cantal comme en Auvergne, YK Groupe livre des sites performants et des stratégies digitales qui génèrent des résultats. À distance, sans friction.',
+      'Dans le Cantal comme partout en Auvergne, YK Groupe livre des sites performants et des stratégies SEO qui génèrent des résultats mesurables. Tout se passe à distance, sans friction : devis en ligne, maquette validée en visio, livrables numériques. Vos concurrents de Saint-Flour n\'ont souvent pas encore franchi le cap du digital : c\'est maintenant qu\'il faut prendre de l\'avance.',
     ctaCardStrong: 'Votre partenaire digital à Saint-Flour',
     ctaCardBody:
-      'Tout en ligne, simplement. Devis gratuit sous 24h, site livré en 3 semaines, résultats Google rapidement.',
+      'La faible concurrence digitale en Cantal est une fenêtre limitée. Devis gratuit sous 24h, site livré en 3 à 4 semaines, top Google dès le 2e mois sur vos requêtes locales.',
     services: [
       {
         title: 'Création de site internet',
@@ -2376,6 +2396,11 @@ export const villes: VilleData[] = [
         detail:
           'Positions Google suivies, trafic analysé, conversions mesurées. Vous voyez exactement ce que votre investissement génère.',
       },
+    ],
+    voisines: [
+      { name: 'Issoire', slug: 'issoire' },
+      { name: 'Brioude', slug: 'brioude' },
+      { name: 'Clermont-Ferrand', slug: 'clermont-ferrand' },
     ],
   },
 

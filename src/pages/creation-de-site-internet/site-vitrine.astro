@@ -361,6 +361,90 @@ const included = [
     </div>
   </section>
 
+  <!-- Comparatif vitrine vs e-commerce -->
+  <section class="bg-yk-bg py-20 lg:py-24" aria-labelledby="compare-heading">
+    <div class="yk-container">
+      <div class="mb-12" data-reveal>
+        <p class="yk-section-label mb-4">Aide au choix</p>
+        <h2 id="compare-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+          Site vitrine ou e-commerce ?<br />
+          <span class="yk-gradient-text">Ce qui change vraiment</span>
+        </h2>
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
+          La question revient souvent chez nos clients à Clermont-Ferrand. Voici une comparaison honnête pour choisir la solution adaptée à votre activité et votre budget en Auvergne.
+        </p>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2">
+        <!-- Site vitrine -->
+        <div class="rounded-2xl border-2 border-yk-accent/40 bg-yk-surface p-6 lg:p-8" data-reveal data-reveal-delay="1">
+          <div class="mb-5 flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl" style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--yk-accent) 25%, transparent);">
+              <svg class="h-5 w-5 text-yk-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            </div>
+            <div>
+              <span class="rounded-full px-2 py-0.5 text-[10px] font-bold" style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent);">Recommandé</span>
+              <h3 class="text-base font-bold text-yk-text">Site vitrine</h3>
+            </div>
+          </div>
+          <ul class="space-y-3">
+            {[
+              { label: 'Objectif', value: 'Présenter, informer, générer des appels et devis' },
+              { label: 'Prix de départ', value: 'À partir de 590 € HT' },
+              { label: 'Délai de livraison', value: '3 à 4 semaines' },
+              { label: 'Gestion au quotidien', value: 'Simple — peu de mises à jour nécessaires' },
+              { label: 'Idéal pour', value: 'Artisans, professions libérales, services, restaurants' },
+              { label: 'SEO cible', value: 'Local et géolocalisé — "votre métier + ville"' },
+            ].map((row) => (
+              <li class="flex flex-col gap-0.5 border-b border-yk-border pb-3 last:border-0 last:pb-0">
+                <span class="text-[10px] font-bold uppercase tracking-wide text-yk-text-muted">{row.label}</span>
+                <span class="text-sm font-semibold text-yk-text">{row.value}</span>
+              </li>
+            ))}
+          </ul>
+          <a href="/contact/" class="yk-btn-primary mt-6 flex w-full items-center justify-center gap-2 text-sm">
+            Devis site vitrine gratuit
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- Site e-commerce -->
+        <div class="rounded-2xl border border-yk-border bg-yk-surface-2 p-6 lg:p-8" data-reveal data-reveal-delay="2">
+          <div class="mb-5 flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl" style="background: color-mix(in srgb, var(--yk-stat-violet) 12%, transparent); border: 1px solid color-mix(in srgb, var(--yk-stat-violet) 25%, transparent);">
+              <svg class="h-5 w-5" style="color: var(--yk-stat-violet);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-yk-text">Site e-commerce</h3>
+          </div>
+          <ul class="space-y-3">
+            {[
+              { label: 'Objectif', value: 'Vendre des produits ou services en ligne avec paiement' },
+              { label: 'Prix de départ', value: 'À partir de 1 900 € HT' },
+              { label: 'Délai de livraison', value: '4 à 6 semaines' },
+              { label: 'Gestion au quotidien', value: 'Active — catalogue, stocks, commandes, livraison' },
+              { label: 'Idéal pour', value: 'Boutiques, producteurs, grossistes, marketplaces' },
+              { label: 'SEO cible', value: 'Local + national + pages produits optimisées' },
+            ].map((row) => (
+              <li class="flex flex-col gap-0.5 border-b border-yk-border pb-3 last:border-0 last:pb-0">
+                <span class="text-[10px] font-bold uppercase tracking-wide text-yk-text-muted">{row.label}</span>
+                <span class="text-sm font-semibold text-yk-text">{row.value}</span>
+              </li>
+            ))}
+          </ul>
+          <a href="/creation-de-site-internet/site-e-commerce/" class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl border border-yk-border bg-yk-surface px-5 py-3 text-sm font-semibold text-yk-text transition-colors hover:border-yk-accent/30 hover:text-yk-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent">
+            En savoir plus sur l'e-commerce
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <p class="mt-6 text-center text-sm text-yk-text-muted">
+        Pas sûr de ce qu'il vous faut ?{' '}
+        <a href="/estimer-mon-projet/" class="font-semibold text-yk-accent hover:underline">Utilisez notre estimateur interactif →</a>
+      </p>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <FaqAccordion
     items={frontmatter.schema.faq ?? []}

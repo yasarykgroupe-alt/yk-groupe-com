@@ -10,7 +10,7 @@ import type { SeoFrontmatter } from '@lib/seo';
 const frontmatter: SeoFrontmatter = {
   title: 'Agence SEO Clermont-Ferrand : Référencement | YK Groupe',
   description:
-    "Agence SEO Clermont-Ferrand : référencement local, audit gratuit. Top 3 Google pour TPE/PME d'Auvergne. Résultats mesurés et garantis.",
+    "Agence SEO Clermont-Ferrand : artisans, BTP, restaurants, professions de santé. Référencement local, audit gratuit, top 3 Google. Résultats mesurés.",
   keywords: [
     'agence SEO Clermont-Ferrand',
     'référencement SEO Clermont-Ferrand',
@@ -121,6 +121,22 @@ const frontmatter: SeoFrontmatter = {
         question: 'Combien coûte une prestation SEO par mois à Clermont-Ferrand ?',
         answer: 'Nos forfaits SEO mensuels s\'adaptent à la taille de votre site et à vos objectifs. Le plan Essentiel démarre à 190 €/mois (5 mots-clés ciblés, audit + optimisation on-page), le plan Pro à 390 €/mois (15 mots-clés, link building, 4 contenus/mois) et le plan Autorité à 690 €/mois (30 mots-clés, RP digitale, 8 contenus/mois). Tous sans engagement. Pour les projets plus ambitieux (multi-sites, SEO national), le budget est établi sur devis. Audit gratuit sans engagement pour obtenir une estimation précise.',
       },
+      {
+        question: 'Le SEO est-il adapté pour un artisan du Puy-de-Dôme (plombier, électricien, menuisier) ?',
+        answer: 'Oui, et c\'est l\'un des secteurs où le ROI SEO est le plus rapide. Un plombier ou un électricien en top 3 Google sur "plombier urgence Clermont-Ferrand" reçoit des appels directs sans payer Google Ads à chaque clic. On cible les requêtes à forte intention ("dépannage", "urgent", "devis gratuit") pour que votre téléphone sonne dès le 2e ou 3e mois. La concurrence digitale des artisans en Auvergne reste faible comparée à l\'Île-de-France : c\'est le moment d\'occuper le terrain.',
+      },
+      {
+        question: 'Comment le SEO aide-t-il les entreprises du BTP à Clermont-Ferrand ?',
+        answer: 'Maçons, couvreurs, charpentiers et peintres trouvent dans le SEO local un levier puissant : vos clients cherchent d\'abord en ligne avant d\'appeler ("entreprise de peinture Clermont", "couvreur Riom", "maçon Issoire 63"). Une page bien positionnée génère des demandes de devis qualifiées, souvent pour des chantiers à 5 000–50 000 €, sans budget publicitaire récurrent. On crée des pages locales pour chaque commune de votre zone de chalandise en Auvergne et on optimise votre fiche Google Business Profile pour apparaître dans le Pack Local.',
+      },
+      {
+        question: 'Le référencement SEO est-il efficace pour un restaurant à Clermont-Ferrand ?',
+        answer: 'Absolument. Les recherches de restauration comptent parmi les plus géolocalisées du web ("restaurant Clermont-Ferrand", "restaurant ouvert dimanche Aubière", "meilleur bistrot Issoire"). Une présence en top 3 Google + Pack Local peut représenter jusqu\'à ×2,5 de réservations sans publicité payante. On optimise votre fiche Google Business Profile (photos de plats, horaires exacts, menu structuré), vos pages web locales et votre stratégie de collecte d\'avis authentiques. Résultats visibles dès le 2e mois.',
+      },
+      {
+        question: 'Professionnels de santé à Clermont-Ferrand : pourquoi investir dans le SEO local ?',
+        answer: 'Médecins, kinésithérapeutes, dentistes et infirmiers font face à une demande de patients en ligne croissante. Être visible sur "kiné Aubière", "dentiste Clermont-Ferrand acceptant nouveaux patients" ou "médecin généraliste Gerzat" multiplie les prises de rendez-vous sans passer par des plateformes tierces. On respecte les contraintes réglementaires des professions de santé tout en maximisant votre visibilité sur les requêtes locales à fort volume en Auvergne.',
+      },
     ],
   },
 };
@@ -164,6 +180,7 @@ const process = [
   { step: '02', title: 'Stratégie de mots-clés', text: 'On identifie les requêtes à fort potentiel pour votre activité à Clermont-Ferrand et en Auvergne.' },
   { step: '03', title: 'Optimisations techniques + contenu', text: 'On implémente les corrections techniques et on produit le contenu optimisé pour vos cibles.' },
   { step: '04', title: 'Suivi mensuel & rapports', text: "Rapport de positionnement clair chaque mois avec l'évolution de vos classements et du trafic organique." },
+  { step: '05', title: 'Link building & accélération', text: 'Après les premières positions conquises, on accélère avec le netlinking local : mentions dans la presse auvergnate, annuaires sectoriels, citations NAP pour consolider votre autorité de domaine.' },
 ];
 ---
 
@@ -285,6 +302,43 @@ const process = [
               </div>
             </div>
             <p class="mt-4 text-center text-sm font-black" style={`color: ${c.color};`}><span aria-hidden="true">↗</span> {c.stat}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Secteurs cibles -->
+  <section class="bg-yk-surface-2 py-20 lg:py-24" aria-labelledby="secteurs-heading">
+    <div class="yk-container">
+      <div class="mb-12" data-reveal>
+        <p class="yk-section-label mb-4">Tous secteurs</p>
+        <h2 id="secteurs-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+          SEO Clermont-Ferrand :<br />
+          <span class="yk-gradient-text">artisans, BTP, restos, santé</span>
+        </h2>
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
+          Chaque secteur a ses requêtes, sa concurrence et son timing SEO spécifique. YK Groupe maîtrise les stratégies de référencement pour les profils les plus fréquents en Auvergne.
+        </p>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { title: 'Artisans & services', examples: 'Plombier, électricien, menuisier, peintre', kw: '"plombier Clermont-Ferrand"', result: 'Appels entrants dès le 3e mois', color: 'var(--yk-accent)' },
+          { title: 'BTP & rénovation', examples: 'Maçon, couvreur, charpentier, carreleur', kw: '"ravalement façade Riom"', result: 'Devis qualifiés sans publicité', color: 'var(--yk-stat-violet)' },
+          { title: 'Restauration & hôtellerie', examples: 'Restaurant, café, traiteur, hôtel', kw: '"restaurant ouvert dimanche Clermont"', result: '×2,5 réservations en ligne', color: 'var(--yk-stat-amber)' },
+          { title: 'Santé & bien-être', examples: 'Kiné, médecin, dentiste, ostéopathe', kw: '"kiné Aubière nouveaux patients"', result: 'Nouveaux patients sans plateforme', color: 'var(--yk-stat-green)' },
+        ].map((s, idx) => (
+          <div class="yk-feature-card rounded-xl border border-yk-border bg-yk-surface p-5" data-reveal data-reveal-delay={String((idx % 4) + 1) as "1" | "2" | "3" | "4"}>
+            <p class="text-sm font-bold text-yk-text">{s.title}</p>
+            <p class="mt-1 text-xs text-yk-text-muted">{s.examples}</p>
+            <div class="mt-4 rounded-lg bg-yk-surface-2 p-3">
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-yk-text-muted">Requête cible</p>
+              <p class="mt-0.5 text-xs font-semibold" style={`color: ${s.color};`}>{s.kw}</p>
+            </div>
+            <div class="mt-3 flex items-center gap-2">
+              <svg class="h-3.5 w-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style={`color: ${s.color};`}><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <p class="text-xs font-semibold text-yk-text">{s.result}</p>
+            </div>
           </div>
         ))}
       </div>
