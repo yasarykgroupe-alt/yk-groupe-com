@@ -121,34 +121,57 @@ async function fetchSitemap() {
   return urls;
 }
 
+/** Décodage des HTML entities courantes dans les attributs HTML */
+function decodeHtmlEntities(str) {
+  return str
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;/g, "'")
+    .replace(/&#39;/g, "'")
+    .replace(/&#039;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&apos;/g, "'")
+    .replace(/&#x2014;/g, '—')
+    .replace(/&#8212;/g, '—');
+}
+
 // ─── 2. Extraction KW par page ────────────────────────────────────────
 async function extractKeywords(url) {
   try {
     const res = await fetch(url, { headers: { 'User-Agent': REALISTIC_UA } });
     if (!res.ok) return [];
     const html = await res.text();
-    const keywords = new Set();
 
-    // Meta keywords (frontmatter Astro inject)
+    // PRIORITÉ 1 : meta keywords (KW propres choisis par YK dans le frontmatter Astro).
+    // Format : <meta name="keywords" content="kw1, kw2, kw3, ...">
     const metaKw = html.match(/<meta\s+name=["']keywords["']\s+content=["']([^"']+)["']/i);
     if (metaKw) {
-      metaKw[1].split(',').map(k => k.trim()).filter(Boolean).forEach(k => keywords.add(k));
-    }
-
-    // Titre principal (avant le séparateur " | " ou " — " ou " - ")
-    const title = html.match(/<title>([^<]+)<\/title>/i);
-    if (title) {
-      const mainTitle = title[1]
-        .split(/[|—–-]\s*YK/i)[0]
-        .replace(/\s+/g, ' ')
-        .trim();
-      if (mainTitle && mainTitle.length > 3 && mainTitle.length < 80) {
-        keywords.add(mainTitle);
+      const decoded = decodeHtmlEntities(metaKw[1]);
+      const kws = decoded
+        .split(',')
+        .map(k => k.trim())
+        .filter(k => k.length > 3 && k.length < 60); // filtrer KW vides ou trop longs
+      if (kws.length > 0) {
+        // On garde les 2 premiers (primaire + secondaire) — c'est suffisant pour
+        // mesurer la couverture SEO de chaque page sans saturer Google.fr de requêtes
+        return kws.slice(0, 2);
       }
     }
 
-    // Top 5 KW par page (les meta keywords sont déjà priorisés)
-    return Array.from(keywords).slice(0, 5);
+    // FALLBACK : titre nettoyé (suffixes site retirés)
+    const title = html.match(/<title>([^<]+)<\/title>/i);
+    if (title) {
+      const cleaned = decodeHtmlEntities(title[1])
+        .replace(/\s*\|\s*YK[\s\w]*$/i, '')        // retire " | YK" / " | YK Groupe"
+        .split(/\s+[—–-]\s+/)[0]                    // tronque au 1er séparateur " — "
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (cleaned.length > 3 && cleaned.length < 80) return [cleaned];
+    }
+
+    return [];
   } catch (e) {
     log('⚠️ ', `Erreur extract KW ${url} : ${e.message}`);
     return [];
