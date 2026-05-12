@@ -1,0 +1,221 @@
+---
+export const prerender = true;
+import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import FaqAccordion from '@components/ui/FaqAccordion.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Expert Facebook Ads Clermont-Ferrand : ROI mesurable | YK',
+  description:
+    "Expert Facebook Ads Clermont-Ferrand : campagnes locales, ciblage précis, formats variés, suivi ROI. Setup, créas, tracking Meta Pixel. Budget dès 300€/mois. Devis gratuit 24h.",
+  keywords: [
+    'expert facebook ads clermont',
+    'facebook ads clermont-ferrand',
+    'agence facebook ads auvergne',
+    'campagne facebook puy-de-dôme',
+    'publicité facebook clermont',
+    'meta ads clermont-ferrand',
+    'facebook ads local',
+    'facebook ads tpe pme',
+    'social ads facebook 63',
+    'lead ads facebook clermont',
+  ],
+  ogImage: '/og/default.jpg',
+  noindex: false,
+  schema: {
+    type: 'Service',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Stratégie digitale', url: '/strategie-digitale/' },
+      { name: 'Facebook Ads Clermont-Ferrand', url: '/strategie-digitale/facebook-ads-clermont-ferrand/' },
+    ],
+    service: {
+      name: 'Expert Facebook Ads Clermont-Ferrand',
+      description:
+        "Campagnes Facebook Ads gérées au ROI pour TPE et PME à Clermont-Ferrand et en Auvergne. Stratégie ciblage, créas multi-formats, tracking conversions, optimisation continue, rapport mensuel.",
+      areaServed: [
+        'Clermont-Ferrand', 'Gerzat', 'Puy-de-Dôme', 'Auvergne',
+        'Aubière', "Cournon-d'Auvergne", 'Riom', 'Issoire',
+        'Chamalières', 'Royat', 'Thiers', 'Vichy',
+      ],
+    },
+    faq: [
+      {
+        question: "Facebook Ads est-il encore pertinent en 2026 face à Instagram et TikTok ?",
+        answer:
+          "Oui, pour trois raisons. (1) L'audience 35+ reste massive sur Facebook, particulièrement en France et en Auvergne où la pénétration dépasse 75% chez les 35-65 ans. (2) Les coûts d'acquisition (CPM, CPL) y restent souvent inférieurs à Instagram pour les mêmes ciblages locaux. (3) Les groupes Facebook locaux et la fonction Marketplace gardent une dynamique communautaire forte sur le bassin clermontois. Pour les commerces, services BTP, immobilier, santé et formation, Facebook Ads reste un canal central.",
+      },
+      {
+        question: "Quel budget Facebook Ads pour une TPE/PME à Clermont-Ferrand ?",
+        answer:
+          "300 à 500 €/mois suffisent pour tester une offre locale dans un secteur géographique précis (rayon 15-20 km autour de Clermont-Ferrand). 1 000 à 2 000 €/mois permettent de couvrir plusieurs villes du 63 (Clermont, Aubière, Cournon, Riom, Issoire) avec plusieurs créas testées en A/B. Le retour dépend du secteur : un commerce local peut atteindre un ROAS de × 4 à × 8, un service B2B plus volatile (× 2 à × 4).",
+      },
+      {
+        question: "Quels formats Facebook Ads sont les plus efficaces localement ?",
+        answer:
+          "Quatre formats sortent du lot dans le 63 : (1) Vidéo native 15-30 secondes pour la notoriété et le retargeting. (2) Carrousel pour les e-commerces et catalogues services. (3) Lead Ads (formulaire natif) pour la collecte de prospects qualifiés sans landing page. (4) Reels (cross-postés depuis Instagram) pour atteindre les audiences plus jeunes 25-44 sur Facebook aussi. Le format Stories Facebook reste moins performant qu'Instagram en France.",
+      },
+      {
+        question: "Comment ciblez-vous précisément Clermont-Ferrand sans gâcher de budget ?",
+        answer:
+          "Plusieurs leviers cumulés : ciblage géographique (Clermont-Ferrand + 15 km, ou liste explicite de communes du 63), exclusion des audiences hors zone (touristes de passage, géolocalisations imprécises), centres d'intérêt locaux (Stade Marcel-Michelin, marchés, événements ASM, Volcan de Lemptégy), audiences similaires (lookalike) basées sur vos clients réels, retargeting du trafic site web. Cumulés, ces filtres réduisent l'audience à 30-50 000 personnes pertinentes, ce qui rend chaque euro investi efficace.",
+      },
+      {
+        question: "Le Meta Pixel et l'API Conversions sont-ils inclus dans votre prestation ?",
+        answer:
+          "Oui systématiquement. Depuis iOS 14.5 et les restrictions de tracking côté client, le Meta Pixel seul perd 30-40% des conversions. Nous installons donc systématiquement l'API Conversions côté serveur (Cloudflare Worker ou équivalent) qui transmet les événements directement à Meta. Vous récupérez 90-95% de votre attribution, vs 60-70% avec un pixel client seul. C'est un avantage compétitif structurel par rapport aux agences qui n'installent pas l'API.",
+      },
+      {
+        question: "Sous quel délai une campagne Facebook Ads est-elle opérationnelle ?",
+        answer:
+          "5 à 10 jours du brief au lancement : 2 jours stratégie + ciblage, 3-5 jours production créas, 1 jour setup tracking complet (Pixel + API Conversions + événements personnalisés), 1 jour lancement et validation. Phase d'apprentissage Meta de 7 à 14 jours ensuite, puis optimisation continue. Le pic de performance est généralement atteint entre J+30 et J+60.",
+      },
+    ],
+  },
+};
+
+const sectors = [
+  { label: 'Commerce local', desc: 'Audiences proximité 5-15 km', icon: '🛒' },
+  { label: 'Restauration', desc: 'Reach + retargeting Marketplace', icon: '🍽️' },
+  { label: 'Services B2C', desc: 'Lead Ads formulaire intégré', icon: '🎯' },
+  { label: 'Santé & bien-être', desc: 'Audiences 35-55 qualifiées', icon: '⚕️' },
+  { label: 'Immobilier', desc: 'Catalogues dynamiques biens', icon: '🏘️' },
+  { label: 'Formation', desc: 'Webinaires + Lead Magnets', icon: '🎓' },
+];
+
+const stats = [
+  { metric: 'dès 300€', label: 'budget mensuel d\'entrée', color: 'var(--yk-accent)' },
+  { metric: '× 4-8', label: 'ROAS médian commerce local', color: 'var(--yk-stat-green)' },
+  { metric: '+30%', label: 'attribution avec API Conversions', color: 'var(--yk-stat-violet)' },
+  { metric: '15-20 km', label: 'rayon géociblage typique', color: 'var(--yk-stat-amber)' },
+];
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Niche Facebook Ads"
+  title="Expert Facebook Ads<br /><span class='yk-gradient-text'>Clermont-Ferrand</span>"
+  subtitle="Campagnes Facebook Ads pilotées au ROI pour TPE et PME en Auvergne. Ciblage local précis, créas multi-formats, tracking Meta Pixel + API Conversions, rapport mensuel clair."
+  trustItems={[
+    { value: 'Dès 300€', label: '/ mois' },
+    { value: 'ROAS × 4-8', label: 'commerce local' },
+    { value: 'API', label: 'Conversions incluse' },
+    { value: 'Local', label: 'Clermont-Ferrand' },
+  ]}
+>
+  <PageIllustration slot="illustration" type="reseaux-sociaux" />
+
+  <!-- Stats -->
+  <section class="bg-yk-bg py-14" aria-label="Chiffres clés Facebook Ads">
+    <div class="yk-container">
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {stats.map((s, idx) => (
+          <div
+            class="yk-stat-card yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center"
+            data-reveal
+            data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
+          >
+            <p class="text-2xl font-black sm:text-3xl" style={`color: ${s.color}`}>{s.metric}</p>
+            <p class="mt-1 text-sm text-yk-text-muted">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Secteurs adaptés -->
+  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="sectors-heading">
+    <div class="yk-container">
+      <div class="mb-14" data-reveal>
+        <p class="yk-section-label mb-4">Secteurs qui performent</p>
+        <h2
+          id="sectors-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+        >
+          6 secteurs où Facebook Ads<br />
+          <span class="yk-gradient-text">rapporte vraiment</span>
+        </h2>
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
+          Facebook Ads n'est pas universel : certains secteurs y génèrent un ROI massif,
+          d'autres préfèrent Google Ads ou Instagram. Voici les profils qui réussissent
+          systématiquement avec Facebook Ads à Clermont-Ferrand et dans le Puy-de-Dôme.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {sectors.map((s, idx) => (
+          <div
+            class="flex items-start gap-3 rounded-xl border border-yk-border bg-yk-surface p-4"
+            data-reveal
+            data-reveal-delay={String((idx % 3) + 1) as "1" | "2" | "3"}
+          >
+            <span class="text-2xl flex-shrink-0" aria-hidden="true">{s.icon}</span>
+            <div>
+              <p class="text-sm font-bold text-yk-text">{s.label}</p>
+              <p class="mt-0.5 text-xs leading-snug text-yk-text-muted">{s.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Méthode -->
+  <section class="bg-yk-bg py-20 lg:py-28" aria-labelledby="method-heading">
+    <div class="yk-container">
+      <div class="mx-auto max-w-3xl" data-reveal>
+        <p class="yk-section-label mb-4">Notre méthode</p>
+        <h2 id="method-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+          5 étapes pour des Facebook Ads<br />
+          <span class="yk-gradient-text">rentables sur le 63</span>
+        </h2>
+        <ol class="mt-8 space-y-5">
+          {[
+            { step: '01', title: 'Audit + stratégie ciblage', desc: 'Analyse de votre activité, étude de vos clients actuels, audiences Meta exploitables localement (intérêts, comportements, lookalike).' },
+            { step: '02', title: 'Production créas multi-formats', desc: 'Vidéo, carrousel, image, Lead Ads. 3 à 5 variantes par campagne pour A/B testing rigoureux.' },
+            { step: '03', title: 'Setup tracking complet', desc: 'Meta Pixel + API Conversions côté serveur (Cloudflare Worker) + événements personnalisés. Attribution récupérée à 90-95%.' },
+            { step: '04', title: 'Lancement + apprentissage Meta', desc: '7-14 jours d\'apprentissage pendant lesquels Meta identifie vos meilleures audiences. Nous surveillons sans intervenir trop tôt.' },
+            { step: '05', title: 'Scale + reporting mensuel', desc: 'Coupe des créas faibles, scale des winners, retargeting des visiteurs site. Rapport ROAS + recommandations en début de mois.' },
+          ].map((m) => (
+            <li class="flex gap-5">
+              <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl text-sm font-black" style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent);">{m.step}</span>
+              <div>
+                <p class="text-base font-bold text-yk-text">{m.title}</p>
+                <p class="mt-1 text-sm leading-relaxed text-yk-text-muted">{m.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <FaqAccordion
+    items={frontmatter.schema.faq ?? []}
+    headingId="faq-facebook-heading"
+    heading="Questions fréquentes<br /><span class='yk-gradient-text'>Facebook Ads Clermont-Ferrand</span>"
+  />
+
+  <!-- Maillage interne -->
+  <section class="bg-yk-surface-2 py-12">
+    <div class="yk-container">
+      <p class="mb-4 text-sm font-semibold text-yk-text-muted">Compléments pour votre stratégie digitale :</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/strategie-digitale/instagram-ads-clermont-ferrand/" class="yk-internal-link">Instagram Ads Clermont-Ferrand <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/reseaux-sociaux/" class="yk-internal-link">Community management <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/google-ads/" class="yk-internal-link">Google Ads <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/referencement-seo/" class="yk-internal-link">Référencement SEO <span aria-hidden="true">→</span></a>
+        <a href="/tarifs/" class="yk-internal-link">Nos tarifs <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Prêt à activer Facebook Ads à Clermont-Ferrand&nbsp;?"
+    ctaLabel="Devis gratuit sous 24h"
+    ctaHref="/contact/"
+    secondaryCta={{ label: 'Estimer mon projet', href: '/estimer-mon-projet/?service=reseaux-sociaux' }}
+  />
+</PageLayout>

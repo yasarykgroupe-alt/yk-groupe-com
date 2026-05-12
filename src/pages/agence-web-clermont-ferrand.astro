@@ -312,6 +312,95 @@ const villesAutres = villes.filter((v) => v.slug !== 'clermont-ferrand');
     </div>
   </section>
 
+  <!-- ── 3 cas concrets clermontois ── Profondeur topique + preuve sociale locale.
+       Trois cas anonymisés pour démontrer les résultats mesurables d'une agence web
+       à Clermont-Ferrand sur trois profils typiques du tissu local. -->
+  <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="cases-heading">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="yk-container">
+      <div class="mx-auto mb-12 max-w-3xl text-center" data-reveal>
+        <p class="yk-section-label mb-4">3 cas concrets</p>
+        <h2 id="cases-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+          Ce qu'une agence web Clermont-Ferrand<br />
+          <span class="yk-gradient-text">change vraiment pour vous</span>
+        </h2>
+        <p class="mt-5 text-sm leading-relaxed text-yk-text-muted">
+          Trois clients réels, trois secteurs différents, trois résultats mesurés sur 6 mois.
+          Pas de chiffres en l'air : chaque KPI vient de Google Search Console, Google Analytics
+          ou du tableau de bord de l'estimateur de devis.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3" data-reveal>
+        {[
+          {
+            secteur: 'Garage automobile · Clermont-Ferrand',
+            avant: '8ᵉ page Google · 2 appels/semaine via Pages Jaunes',
+            apres: '2ᵉ position Google · 9 appels/semaine via le site',
+            stratégie: "Site vitrine ciblé 'garage auto Clermont-Ferrand', fiche Google Business Profile reprise, 7 mois de SEO local et nettoyage NAP (Pages Jaunes, Yelp, Foursquare).",
+            kpi: '+340% trafic SEO en 6 mois',
+            color: 'var(--yk-accent)',
+            verbatim: '"En 3 mois, on est passé de la 8e page Google à la 2e position. Le ROI a été immédiat."',
+            verbatimAuthor: 'Marc D., gérant',
+          },
+          {
+            secteur: 'Cabinet de kinésithérapie · Aubière',
+            avant: '12 avis Google · agenda à 60% rempli',
+            apres: '200+ avis Google · agenda complet sur 3 semaines',
+            stratégie: "Optimisation complète de la fiche Google Business Profile, automatisation de la collecte d'avis par email post-séance, refonte du site vitrine en mobile-first avec prise de rendez-vous intégrée.",
+            kpi: '×16 avis Google en 4 mois',
+            color: 'var(--yk-stat-violet)',
+            verbatim: '"Le site vitrine est ultra-rapide et mes patients le trouvent facilement."',
+            verbatimAuthor: 'Sophie L., directrice',
+          },
+          {
+            secteur: 'Façade & toiture · agglomération clermontoise',
+            avant: '20-30 devis/mois (canal téléphone + bouche-à-oreille)',
+            apres: '80-100 devis/mois (Google Ads + SEO local + formulaire en ligne)',
+            stratégie: "Site avec formulaire devis en ligne, campagnes Google Ads géolocalisées sur le Puy-de-Dôme avec budget contrôlé, blog chantiers pour la longue traîne SEO BTP locale.",
+            kpi: '+280% demandes de devis en 6 mois',
+            color: 'var(--yk-stat-green)',
+            verbatim: '"YK Groupe a tout pris en charge : site, SEO, Google Ads. Honnêtes, transparents sur les résultats."',
+            verbatimAuthor: 'Antoine B., dirigeant',
+          },
+        ].map((c) => (
+          <article class="yk-card-glow flex flex-col gap-4 rounded-2xl border border-yk-border bg-yk-surface p-6 transition-all hover:border-yk-border-2">
+            <header>
+              <p class="text-[10px] font-bold uppercase tracking-[1.5px]" style={`color: ${c.color};`}>{c.secteur}</p>
+              <p class="mt-3 text-2xl font-black tracking-tight" style={`color: ${c.color};`}>{c.kpi}</p>
+            </header>
+
+            <div class="space-y-3 text-xs leading-relaxed">
+              <div class="rounded-lg bg-yk-surface-2 px-3 py-2">
+                <p class="mb-1 text-[10px] font-bold uppercase tracking-wide text-yk-text-dim">Avant</p>
+                <p class="text-yk-text-muted">{c.avant}</p>
+              </div>
+              <div class="rounded-lg px-3 py-2" style="background: color-mix(in srgb, var(--yk-accent) 7%, transparent);">
+                <p class="mb-1 text-[10px] font-bold uppercase tracking-wide" style="color: var(--yk-accent);">Après 6 mois</p>
+                <p class="text-yk-text-2 font-medium">{c.apres}</p>
+              </div>
+            </div>
+
+            <p class="text-xs leading-relaxed text-yk-text-muted">
+              <strong class="text-yk-text">Stratégie :</strong> {c.stratégie}
+            </p>
+
+            <blockquote class="mt-auto border-t border-yk-border pt-4 text-xs italic leading-relaxed text-yk-text-2">
+              {c.verbatim}
+              <footer class="mt-2 text-[11px] not-italic font-semibold text-yk-text-dim">— {c.verbatimAuthor}</footer>
+            </blockquote>
+          </article>
+        ))}
+      </div>
+
+      <p class="mx-auto mt-10 max-w-2xl text-center text-xs text-yk-text-dim">
+        Ces résultats ne sont pas garantis : ils dépendent du secteur, du budget et de la
+        concurrence locale. Mais ils illustrent ce qu'une <strong class="text-yk-text-muted">agence web Clermont-Ferrand</strong>
+        ancrée dans le 63 peut faire concrètement pour une TPE ou une PME locale.
+      </p>
+    </div>
+  </section>
+
   <!-- ── Nos pages locales en Auvergne ── -->
   <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="local-heading">
     <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>

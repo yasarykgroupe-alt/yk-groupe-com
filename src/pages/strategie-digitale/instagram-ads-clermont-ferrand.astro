@@ -1,0 +1,221 @@
+---
+export const prerender = true;
+import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import FaqAccordion from '@components/ui/FaqAccordion.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Expert Instagram Ads Clermont-Ferrand : campagnes ROI | YK',
+  description:
+    "Expert Instagram Ads à Clermont-Ferrand : campagnes Reels, Stories et carrousels pilotées au ROI. Setup, ciblage, créa, tracking. Budget dès 300€/mois. Devis gratuit sous 24h.",
+  keywords: [
+    'expert instagram ads clermont',
+    'instagram ads clermont-ferrand',
+    'agence instagram ads auvergne',
+    'campagne instagram puy-de-dôme',
+    'publicité instagram clermont',
+    'meta ads clermont-ferrand',
+    'reels ads clermont',
+    'instagram shopping clermont',
+    'social ads instagram 63',
+    'instagram ads tpe pme',
+  ],
+  ogImage: '/og/default.jpg',
+  noindex: false,
+  schema: {
+    type: 'Service',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Stratégie digitale', url: '/strategie-digitale/' },
+      { name: 'Instagram Ads Clermont-Ferrand', url: '/strategie-digitale/instagram-ads-clermont-ferrand/' },
+    ],
+    service: {
+      name: 'Expert Instagram Ads Clermont-Ferrand',
+      description:
+        "Campagnes Instagram Ads gérées au ROI pour TPE et PME à Clermont-Ferrand et en Auvergne. Stratégie créa, ciblage local, A/B tests Reels & Stories, suivi conversions, optimisation hebdomadaire.",
+      areaServed: [
+        'Clermont-Ferrand', 'Gerzat', 'Puy-de-Dôme', 'Auvergne',
+        'Aubière', "Cournon-d'Auvergne", 'Riom', 'Issoire',
+        'Chamalières', 'Royat', 'Thiers', 'Vichy',
+      ],
+    },
+    faq: [
+      {
+        question: "Quelle différence entre Instagram Ads et Facebook Ads ?",
+        answer:
+          "Les deux plateformes utilisent la même régie publicitaire Meta Ads Manager, mais les audiences et les formats divergent. Instagram capte une audience plus jeune (18-44 ans majoritaire), visuelle et engagée sur les Reels, Stories et carrousels. Facebook reste fort sur le 35+, le local et les groupes communautaires. Une stratégie réfléchie diffuse sur les deux plateformes avec des créas adaptées à chacune. À Clermont-Ferrand, Instagram fonctionne particulièrement bien pour les commerces de centre-ville (Carmes, Jaude), les restaurants, l'esthétique et l'immobilier.",
+      },
+      {
+        question: "Quel budget Instagram Ads pour une TPE/PME à Clermont-Ferrand ?",
+        answer:
+          "Un budget de 300 à 500 €/mois est généralement le point d'entrée raisonnable pour tester une niche locale dans le 63. À 800-1 500 €/mois, on couvre confortablement Clermont-Ferrand + sa couronne (Aubière, Cournon, Riom, Chamalières) avec plusieurs créas A/B testées. Le retour sur investissement dépend du secteur : restauration et commerce de détail constatent souvent un ROAS (Return On Ad Spend) de × 3 à × 6 dès le 2ᵉ mois.",
+      },
+      {
+        question: "Sur quels objectifs Instagram Ads est-il le plus efficace pour les entreprises auvergnates ?",
+        answer:
+          "Trois cas d'usage donnent les meilleurs résultats à Clermont-Ferrand : (1) Trafic en boutique physique via campagnes de portée locale (rayon 10-15 km), idéal pour commerces et restaurants. (2) Génération de leads via formulaires natifs (Lead Ads) pour les services B2C : esthétique, coaching, immobilier, mariage. (3) Notoriété de marque pour les lancements de produit ou de saison, avec créas Reels percutantes. Le e-commerce profite aussi d'Instagram Shopping si vous avez un catalogue WooCommerce ou Shopify.",
+      },
+      {
+        question: "Faites-vous les créas (visuels et vidéos) en interne ?",
+        answer:
+          "Oui. Nous concevons les créas adaptées à chaque format : Reels verticaux (9:16), Stories, carrousels (4:5), bannières Feed. Nous vous fournissons les sources et nous testons systématiquement 3 à 5 variantes par campagne pour identifier la créa la plus performante. Pour les tournages Reels nécessitant un déplacement (commerce, restaurant, atelier), nous nous déplaçons à Clermont-Ferrand et dans tout le Puy-de-Dôme.",
+      },
+      {
+        question: "Comment mesurez-vous le ROI des campagnes Instagram Ads ?",
+        answer:
+          "Chaque compte est équipé du Meta Pixel et de l'API Conversions côté serveur pour mesurer les actions post-clic (achat, formulaire, appel, prise de rendez-vous). Vous recevez un rapport mensuel clair : coût par lead/vente, ROAS, audiences les plus rentables, créas gagnantes. Pas de jargon, pas de dashboard imbuvable. Notre objectif est que vous puissiez décider en 10 minutes si on amplifie ou si on ajuste.",
+      },
+      {
+        question: "Sous quel délai une campagne Instagram Ads est-elle opérationnelle ?",
+        answer:
+          "Une campagne est lancée en 5 à 10 jours après le brief : 2 jours pour la stratégie + ciblage, 3-5 jours pour la production des créas, 1 jour pour la configuration du pixel et du tracking, 1 jour pour le lancement. La phase d'apprentissage Meta dure ensuite 7 à 14 jours, période pendant laquelle nous testons et ajustons les audiences. Le pic de performance est généralement atteint entre J+30 et J+60.",
+      },
+    ],
+  },
+};
+
+const formats = [
+  { label: 'Reels Ads', desc: 'Vidéos verticales 9:16, format dominant 2026', icon: '🎬' },
+  { label: 'Stories Ads', desc: 'Plein écran immersif, swipe-up direct', icon: '📲' },
+  { label: 'Carrousels', desc: 'Jusqu\'à 10 cards swipables, parfait catalogue', icon: '🎴' },
+  { label: 'Feed Ads', desc: 'Posts photo classiques dans le feed', icon: '📸' },
+  { label: 'Shopping', desc: 'Tag produits intégrés (e-commerce)', icon: '🛍️' },
+  { label: 'Lead Ads', desc: 'Formulaire natif sans quitter Instagram', icon: '✉️' },
+];
+
+const stats = [
+  { metric: 'dès 300€', label: 'budget mensuel d\'entrée', color: 'var(--yk-accent)' },
+  { metric: '× 3-6', label: 'ROAS médian secteur local', color: 'var(--yk-stat-green)' },
+  { metric: '7-14 j', label: 'phase d\'apprentissage Meta', color: 'var(--yk-stat-violet)' },
+  { metric: '63 + 03', label: 'zones géolocalisables', color: 'var(--yk-stat-amber)' },
+];
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Niche Instagram Ads"
+  title="Expert Instagram Ads<br /><span class='yk-gradient-text'>Clermont-Ferrand</span>"
+  subtitle="Campagnes Instagram Ads pilotées au ROI pour TPE et PME en Auvergne. Stratégie créa, ciblage local, A/B tests Reels & Stories, suivi conversions, optimisation hebdomadaire."
+  trustItems={[
+    { value: 'Dès 300€', label: '/ mois' },
+    { value: 'ROAS × 3-6', label: 'médian local' },
+    { value: 'Setup', label: 'sous 10 jours' },
+    { value: 'Local', label: 'Clermont-Ferrand' },
+  ]}
+>
+  <PageIllustration slot="illustration" type="reseaux-sociaux" />
+
+  <!-- Stats -->
+  <section class="bg-yk-bg py-14" aria-label="Chiffres clés Instagram Ads">
+    <div class="yk-container">
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {stats.map((s, idx) => (
+          <div
+            class="yk-stat-card yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center"
+            data-reveal
+            data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
+          >
+            <p class="text-2xl font-black sm:text-3xl" style={`color: ${s.color}`}>{s.metric}</p>
+            <p class="mt-1 text-sm text-yk-text-muted">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 formats Instagram Ads -->
+  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="formats-heading">
+    <div class="yk-container">
+      <div class="mb-14" data-reveal>
+        <p class="yk-section-label mb-4">6 formats publicitaires</p>
+        <h2
+          id="formats-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+        >
+          Tous les formats Instagram Ads<br />
+          <span class="yk-gradient-text">en main</span>
+        </h2>
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
+          Reels, Stories, Carrousels, Feed, Shopping, Lead Ads : chaque format a sa logique
+          et son audience. Nous choisissons selon votre objectif et nous A/B testons les
+          variantes pour ne garder que les créas qui convertissent dans le 63.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {formats.map((f, idx) => (
+          <div
+            class="flex items-start gap-3 rounded-xl border border-yk-border bg-yk-surface p-4"
+            data-reveal
+            data-reveal-delay={String((idx % 3) + 1) as "1" | "2" | "3"}
+          >
+            <span class="text-2xl flex-shrink-0" aria-hidden="true">{f.icon}</span>
+            <div>
+              <p class="text-sm font-bold text-yk-text">{f.label}</p>
+              <p class="mt-0.5 text-xs leading-snug text-yk-text-muted">{f.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Méthode -->
+  <section class="bg-yk-bg py-20 lg:py-28" aria-labelledby="method-heading">
+    <div class="yk-container">
+      <div class="mx-auto max-w-3xl" data-reveal>
+        <p class="yk-section-label mb-4">Notre méthode</p>
+        <h2 id="method-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+          5 étapes pour des Instagram Ads<br />
+          <span class="yk-gradient-text">rentables dès le mois 1</span>
+        </h2>
+        <ol class="mt-8 space-y-5">
+          {[
+            { step: '01', title: 'Audit & stratégie', desc: "Analyse de votre activité, de vos clients actuels, de vos concurrents locaux et des audiences Meta exploitables dans le 63." },
+            { step: '02', title: 'Production créas', desc: '3 à 5 variantes par campagne : Reels, Stories, carrousels. Tournages possibles à Clermont-Ferrand pour commerces et restaurants.' },
+            { step: '03', title: 'Setup tracking', desc: 'Meta Pixel + API Conversions côté serveur pour mesurer les ventes/leads précisément (post-iOS 14.5).' },
+            { step: '04', title: 'Lancement + apprentissage', desc: 'Phase Meta de 7 à 14 jours pendant laquelle on observe quels segments d\'audience réagissent.' },
+            { step: '05', title: 'Optimisation hebdo', desc: 'Coupe des créas faibles, scale des winners, ajustement des audiences. Rapport mensuel synthétique.' },
+          ].map((m) => (
+            <li class="flex gap-5">
+              <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl text-sm font-black" style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent);">{m.step}</span>
+              <div>
+                <p class="text-base font-bold text-yk-text">{m.title}</p>
+                <p class="mt-1 text-sm leading-relaxed text-yk-text-muted">{m.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <FaqAccordion
+    items={frontmatter.schema.faq ?? []}
+    headingId="faq-instagram-heading"
+    heading="Questions fréquentes<br /><span class='yk-gradient-text'>Instagram Ads Clermont-Ferrand</span>"
+  />
+
+  <!-- Maillage interne -->
+  <section class="bg-yk-surface-2 py-12">
+    <div class="yk-container">
+      <p class="mb-4 text-sm font-semibold text-yk-text-muted">Compléments pour votre stratégie digitale :</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/strategie-digitale/reseaux-sociaux/" class="yk-internal-link">Community management <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/facebook-ads-clermont-ferrand/" class="yk-internal-link">Facebook Ads Clermont-Ferrand <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/google-ads/" class="yk-internal-link">Google Ads <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/referencement-seo/" class="yk-internal-link">Référencement SEO <span aria-hidden="true">→</span></a>
+        <a href="/tarifs/" class="yk-internal-link">Nos tarifs <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Prêt à activer Instagram Ads à Clermont-Ferrand&nbsp;?"
+    ctaLabel="Devis gratuit sous 24h"
+    ctaHref="/contact/"
+    secondaryCta={{ label: 'Estimer mon projet', href: '/estimer-mon-projet/?service=reseaux-sociaux' }}
+  />
+</PageLayout>

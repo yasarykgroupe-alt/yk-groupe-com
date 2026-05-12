@@ -1,0 +1,273 @@
+---
+export const prerender = true;
+import PageLayout from '@layouts/PageLayout.astro';
+import PageIllustration from '@components/ui/PageIllustration.astro';
+import CtaBand from '@components/sections/CtaBand.astro';
+import FaqAccordion from '@components/ui/FaqAccordion.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Tarifs SEO TPE/PME Auvergne : grille publique 2026 | YK',
+  description:
+    "Tarifs SEO transparents pour TPE et PME en Auvergne : grille publique dès 190€/mois, comparatif des prestations, sans engagement de durée. YK Groupe, agence Clermont-Ferrand.",
+  keywords: [
+    'tarifs seo tpe pme auvergne',
+    'prix seo clermont-ferrand',
+    'tarif referencement naturel auvergne',
+    'cout seo local puy-de-dôme',
+    'forfait seo tpe pme',
+    'tarif agence seo clermont',
+    'prix seo mensuel auvergne',
+    'devis seo transparent',
+    'budget seo pme france',
+    'grille tarifaire seo',
+  ],
+  ogImage: '/og/default.jpg',
+  noindex: false,
+  schema: {
+    type: 'Service',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Stratégie digitale', url: '/strategie-digitale/' },
+      { name: 'Tarifs SEO TPE/PME Auvergne', url: '/strategie-digitale/seo-tarifs-tpe-pme-auvergne/' },
+    ],
+    service: {
+      name: 'Tarifs SEO TPE/PME Auvergne',
+      description:
+        "Grille tarifaire SEO publique et transparente pour TPE et PME en Auvergne. Forfaits Essentiel (190€/mois), Pro (390€/mois) et sur-mesure. Sans engagement de durée. Rapport mensuel inclus.",
+      areaServed: [
+        'Clermont-Ferrand', 'Gerzat', 'Puy-de-Dôme', 'Auvergne',
+        'Aubière', "Cournon-d'Auvergne", 'Riom', 'Issoire',
+        'Chamalières', 'Royat', 'Thiers', 'Vichy',
+      ],
+    },
+    faq: [
+      {
+        question: "Pourquoi YK Groupe affiche-t-il ses tarifs SEO en public ?",
+        answer:
+          "Parce que la transparence tarifaire est un signe de confiance. La plupart des agences SEO en Auvergne refusent de publier leur grille — elles préfèrent vous faire passer par un \"devis personnalisé\" qui sert souvent à s'adapter à votre budget perçu. Notre choix inverse : tarif public, fixe, sans engagement de durée. Vous savez exactement ce que vous payez, vous pouvez comparer, vous pouvez arrêter à tout moment. Si nos résultats sont là, vous restez. Si non, vous partez. C'est notre garantie alignement d'intérêts.",
+      },
+      {
+        question: "Combien coûte vraiment le SEO pour une TPE en Auvergne ?",
+        answer:
+          "Le marché du SEO local en Auvergne se situe entre 150€/mois (freelance peu équipé) et 1 500€/mois (agence parisienne sur grand compte). Pour une TPE, le sweet spot est 190-490€/mois selon la complexité : nombre de villes ciblées, niveau de concurrence locale, fréquence de production de contenu. Notre offre Essentiel à 190€/mois couvre l'essentiel pour une TPE ciblant 1-3 communes du 63. Notre Pro à 390€/mois passe à 5-10 communes + 2 articles blog/mois.",
+      },
+      {
+        question: "Pourquoi pas de devis personnalisé comme les autres agences ?",
+        answer:
+          "Le devis personnalisé classique a un défaut : il introduit un biais cognitif (l'agence ajuste le prix à ce qu'elle pense que vous pouvez payer). Notre grille publique enlève ce biais. Si votre cas est vraiment hors standard (ex. PME multi-pays, niche ultra-concurrentielle, refonte SEO majeure), nous proposons une formule \"Sur mesure\" avec devis détaillé. Mais pour 85% des TPE/PME auvergnates, Essentiel ou Pro suffisent et le prix est connu d'avance.",
+      },
+      {
+        question: "Qu'est-ce qui est inclus dans le forfait SEO Essentiel à 190€/mois ?",
+        answer:
+          "Sept livrables fixes mensuels : (1) Audit on-page de votre site + corrections techniques. (2) Optimisation balises title, meta description, H1-H6. (3) Création/amélioration d'1 page service par mois ciblée sur une commune du 63. (4) Optimisation Google Business Profile + 1 post Google par semaine. (5) Suivi positions sur 10 mots-clés cibles. (6) Réponse à 100% de vos avis Google. (7) Rapport mensuel synthétique 2 pages avec positions, trafic, recommandations.",
+      },
+      {
+        question: "Y a-t-il vraiment 0 engagement de durée ?",
+        answer:
+          "Oui. Tous nos forfaits SEO sont en mois renouvelable tacitement, résiliable à tout moment avec un préavis de 30 jours. C'est exigeant pour nous (vous pouvez partir si on ne livre pas) mais c'est aussi notre principal levier de motivation à délivrer des résultats mesurables. Nous ne vivons pas d'engagements de 12 ou 24 mois subis par des clients déçus : si vous restez 12 mois, c'est parce que les positions Google montent visiblement.",
+      },
+      {
+        question: "Quels résultats puis-je attendre concrètement à 190€/mois sur 6 mois ?",
+        answer:
+          "Pour une TPE sans historique SEO préalable, ciblant 1-3 communes du 63, les objectifs réalistes à M+6 sont : 3-5 mots-clés en top 3 Google local (ex. \"métier + Clermont-Ferrand\"), +120 à +250 visites organiques mensuelles, +5 à +15 leads qualifiés mensuels via formulaire ou téléphone. Pour une PME plus établie ou un secteur ultra-concurrentiel (santé, immobilier), comptez 8-12 mois pour les mêmes résultats — d'où le passage en forfait Pro qui accélère.",
+      },
+    ],
+  },
+};
+
+const plans = [
+  {
+    name: 'Essentiel',
+    price: '190€',
+    target: 'TPE — 1 à 3 communes ciblées',
+    features: [
+      'Audit on-page complet',
+      'Optimisation titles/metas/H1-H6',
+      '1 page service / mois',
+      'GBP optimisée + posts hebdo',
+      'Suivi 10 mots-clés cibles',
+      'Réponse 100% avis Google',
+      'Rapport mensuel 2 pages',
+    ],
+    color: 'var(--yk-stat-green)',
+  },
+  {
+    name: 'Pro',
+    price: '390€',
+    target: 'PME — 5 à 10 communes',
+    features: [
+      'Tout du plan Essentiel',
+      '2 articles blog / mois',
+      '3 pages services / mois',
+      'Suivi 25 mots-clés cibles',
+      'Audit concurrent mensuel',
+      'Schema.org avancé Level 2',
+      'Rapport mensuel détaillé',
+    ],
+    color: 'var(--yk-accent)',
+    featured: true,
+  },
+  {
+    name: 'Sur mesure',
+    price: 'Devis',
+    target: 'PME établie / cas complexe',
+    features: [
+      'Audit refonte SEO complète',
+      'Stratégie multi-pays / multi-secteurs',
+      'Production contenu illimitée',
+      'Suivi 50+ mots-clés',
+      'Backlinks éditoriaux',
+      'Reporting dédié hebdo',
+      'Interlocuteur direct fondateur',
+    ],
+    color: 'var(--yk-stat-violet)',
+  },
+];
+
+const stats = [
+  { metric: '190€', label: '/ mois — forfait d\'entrée', color: 'var(--yk-accent)' },
+  { metric: '0', label: 'engagement de durée', color: 'var(--yk-stat-green)' },
+  { metric: 'public', label: 'tarifs transparents', color: 'var(--yk-stat-violet)' },
+  { metric: '85%', label: 'des clients en Essentiel ou Pro', color: 'var(--yk-stat-amber)' },
+];
+---
+
+<PageLayout
+  {frontmatter}
+  badge="Tarifs publics"
+  title="Tarifs SEO TPE/PME<br /><span class='yk-gradient-text'>Auvergne 2026</span>"
+  subtitle="Grille tarifaire SEO publique et transparente. Forfaits dès 190€/mois, sans engagement de durée. Rapport mensuel inclus, résiliation possible à tout moment."
+  trustItems={[
+    { value: 'Dès 190€', label: '/ mois' },
+    { value: '0', label: 'engagement durée' },
+    { value: 'Rapport', label: 'mensuel inclus' },
+    { value: '24h', label: 'devis détaillé' },
+  ]}
+>
+  <PageIllustration slot="illustration" type="seo" />
+
+  <!-- Stats -->
+  <section class="bg-yk-bg py-14" aria-label="Notre transparence tarifaire">
+    <div class="yk-container">
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {stats.map((s, idx) => (
+          <div
+            class="yk-stat-card yk-card-glow rounded-xl border border-yk-border bg-yk-surface-2 p-5 text-center"
+            data-reveal
+            data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
+          >
+            <p class="text-2xl font-black sm:text-3xl" style={`color: ${s.color}`}>{s.metric}</p>
+            <p class="mt-1 text-sm text-yk-text-muted">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 plans -->
+  <section class="bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="plans-heading">
+    <div class="yk-container">
+      <div class="mb-14 text-center" data-reveal>
+        <p class="yk-section-label mb-4">3 forfaits clairs</p>
+        <h2
+          id="plans-heading"
+          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+        >
+          Choisissez le forfait SEO<br />
+          <span class="yk-gradient-text">adapté à votre TPE/PME</span>
+        </h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        {plans.map((p) => (
+          <div
+            class:list={[
+              'yk-card-glow flex flex-col rounded-2xl border bg-yk-surface p-6 transition-all',
+              p.featured ? 'border-yk-accent shadow-lg' : 'border-yk-border hover:border-yk-border-2',
+            ]}
+            data-reveal
+          >
+            {p.featured && (
+              <p class="-mt-3 mb-4 inline-flex w-fit items-center gap-1 self-center rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider" style="background: var(--yk-accent); color: white;">★ Le plus choisi</p>
+            )}
+            <p class="mb-1 text-sm font-bold uppercase tracking-wide" style={`color: ${p.color};`}>{p.name}</p>
+            <p class="mb-4 text-3xl font-black text-yk-text">{p.price}{p.price.includes('€') && <span class="text-sm font-medium text-yk-text-muted">/mois HT</span>}</p>
+            <p class="mb-5 text-xs leading-relaxed text-yk-text-muted">{p.target}</p>
+            <ul class="mb-6 space-y-2 text-sm">
+              {p.features.map((f) => (
+                <li class="flex items-start gap-2">
+                  <span class="flex-shrink-0 mt-0.5" style={`color: ${p.color};`}>✓</span>
+                  <span class="text-yk-text-2">{f}</span>
+                </li>
+              ))}
+            </ul>
+            <a href="/contact/" class="mt-auto inline-flex items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold transition-all" style={`border-color: ${p.color}; color: ${p.color};`}>
+              Demander un devis →
+            </a>
+          </div>
+        ))}
+      </div>
+      <p class="mt-8 text-center text-xs text-yk-text-dim">
+        Tarifs HT, hors taxes. Facturation mensuelle, résiliable avec préavis 30 jours.
+      </p>
+    </div>
+  </section>
+
+  <!-- Comparatif Marché -->
+  <section class="bg-yk-bg py-20 lg:py-28" aria-labelledby="compare-heading">
+    <div class="yk-container">
+      <div class="mx-auto max-w-3xl" data-reveal>
+        <p class="yk-section-label mb-4">Comparatif marché</p>
+        <h2 id="compare-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+          Pourquoi 190€/mois<br />
+          <span class="yk-gradient-text">et pas 1 000€ comme à Paris ?</span>
+        </h2>
+        <div class="mt-6 space-y-4 text-sm leading-relaxed text-yk-text-muted">
+          <p>
+            Les agences parisiennes facturent 800-2 000€/mois pour des prestations SEO standard,
+            principalement à cause de leurs coûts structurels (loyers Île-de-France, équipes de
+            10+ personnes, marges actionnaires). Sur le marché auvergnat, ces tarifs ne se
+            justifient pas : la concurrence locale est moins agressive, les volumes de recherche
+            sont plus faibles, et le retour client se mesure en dizaines de leads/mois, pas en
+            centaines.
+          </p>
+          <p>
+            <strong class="text-yk-text">YK Groupe est solo + Gerzat = coûts structurels minimum.</strong>
+            Nous facturons donc à l'usage réel : 190€/mois pour une TPE 3 communes, 390€/mois pour
+            une PME 10 communes. Pas de marge cachée pour financer un siège parisien. Pas
+            d'engagement annuel pour amortir un commercial. Vous payez le SEO réellement produit,
+            ni plus, ni moins.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <FaqAccordion
+    items={frontmatter.schema.faq ?? []}
+    headingId="faq-tarifs-seo-heading"
+    heading="Questions fréquentes<br /><span class='yk-gradient-text'>Tarifs SEO TPE/PME Auvergne</span>"
+  />
+
+  <!-- Maillage interne -->
+  <section class="bg-yk-surface-2 py-12">
+    <div class="yk-container">
+      <p class="mb-4 text-sm font-semibold text-yk-text-muted">Compléments tarifaires :</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/tarifs/" class="yk-internal-link">Tous les tarifs YK <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/referencement-seo/" class="yk-internal-link">SEO local général <span aria-hidden="true">→</span></a>
+        <a href="/strategie-digitale/seo-artisans-batiment-puy-de-dome/" class="yk-internal-link">SEO niche artisans BTP <span aria-hidden="true">→</span></a>
+        <a href="/estimer-mon-projet/?service=referencement-seo" class="yk-internal-link">Estimer mon projet SEO <span aria-hidden="true">→</span></a>
+        <a href="/contact/" class="yk-internal-link">Devis personnalisé 24h <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Prêt à voir notre forfait SEO le plus adapté à votre TPE/PME&nbsp;?"
+    ctaLabel="Devis gratuit sous 24h"
+    ctaHref="/contact/"
+    secondaryCta={{ label: 'Estimer mon projet', href: '/estimer-mon-projet/?service=referencement-seo' }}
+  />
+</PageLayout>
