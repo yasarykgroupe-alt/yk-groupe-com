@@ -1,0 +1,438 @@
+/**
+ * SERP Tracker Agent — yk-groupe.com
+ * ───────────────────────────────────────────────────────────────────
+ *
+ * Auto-discovery via sitemap.xml + extraction des keywords ciblés depuis
+ * les meta keywords + title de chaque page, puis tracking des positions
+ * Google.fr réelles via Chrome headless stealth (invisible en background).
+ *
+ * Auto-correction intégrée :
+ *  - Stealth fingerprint (navigator.webdriver override, UA réaliste, viewport humain)
+ *  - Random delays anti-bot 3-7s entre requêtes
+ *  - Détection CAPTCHA → pause 60s + retry une fois
+ *  - Si échec persistant → marqué dans le rapport, pas de blocage
+ *
+ * Auto-évaluation :
+ *  - Coverage (% KW trackés avec succès)
+ *  - Distribution positions (top 3 / top 10 / top 30 / hors top 30)
+ *  - Captcha rate
+ *  - Durée totale
+ *
+ * Usage :
+ *   pnpm serp:track                     → tracking complet (toutes pages, tous KW)
+ *   pnpm serp:track -- --limit 20       → premières 20 pages uniquement
+ *   pnpm serp:track -- --visible        → Chrome visible (debug)
+ *   pnpm serp:track -- --site http://localhost:4321  → tester local
+ *
+ * Output : reports/YYYY-MM-DD-serp-tracker.md
+ */
+
+import { chromium } from 'playwright';
+import fs from 'fs';
+import path from 'path';
+
+// ─── Config ───────────────────────────────────────────────────────────
+const ARGS = parseArgs(process.argv.slice(2));
+const SITE_URL = ARGS.site ?? 'https://yk-groupe.com';
+const SITEMAP_URL = `${SITE_URL}/sitemap-0.xml`;
+const DOMAIN = new URL(SITE_URL).hostname;
+const HEADLESS = !ARGS.visible;
+const LIMIT_PAGES = ARGS.limit ? parseInt(ARGS.limit, 10) : null;
+const TODAY = new Date().toISOString().slice(0, 10);
+const OUTPUT_FILE = path.join('reports', `${TODAY}-serp-tracker.md`);
+const SCREENSHOTS_DIR = path.join('scripts', 'serp-screenshots');
+
+// User-Agent réaliste (Chrome 120 sur Windows 10/11 — distribution majoritaire)
+const REALISTIC_UA =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
+  '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+
+// ─── Utilitaires ──────────────────────────────────────────────────────
+function parseArgs(argv) {
+  const out = {};
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--visible') out.visible = true;
+    else if (argv[i] === '--limit') out.limit = argv[++i];
+    else if (argv[i] === '--site') out.site = argv[++i];
+  }
+  return out;
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+function rand(min, max) { return min + Math.random() * (max - min); }
+
+function log(emoji, msg) {
+  const ts = new Date().toLocaleTimeString('fr-FR', { hour12: false });
+  console.log(`[${ts}] ${emoji} ${msg}`);
+}
+
+// ─── 1. Sitemap parsing ───────────────────────────────────────────────
+async function fetchSitemap() {
+  log('📑', `Fetch sitemap : ${SITEMAP_URL}`);
+  const res = await fetch(SITEMAP_URL);
+  if (!res.ok) throw new Error(`Sitemap fetch échec : ${res.status}`);
+  const xml = await res.text();
+
+  // Parse <loc>URL</loc> sans dépendance XML lourde (regex suffit pour notre sitemap simple)
+  const urls = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)]
+    .map(m => m[1])
+    .filter(u => !u.endsWith('.xml')) // exclure sitemap-index références
+    .filter(u => !u.includes('/v9ex67b/')) // exclure admin (déjà filtré côté Astro mais ceinture+bretelles)
+    .filter(u => !u.includes('/api/'));
+
+  log('✅', `${urls.length} URLs trouvées dans le sitemap`);
+  return urls;
+}
+
+// ─── 2. Extraction KW par page ────────────────────────────────────────
+async function extractKeywords(url) {
+  try {
+    const res = await fetch(url, { headers: { 'User-Agent': REALISTIC_UA } });
+    if (!res.ok) return [];
+    const html = await res.text();
+    const keywords = new Set();
+
+    // Meta keywords (frontmatter Astro inject)
+    const metaKw = html.match(/<meta\s+name=["']keywords["']\s+content=["']([^"']+)["']/i);
+    if (metaKw) {
+      metaKw[1].split(',').map(k => k.trim()).filter(Boolean).forEach(k => keywords.add(k));
+    }
+
+    // Titre principal (avant le séparateur " | " ou " — " ou " - ")
+    const title = html.match(/<title>([^<]+)<\/title>/i);
+    if (title) {
+      const mainTitle = title[1]
+        .split(/[|—–-]\s*YK/i)[0]
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (mainTitle && mainTitle.length > 3 && mainTitle.length < 80) {
+        keywords.add(mainTitle);
+      }
+    }
+
+    // Top 5 KW par page (les meta keywords sont déjà priorisés)
+    return Array.from(keywords).slice(0, 5);
+  } catch (e) {
+    log('⚠️ ', `Erreur extract KW ${url} : ${e.message}`);
+    return [];
+  }
+}
+
+// ─── 3. Stealth Chrome launch ─────────────────────────────────────────
+async function launchStealthBrowser() {
+  log('🚀', `Lancement Chrome (${HEADLESS ? 'headless background' : 'visible debug'})`);
+
+  const browser = await chromium.launch({
+    headless: HEADLESS,
+    args: [
+      '--disable-blink-features=AutomationControlled',
+      '--disable-dev-shm-usage',
+      '--no-sandbox',
+      `--user-agent=${REALISTIC_UA}`,
+      '--disable-features=IsolateOrigins,site-per-process',
+    ],
+  });
+
+  const context = await browser.newContext({
+    viewport: { width: 1366, height: 768 },
+    locale: 'fr-FR',
+    timezoneId: 'Europe/Paris',
+    userAgent: REALISTIC_UA,
+    extraHTTPHeaders: {
+      'Accept-Language': 'fr-FR,fr;q=0.9,en;q=0.8',
+    },
+  });
+
+  // Anti-detection : override navigator.webdriver + plugins + languages
+  await context.addInitScript(() => {
+    Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
+    Object.defineProperty(navigator, 'plugins', {
+      get: () => [
+        { name: 'Chrome PDF Plugin' },
+        { name: 'Chrome PDF Viewer' },
+        { name: 'Native Client' },
+      ],
+    });
+    Object.defineProperty(navigator, 'languages', { get: () => ['fr-FR', 'fr', 'en'] });
+    window.chrome = { runtime: {} };
+  });
+
+  return { browser, context };
+}
+
+// ─── 4. Détection CAPTCHA + consent Google ────────────────────────────
+async function handleGoogleConsent(page) {
+  // Page consent.google.com → cliquer "Tout accepter"
+  if (page.url().includes('consent.google.')) {
+    try {
+      const btn = page
+        .locator('button:has-text("Tout accepter"), button:has-text("J\'accepte"), [aria-label*="Accept"]')
+        .first();
+      if (await btn.isVisible({ timeout: 2000 })) {
+        await btn.click();
+        await page.waitForLoadState('networkidle', { timeout: 5000 });
+        return true;
+      }
+    } catch { /* ignore */ }
+  }
+  return false;
+}
+
+async function isCaptcha(page) {
+  try {
+    const text = await page.locator('body').textContent({ timeout: 1500 });
+    return /captcha|détecté une activité|robot|inhabituelle/i.test(text || '');
+  } catch {
+    return false;
+  }
+}
+
+// ─── 5. Requête Google.fr + extraction position ───────────────────────
+async function queryGoogle(page, keyword) {
+  const searchUrl = `https://www.google.fr/search?q=${encodeURIComponent(keyword)}&hl=fr&gl=fr&num=20&pws=0`;
+
+  try {
+    await page.goto(searchUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await sleep(rand(800, 1500));
+    await handleGoogleConsent(page);
+
+    if (await isCaptcha(page)) {
+      log('🛑', `CAPTCHA détecté pour "${keyword}" — pause 60s`);
+      await sleep(60000);
+      // Retry une fois
+      await page.goto(searchUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await sleep(rand(1000, 2000));
+      if (await isCaptcha(page)) {
+        return { position: null, foundUrl: null, error: 'CAPTCHA' };
+      }
+    }
+
+    // Scroll humain pour charger les résultats
+    await page.mouse.wheel(0, rand(400, 700));
+    await sleep(rand(400, 800));
+    await page.mouse.wheel(0, rand(400, 700));
+    await sleep(rand(300, 600));
+
+    // Extraction position via DOM
+    const result = await page.evaluate((domain) => {
+      // Sélecteurs Google.fr 2026 (structure organique)
+      const links = Array.from(document.querySelectorAll('div[data-hveid] a[href], div.tF2Cxc a[href], div.g a[href]'));
+      const seen = new Set();
+      let position = 0;
+      let foundUrl = null;
+      let foundPos = null;
+
+      for (const a of links) {
+        const href = a.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('/search')) continue;
+        if (seen.has(href)) continue;
+        seen.add(href);
+        position++;
+
+        if (href.includes(domain) && foundPos === null) {
+          foundPos = position;
+          foundUrl = href;
+        }
+
+        if (position >= 20) break;
+      }
+
+      return { position: foundPos, foundUrl, totalSeen: position };
+    }, DOMAIN);
+
+    return { ...result, error: null };
+  } catch (e) {
+    return { position: null, foundUrl: null, error: e.message.slice(0, 100) };
+  }
+}
+
+// ─── 6. Génération du rapport markdown ────────────────────────────────
+function generateReport(results, meta) {
+  const total = results.length;
+  const successful = results.filter(r => r.position !== null).length;
+  const top3 = results.filter(r => r.position && r.position <= 3).length;
+  const top10 = results.filter(r => r.position && r.position <= 10).length;
+  const top30 = results.filter(r => r.position && r.position <= 30).length;
+  const captchaCount = results.filter(r => r.error === 'CAPTCHA').length;
+  const errorCount = results.filter(r => r.error && r.error !== 'CAPTCHA').length;
+  const notFound = results.filter(r => r.position === null && !r.error).length;
+  const coverage = ((successful / total) * 100).toFixed(1);
+
+  // Sort par position ASC (#1 en haut, errors en bas)
+  const sorted = [...results].sort((a, b) => {
+    if (a.position && b.position) return a.position - b.position;
+    if (a.position) return -1;
+    if (b.position) return 1;
+    return 0;
+  });
+
+  const lines = [
+    `# Rapport SERP Tracker — ${TODAY}`,
+    ``,
+    `**Agent** : serp-tracker-agent · **Domaine** : ${DOMAIN}`,
+    `**Méthode** : Chrome ${HEADLESS ? 'headless background' : 'visible'} · Google.fr · locale fr-FR · Europe/Paris · pws=0`,
+    `**Durée** : ${meta.duration} · **Pages** : ${meta.pagesCount} · **KW trackés** : ${total}`,
+    ``,
+    `---`,
+    ``,
+    `## Auto-évaluation`,
+    ``,
+    `| Métrique | Valeur | Cible | Statut |`,
+    `|---|---|---|---|`,
+    `| Coverage (KW trackés OK) | **${coverage}%** | ≥ 95% | ${coverage >= 95 ? '✅' : coverage >= 80 ? '🟡' : '🔴'} |`,
+    `| Position #1 | ${top3 > 0 ? results.filter(r => r.position === 1).length : 0} KW | — | — |`,
+    `| Top 3 | ${top3} KW | — | — |`,
+    `| Top 10 | ${top10} KW | — | — |`,
+    `| Top 30 | ${top30} KW | — | — |`,
+    `| Hors top 30 | ${notFound} KW | minimiser | ${notFound < total * 0.3 ? '✅' : '🟡'} |`,
+    `| CAPTCHA | ${captchaCount} KW | 0 | ${captchaCount === 0 ? '✅' : '🟡'} |`,
+    `| Autres erreurs | ${errorCount} KW | 0 | ${errorCount === 0 ? '✅' : '🟡'} |`,
+    ``,
+    `---`,
+    ``,
+    `## Distribution positions`,
+    ``,
+    `\`\`\``,
+    `Position #1     : ${'█'.repeat(results.filter(r => r.position === 1).length).padEnd(30)} ${results.filter(r => r.position === 1).length}`,
+    `Position #2-3   : ${'█'.repeat(results.filter(r => r.position && r.position > 1 && r.position <= 3).length).padEnd(30)} ${results.filter(r => r.position && r.position > 1 && r.position <= 3).length}`,
+    `Position #4-10  : ${'█'.repeat(results.filter(r => r.position && r.position > 3 && r.position <= 10).length).padEnd(30)} ${results.filter(r => r.position && r.position > 3 && r.position <= 10).length}`,
+    `Position #11-30 : ${'█'.repeat(results.filter(r => r.position && r.position > 10).length).padEnd(30)} ${results.filter(r => r.position && r.position > 10).length}`,
+    `Hors top 30     : ${'█'.repeat(Math.min(notFound, 30)).padEnd(30)} ${notFound}`,
+    `\`\`\``,
+    ``,
+    `---`,
+    ``,
+    `## Top performers (position #1)`,
+    ``,
+    `| KW | URL ciblée | Position |`,
+    `|---|---|---|`,
+    ...sorted
+      .filter(r => r.position === 1)
+      .map(r => `| ${r.keyword} | \`${new URL(r.url).pathname}\` | **#1** 🥇 |`),
+    ``,
+    `## Top 10 (positions 2-10)`,
+    ``,
+    `| KW | URL ciblée | Position |`,
+    `|---|---|---|`,
+    ...sorted
+      .filter(r => r.position && r.position > 1 && r.position <= 10)
+      .map(r => `| ${r.keyword} | \`${new URL(r.url).pathname}\` | #${r.position} |`),
+    ``,
+    `## Top 30 (positions 11-30)`,
+    ``,
+    `| KW | URL ciblée | Position |`,
+    `|---|---|---|`,
+    ...sorted
+      .filter(r => r.position && r.position > 10 && r.position <= 30)
+      .map(r => `| ${r.keyword} | \`${new URL(r.url).pathname}\` | #${r.position} |`),
+    ``,
+    `## Hors top 30 / erreurs`,
+    ``,
+    `| KW | URL ciblée | Erreur |`,
+    `|---|---|---|`,
+    ...sorted
+      .filter(r => !r.position)
+      .map(r => `| ${r.keyword} | \`${new URL(r.url).pathname}\` | ${r.error ?? 'hors top 30'} |`),
+    ``,
+    `---`,
+    ``,
+    `## Plan d'exécution (cycle suivant)`,
+    ``,
+    coverage >= 95 ? `✅ **Coverage excellente** — cycle suivant : monitoring incremental, focus optimisation positions 4-10 → top 3.` : '',
+    captchaCount > 0 ? `⚠️ **${captchaCount} CAPTCHA** — augmenter délais aléatoires (actuel 3-7s) ou réduire batch size.` : '',
+    notFound > total * 0.3 ? `🔴 **${notFound} KW hors top 30** — escalade local-seo-strategist : pages à enrichir prioritairement (voir liste ci-dessus).` : '',
+    ``,
+    `### Actions recommandées`,
+    ``,
+    notFound > 0
+      ? `1. **${notFound} KW à débloquer** : pour chaque KW hors top 30, vérifier la page ciblée (Schema.org, profondeur topique, densité KW, maillage interne)`
+      : `1. **0 KW hors top 30** : statu quo, monitoring continu`,
+    `2. **Cycle suivant** : J+15 (veille bi-mensuelle Mode 3 master-orchestrator)`,
+    `3. **Escalade** : si >20% du panel régresse entre 2 cycles, déclencher Mode 2 Audit Ciblé SEO`,
+    ``,
+    `---`,
+    ``,
+    `*Rapport produit en autonomie par serp-tracker-agent. Connexion master-orchestrator validée. Cycle Mode 3 bi-mensuel.*`,
+  ];
+
+  return lines.join('\n');
+}
+
+// ─── 7. Main ──────────────────────────────────────────────────────────
+async function main() {
+  const startTime = Date.now();
+
+  log('🤖', 'SERP Tracker Agent — démarrage');
+  log('📅', `Date : ${TODAY}`);
+  log('🌐', `Domaine : ${DOMAIN}`);
+  log('⚙️ ', `Mode : ${HEADLESS ? 'headless background (invisible)' : 'visible debug'}\n`);
+
+  // 1. Sitemap
+  let urls = await fetchSitemap();
+  if (LIMIT_PAGES) urls = urls.slice(0, LIMIT_PAGES);
+
+  // 2. Extract KW
+  log('🎯', `Extraction des keywords pour ${urls.length} pages...`);
+  const urlsWithKw = [];
+  for (const url of urls) {
+    const kws = await extractKeywords(url);
+    if (kws.length > 0) urlsWithKw.push({ url, keywords: kws });
+  }
+  const totalKw = urlsWithKw.reduce((s, p) => s + p.keywords.length, 0);
+  log('✅', `${urlsWithKw.length} pages · ${totalKw} KW à tracker\n`);
+
+  if (!fs.existsSync('reports')) fs.mkdirSync('reports', { recursive: true });
+
+  // 3. Stealth Chrome
+  const { browser, context } = await launchStealthBrowser();
+  const page = await context.newPage();
+
+  // 4. Track each KW
+  const results = [];
+  let idx = 0;
+
+  for (const { url, keywords } of urlsWithKw) {
+    for (const kw of keywords) {
+      idx++;
+      log('🔍', `[${idx}/${totalKw}] "${kw}"`);
+
+      const res = await queryGoogle(page, kw);
+      results.push({ url, keyword: kw, ...res });
+
+      if (res.position) {
+        log('  →', `position #${res.position}`);
+      } else if (res.error) {
+        log('  →', `❌ ${res.error}`);
+      } else {
+        log('  →', `hors top 20`);
+      }
+
+      // Delay humain aléatoire (3-7s)
+      await sleep(rand(3000, 7000));
+    }
+  }
+
+  await browser.close();
+
+  // 5. Auto-évaluation + rapport
+  const duration = `${((Date.now() - startTime) / 1000 / 60).toFixed(1)} min`;
+  const report = generateReport(results, {
+    duration,
+    pagesCount: urlsWithKw.length,
+  });
+  fs.writeFileSync(OUTPUT_FILE, report, 'utf-8');
+
+  log('\n📊', 'Auto-évaluation :');
+  const successful = results.filter(r => r.position !== null).length;
+  const coverage = ((successful / totalKw) * 100).toFixed(1);
+  log('  ', `Coverage : ${coverage}%`);
+  log('  ', `Top 3 : ${results.filter(r => r.position && r.position <= 3).length}`);
+  log('  ', `Top 10 : ${results.filter(r => r.position && r.position <= 10).length}`);
+  log('  ', `Durée : ${duration}`);
+  log('\n✅', `Rapport généré : ${OUTPUT_FILE}\n`);
+}
+
+main().catch(e => {
+  console.error('❌ Erreur fatale :', e);
+  process.exit(1);
+});

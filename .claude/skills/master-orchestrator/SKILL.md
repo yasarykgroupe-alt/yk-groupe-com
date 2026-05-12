@@ -55,13 +55,14 @@ Ce que le Master Orchestrator ne fait PAS :
 **Trigger** : "Audit complet", "Vision 360 de l'agence", "Revue stratégique mensuelle"
 **Séquence** (ordre de dépendance logique) :
 1. `competitor-intelligence-strategist` → baseline paysage concurrentiel
-2. `premium-benchmark-strategist` → calibrage qualité vs. best-in-class (nécessite contexte concurrentiel)
-3. `business-analytics-strategist` → état de la donnée et qualité de mesure
-4. `strategic-conversion-auditor` → fuites de revenus (nécessite données analytics)
-5. `local-seo-strategist` → carte des opportunités géographiques
-6. `brand-storytelling-strategist` → cohérence narrative (nécessite contexte positionnement)
-7. `upsell-lifecycle-strategist` → revenus clients existants (nécessite baseline conversion)
-8. `pricing-packaging-strategist` → architecture tarifaire (nécessite tous les contextes précédents)
+2. `serp-tracker-agent` (sub-agent technique) → mesure brute positions actuelles (alimente agents 1 et 5)
+3. `premium-benchmark-strategist` → calibrage qualité vs. best-in-class (nécessite contexte concurrentiel)
+4. `business-analytics-strategist` → état de la donnée et qualité de mesure
+5. `strategic-conversion-auditor` → fuites de revenus (nécessite données analytics)
+6. `local-seo-strategist` → carte des opportunités géographiques (utilise les données SERP de l'agent 2)
+7. `brand-storytelling-strategist` → cohérence narrative (nécessite contexte positionnement)
+8. `upsell-lifecycle-strategist` → revenus clients existants (nécessite baseline conversion)
+9. `pricing-packaging-strategist` → architecture tarifaire (nécessite tous les contextes précédents)
 
 **Skills globaux** : `karpathy-guidelines` (planning), `frontend-best-practices` (audit technique), `backend-best-practices` (audit système)
 **Output** : Strategic Synthesis Report complet (voir template)
@@ -72,7 +73,8 @@ Ce que le Master Orchestrator ne fait PAS :
 **Sélection** : Appliquer la Decision Matrix pour identifier 2-4 agents pertinents
 **Exemples** :
 - Taux de conversion en baisse → `strategic-conversion-auditor` + `brand-storytelling-strategist` + `pricing-packaging-strategist`
-- Trafic organique stagnant → `local-seo-strategist` + `competitor-intelligence-strategist`
+- Trafic organique stagnant → `local-seo-strategist` + `competitor-intelligence-strategist` + `serp-tracker-agent` (mesure)
+- Validation post-déploiement Cat.1 SEO (J+7 mesure impact) → `serp-tracker-agent` (standalone)
 - Churn spike détecté → `upsell-lifecycle-strategist` + `business-analytics-strategist`
 - Préparer augmentation de prix → `pricing-packaging-strategist` + `competitor-intelligence-strategist` + `upsell-lifecycle-strategist`
 
@@ -82,9 +84,10 @@ Ce que le Master Orchestrator ne fait PAS :
 ### Mode 3 — Veille Concurrentielle Bi-Mensuelle
 **Trigger** : J1 et J15 de chaque mois, ou "Rapport bi-mensuel concurrence"
 **Agent principal** : `competitor-intelligence-strategist` (obligatoire)
+**Sub-agent technique automatique** : `serp-tracker-agent` (mesure brute positions Google.fr via Chrome headless, alimente le brief en données fraîches)
 **Agents conditionnels** : `pricing-packaging-strategist` si signal pricing détecté, `local-seo-strategist` si mouvement keywords significatif
 **Skills globaux** : aucun (monitoring uniquement, pas d'implémentation)
-**Output** : Weekly Competitive Brief (template standardisé)
+**Output** : Weekly Competitive Brief (template standardisé) + annexe `serp-tracker.md` datée
 **Important** : si signal Rouge détecté en dehors du cycle J1/J15, escalade immédiate → Mode 2 Ciblé
 
 ### Mode 4 — Préparation Lancement

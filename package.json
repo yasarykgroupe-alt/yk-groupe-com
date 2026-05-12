@@ -6,6 +6,7 @@
   "description": "Site officiel YK Groupe — agence digitale à Clermont-Ferrand. Astro 5 + TypeScript + Tailwind CSS.",
   "scripts": {
     "dev": "astro dev",
+    "serp:track": "node scripts/serp-tracker.mjs",
     "start": "astro dev",
     "build": "astro check && astro build && node scripts/upload-to-r2.mjs",
     "preview": "astro preview",
