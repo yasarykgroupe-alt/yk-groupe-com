@@ -78,7 +78,7 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
          Pas de texte, pas de chiffres — uniquement un mouvement perpétuel
          organique qui évoque le rythme, le vivant, le flux. Loop infini
          seamless via duplication du path et translation X. ── -->
-    <div class="hero-wave mt-3 lg:mt-4" style="animation: hero-fade-in 0.8s ease 0.18s both;" aria-hidden="true">
+    <div class="hero-wave mt-2 lg:mt-3" style="animation: hero-fade-in 0.8s ease 0.18s both;" aria-hidden="true">
       <svg viewBox="0 0 960 56" class="hero-wave-svg" preserveAspectRatio="none">
         <defs>
           <linearGradient id="wave-grad" x1="0" y1="0" x2="1" y2="0">
@@ -122,8 +122,10 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
       </svg>
     </div>
 
-    <!-- ── Bottom : grid texte (gauche) + illustration (bas-droite, lg+ uniquement) ── -->
-    <div class="mt-4 sm:mt-5 lg:mt-6 grid lg:grid-cols-[58%_42%] lg:gap-10 lg:items-end">
+    <!-- ── Bottom : grid texte (gauche) + illustration (bas-droite, lg+ uniquement) ──
+         items-end + suppression min-h chat = les 2 cols s'alignent sur le bas naturel
+         (plus de vide forcé en haut/bas). Marge top réduite pour remonter le bloc. -->
+    <div class="mt-3 sm:mt-3 lg:mt-3 grid lg:grid-cols-[58%_42%] lg:gap-10 lg:items-end">
 
       <!-- Colonne texte -->
       <div class="max-w-2xl">
@@ -226,9 +228,10 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
       <!-- ── Animation chat : conversation client → résultat (lg+ uniquement) ──
            Remplace le SVG dashboard "AI-coded". Narratif, humain, anti-template.
            Parle directement au pain point du prospect (prix excessif, invisibilité Google).
-           Animation séquentielle CSS pure (~0 KB JS). prefers-reduced-motion respecté. -->
+           Animation séquentielle CSS pure (~0 KB JS). prefers-reduced-motion respecté.
+           min-h retiré : hauteur = contenu naturel → alignement bas avec col texte. -->
       <div
-        class="hidden lg:flex lg:items-center lg:justify-center lg:px-4 xl:px-6 2xl:px-8 lg:min-h-[400px]"
+        class="hidden lg:flex lg:items-end lg:justify-center lg:px-4 xl:px-6 2xl:px-8"
         style="animation: hero-fade-in 1s ease 0.55s both;"
         aria-hidden="true"
       >
