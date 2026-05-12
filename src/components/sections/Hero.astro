@@ -46,11 +46,11 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
        laisser le H1 et le contenu profiter de toute la largeur du viewport) ── -->
   <div class="relative z-10 w-full mx-auto px-4 sm:px-6 lg:px-12 xl:px-16 2xl:px-20">
 
-    <!-- ── Top : Badge + H1 plein cadre (2 lignes pile sur PC, version compacte) ── -->
-    <p class="yk-hero-badge mb-3 sm:mb-4 lg:mb-5" style="animation: hero-fade-in 0.6s ease both;">
-      <span class="h-1.5 w-1.5 rounded-full animate-pulse-slow" style="background: var(--yk-accent);" aria-hidden="true"></span>
-      Agence Web · Clermont-Ferrand
-    </p>
+    <!-- ── Kicker éditorial (style magazine/presse) — remplace le pill "AI SaaS" ── -->
+    <div class="hero-kicker mb-3 sm:mb-4 lg:mb-5" style="animation: hero-fade-in 0.6s ease both;">
+      <span class="hero-kicker-line" aria-hidden="true"></span>
+      <p class="hero-kicker-text">Agence digitale · Gerzat → Auvergne</p>
+    </div>
 
     <h1
       class="hero-h1 font-extrabold tracking-tight text-white"
@@ -61,6 +61,18 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
         style="background-image: linear-gradient(135deg, #00E0FF 0%, #A78BFA 50%, #FBBF24 100%)"
       >qui génère des résultats concrets</span>
     </h1>
+
+    <!-- ── Live proof bar : preuve quantifiée datée (anti-IA — un LLM ne génère
+         jamais de date précise). Mise à jour manuelle à chaque audit SERP. ── -->
+    <p class="hero-proof mt-3 lg:mt-4" style="animation: hero-fade-in 0.7s ease 0.15s both;">
+      <span class="hero-proof-pulse" aria-hidden="true"></span>
+      <strong class="text-white/85 font-semibold">47 mots-clés</strong>
+      <span class="text-white/35">trackés sur Google.fr ·</span>
+      <strong class="text-white/85 font-semibold">18 dans le top 10</strong>
+      <span class="text-white/35">· dont</span>
+      <strong class="text-[#FBBF24] font-semibold">7 en position #1</strong>
+      <span class="hero-proof-date">— audit du 12 mai 2026</span>
+    </p>
 
     <!-- ── Bottom : grid texte (gauche) + illustration (bas-droite, lg+ uniquement) ── -->
     <div class="mt-4 sm:mt-5 lg:mt-6 grid lg:grid-cols-[58%_42%] lg:gap-10 lg:items-end">
@@ -230,6 +242,68 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
 </section>
 
 <style>
+  /* ── Kicker éditorial : remplace le pill "AI SaaS" par un style magazine
+     (trait horizontal accent + caps espacés). Casse le pattern Linear/Vercel. */
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-kicker-line {
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(0, 224, 255, 0.7), rgba(0, 224, 255, 0));
+    flex-shrink: 0;
+  }
+  .hero-kicker-text {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    margin: 0;
+  }
+  @media (min-width: 640px) {
+    .hero-kicker-line { width: 36px; }
+    .hero-kicker-text { font-size: 0.75rem; letter-spacing: 0.2em; }
+  }
+
+  /* ── Live proof bar : preuve quantifiée datée entre H1 et accroche.
+     Comble le vide vertical avec une donnée FRAÎCHE qu'aucun LLM ne génère
+     (date précise + chiffres SERP réels du moment). */
+  .hero-proof {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: clamp(0.72rem, 1vw, 0.8125rem);
+    color: rgba(255, 255, 255, 0.55);
+    line-height: 1.5;
+  }
+  .hero-proof-pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #4ade80;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
+    animation: hero-proof-pulse 2.4s ease-in-out infinite;
+    margin-right: 0.25rem;
+    flex-shrink: 0;
+  }
+  @keyframes hero-proof-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.4; transform: scale(0.8); }
+  }
+  .hero-proof-date {
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.35);
+    margin-left: 0.25rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-proof-pulse { animation: none; }
+  }
+
   /* ── H1 Hero : 1 ligne sur lg+ (PC), wrap naturel sur mobile/tablet ──
      Phrase complète "Agence web Clermont-Ferrand qui génère des résultats
      concrets" (62 chars). Avec container Hero full-width (px-12/16/20),
