@@ -12,53 +12,53 @@
 
 | # | Page | KW primaire | KW secondaire |
 |---|------|-------------|---------------|
-| 1 | `/` | Agence web Clermont-Ferrand | — |
-| 2 | `/agence-web-ambert/` | Agence web à Ambert (63) | — |
-| 3 | `/agence-web-aubiere/` | Agence web Aubière | Création site & SEO |
-| 4 | `/agence-web-aulnat/` | Agence web Aulnat (63510) | — |
-| 5 | `/agence-web-beaumont/` | Agence web à Beaumont (63) | — |
-| 6 | `/agence-web-billom/` | Agence web Billom (63160) | — |
-| 7 | `/agence-web-brioude/` | Agence web à Brioude (43) | — |
-| 8 | `/agence-web-cebazat/` | Agence web à Cébazat (63) | — |
-| 9 | `/agence-web-ceyrat/` | Agence web à Ceyrat (63) | — |
-| 10 | `/agence-web-chamalieres/` | Agence web Chamalières (63400) | — |
-| 11 | `/agence-web-clermont-ferrand/` | Agence web Clermont-Ferrand | — |
-| 12 | `/agence-web-cournon-dauvergne/` | Agence web Cournon-d'Auvergne | Site & SEO |
-| 13 | `/agence-web-gerzat/` | Agence web Gerzat (63360) | — |
-| 14 | `/agence-web-issoire/` | Agence web Issoire (63500) | — |
-| 15 | `/agence-web-la-bourboule/` | Agence web La Bourboule (63) | — |
-| 16 | `/agence-web-lempdes/` | Agence web à Lempdes (63) | — |
-| 17 | `/agence-web-mozac/` | Agence web à Mozac (63) | — |
-| 18 | `/agence-web-pont-du-chateau/` | Agence web Pont-du-Château (63) | — |
-| 19 | `/agence-web-riom/` | Agence web Riom (63200) | Création site internet & SEO |
-| 20 | `/agence-web-royat/` | Agence web Royat (63130) | — |
-| 21 | `/agence-web-saint-flour/` | Agence web Saint-Flour (15) | — |
-| 22 | `/agence-web-thiers/` | Agence web Thiers | Création site & SEO |
-| 23 | `/agence-web-vichy/` | Agence web Vichy (03200) | — |
-| 24 | `/audit-seo-gratuit/` | Audit SEO gratuit Clermont-Ferrand | — |
-| 25 | `/blog/` | Blog web & SEO | Agence Clermont-Ferrand |
-| 26 | `/contact/` | Devis gratuit site internet Clermont-Ferrand | — |
-| 27 | `/creation-de-site-internet/` | Création site internet Clermont-Ferrand | — |
-| 28 | `/creation-de-site-internet/hebergement-web/` | Hébergement web & maintenance Clermont-Ferrand | — |
-| 29 | `/creation-de-site-internet/site-artisan/` | Création site internet artisan Clermont-Ferrand | — |
-| 30 | `/creation-de-site-internet/site-e-commerce/` | Création site e-commerce Clermont-Ferrand | — |
-| 31 | `/creation-de-site-internet/site-professionnel-sante/` | Création site médecin & cabinet santé Clermont-Ferrand | — |
-| 32 | `/creation-de-site-internet/site-restaurant/` | Création site internet restaurant Clermont-Ferrand | — |
-| 33 | `/creation-de-site-internet/site-vitrine/` | Création site vitrine Clermont-Ferrand sur mesure | — |
-| 34 | `/estimer-mon-projet/` | Estimer le prix de votre projet | Site internet, e-commerce, SEO |
-| 35 | `/faq/` | FAQ agence web Clermont-Ferrand | Tarifs & SEO |
-| 36 | `/nos-realisations/` | Réalisations agence web Auvergne | 150+ projets |
-| 37 | `/notre-histoire/` | Agence digitale Auvergne | YK Groupe à Gerzat depuis 2022 |
-| 38 | `/plan-du-site/` | Plan du site | Agence web Clermont-Ferrand |
-| 39 | `/strategie-digitale/` | Stratégie digitale Clermont-Ferrand | SEO & Ads |
-| 40 | `/strategie-digitale/facebook-ads-clermont-ferrand/` | Expert Facebook Ads Clermont-Ferrand | ROI mesurable |
-| 41 | `/strategie-digitale/google-ads/` | Agence SEA Clermont-Ferrand | — |
-| 42 | `/strategie-digitale/instagram-ads-clermont-ferrand/` | Expert Instagram Ads Clermont-Ferrand | campagnes ROI |
-| 43 | `/strategie-digitale/referencement-seo/` | Agence SEO Clermont-Ferrand | Référencement |
-| 44 | `/strategie-digitale/reseaux-sociaux/` | Gestion réseaux sociaux Auvergne | — |
-| 45 | `/strategie-digitale/seo-artisans-batiment-puy-de-dome/` | SEO artisans BTP Puy-de-Dôme | top 3 Google local |
-| 46 | `/strategie-digitale/seo-tarifs-tpe-pme-auvergne/` | Tarifs SEO TPE/PME Auvergne | grille publique 2026 |
-| 47 | `/tarifs/` | Tarif SEO Clermont-Ferrand | Sites web & Ads |
+| 1 | `/` | agence web clermont-ferrand | — |
+| 2 | `/agence-web-ambert/` | agence web ambert | — |
+| 3 | `/agence-web-aubiere/` | agence web aubière | création site & seo |
+| 4 | `/agence-web-aulnat/` | agence web aulnat | — |
+| 5 | `/agence-web-beaumont/` | agence web beaumont | — |
+| 6 | `/agence-web-billom/` | agence web billom | — |
+| 7 | `/agence-web-brioude/` | agence web brioude | — |
+| 8 | `/agence-web-cebazat/` | agence web cébazat | — |
+| 9 | `/agence-web-ceyrat/` | agence web ceyrat | — |
+| 10 | `/agence-web-chamalieres/` | agence web chamalières | — |
+| 11 | `/agence-web-clermont-ferrand/` | agence web clermont-ferrand | — |
+| 12 | `/agence-web-cournon-dauvergne/` | agence web cournon-d'auvergne | site & seo |
+| 13 | `/agence-web-gerzat/` | agence web gerzat | — |
+| 14 | `/agence-web-issoire/` | agence web issoire | — |
+| 15 | `/agence-web-la-bourboule/` | agence web la bourboule | — |
+| 16 | `/agence-web-lempdes/` | agence web lempdes | — |
+| 17 | `/agence-web-mozac/` | agence web mozac | — |
+| 18 | `/agence-web-pont-du-chateau/` | agence web pont-du-château | — |
+| 19 | `/agence-web-riom/` | agence web riom | création site internet & seo |
+| 20 | `/agence-web-royat/` | agence web royat | — |
+| 21 | `/agence-web-saint-flour/` | agence web saint-flour | — |
+| 22 | `/agence-web-thiers/` | agence web thiers | création site & seo |
+| 23 | `/agence-web-vichy/` | agence web vichy | — |
+| 24 | `/audit-seo-gratuit/` | audit seo gratuit clermont-ferrand | — |
+| 25 | `/blog/` | blog web & seo | agence clermont-ferrand |
+| 26 | `/contact/` | devis gratuit site internet clermont-ferrand | — |
+| 27 | `/creation-de-site-internet/` | création site internet clermont-ferrand | — |
+| 28 | `/creation-de-site-internet/hebergement-web/` | hébergement web & maintenance clermont-ferrand | — |
+| 29 | `/creation-de-site-internet/site-artisan/` | création site internet artisan clermont-ferrand | — |
+| 30 | `/creation-de-site-internet/site-e-commerce/` | création site e-commerce clermont-ferrand | — |
+| 31 | `/creation-de-site-internet/site-professionnel-sante/` | création site médecin & cabinet santé clermont-ferrand | — |
+| 32 | `/creation-de-site-internet/site-restaurant/` | création site internet restaurant clermont-ferrand | — |
+| 33 | `/creation-de-site-internet/site-vitrine/` | création site vitrine clermont-ferrand sur mesure | — |
+| 34 | `/estimer-mon-projet/` | estimer le prix de votre projet | site internet, e-commerce, seo |
+| 35 | `/faq/` | faq agence web clermont-ferrand | tarifs & seo |
+| 36 | `/nos-realisations/` | réalisations agence web auvergne | 150+ projets |
+| 37 | `/notre-histoire/` | agence digitale auvergne | à gerzat depuis 2022 |
+| 38 | `/plan-du-site/` | plan du site | agence web clermont-ferrand |
+| 39 | `/strategie-digitale/` | stratégie digitale clermont-ferrand | seo & ads |
+| 40 | `/strategie-digitale/facebook-ads-clermont-ferrand/` | expert facebook ads clermont-ferrand | roi mesurable |
+| 41 | `/strategie-digitale/google-ads/` | agence sea clermont-ferrand | — |
+| 42 | `/strategie-digitale/instagram-ads-clermont-ferrand/` | expert instagram ads clermont-ferrand | campagnes roi |
+| 43 | `/strategie-digitale/referencement-seo/` | agence seo clermont-ferrand | référencement |
+| 44 | `/strategie-digitale/reseaux-sociaux/` | gestion réseaux sociaux auvergne | — |
+| 45 | `/strategie-digitale/seo-artisans-batiment-puy-de-dome/` | seo artisans btp puy-de-dôme | top 3 google local |
+| 46 | `/strategie-digitale/seo-tarifs-tpe-pme-auvergne/` | tarifs seo tpe/pme auvergne | grille publique 2026 |
+| 47 | `/tarifs/` | tarif seo clermont-ferrand | sites web & ads |
 
 
 

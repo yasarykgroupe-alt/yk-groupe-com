@@ -138,6 +138,32 @@ function decodeHtmlEntities(str) {
     .replace(/&#8212;/g, '—');
 }
 
+/**
+ * Nettoie un KW pour qu'il corresponde à la REQUÊTE GÉNÉRIQUE qu'un prospect
+ * taperait dans Google, pas au titre exact de notre page.
+ *
+ * Sinon Google retournerait évidemment notre page #1 (titre = match exact),
+ * ce qui fausserait la mesure de positionnement réelle vs concurrents.
+ *
+ * Transformations appliquées :
+ * - Lowercase (Google ignore la casse, mais standardise les comparaisons)
+ * - Retire "YK Groupe", "YK", "YK Groupe Auvergne" partout
+ * - Retire les parenthèses contenant chiffres : "(63)", "(63360)", etc.
+ * - Retire "à" redondant : "agence web à Ceyrat" → "agence web Ceyrat"
+ * - Trim espaces multiples
+ */
+function cleanKeyword(kw) {
+  return kw
+    .toLowerCase()
+    .replace(/\s*yk\s*groupe(?:\s+auvergne)?/gi, '')
+    .replace(/\s*\|\s*yk/gi, '')
+    .replace(/\s*\(\d[\d\s]*\)/g, '')
+    .replace(/(\bagence\s+web)\s+à\s+/gi, '$1 ')
+    .replace(/(\bcréation\s+site\s+\w+)\s+à\s+/gi, '$1 ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 // ─── 2. Extraction KW par page ────────────────────────────────────────
 async function extractKeywords(url) {
   try {
@@ -173,13 +199,13 @@ async function extractKeywords(url) {
         .replace(/\s+/g, ' ')
         .trim();
 
-      // Éclatement KW primaire / secondaire sur séparateurs ':' ou '·'
+      // Éclatement sur séparateurs ':' ou '·' puis nettoyage agressif
+      // pour produire des KW = "requêtes génériques prospect" (pas titres exacts).
       const kws = base.split(/\s+[:·]\s+/)
-        .map(k => k.trim())
+        .map(cleanKeyword)
         .filter(k => k.length > 3 && k.length < 60)
-        // Exclure les KW de marque seuls (YK Groupe / YK) : ce sont des suffixes
-        // marketing, pas des cibles SEO pertinentes à tracker
-        .filter(k => !/^YK\s?(Groupe)?(\s+Auvergne)?$/i.test(k.trim()));
+        // Filtre tout KW qui ne contient plus que du bruit après nettoyage
+        .filter(k => !/^\s*$/.test(k));
 
       if (kws.length > 0) return kws.slice(0, 2);
     }
