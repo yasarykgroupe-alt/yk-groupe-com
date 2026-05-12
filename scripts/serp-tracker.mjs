@@ -56,6 +56,7 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--visible') out.visible = true;
     else if (argv[i] === '--manual-captcha') out.manualCaptcha = true;
+    else if (argv[i] === '--audit-only') out.auditOnly = true;
     else if (argv[i] === '--limit') out.limit = argv[++i];
     else if (argv[i] === '--site') out.site = argv[++i];
   }
@@ -160,15 +161,27 @@ async function extractKeywords(url) {
       }
     }
 
-    // FALLBACK : titre nettoyé (suffixes site retirés)
+    // FALLBACK : titre éclaté en KW primaire + secondaire si séparateur ':' présent
+    // Pattern YK Groupe : "Agence web Aubière : Création site & SEO | YK Groupe"
+    //                    → KW1 : "Agence web Aubière"
+    //                    → KW2 : "Création site & SEO"
     const title = html.match(/<title>([^<]+)<\/title>/i);
     if (title) {
-      const cleaned = decodeHtmlEntities(title[1])
-        .replace(/\s*\|\s*YK[\s\w]*$/i, '')        // retire " | YK" / " | YK Groupe"
-        .split(/\s+[—–-]\s+/)[0]                    // tronque au 1er séparateur " — "
+      const base = decodeHtmlEntities(title[1])
+        .replace(/\s*\|\s*YK[\s\w]*$/i, '')          // retire " | YK" / " | YK Groupe"
+        .split(/\s+[—–-]\s+(?!\d)/)[0]                // tronque au 1er " — " (sauf si suivi d'un chiffre type "3-4 semaines")
         .replace(/\s+/g, ' ')
         .trim();
-      if (cleaned.length > 3 && cleaned.length < 80) return [cleaned];
+
+      // Éclatement KW primaire / secondaire sur séparateurs ':' ou '·'
+      const kws = base.split(/\s+[:·]\s+/)
+        .map(k => k.trim())
+        .filter(k => k.length > 3 && k.length < 60)
+        // Exclure les KW de marque seuls (YK Groupe / YK) : ce sont des suffixes
+        // marketing, pas des cibles SEO pertinentes à tracker
+        .filter(k => !/^YK\s?(Groupe)?(\s+Auvergne)?$/i.test(k.trim()));
+
+      if (kws.length > 0) return kws.slice(0, 2);
     }
 
     return [];
@@ -425,6 +438,87 @@ function generateReport(results, meta) {
   return lines.join('\n');
 }
 
+// ─── Mode pré-audit : extraction KW seule sans Google.fr ──────────────
+async function runAuditOnly(urls) {
+  log('🔍', `Pré-audit KW pour ${urls.length} pages (extraction meta keywords seule)\n`);
+
+  const urlsWithKw = [];
+  for (const url of urls) {
+    const kws = await extractKeywords(url);
+    urlsWithKw.push({ url, keywords: kws });
+  }
+
+  const totalKw = urlsWithKw.reduce((s, p) => s + p.keywords.length, 0);
+  const pagesWithKw = urlsWithKw.filter(p => p.keywords.length > 0).length;
+  const pagesWithoutKw = urlsWithKw.filter(p => p.keywords.length === 0);
+
+  // Affichage console formaté
+  console.log(`\n📋 ${pagesWithKw}/${urls.length} pages avec KW · ${totalKw} KW à tracker\n`);
+  console.log('═══════════════════════════════════════════════════════════════════');
+  urlsWithKw.forEach((p, idx) => {
+    const pathname = new URL(p.url).pathname;
+    console.log(`\n[${String(idx + 1).padStart(2, '0')}] ${pathname}`);
+    if (p.keywords.length === 0) {
+      console.log('     ⚠️  Aucun KW extrait (meta keywords absent + titre trop court ?)');
+    } else {
+      p.keywords.forEach((kw, i) => console.log(`     KW${i + 1} : ${kw}`));
+    }
+  });
+  console.log('\n═══════════════════════════════════════════════════════════════════\n');
+
+  // Écriture rapport markdown pour archivage et validation
+  const auditFile = path.join('reports', `${TODAY}-serp-keywords-preaudit.md`);
+  if (!fs.existsSync('reports')) fs.mkdirSync('reports', { recursive: true });
+
+  const md = [
+    `# Pré-audit SERP Tracker — Mots-clés extraits — ${TODAY}`,
+    ``,
+    `**Source** : ${SITEMAP_URL}`,
+    `**Méthode** : meta keywords prioritaires (top 2 par page) + fallback titre nettoyé`,
+    `**Pages** : ${urls.length} total · ${pagesWithKw} avec KW · **${totalKw} KW à tracker**`,
+    ``,
+    `> Validation : si la liste ci-dessous est correcte, lance \`pnpm serp:track -- --manual-captcha\` pour le tracking réel.`,
+    ``,
+    `---`,
+    ``,
+    `## Mots-clés extraits par page`,
+    ``,
+    `| # | Page | KW primaire | KW secondaire |`,
+    `|---|------|-------------|---------------|`,
+    ...urlsWithKw.map((p, idx) => {
+      const pathname = new URL(p.url).pathname;
+      const kw1 = p.keywords[0] ?? '⚠️ absent';
+      const kw2 = p.keywords[1] ?? '—';
+      return `| ${idx + 1} | \`${pathname}\` | ${kw1} | ${kw2} |`;
+    }),
+    ``,
+    pagesWithoutKw.length > 0 ? `## ⚠️ Pages sans KW extrait (${pagesWithoutKw.length})` : '',
+    pagesWithoutKw.length > 0 ? `` : '',
+    ...pagesWithoutKw.map(p => `- \`${new URL(p.url).pathname}\``),
+    ``,
+    `---`,
+    ``,
+    `## Plan d'exécution (tracking réel)`,
+    ``,
+    `Une fois validé :`,
+    `\`\`\`bash`,
+    `pnpm serp:track -- --manual-captcha`,
+    `\`\`\``,
+    ``,
+    `- Chrome visible · validation CAPTCHA manuelle (prompt ENTER)`,
+    `- Durée estimée : ${Math.ceil(totalKw * 5 / 60)}-${Math.ceil(totalKw * 8 / 60)} min (3-7s entre KW + CAPTCHA initial)`,
+    `- Output : \`reports/${TODAY}-serp-tracker.md\``,
+    ``,
+    `---`,
+    ``,
+    `*Pré-audit généré par serp-tracker-agent en mode --audit-only (extraction seule, sans Google.fr).*`,
+  ].filter(line => line !== false).join('\n');
+
+  fs.writeFileSync(auditFile, md, 'utf-8');
+  log('✅', `Rapport pré-audit sauvegardé : ${auditFile}\n`);
+  log('💡', `Valide la liste puis lance : pnpm serp:track -- --manual-captcha`);
+}
+
 // ─── 7. Main ──────────────────────────────────────────────────────────
 async function main() {
   const startTime = Date.now();
@@ -432,13 +526,23 @@ async function main() {
   log('🤖', 'SERP Tracker Agent — démarrage');
   log('📅', `Date : ${TODAY}`);
   log('🌐', `Domaine : ${DOMAIN}`);
-  log('⚙️ ', `Mode : ${HEADLESS ? 'headless background (invisible)' : 'visible'}`);
-  if (MANUAL_CAPTCHA) log('👤', 'Validation CAPTCHA : manuelle (prompt ENTER)\n');
-  else console.log('');
+  if (ARGS.auditOnly) {
+    log('⚙️ ', `Mode : pré-audit KW (extraction seule, sans Chrome ni Google)\n`);
+  } else {
+    log('⚙️ ', `Mode : ${HEADLESS ? 'headless background (invisible)' : 'visible'}`);
+    if (MANUAL_CAPTCHA) log('👤', 'Validation CAPTCHA : manuelle (prompt ENTER)\n');
+    else console.log('');
+  }
 
   // 1. Sitemap
   let urls = await fetchSitemap();
   if (LIMIT_PAGES) urls = urls.slice(0, LIMIT_PAGES);
+
+  // Mode pré-audit : extract KW only, pas de Chrome
+  if (ARGS.auditOnly) {
+    await runAuditOnly(urls);
+    return;
+  }
 
   // 2. Extract KW
   log('🎯', `Extraction des keywords pour ${urls.length} pages...`);
