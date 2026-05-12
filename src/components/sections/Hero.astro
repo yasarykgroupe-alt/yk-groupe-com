@@ -74,51 +74,53 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
       <span class="hero-proof-date">— audit du 12 mai 2026</span>
     </p>
 
-    <!-- ── Animation pure : 3 ondulations superposées avec gradient brand.
-         Pas de texte, pas de chiffres — uniquement un mouvement perpétuel
-         organique qui évoque le rythme, le vivant, le flux. Loop infini
-         seamless via duplication du path et translation X. ── -->
-    <div class="hero-wave mt-2 lg:mt-3" style="animation: hero-fade-in 0.8s ease 0.18s both;" aria-hidden="true">
-      <svg viewBox="0 0 960 56" class="hero-wave-svg" preserveAspectRatio="none">
+    <!-- ── Comet trail : 1 segment de courbe + tête lumineuse qui glissent
+         le long d'un chemin sinusoïdal perpétuel (style motion UX Linear/Apple
+         Vision Pro). Effet "stylo qui dessine" en boucle. Animation via
+         stroke-dasharray + dashoffset (1 path support, 2 traceurs : segment
+         large gradient + tête point amber glow). ── -->
+    <div class="hero-comet mt-2 lg:mt-3" style="animation: hero-fade-in 0.8s ease 0.18s both;" aria-hidden="true">
+      <svg viewBox="0 0 480 40" class="hero-comet-svg" preserveAspectRatio="none">
         <defs>
-          <linearGradient id="wave-grad" x1="0" y1="0" x2="1" y2="0">
+          <!-- Gradient sur le segment (queue cyan → coeur violet → tête amber blanc) -->
+          <linearGradient id="comet-grad" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%"   stop-color="#00E0FF" stop-opacity="0"/>
-            <stop offset="15%"  stop-color="#00E0FF" stop-opacity="0.85"/>
-            <stop offset="50%"  stop-color="#A78BFA" stop-opacity="0.85"/>
-            <stop offset="85%"  stop-color="#FBBF24" stop-opacity="0.85"/>
-            <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
-          </linearGradient>
-          <linearGradient id="wave-grad-soft" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%"   stop-color="#00E0FF" stop-opacity="0"/>
-            <stop offset="20%"  stop-color="#00E0FF" stop-opacity="0.4"/>
-            <stop offset="80%"  stop-color="#A78BFA" stop-opacity="0.4"/>
-            <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+            <stop offset="35%"  stop-color="#00E0FF" stop-opacity="0.55"/>
+            <stop offset="70%"  stop-color="#A78BFA" stop-opacity="0.85"/>
+            <stop offset="92%"  stop-color="#FBBF24" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
           </linearGradient>
         </defs>
 
-        <!-- Wave 1 : principale, amplitude moyenne -->
-        <g class="hero-wave-flow-a">
-          <path d="M 0 28 Q 60 14, 120 28 T 240 28 T 360 28 T 480 28 T 600 28 T 720 28 T 840 28 T 960 28"
-            stroke="url(#wave-grad)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-          <path d="M 960 28 Q 1020 14, 1080 28 T 1200 28 T 1320 28 T 1440 28 T 1560 28 T 1680 28 T 1800 28 T 1920 28"
-            stroke="url(#wave-grad)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-        </g>
+        <!-- Path support (rail invisible que les traceurs suivent) :
+             4 oscillations douces, longueur totale ~520px le long de la courbe -->
+        <path
+          id="hero-comet-rail"
+          d="M 0 20 Q 30 8 60 20 T 120 20 T 180 20 T 240 20 T 300 20 T 360 20 T 420 20 T 480 20"
+          stroke="rgba(255,255,255,0.04)"
+          stroke-width="0.5"
+          fill="none"
+        />
 
-        <!-- Wave 2 : phase opposée, amplitude plus haute, contre-direction -->
-        <g class="hero-wave-flow-b">
-          <path d="M 0 32 Q 80 44, 160 32 T 320 32 T 480 32 T 640 32 T 800 32 T 960 32"
-            stroke="url(#wave-grad-soft)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-          <path d="M 960 32 Q 1040 44, 1120 32 T 1280 32 T 1440 32 T 1600 32 T 1760 32 T 1920 32"
-            stroke="url(#wave-grad-soft)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-        </g>
+        <!-- Trace principale : segment 90px avec gradient qui glisse en boucle -->
+        <path
+          d="M 0 20 Q 30 8 60 20 T 120 20 T 180 20 T 240 20 T 300 20 T 360 20 T 420 20 T 480 20"
+          stroke="url(#comet-grad)"
+          stroke-width="2.2"
+          fill="none"
+          stroke-linecap="round"
+          class="hero-comet-tail"
+        />
 
-        <!-- Wave 3 : la plus subtile, fréquence plus rapide -->
-        <g class="hero-wave-flow-c">
-          <path d="M 0 24 Q 40 18, 80 24 T 160 24 T 240 24 T 320 24 T 400 24 T 480 24 T 560 24 T 640 24 T 720 24 T 800 24 T 880 24 T 960 24"
-            stroke="url(#wave-grad-soft)" stroke-width="0.9" fill="none" stroke-linecap="round" opacity="0.6"/>
-          <path d="M 960 24 Q 1000 18, 1040 24 T 1120 24 T 1200 24 T 1280 24 T 1360 24 T 1440 24 T 1520 24 T 1600 24 T 1680 24 T 1760 24 T 1840 24 T 1920 24"
-            stroke="url(#wave-grad-soft)" stroke-width="0.9" fill="none" stroke-linecap="round" opacity="0.6"/>
-        </g>
+        <!-- Tête lumineuse : mini-segment 5px amber glow qui devance la trace -->
+        <path
+          d="M 0 20 Q 30 8 60 20 T 120 20 T 180 20 T 240 20 T 300 20 T 360 20 T 420 20 T 480 20"
+          stroke="#FBBF24"
+          stroke-width="3.6"
+          fill="none"
+          stroke-linecap="round"
+          class="hero-comet-head"
+        />
       </svg>
     </div>
 
@@ -355,40 +357,51 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
     .hero-proof-pulse { animation: none; }
   }
 
-  /* ── Hero wave : 3 ondulations sinusoïdales superposées qui défilent
-     en boucle. Animation purement illustrative (sans texte, sans chiffre),
-     évoque rythme/flux/vivant via mouvement perpétuel organique.
-     Tech : 2 copies de chaque path (positions 0 et 960) avec translation
-     continue -960px → 0 pour loop seamless infini. */
-  .hero-wave {
-    overflow: hidden;
-    max-width: 520px;
-    mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  /* ── Hero comet : motion UX premium — 1 segment de courbe + 1 tête lumineuse
+     glissent en boucle le long d'un chemin sinusoïdal commun. Effet "stylo
+     qui dessine en perpétuel". Tech : stroke-dasharray crée un segment
+     visible suivi d'un gap énorme ; dashoffset négatif anime le glissement.
+     Originale (référence Linear / Apple Vision Pro), centrée par rapport
+     à la colonne texte gauche. */
+  .hero-comet {
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
   }
-  .hero-wave-svg {
+  .hero-comet-svg {
     width: 100%;
-    height: 56px;
+    height: 40px;
     overflow: visible;
   }
-  .hero-wave-flow-a {
-    animation: hero-wave-flow 9s linear infinite;
-    will-change: transform;
+
+  /* La longueur totale du path support ≈ 524px (calculée empiriquement
+     pour 8 segments quadratiques de 60px avec amplitude ~12px). On utilise
+     560 comme distance de loop pour garantir un seamless cycle. */
+  .hero-comet-tail {
+    stroke-dasharray: 90 470;   /* segment 90px visible, gap 470 invisible */
+    stroke-dashoffset: 0;
+    animation: hero-comet-flow 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    filter:
+      drop-shadow(0 0 4px rgba(0, 224, 255, 0.5))
+      drop-shadow(0 0 10px rgba(167, 139, 250, 0.35));
+    will-change: stroke-dashoffset;
   }
-  .hero-wave-flow-b {
-    animation: hero-wave-flow 13s linear infinite reverse;
-    will-change: transform;
+  .hero-comet-head {
+    stroke-dasharray: 5 555;    /* point 5px ultra-lumineux à la tête */
+    stroke-dashoffset: 0;
+    animation: hero-comet-flow 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    filter:
+      drop-shadow(0 0 4px rgba(251, 191, 36, 0.95))
+      drop-shadow(0 0 12px rgba(251, 191, 36, 0.6))
+      drop-shadow(0 0 18px rgba(251, 191, 36, 0.3));
+    will-change: stroke-dashoffset;
   }
-  .hero-wave-flow-c {
-    animation: hero-wave-flow 7s linear infinite;
-    will-change: transform;
-  }
-  @keyframes hero-wave-flow {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-960px); }
+  @keyframes hero-comet-flow {
+    from { stroke-dashoffset: 0; }
+    to   { stroke-dashoffset: -560; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero-wave-flow-a, .hero-wave-flow-b, .hero-wave-flow-c {
+    .hero-comet-tail, .hero-comet-head {
       animation: none;
       will-change: auto;
     }
