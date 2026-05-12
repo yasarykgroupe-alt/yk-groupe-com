@@ -30,13 +30,16 @@
 import { chromium } from 'playwright';
 import fs from 'fs';
 import path from 'path';
+import readline from 'readline';
 
 // ─── Config ───────────────────────────────────────────────────────────
 const ARGS = parseArgs(process.argv.slice(2));
 const SITE_URL = ARGS.site ?? 'https://yk-groupe.com';
 const SITEMAP_URL = `${SITE_URL}/sitemap-0.xml`;
 const DOMAIN = new URL(SITE_URL).hostname;
-const HEADLESS = !ARGS.visible;
+const MANUAL_CAPTCHA = ARGS.manualCaptcha === true;
+// Chrome visible si --visible ou --manual-captcha (sinon Yasar ne peut pas valider le CAPTCHA)
+const HEADLESS = !ARGS.visible && !MANUAL_CAPTCHA;
 const LIMIT_PAGES = ARGS.limit ? parseInt(ARGS.limit, 10) : null;
 const TODAY = new Date().toISOString().slice(0, 10);
 const OUTPUT_FILE = path.join('reports', `${TODAY}-serp-tracker.md`);
@@ -52,10 +55,44 @@ function parseArgs(argv) {
   const out = {};
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--visible') out.visible = true;
+    else if (argv[i] === '--manual-captcha') out.manualCaptcha = true;
     else if (argv[i] === '--limit') out.limit = argv[++i];
     else if (argv[i] === '--site') out.site = argv[++i];
   }
   return out;
+}
+
+/**
+ * Pause le script et attend que Yasar valide manuellement le CAPTCHA
+ * dans la fenêtre Chrome visible, puis appuie sur ENTER dans la console.
+ * Récursif : si après ENTER le CAPTCHA est toujours présent, redemande.
+ */
+async function waitForManualCaptcha(page) {
+  console.log('\n┌─────────────────────────────────────────────────────────┐');
+  console.log('│  🛑  CAPTCHA DÉTECTÉ                                      │');
+  console.log('│                                                          │');
+  console.log('│  → Valide manuellement dans la fenêtre Chrome ouverte    │');
+  console.log('│  → Puis appuie sur ENTER ici pour continuer              │');
+  console.log('└─────────────────────────────────────────────────────────┘');
+
+  // Mettre la fenêtre au premier plan pour que Yasar la voie
+  try { await page.bringToFront(); } catch { /* ignore */ }
+
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  await new Promise((resolve) => {
+    rl.question('  Appuie sur ENTER quand validé > ', () => {
+      rl.close();
+      resolve();
+    });
+  });
+
+  // Vérifier que le CAPTCHA est bien résolu
+  await sleep(1500);
+  if (await isCaptcha(page)) {
+    console.log('  ⚠️  CAPTCHA toujours détecté — re-vérifie et appuie sur ENTER\n');
+    return waitForManualCaptcha(page); // récursion jusqu'à validation
+  }
+  console.log('  ✅  CAPTCHA validé, reprise du tracking...\n');
 }
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
@@ -197,13 +234,20 @@ async function queryGoogle(page, keyword) {
     await handleGoogleConsent(page);
 
     if (await isCaptcha(page)) {
-      log('🛑', `CAPTCHA détecté pour "${keyword}" — pause 60s`);
-      await sleep(60000);
-      // Retry une fois
-      await page.goto(searchUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
-      await sleep(rand(1000, 2000));
-      if (await isCaptcha(page)) {
-        return { position: null, foundUrl: null, error: 'CAPTCHA' };
+      if (MANUAL_CAPTCHA) {
+        // Mode validation manuelle : pause + prompt CLI + reprise
+        await waitForManualCaptcha(page);
+        // Après validation manuelle, on reste sur la page courante qui affiche
+        // maintenant les résultats. Pas besoin de re-naviguer.
+      } else {
+        // Mode auto : pause 60s + retry une fois, sinon skip
+        log('🛑', `CAPTCHA détecté pour "${keyword}" — pause 60s`);
+        await sleep(60000);
+        await page.goto(searchUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+        await sleep(rand(1000, 2000));
+        if (await isCaptcha(page)) {
+          return { position: null, foundUrl: null, error: 'CAPTCHA' };
+        }
       }
     }
 
@@ -365,7 +409,9 @@ async function main() {
   log('🤖', 'SERP Tracker Agent — démarrage');
   log('📅', `Date : ${TODAY}`);
   log('🌐', `Domaine : ${DOMAIN}`);
-  log('⚙️ ', `Mode : ${HEADLESS ? 'headless background (invisible)' : 'visible debug'}\n`);
+  log('⚙️ ', `Mode : ${HEADLESS ? 'headless background (invisible)' : 'visible'}`);
+  if (MANUAL_CAPTCHA) log('👤', 'Validation CAPTCHA : manuelle (prompt ENTER)\n');
+  else console.log('');
 
   // 1. Sitemap
   let urls = await fetchSitemap();
