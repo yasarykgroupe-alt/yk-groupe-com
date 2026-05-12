@@ -74,6 +74,65 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
       <span class="hero-proof-date">— audit du 12 mai 2026</span>
     </p>
 
+    <!-- ── Sparkline GSC : mini-viz progression impressions 30 avr → 12 mai.
+         Chiffres réels du rapport reports/2026-05-11-gsc-w2-analyse-complete.md
+         (W1 683 imp → W2 989 imp = +45%). Comble le vide entre la proof bar
+         et l'accroche avec une donnée visuelle vivante incopiable. ── -->
+    <div class="hero-spark mt-3 lg:mt-4" style="animation: hero-fade-in 0.7s ease 0.18s both;">
+      <svg viewBox="0 0 480 44" class="hero-spark-svg" aria-hidden="true" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#00E0FF" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#00E0FF" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="spark-line" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#00E0FF"/>
+            <stop offset="100%" stop-color="#FBBF24"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Lignes-repères horizontales (très subtiles) -->
+        <line x1="0" y1="11" x2="480" y2="11" stroke="rgba(255,255,255,0.04)" stroke-width="0.5" stroke-dasharray="2 4"/>
+        <line x1="0" y1="22" x2="480" y2="22" stroke="rgba(255,255,255,0.04)" stroke-width="0.5" stroke-dasharray="2 4"/>
+        <line x1="0" y1="33" x2="480" y2="33" stroke="rgba(255,255,255,0.04)" stroke-width="0.5" stroke-dasharray="2 4"/>
+
+        <!-- Aire sous la courbe -->
+        <path
+          d="M 4 36 Q 30 33 60 32 Q 100 30 140 28 Q 180 27 220 23 Q 260 18 300 14 Q 340 10 380 8 Q 420 6 476 4 L 476 44 L 4 44 Z"
+          fill="url(#spark-fill)"
+          class="hero-spark-fill"
+        />
+
+        <!-- Courbe principale (gradient cyan → amber pour la fin) -->
+        <path
+          d="M 4 36 Q 30 33 60 32 Q 100 30 140 28 Q 180 27 220 23 Q 260 18 300 14 Q 340 10 380 8 Q 420 6 476 4"
+          stroke="url(#spark-line)"
+          stroke-width="1.8"
+          fill="none"
+          stroke-linecap="round"
+          class="hero-spark-line"
+        />
+
+        <!-- Points data jalons -->
+        <circle cx="4"   cy="36" r="2.5" fill="#0A0E1A" stroke="#00E0FF" stroke-width="1.2" class="hero-spark-dot hero-spark-dot-1"/>
+        <circle cx="160" cy="27" r="2.5" fill="#0A0E1A" stroke="#00E0FF" stroke-width="1.2" class="hero-spark-dot hero-spark-dot-2"/>
+        <circle cx="320" cy="11" r="2.5" fill="#0A0E1A" stroke="#A78BFA" stroke-width="1.2" class="hero-spark-dot hero-spark-dot-3"/>
+        <!-- Point final pulsé : aujourd'hui -->
+        <circle cx="476" cy="4" r="4" fill="#FBBF24" stroke="#FFFFFF" stroke-width="1.2" class="hero-spark-pulse"/>
+      </svg>
+
+      <div class="hero-spark-meta">
+        <span class="hero-spark-edge">30 avr.</span>
+        <span class="hero-spark-info">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+          </svg>
+          <strong>+45 %</strong> impressions GSC sur 14 jours
+        </span>
+        <span class="hero-spark-edge hero-spark-edge-today">12 mai · auj.</span>
+      </div>
+    </div>
+
     <!-- ── Bottom : grid texte (gauche) + illustration (bas-droite, lg+ uniquement) ── -->
     <div class="mt-4 sm:mt-5 lg:mt-6 grid lg:grid-cols-[58%_42%] lg:gap-10 lg:items-end">
 
@@ -302,6 +361,98 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-proof-pulse { animation: none; }
+  }
+
+  /* ── Sparkline GSC : mini-viz vivante qui comble le vide entre proof bar
+     et accroche. Courbe ascendante CSS-animée (draw + fade + pulse final).
+     Données réelles : W1→W2 impressions 683→989 (+45%). */
+  .hero-spark {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-width: 520px;
+    margin-top: 0.875rem;
+  }
+  .hero-spark-svg {
+    width: 100%;
+    height: 44px;
+  }
+  .hero-spark-line {
+    stroke-dasharray: 720;
+    stroke-dashoffset: 720;
+    animation: hero-spark-draw 2.2s cubic-bezier(0.4, 0.6, 0.2, 1) 0.7s both;
+    filter: drop-shadow(0 0 6px rgba(0, 224, 255, 0.4));
+  }
+  .hero-spark-fill {
+    opacity: 0;
+    animation: hero-spark-fade 1.4s ease 1.8s both;
+  }
+  @keyframes hero-spark-draw {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes hero-spark-fade {
+    to { opacity: 1; }
+  }
+  .hero-spark-dot {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .hero-spark-dot-1 { animation: hero-spark-dot-in 0.4s ease 1.0s both; }
+  .hero-spark-dot-2 { animation: hero-spark-dot-in 0.4s ease 1.6s both; }
+  .hero-spark-dot-3 { animation: hero-spark-dot-in 0.4s ease 2.2s both; }
+  @keyframes hero-spark-dot-in {
+    from { opacity: 0; transform: scale(0.3); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .hero-spark-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation:
+      hero-spark-dot-in   0.5s ease 2.8s both,
+      hero-spark-bounce   2s ease-in-out 3.3s infinite;
+    filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.7));
+  }
+  @keyframes hero-spark-bounce {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.45); }
+  }
+  .hero-spark-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.625rem;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.4px;
+  }
+  .hero-spark-edge {
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .hero-spark-edge-today {
+    color: #FBBF24;
+  }
+  .hero-spark-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.6875rem;
+    font-style: italic;
+  }
+  .hero-spark-info svg {
+    color: #4ade80;
+  }
+  .hero-spark-info strong {
+    color: #4ade80;
+    font-weight: 800;
+    font-style: normal;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-spark-line { stroke-dashoffset: 0; animation: none; }
+    .hero-spark-fill { opacity: 1; animation: none; }
+    .hero-spark-dot, .hero-spark-pulse { opacity: 1; animation: none; }
   }
 
   /* ── H1 Hero : 1 ligne sur lg+ (PC), wrap naturel sur mobile/tablet ──
