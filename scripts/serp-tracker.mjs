@@ -144,13 +144,6 @@ function decodeHtmlEntities(str) {
  *
  * Sinon Google retournerait évidemment notre page #1 (titre = match exact),
  * ce qui fausserait la mesure de positionnement réelle vs concurrents.
- *
- * Transformations appliquées :
- * - Lowercase (Google ignore la casse, mais standardise les comparaisons)
- * - Retire "YK Groupe", "YK", "YK Groupe Auvergne" partout
- * - Retire les parenthèses contenant chiffres : "(63)", "(63360)", etc.
- * - Retire "à" redondant : "agence web à Ceyrat" → "agence web Ceyrat"
- * - Trim espaces multiples
  */
 function cleanKeyword(kw) {
   return kw
@@ -158,10 +151,48 @@ function cleanKeyword(kw) {
     .replace(/\s*yk\s*groupe(?:\s+auvergne)?/gi, '')
     .replace(/\s*\|\s*yk/gi, '')
     .replace(/\s*\(\d[\d\s]*\)/g, '')
+    // Couper sur tiret/em-dash entouré d'espaces : "agence web gerzat - création site & seo" → "agence web gerzat"
+    .replace(/\s+[—–-]\s+.*$/g, '')
+    // Couper sur " : " (suffixe descriptif marketing) : "audit seo gratuit : 10 axes" → "audit seo gratuit"
+    .replace(/\s+:\s+.*$/g, '')
     .replace(/(\bagence\s+web)\s+à\s+/gi, '$1 ')
     .replace(/(\bcréation\s+site\s+\w+)\s+à\s+/gi, '$1 ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+/**
+ * Blacklist de KW génériques sans valeur de tracking SERP :
+ * - Sous-titres éditoriaux pas tapés par les prospects ("site & seo", "seo & ads")
+ * - Stats internes ("150+ projets", "à gerzat depuis 2022")
+ * - Tags trop courts ou trop génériques ("référencement" seul)
+ * - Promesses brand ("roi mesurable", "top 3 google local")
+ *
+ * Ces KW polluent le rapport sans apporter de signal de positionnement utile.
+ */
+const KW_BLACKLIST_PATTERNS = [
+  /^(création )?site( internet)?( vitrine| e-commerce)? (&|et) seo$/i,
+  /^seo (&|et) ads$/i,
+  /^sites? web (&|et) ads$/i,
+  /^tarifs? (&|et) seo$/i,
+  /^référencement$/i,
+  /^blog web (&|et) seo$/i,
+  /^plan du site$/i,
+  /^top \d+ google( local)?$/i,
+  /^roi mesurable$/i,
+  /^campagnes? roi$/i,
+  /^\d+\+? projets$/i,
+  /^à [\w-]+ depuis \d+$/i,
+  /^grille publique \d+$/i,
+  /^site internet,?\s*e-commerce,?\s*seo$/i,
+];
+
+function isKeywordWorthTracking(kw) {
+  const trimmed = kw.trim().toLowerCase();
+  if (trimmed.length < 4 || trimmed.length > 60) return false;
+  if (trimmed.split(/\s+/).length < 2) return false; // 1 seul mot = trop générique
+  if (KW_BLACKLIST_PATTERNS.some(re => re.test(trimmed))) return false;
+  return true;
 }
 
 // ─── 2. Extraction KW par page ────────────────────────────────────────
@@ -178,8 +209,8 @@ async function extractKeywords(url) {
       const decoded = decodeHtmlEntities(metaKw[1]);
       const kws = decoded
         .split(',')
-        .map(k => k.trim())
-        .filter(k => k.length > 3 && k.length < 60); // filtrer KW vides ou trop longs
+        .map(k => cleanKeyword(k))
+        .filter(k => isKeywordWorthTracking(k));
       if (kws.length > 0) {
         // On garde les 2 premiers (primaire + secondaire) — c'est suffisant pour
         // mesurer la couverture SEO de chaque page sans saturer Google.fr de requêtes
@@ -203,9 +234,7 @@ async function extractKeywords(url) {
       // pour produire des KW = "requêtes génériques prospect" (pas titres exacts).
       const kws = base.split(/\s+[:·]\s+/)
         .map(cleanKeyword)
-        .filter(k => k.length > 3 && k.length < 60)
-        // Filtre tout KW qui ne contient plus que du bruit après nettoyage
-        .filter(k => !/^\s*$/.test(k));
+        .filter(k => isKeywordWorthTracking(k));
 
       if (kws.length > 0) return kws.slice(0, 2);
     }
@@ -277,10 +306,44 @@ async function handleGoogleConsent(page) {
   return false;
 }
 
+/**
+ * Détection CAPTCHA STRICTE — uniquement les marqueurs sans ambiguïté :
+ *  1. URL Google "sorry/index" ou contient "/sorry/" (page de blocage officielle)
+ *  2. Présence d'un selector CSS spécifique au reCAPTCHA ou au formulaire sorry
+ *  3. Texte ULTRA spécifique (pas "robot" seul qui matche "robots.txt" dans la SERP)
+ *
+ * Si aucun de ces marqueurs n'est présent, ce n'est PAS un CAPTCHA même si
+ * le mot "robot" apparaît quelque part dans le DOM (footer, snippet, etc.).
+ */
 async function isCaptcha(page) {
   try {
+    // 1. URL Google sorry → blocage officiel
+    const url = page.url();
+    if (/\/sorry\/|recaptcha/i.test(url)) return true;
+
+    // 2. Selectors spécifiques au CAPTCHA Google
+    const captchaSelectors = [
+      'form[action*="sorry"]',
+      'iframe[src*="recaptcha"]',
+      '#captcha-form',
+      '#recaptcha',
+      'div.g-recaptcha',
+    ];
+    for (const sel of captchaSelectors) {
+      const exists = await page.locator(sel).count().catch(() => 0);
+      if (exists > 0) return true;
+    }
+
+    // 3. Fallback texte STRICT (phrases entières spécifiques au blocage Google)
     const text = await page.locator('body').textContent({ timeout: 1500 });
-    return /captcha|détecté une activité|robot|inhabituelle/i.test(text || '');
+    const strictMarkers = [
+      /Nos systèmes ont détecté un trafic inhabituel/i,
+      /Our systems have detected unusual traffic/i,
+      /Pour continuer, veuillez confirmer que vous n.{0,3}êtes pas un robot/i,
+      /To continue, please type the characters/i,
+      /I.?m not a robot/i,
+    ];
+    return strictMarkers.some(re => re.test(text || ''));
   } catch {
     return false;
   }
@@ -319,21 +382,44 @@ async function queryGoogle(page, keyword) {
     await page.mouse.wheel(0, rand(400, 700));
     await sleep(rand(300, 600));
 
-    // Extraction position via DOM
+    // Extraction position via DOM — sélecteurs h3-based (résultats organiques uniquement)
+    // Méthode : on cherche tous les <h3> dans #search/#rso (vrai contenu SERP),
+    // puis on remonte au plus proche <a href> ancêtre. Ça exclut automatiquement :
+    //  - Le Map Pack (pas de <h3> standard)
+    //  - "Recherches associées" (footer, hors #rso)
+    //  - "People Also Ask" (h3 dans containers spécifiques exclus par filtre)
+    //  - Les images, vidéos, news boxes (h3 absent ou non-link)
     const result = await page.evaluate((domain) => {
-      // Sélecteurs Google.fr 2026 (structure organique)
-      const links = Array.from(document.querySelectorAll('div[data-hveid] a[href], div.tF2Cxc a[href], div.g a[href]'));
+      const root = document.querySelector('#rso') || document.querySelector('#search') || document.body;
+      const headings = Array.from(root.querySelectorAll('h3'));
+
       const seen = new Set();
       let position = 0;
       let foundUrl = null;
       let foundPos = null;
+      const allResults = [];
 
-      for (const a of links) {
-        const href = a.getAttribute('href');
-        if (!href || href.startsWith('#') || href.startsWith('/search')) continue;
+      for (const h3 of headings) {
+        // Remonte au <a href> ancêtre le plus proche
+        const a = h3.closest('a[href]');
+        if (!a) continue;
+
+        let href = a.getAttribute('href') || '';
+
+        // Décodage Google redirect : "/url?q=https://target.com/...&sa=..."
+        if (href.startsWith('/url?')) {
+          try {
+            const u = new URL('https://www.google.fr' + href);
+            href = u.searchParams.get('q') || u.searchParams.get('url') || href;
+          } catch { /* keep raw */ }
+        }
+
+        // Filtres : exclure ancres internes, recherches Google, et URLs déjà vues
+        if (!href || href.startsWith('#') || href.startsWith('/search') || href.includes('google.com/search')) continue;
         if (seen.has(href)) continue;
         seen.add(href);
         position++;
+        allResults.push({ pos: position, href: href.slice(0, 80) });
 
         if (href.includes(domain) && foundPos === null) {
           foundPos = position;
@@ -343,7 +429,7 @@ async function queryGoogle(page, keyword) {
         if (position >= 20) break;
       }
 
-      return { position: foundPos, foundUrl, totalSeen: position };
+      return { position: foundPos, foundUrl, totalSeen: position, allResults };
     }, DOMAIN);
 
     return { ...result, error: null };
