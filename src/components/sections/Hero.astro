@@ -4,7 +4,7 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
 ---
 
 <section
-  class="relative overflow-hidden h-[calc(100svh-68px)] flex items-center py-7 sm:py-8 lg:py-10"
+  class="relative overflow-hidden h-[calc(100svh-68px)] flex items-center pt-7 sm:pt-8 lg:pt-10 pb-5 sm:pb-6 lg:pb-7"
   style="background: linear-gradient(135deg, #07080D 0%, #0D1524 60%, #07080D 100%);"
   data-theme="dark"
 >
@@ -74,63 +74,52 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
       <span class="hero-proof-date">— audit du 12 mai 2026</span>
     </p>
 
-    <!-- ── Sparkline GSC : mini-viz progression impressions 30 avr → 12 mai.
-         Chiffres réels du rapport reports/2026-05-11-gsc-w2-analyse-complete.md
-         (W1 683 imp → W2 989 imp = +45%). Comble le vide entre la proof bar
-         et l'accroche avec une donnée visuelle vivante incopiable. ── -->
-    <div class="hero-spark mt-3 lg:mt-4" style="animation: hero-fade-in 0.7s ease 0.18s both;">
-      <svg viewBox="0 0 480 44" class="hero-spark-svg" aria-hidden="true" preserveAspectRatio="none">
+    <!-- ── Animation pure : 3 ondulations superposées avec gradient brand.
+         Pas de texte, pas de chiffres — uniquement un mouvement perpétuel
+         organique qui évoque le rythme, le vivant, le flux. Loop infini
+         seamless via duplication du path et translation X. ── -->
+    <div class="hero-wave mt-3 lg:mt-4" style="animation: hero-fade-in 0.8s ease 0.18s both;" aria-hidden="true">
+      <svg viewBox="0 0 960 56" class="hero-wave-svg" preserveAspectRatio="none">
         <defs>
-          <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#00E0FF" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#00E0FF" stop-opacity="0"/>
+          <linearGradient id="wave-grad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%"   stop-color="#00E0FF" stop-opacity="0"/>
+            <stop offset="15%"  stop-color="#00E0FF" stop-opacity="0.85"/>
+            <stop offset="50%"  stop-color="#A78BFA" stop-opacity="0.85"/>
+            <stop offset="85%"  stop-color="#FBBF24" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
           </linearGradient>
-          <linearGradient id="spark-line" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#00E0FF"/>
-            <stop offset="100%" stop-color="#FBBF24"/>
+          <linearGradient id="wave-grad-soft" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%"   stop-color="#00E0FF" stop-opacity="0"/>
+            <stop offset="20%"  stop-color="#00E0FF" stop-opacity="0.4"/>
+            <stop offset="80%"  stop-color="#A78BFA" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
           </linearGradient>
         </defs>
 
-        <!-- Lignes-repères horizontales (très subtiles) -->
-        <line x1="0" y1="11" x2="480" y2="11" stroke="rgba(255,255,255,0.04)" stroke-width="0.5" stroke-dasharray="2 4"/>
-        <line x1="0" y1="22" x2="480" y2="22" stroke="rgba(255,255,255,0.04)" stroke-width="0.5" stroke-dasharray="2 4"/>
-        <line x1="0" y1="33" x2="480" y2="33" stroke="rgba(255,255,255,0.04)" stroke-width="0.5" stroke-dasharray="2 4"/>
+        <!-- Wave 1 : principale, amplitude moyenne -->
+        <g class="hero-wave-flow-a">
+          <path d="M 0 28 Q 60 14, 120 28 T 240 28 T 360 28 T 480 28 T 600 28 T 720 28 T 840 28 T 960 28"
+            stroke="url(#wave-grad)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M 960 28 Q 1020 14, 1080 28 T 1200 28 T 1320 28 T 1440 28 T 1560 28 T 1680 28 T 1800 28 T 1920 28"
+            stroke="url(#wave-grad)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        </g>
 
-        <!-- Aire sous la courbe -->
-        <path
-          d="M 4 36 Q 30 33 60 32 Q 100 30 140 28 Q 180 27 220 23 Q 260 18 300 14 Q 340 10 380 8 Q 420 6 476 4 L 476 44 L 4 44 Z"
-          fill="url(#spark-fill)"
-          class="hero-spark-fill"
-        />
+        <!-- Wave 2 : phase opposée, amplitude plus haute, contre-direction -->
+        <g class="hero-wave-flow-b">
+          <path d="M 0 32 Q 80 44, 160 32 T 320 32 T 480 32 T 640 32 T 800 32 T 960 32"
+            stroke="url(#wave-grad-soft)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M 960 32 Q 1040 44, 1120 32 T 1280 32 T 1440 32 T 1600 32 T 1760 32 T 1920 32"
+            stroke="url(#wave-grad-soft)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
 
-        <!-- Courbe principale (gradient cyan → amber pour la fin) -->
-        <path
-          d="M 4 36 Q 30 33 60 32 Q 100 30 140 28 Q 180 27 220 23 Q 260 18 300 14 Q 340 10 380 8 Q 420 6 476 4"
-          stroke="url(#spark-line)"
-          stroke-width="1.8"
-          fill="none"
-          stroke-linecap="round"
-          class="hero-spark-line"
-        />
-
-        <!-- Points data jalons -->
-        <circle cx="4"   cy="36" r="2.5" fill="#0A0E1A" stroke="#00E0FF" stroke-width="1.2" class="hero-spark-dot hero-spark-dot-1"/>
-        <circle cx="160" cy="27" r="2.5" fill="#0A0E1A" stroke="#00E0FF" stroke-width="1.2" class="hero-spark-dot hero-spark-dot-2"/>
-        <circle cx="320" cy="11" r="2.5" fill="#0A0E1A" stroke="#A78BFA" stroke-width="1.2" class="hero-spark-dot hero-spark-dot-3"/>
-        <!-- Point final pulsé : aujourd'hui -->
-        <circle cx="476" cy="4" r="4" fill="#FBBF24" stroke="#FFFFFF" stroke-width="1.2" class="hero-spark-pulse"/>
+        <!-- Wave 3 : la plus subtile, fréquence plus rapide -->
+        <g class="hero-wave-flow-c">
+          <path d="M 0 24 Q 40 18, 80 24 T 160 24 T 240 24 T 320 24 T 400 24 T 480 24 T 560 24 T 640 24 T 720 24 T 800 24 T 880 24 T 960 24"
+            stroke="url(#wave-grad-soft)" stroke-width="0.9" fill="none" stroke-linecap="round" opacity="0.6"/>
+          <path d="M 960 24 Q 1000 18, 1040 24 T 1120 24 T 1200 24 T 1280 24 T 1360 24 T 1440 24 T 1520 24 T 1600 24 T 1680 24 T 1760 24 T 1840 24 T 1920 24"
+            stroke="url(#wave-grad-soft)" stroke-width="0.9" fill="none" stroke-linecap="round" opacity="0.6"/>
+        </g>
       </svg>
-
-      <div class="hero-spark-meta">
-        <span class="hero-spark-edge">30 avr.</span>
-        <span class="hero-spark-info">
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
-          </svg>
-          <strong>+45 %</strong> impressions GSC sur 14 jours
-        </span>
-        <span class="hero-spark-edge hero-spark-edge-today">12 mai · auj.</span>
-      </div>
     </div>
 
     <!-- ── Bottom : grid texte (gauche) + illustration (bas-droite, lg+ uniquement) ── -->
@@ -363,96 +352,43 @@ import SectionCorners from '@components/ui/SectionCorners.astro';
     .hero-proof-pulse { animation: none; }
   }
 
-  /* ── Sparkline GSC : mini-viz vivante qui comble le vide entre proof bar
-     et accroche. Courbe ascendante CSS-animée (draw + fade + pulse final).
-     Données réelles : W1→W2 impressions 683→989 (+45%). */
-  .hero-spark {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
+  /* ── Hero wave : 3 ondulations sinusoïdales superposées qui défilent
+     en boucle. Animation purement illustrative (sans texte, sans chiffre),
+     évoque rythme/flux/vivant via mouvement perpétuel organique.
+     Tech : 2 copies de chaque path (positions 0 et 960) avec translation
+     continue -960px → 0 pour loop seamless infini. */
+  .hero-wave {
+    overflow: hidden;
     max-width: 520px;
-    margin-top: 0.875rem;
+    mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
   }
-  .hero-spark-svg {
+  .hero-wave-svg {
     width: 100%;
-    height: 44px;
+    height: 56px;
+    overflow: visible;
   }
-  .hero-spark-line {
-    stroke-dasharray: 720;
-    stroke-dashoffset: 720;
-    animation: hero-spark-draw 2.2s cubic-bezier(0.4, 0.6, 0.2, 1) 0.7s both;
-    filter: drop-shadow(0 0 6px rgba(0, 224, 255, 0.4));
+  .hero-wave-flow-a {
+    animation: hero-wave-flow 9s linear infinite;
+    will-change: transform;
   }
-  .hero-spark-fill {
-    opacity: 0;
-    animation: hero-spark-fade 1.4s ease 1.8s both;
+  .hero-wave-flow-b {
+    animation: hero-wave-flow 13s linear infinite reverse;
+    will-change: transform;
   }
-  @keyframes hero-spark-draw {
-    to { stroke-dashoffset: 0; }
+  .hero-wave-flow-c {
+    animation: hero-wave-flow 7s linear infinite;
+    will-change: transform;
   }
-  @keyframes hero-spark-fade {
-    to { opacity: 1; }
-  }
-  .hero-spark-dot {
-    opacity: 0;
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-  .hero-spark-dot-1 { animation: hero-spark-dot-in 0.4s ease 1.0s both; }
-  .hero-spark-dot-2 { animation: hero-spark-dot-in 0.4s ease 1.6s both; }
-  .hero-spark-dot-3 { animation: hero-spark-dot-in 0.4s ease 2.2s both; }
-  @keyframes hero-spark-dot-in {
-    from { opacity: 0; transform: scale(0.3); }
-    to   { opacity: 1; transform: scale(1); }
-  }
-  .hero-spark-pulse {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation:
-      hero-spark-dot-in   0.5s ease 2.8s both,
-      hero-spark-bounce   2s ease-in-out 3.3s infinite;
-    filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.7));
-  }
-  @keyframes hero-spark-bounce {
-    0%, 100% { transform: scale(1); }
-    50%      { transform: scale(1.45); }
-  }
-  .hero-spark-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    font-size: 0.625rem;
-    color: rgba(255, 255, 255, 0.4);
-    letter-spacing: 0.4px;
-  }
-  .hero-spark-edge {
-    font-weight: 600;
-    text-transform: uppercase;
-  }
-  .hero-spark-edge-today {
-    color: #FBBF24;
-  }
-  .hero-spark-info {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    color: rgba(255, 255, 255, 0.55);
-    font-size: 0.6875rem;
-    font-style: italic;
-  }
-  .hero-spark-info svg {
-    color: #4ade80;
-  }
-  .hero-spark-info strong {
-    color: #4ade80;
-    font-weight: 800;
-    font-style: normal;
+  @keyframes hero-wave-flow {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-960px); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero-spark-line { stroke-dashoffset: 0; animation: none; }
-    .hero-spark-fill { opacity: 1; animation: none; }
-    .hero-spark-dot, .hero-spark-pulse { opacity: 1; animation: none; }
+    .hero-wave-flow-a, .hero-wave-flow-b, .hero-wave-flow-c {
+      animation: none;
+      will-change: auto;
+    }
   }
 
   /* ── H1 Hero : 1 ligne sur lg+ (PC), wrap naturel sur mobile/tablet ──
