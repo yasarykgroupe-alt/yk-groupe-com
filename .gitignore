@@ -40,3 +40,6 @@ $RECYCLE.BIN/
 
 # Screenshots de tests responsive (générés via scripts/screenshot-*.mjs)
 screenshots-iphone15/
+
+# Credentials Google Service Account (jamais commiter !)
+secrets/

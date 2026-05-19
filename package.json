@@ -7,6 +7,10 @@
   "scripts": {
     "dev": "astro dev",
     "serp:track": "node scripts/serp-tracker.mjs",
+    "gsc": "node --env-file=.env scripts/gsc-fetch.mjs",
+    "gsc:weekly": "node --env-file=.env scripts/gsc-fetch.mjs --weekly",
+    "gsc:monthly": "node --env-file=.env scripts/gsc-fetch.mjs --monthly",
+    "gsc:inspect": "node --env-file=.env scripts/gsc-fetch.mjs --inspect",
     "start": "astro dev",
     "build": "astro check && astro build && node scripts/upload-to-r2.mjs",
     "preview": "astro preview",
