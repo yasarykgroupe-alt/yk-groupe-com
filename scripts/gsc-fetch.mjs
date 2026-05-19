@@ -19,8 +19,8 @@
  *   reports/YYYY-MM-DD-gsc-auto.md    → rapport markdown
  */
 
-import { createSign } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { OAuth2Client } from 'google-auth-library';
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -31,77 +31,48 @@ const ROOT = join(__dirname, '..');
 
 const SITE_URL = (process.env.GSC_SITE_URL ?? 'https://yk-groupe.com/').replace(/\/?$/, '/');
 
-function loadServiceAccount() {
-  // Option 1 : fichier JSON local (recommandé)
-  const filePath =
-    process.env.GOOGLE_SERVICE_ACCOUNT_PATH ??
-    join(ROOT, 'secrets', 'gsc-service-account.json');
+const TOKENS_FILE = join(ROOT, 'secrets', 'gsc-tokens.json');
+const CLIENT_FILE = join(ROOT, 'secrets', 'gsc-oauth-client.json');
 
-  if (existsSync(filePath)) {
-    try {
-      return JSON.parse(readFileSync(filePath, 'utf-8'));
-    } catch {
-      console.error(`❌ Impossible de parser : ${filePath}`);
-      process.exit(1);
-    }
-  }
+// ── Authentification OAuth2 (compte personnel propriétaire GSC) ───────────────
 
-  // Option 2 : variable d'environnement JSON
-  if (process.env.GOOGLE_SERVICE_ACCOUNT_JSON) {
-    try {
-      return JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
-    } catch {
-      console.error('❌ GOOGLE_SERVICE_ACCOUNT_JSON n\'est pas un JSON valide.');
-      process.exit(1);
-    }
-  }
-
-  console.error(
-    '❌ Credentials Google introuvables.\n' +
-    `   → Crée le fichier : secrets/gsc-service-account.json\n` +
-    `   → Ou set GOOGLE_SERVICE_ACCOUNT_JSON dans .env\n` +
-    '   → Guide : https://console.cloud.google.com/iam-admin/serviceaccounts'
-  );
-  process.exit(1);
-}
-
-// ── JWT + Authentification ────────────────────────────────────────────────────
-
-function createJWT(sa) {
-  const header = Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT' })).toString('base64url');
-  const now = Math.floor(Date.now() / 1000);
-  const payload = Buffer.from(
-    JSON.stringify({
-      iss: sa.client_email,
-      scope: 'https://www.googleapis.com/auth/webmasters.readonly',
-      aud: 'https://oauth2.googleapis.com/token',
-      iat: now,
-      exp: now + 3600,
-    })
-  ).toString('base64url');
-
-  const sign = createSign('SHA256');
-  sign.update(`${header}.${payload}`);
-  const sig = sign.sign(sa.private_key, 'base64url');
-  return `${header}.${payload}.${sig}`;
-}
-
-async function getAccessToken(sa) {
-  const jwt = createJWT(sa);
-  const res = await fetch('https://oauth2.googleapis.com/token', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      grant_type: 'urn:ietf:params:oauth2:grant_type:jwt-bearer',
-      assertion: jwt,
-    }),
-  });
-  const data = await res.json();
-  if (!data.access_token) {
-    console.error('❌ Auth échouée :', JSON.stringify(data, null, 2));
+async function getAccessToken() {
+  if (!existsSync(TOKENS_FILE)) {
+    console.error(
+      '❌ Tokens OAuth2 introuvables.\n' +
+      '   → Lance d\'abord : node scripts/gsc-auth.mjs'
+    );
     process.exit(1);
   }
-  return data.access_token;
+  if (!existsSync(CLIENT_FILE)) {
+    console.error(
+      '❌ Client OAuth2 introuvable.\n' +
+      '   → Place le fichier : secrets/gsc-oauth-client.json\n' +
+      '   → Obtenir depuis : console.cloud.google.com → Identifiants → Application de bureau'
+    );
+    process.exit(1);
+  }
+
+  const raw = JSON.parse(readFileSync(CLIENT_FILE, 'utf-8'));
+  const creds = raw.installed ?? raw.web;
+  const tokens = JSON.parse(readFileSync(TOKENS_FILE, 'utf-8'));
+
+  const oauth2 = new OAuth2Client(creds.client_id, creds.client_secret, 'urn:ietf:wg:oauth:2.0:oob');
+  oauth2.setCredentials(tokens);
+
+  // Rafraîchir si le token est expiré
+  const { token, res } = await oauth2.getAccessToken();
+  if (!token) {
+    console.error('❌ Impossible d\'obtenir un access token. Relancer node scripts/gsc-auth.mjs');
+    process.exit(1);
+  }
+
+  // Sauvegarder les nouveaux tokens si rafraîchis
+  if (res?.data?.refresh_token) {
+    writeFileSync(TOKENS_FILE, JSON.stringify({ ...tokens, ...res.data }, null, 2), 'utf-8');
+  }
+
+  return token;
 }
 
 // ── Dates (GSC a 3 jours de délai) ───────────────────────────────────────────
@@ -476,12 +447,8 @@ console.log(`📅 Date : ${TODAY}  |  Site : ${SITE_URL}`);
 console.log(`🎯 Mode : ${[doWeekly && 'weekly', doMonthly && 'monthly', doInspect && 'inspect'].filter(Boolean).join(' + ')}`);
 console.log('');
 
-console.log('🔑 Chargement des credentials...');
-const sa = loadServiceAccount();
-console.log(`✅ Service account : ${sa.client_email}`);
-
-console.log('🔐 Obtention du token Google...');
-const token = await getAccessToken(sa);
+console.log('🔐 Authentification Google (service account)...');
+const token = await getAccessToken();
 console.log('✅ Token obtenu.\n');
 
 let weekly = null;
