@@ -94,7 +94,7 @@ const milestones = [
 <PageLayout
   {frontmatter}
   badge="Notre histoire"
-  title="L'agence digitale de proximité<br /><span class='yk-gradient-text'>pour l'Auvergne</span>"
+  title="L'agence digitale de proximité<br /><em style='font-style:italic;color:var(--yk-accent);'>pour l'Auvergne</em>"
   subtitle="Fondée en 2022 à Gerzat, YK Groupe accompagne les TPE et PME d'Auvergne dans leur transformation numérique : sites web, SEO, Google Ads et réseaux sociaux."
 >
   <PageIllustration slot="illustration" type="notre-histoire" />
@@ -104,10 +104,10 @@ const milestones = [
     <div class="yk-container">
       <div class="grid gap-10 md:grid-cols-2 md:items-center md:gap-14 lg:gap-20">
         <div data-reveal>
-          <p class="yk-section-label mb-4">Notre mission</p>
+          <p class="nh-eyebrow mb-4"><span class="nh-eyebrow-rule" aria-hidden="true"></span>Notre mission</p>
           <h2 id="mission-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
             Impactez. Connectez.<br />
-            <span class="text-yk-text-muted">Votre succès digital commence ici.</span>
+            <span class="text-yk-text-muted">Votre succès digital commence ici.</em>
           </h2>
           <div class="mt-6 space-y-4 text-sm leading-relaxed text-yk-text-muted">
             <p>
@@ -167,13 +167,13 @@ const milestones = [
     <div class="pointer-events-none absolute -right-20 top-0 h-[360px] w-[360px] rounded-full opacity-[0.05]" style="background: radial-gradient(circle, var(--yk-accent), transparent 70%); filter: blur(60px);" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mb-14 text-center" data-reveal>
-        <p class="yk-section-label mb-4">Ce qui nous guide</p>
+        <p class="nh-eyebrow mb-4"><span class="nh-eyebrow-rule" aria-hidden="true"></span>Ce qui nous guide</p>
         <h2
           id="values-heading"
           class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
           Nos valeurs,{' '}
-          <span class="yk-gradient-text">ce qui fait la différence</span>
+          <em style="font-style:italic;color:var(--yk-accent);">ce qui fait la différence</em>
         </h2>
       </div>
 
@@ -234,13 +234,13 @@ const milestones = [
     <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mb-14" data-reveal>
-        <p class="yk-section-label mb-4">Notre parcours</p>
+        <p class="nh-eyebrow mb-4"><span class="nh-eyebrow-rule" aria-hidden="true"></span>Notre parcours</p>
         <h2
           id="timeline-heading"
           class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
         >
           4 ans de croissance continue<br />
-          <span class="yk-gradient-text">en Auvergne</span>
+          <em style="font-style:italic;color:var(--yk-accent);">en Auvergne</em>
         </h2>
       </div>
 
@@ -348,7 +348,7 @@ const milestones = [
 
         <!-- Texte -->
         <div data-reveal data-reveal-delay="1">
-          <p class="yk-section-label mb-4">Le fondateur</p>
+          <p class="nh-eyebrow mb-4"><span class="nh-eyebrow-rule" aria-hidden="true"></span>Le fondateur</p>
           <h2 id="fondateur-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
             Yasar KESKIN
           </h2>
@@ -426,3 +426,23 @@ const milestones = [
     ctaHref="/contact/"
   />
 </PageLayout>
+
+<style>
+  .nh-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--yk-text-dim);
+  }
+  .nh-eyebrow-rule {
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--yk-accent);
+    flex-shrink: 0;
+  }
+</style>

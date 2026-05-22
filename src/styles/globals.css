@@ -234,10 +234,24 @@
     transform: scale(0.98);
   }
 
-  /* ── Label de section ── */
+  /* ── Label de section — eyebrow DA avec règle accent gauche ── */
   .yk-section-label {
-    @apply text-[11px] font-bold uppercase tracking-[3px];
-    color: var(--yk-accent);
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--yk-text-dim);
+  }
+  .yk-section-label::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--yk-accent);
+    flex-shrink: 0;
   }
 
   /* ── Champs de formulaire — focus accent adaptatif ── */
@@ -431,12 +445,14 @@
    UTILITAIRES VISUELS
    ══════════════════════════════════════════════════════════ */
 
-/* Texte en dégradé accent — sur <span> enfant d'un H2 */
+/* Texte accent italique — DA cohérente avec les sections homepage */
 .yk-gradient-text {
-  background: linear-gradient(135deg, var(--yk-accent) 0%, color-mix(in srgb, var(--yk-accent) 60%, #ffffff) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-style: italic;
+  color: var(--yk-accent);
+  -webkit-text-fill-color: var(--yk-accent);
+  background: none;
+  background-clip: unset;
+  -webkit-background-clip: unset;
 }
 
 /* Lueur accent sur la bordure au hover — pour les cartes de grille */

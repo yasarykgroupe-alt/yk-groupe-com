@@ -98,7 +98,7 @@ const sectors = ['Tous', ...Array.from(new Set(projects.map((p) => p.sector)))];
 <PageLayout
   {frontmatter}
   badge="Portfolio"
-  title="Nos réalisations<br /><span class='yk-gradient-text'>en Auvergne</span>"
+  title="Nos réalisations<br /><em style='font-style:italic;color:var(--yk-accent);'>en Auvergne</em>"
   subtitle="150+ projets livrés à des entreprises de Clermont-Ferrand, Gerzat, Riom, Aubière et dans tout le Puy-de-Dôme. Des résultats concrets, mesurables, durables."
 >
   <PageIllustration slot="illustration" type="nos-realisations" />
@@ -128,13 +128,14 @@ const sectors = ['Tous', ...Array.from(new Set(projects.map((p) => p.sector)))];
     <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mx-auto mb-10 max-w-3xl text-center" data-reveal>
-        <p class="yk-section-label mb-4">Nos projets clients</p>
+        <p class="nr-eyebrow mb-4"><span class="nr-eyebrow-rule" aria-hidden="true"></span>NOS PROJETS CLIENTS</p>
         <h2
           id="projects-heading"
           class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+          style="font-weight:800;letter-spacing:-0.02em;"
         >
           Nos dernières réalisations clients<br />
-          <span class="yk-gradient-text">à Clermont-Ferrand et en Auvergne</span>
+          <em style="font-style:italic;color:var(--yk-accent);">à Clermont-Ferrand et en Auvergne</em>
         </h2>
         <p class="mt-5 text-sm leading-relaxed text-yk-text-muted">
           Sites vitrine, boutiques en ligne, refontes SEO et campagnes Google Ads : un aperçu des
@@ -281,13 +282,14 @@ const sectors = ['Tous', ...Array.from(new Set(projects.map((p) => p.sector)))];
     <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mb-12 text-center" data-reveal>
-        <p class="yk-section-label mb-4">Témoignages clients</p>
+        <p class="nr-eyebrow mb-4"><span class="nr-eyebrow-rule" aria-hidden="true"></span>TÉMOIGNAGES CLIENTS</p>
         <h2
           id="testimonials-heading"
           class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+          style="font-weight:800;letter-spacing:-0.02em;"
         >
           Ce que disent nos clients<br />
-          <span class="yk-gradient-text">en Auvergne</span>
+          <em style="font-style:italic;color:var(--yk-accent);">en Auvergne</em>
         </h2>
       </div>
 
@@ -381,6 +383,24 @@ const sectors = ['Tous', ...Array.from(new Set(projects.map((p) => p.sector)))];
   }
   article[data-hidden] {
     display: none;
+  }
+  .nr-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.875rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--yk-text-dim);
+  }
+  .nr-eyebrow-rule {
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--yk-accent);
+    flex-shrink: 0;
   }
 </style>
 

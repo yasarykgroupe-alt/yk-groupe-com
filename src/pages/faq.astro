@@ -142,7 +142,7 @@ const frontmatter: SeoFrontmatter = {
 <PageLayout
   {frontmatter}
   badge="FAQ"
-  title="Questions fréquentes<br /><span class='yk-gradient-text'>sur nos services</span>"
+  title="Questions fréquentes<br /><em style='font-style:italic;color:var(--yk-accent);'>sur nos services</em>"
   subtitle="Toutes les réponses à vos questions sur la création de site internet, le SEO et Google Ads à Clermont-Ferrand. Si vous ne trouvez pas votre réponse, contactez-nous."
 >
   <PageIllustration slot="illustration" type="faq" />
@@ -154,18 +154,22 @@ const frontmatter: SeoFrontmatter = {
     <div class="pointer-events-none absolute -top-20 right-0 h-64 w-64 rounded-full hidden lg:block" style="background:radial-gradient(circle,rgba(167,139,250,0.06) 0%,transparent 70%);filter:blur(48px);" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mx-auto mb-14 max-w-3xl" data-reveal>
-        <div class="mb-4 flex items-center gap-3">
-          <p class="yk-section-label">Tout savoir avant de se lancer</p>
-          <span class="rounded-full px-2.5 py-0.5 text-xs font-bold" style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-text-2);">
+        <div class="mb-5 flex items-center gap-3">
+          <p class="faq-eyebrow">
+            <span class="faq-eyebrow-rule" aria-hidden="true"></span>
+            TOUT SAVOIR AVANT DE SE LANCER
+          </p>
+          <span class="rounded-full px-2.5 py-0.5 text-xs font-bold" style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent);">
             {faqs.length} questions
           </span>
         </div>
         <h2
           id="faq-heading"
           class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+          style="font-weight:800;letter-spacing:-0.02em;"
         >
           Tarifs, délais et SEO :<br />
-          <span class="yk-gradient-text">création de site internet à Clermont-Ferrand</span>
+          <em style="font-style:italic;color:var(--yk-accent);">création de site à Clermont-Ferrand</em>
         </h2>
         <p class="mt-5 text-sm leading-relaxed text-yk-text-muted">
           Les questions les plus fréquentes des TPE et PME d'Auvergne sur la création de site, le
@@ -308,7 +312,10 @@ const frontmatter: SeoFrontmatter = {
   <!-- Liens internes en cards -->
   <section class="bg-yk-bg py-16 lg:py-20">
     <div class="yk-container">
-      <p class="yk-section-label mb-8">Nos services à Clermont-Ferrand</p>
+      <p class="faq-eyebrow mb-8">
+        <span class="faq-eyebrow-rule" aria-hidden="true"></span>
+        NOS SERVICES À CLERMONT-FERRAND
+      </p>
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
           [
@@ -345,6 +352,25 @@ const frontmatter: SeoFrontmatter = {
 </PageLayout>
 
 <style>
+  .faq-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--yk-text-dim);
+    margin: 0;
+  }
+  .faq-eyebrow-rule {
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--yk-accent);
+    flex-shrink: 0;
+  }
+
   .faq-item[open] {
     border-color: color-mix(in srgb, var(--yk-accent) 30%, transparent);
     background: color-mix(in srgb, var(--yk-accent) 2%, var(--yk-surface));
