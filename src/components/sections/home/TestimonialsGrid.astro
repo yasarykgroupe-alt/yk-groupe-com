@@ -19,10 +19,6 @@ const overallRating = REVIEWS_STATS.ratingValue;
 const totalReviews = REVIEWS_STATS.reviewCount;
 const googleProfileUrl = 'https://share.google/Z8HomwYjgL49cG34t';
 
-// Trustindex widget ID — activé seulement si l'env var est définie côté build/runtime
-const trustindexWidgetId = import.meta.env.PUBLIC_TRUSTINDEX_WIDGET_ID ?? '';
-
-// Fallback statique = REVIEWS (source unique partagée avec JsonLd.astro)
 const staticTestimonials = REVIEWS;
 ---
 
@@ -82,74 +78,7 @@ const staticTestimonials = REVIEWS;
       </a>
     </div>
 
-    {/* Widget Trustindex — progressive enhancement : chargé en lazy si l'env var est configurée.
-        Mount = <div class="trustindex-widget"> que loader.js reconnaît nativement.
-        Si le widget ne s'injecte pas dans les 8s, la grille statique reste visible. */}
-    {trustindexWidgetId && (
-      <Fragment>
-        <div
-          id="yk-trustindex-mount"
-          class="trustindex-widget"
-          data-url={`https://cdn.trustindex.io/loader.html?${trustindexWidgetId}`}
-        ></div>
-        <script is:inline define:vars={{ trustindexWidgetId }}>
-          (function () {
-            var mount = document.getElementById('yk-trustindex-mount');
-            var fallback = document.getElementById('yk-testimonials-fallback');
-            if (!mount || !fallback) return;
-            var loaded = false;
-            function loadTrustindex() {
-              if (loaded) return;
-              loaded = true;
-              // Snapshot des JSON-LD statiques avant injection Trustindex
-              var existingJsonLd = new Set(
-                Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
-              );
-              // Guard : supprime tout JSON-LD injecté dynamiquement par des tiers
-              var headGuard = new MutationObserver(function (mutations) {
-                mutations.forEach(function (mutation) {
-                  mutation.addedNodes.forEach(function (node) {
-                    if (node.tagName === 'SCRIPT' &&
-                        node.getAttribute('type') === 'application/ld+json' &&
-                        !existingJsonLd.has(node)) {
-                      node.remove();
-                    }
-                  });
-                });
-              });
-              headGuard.observe(document.head, { childList: true });
-              // mount démarre vide : dès qu'un enfant apparaît, le widget a chargé
-              var mutObs = new MutationObserver(function () {
-                if (mount.children.length > 0) {
-                  mutObs.disconnect();
-                  headGuard.disconnect();
-                  fallback.style.display = 'none';
-                }
-              });
-              mutObs.observe(mount, { childList: true, subtree: true });
-              setTimeout(function () {
-                mutObs.disconnect();
-                headGuard.disconnect();
-              }, 8000);
-              var s = document.createElement('script');
-              s.src = 'https://cdn.trustindex.io/loader.js?' + trustindexWidgetId;
-              document.head.appendChild(s);
-            }
-            if ('IntersectionObserver' in window) {
-              var obs = new IntersectionObserver(function (entries) {
-                if (entries[0].isIntersecting) { loadTrustindex(); obs.disconnect(); }
-              }, { rootMargin: '200px' });
-              obs.observe(mount);
-            } else {
-              loadTrustindex();
-            }
-          })();
-        </script>
-      </Fragment>
-    )}
-
-    {/* Grille statique — toujours rendue au build, masquée seulement si Trustindex charge avec succès */}
-    <div id="yk-testimonials-fallback" class="relative">
+    <div class="relative">
       <div class="pointer-events-none absolute left-1/2 top-0 h-64 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20"
         style="background:radial-gradient(circle,rgba(var(--yk-accent-rgb),.18) 0%,transparent 70%);filter:blur(48px);"
         aria-hidden="true"></div>

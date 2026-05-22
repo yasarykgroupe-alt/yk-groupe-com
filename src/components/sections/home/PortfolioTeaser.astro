@@ -228,6 +228,21 @@ const projects = propProjects ?? [];
   }
   .pf-card:hover .pf-img { transform: scale(1.06); }
 
+  .pf-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--yk-accent) 6%, var(--yk-surface-2)),
+      color-mix(in srgb, var(--yk-accent) 12%, var(--yk-surface-2)));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pf-img-placeholder svg {
+    opacity: 0.18;
+    color: var(--yk-accent);
+  }
+
   /* Project number */
   .pf-num {
     position: absolute;
@@ -427,15 +442,23 @@ const projects = propProjects ?? [];
             <span class="pf-accent-bar" aria-hidden="true" />
 
             <div class="pf-img-wrap">
-              <img
-                src={project.img}
-                alt={`Réalisation YK Groupe : ${project.title}`}
-                width="640"
-                height="480"
-                loading="lazy"
-                decoding="async"
-                class="pf-img"
-              />
+              {project.img ? (
+                <img
+                  src={project.img}
+                  alt={`Réalisation YK Groupe : ${project.title}`}
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                  decoding="async"
+                  class="pf-img"
+                />
+              ) : (
+                <div class="pf-img-placeholder" aria-hidden="true">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+                  </svg>
+                </div>
+              )}
 
               <span class="pf-num" aria-hidden="true">
                 {String(idx + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}

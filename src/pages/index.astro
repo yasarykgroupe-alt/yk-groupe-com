@@ -20,7 +20,7 @@ import { logger } from '@lib/logger';
 interface PortfolioRow {
   client_name: string;
   domain: string;
-  cover_image: string;
+  cover_image: string | null;
   website_url: string | null;
   stat_main: string | null;
   stat_sub: string | null;
@@ -36,7 +36,7 @@ try {
       db
         .prepare(
           `SELECT client_name, domain, cover_image, website_url, stat_main, stat_sub FROM realisations
-           WHERE is_published = 1 AND cover_image IS NOT NULL
+           WHERE is_published = 1
            ORDER BY id DESC LIMIT 6`
         )
         .all<PortfolioRow>(),
@@ -53,7 +53,7 @@ try {
       title: r.client_name,
       category: r.domain,
       href: r.website_url ?? '/nos-realisations/',
-      img: r.cover_image,
+      img: r.cover_image ?? '',
       stat: r.stat_main ?? undefined,
       substat: r.stat_sub ?? undefined,
     }));

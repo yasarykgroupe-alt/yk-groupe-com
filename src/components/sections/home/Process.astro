@@ -230,8 +230,8 @@ const steps = [
       display: block;
       position: absolute;
       top: 26px; /* center of 52px circle */
-      left: 12.5%; /* center of first flex child (100% / 4 / 2) */
-      right: 12.5%; /* center of last flex child */
+      left: calc(12.5% - 0.75rem); /* center of first circle: (25% - 1.5rem) / 2 */
+      right: calc(12.5% - 0.75rem); /* center of last circle: symmetric */
       pointer-events: none;
       z-index: 0;
     }
