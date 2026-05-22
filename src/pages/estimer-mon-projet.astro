@@ -1,10 +1,10 @@
----
+﻿---
 export const prerender = true;
 
 import PageLayout from '@layouts/PageLayout.astro';
 import PageIllustration from '@components/ui/PageIllustration.astro';
-import PriceEstimator from '@components/sections/PriceEstimator.astro';
-import CtaBand from '@components/sections/CtaBand.astro';
+import PriceEstimator from '@components/features/estimator/PriceEstimator.astro';
+import CtaBand from '@components/sections/shared/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
 // Pré-sélection optionnelle via query string ?service=site-vitrine

@@ -1,0 +1,62 @@
+---
+---
+<!-- Cursor premium — uniquement sur pointer devices (hover:hover).
+     Désactivé automatiquement sur touch via CSS (@media hover:none).
+     Impact performance : 0 (display:none sur touch + vanilla JS rAF). -->
+<div id="yk-cursor" aria-hidden="true"></div>
+
+<script>
+  const cursor = document.getElementById('yk-cursor');
+  if (!cursor) throw new Error('cursor not found');
+
+  /* Détection pointer device */
+  if (!window.matchMedia('(hover: hover)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    cursor.style.display = 'none';
+  } else {
+    let cx = -100, cy = -100;
+    let isActive = false;
+
+    const activate = () => {
+      if (!isActive) { cursor.classList.add('is-active'); isActive = true; }
+    };
+
+    document.addEventListener('mousemove', (e) => {
+      cx = e.clientX; cy = e.clientY;
+      activate();
+      cursor.style.left = cx + 'px';
+      cursor.style.top  = cy + 'px';
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      cursor.classList.remove('is-active');
+      isActive = false;
+    });
+
+    /* Hover sur interactifs — cursor grossit */
+    const targets = 'a, button, [role="button"], summary, input, textarea, select, label[for]';
+    document.addEventListener('mouseover', (e) => {
+      if ((e.target as Element).closest(targets)) {
+        cursor.classList.add('is-hover');
+      }
+    }, { passive: true });
+    document.addEventListener('mouseout', (e) => {
+      if ((e.target as Element).closest(targets)) {
+        cursor.classList.remove('is-hover');
+      }
+    }, { passive: true });
+
+    /* Magnetic effect — yk-magnetic elements */
+    document.querySelectorAll<HTMLElement>('.yk-magnetic').forEach((el) => {
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const dx = e.clientX - (rect.left + rect.width / 2);
+        const dy = e.clientY - (rect.top  + rect.height / 2);
+        el.style.transform = `translate(${dx * 0.18}px, ${dy * 0.18}px)`;
+      }, { passive: true });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = '';
+      });
+    });
+  }
+</script>

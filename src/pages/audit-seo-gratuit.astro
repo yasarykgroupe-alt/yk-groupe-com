@@ -1,10 +1,10 @@
----
+﻿---
 export const prerender = false;
 
 import PageLayout from '@layouts/PageLayout.astro';
 import PageIllustration from '@components/ui/PageIllustration.astro';
-import SeoAuditTool from '@components/sections/SeoAuditTool.astro';
-import CtaBand from '@components/sections/CtaBand.astro';
+import SeoAuditTool from '@components/sections/shared/SeoAuditTool.astro';
+import CtaBand from '@components/sections/shared/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 
 const frontmatter: SeoFrontmatter = {

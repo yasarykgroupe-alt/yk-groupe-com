@@ -1,0 +1,372 @@
+[
+  {
+    "path": "/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-18",
+    "canonical": "https://yk-groupe.com/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/agence-web-clermont-ferrand/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-14",
+    "canonical": "https://yk-groupe.com/agence-web-clermont-ferrand/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/notre-histoire/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-18",
+    "canonical": "https://yk-groupe.com/notre-histoire/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/nos-realisations/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-17",
+    "canonical": "https://yk-groupe.com/nos-realisations/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/faq/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-13",
+    "canonical": "https://yk-groupe.com/faq/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/contact/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-04-03",
+    "canonical": "https://yk-groupe.com/contact/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/plan-du-site/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-03",
+    "canonical": "https://yk-groupe.com/plan-du-site/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/mentions-legales/",
+    "verdict": "NEUTRAL",
+    "coverageState": "Excluded by ‘noindex’ tag",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-03",
+    "canonical": "https://yk-groupe.com/mentions-legales/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/politique-de-cookies/",
+    "verdict": "NEUTRAL",
+    "coverageState": "Excluded by ‘noindex’ tag",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-03",
+    "canonical": "https://yk-groupe.com/politique-de-cookies/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/estimer-mon-projet/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-16",
+    "canonical": "https://yk-groupe.com/estimer-mon-projet/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/audit-seo-gratuit/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-10",
+    "canonical": "https://yk-groupe.com/audit-seo-gratuit/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/tarifs/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-17",
+    "canonical": "https://yk-groupe.com/tarifs/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/creation-de-site-internet/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-04-24",
+    "canonical": "https://yk-groupe.com/creation-de-site-internet/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/creation-de-site-internet/site-vitrine/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-16",
+    "canonical": "https://yk-groupe.com/creation-de-site-internet/site-vitrine/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/creation-de-site-internet/site-e-commerce/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-11",
+    "canonical": "https://yk-groupe.com/creation-de-site-internet/site-e-commerce/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/creation-de-site-internet/site-restaurant/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-08",
+    "canonical": "https://yk-groupe.com/creation-de-site-internet/site-restaurant/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/creation-de-site-internet/site-artisan/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-11",
+    "canonical": "https://yk-groupe.com/creation-de-site-internet/site-artisan/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/creation-de-site-internet/site-professionnel-sante/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-08",
+    "canonical": "https://yk-groupe.com/creation-de-site-internet/site-professionnel-sante/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/creation-de-site-internet/hebergement-web/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-11",
+    "canonical": "https://yk-groupe.com/creation-de-site-internet/hebergement-web/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/strategie-digitale/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-12",
+    "canonical": "https://yk-groupe.com/strategie-digitale/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/strategie-digitale/referencement-seo/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-15",
+    "canonical": "https://yk-groupe.com/strategie-digitale/referencement-seo/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/strategie-digitale/google-ads/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-04",
+    "canonical": "https://yk-groupe.com/strategie-digitale/google-ads/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/strategie-digitale/reseaux-sociaux/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-14",
+    "canonical": "https://yk-groupe.com/strategie-digitale/reseaux-sociaux/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/strategie-digitale/instagram-ads-clermont-ferrand/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-12",
+    "canonical": "https://yk-groupe.com/strategie-digitale/instagram-ads-clermont-ferrand/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/strategie-digitale/facebook-ads-clermont-ferrand/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-13",
+    "canonical": "https://yk-groupe.com/strategie-digitale/facebook-ads-clermont-ferrand/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/strategie-digitale/seo-tarifs-tpe-pme-auvergne/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-13",
+    "canonical": "https://yk-groupe.com/strategie-digitale/seo-tarifs-tpe-pme-auvergne/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/strategie-digitale/seo-artisans-batiment-puy-de-dome/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-13",
+    "canonical": "https://yk-groupe.com/strategie-digitale/seo-artisans-batiment-puy-de-dome/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/blog/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-17",
+    "canonical": "https://yk-groupe.com/blog/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/blog/creation-site-internet-clermont-ferrand-guide-2025/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-19",
+    "canonical": "https://yk-groupe.com/blog/creation-site-internet-clermont-ferrand-guide-2025/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/blog/google-ads-tpe-pme-guide-complet-2025/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-03",
+    "canonical": "https://yk-groupe.com/blog/google-ads-tpe-pme-guide-complet-2025/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/blog/site-vitrine-ou-ecommerce-quel-choix-auvergne/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-17",
+    "canonical": "https://yk-groupe.com/blog/site-vitrine-ou-ecommerce-quel-choix-auvergne/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/blog/5-signes-refonte-site-internet-est-necessaire/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-15",
+    "canonical": "https://yk-groupe.com/blog/5-signes-refonte-site-internet-est-necessaire/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/blog/reseaux-sociaux-pme-auvergne-par-ou-commencer/",
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxt": "ALLOWED",
+    "crawledAs": "MOBILE",
+    "lastCrawl": "2026-05-14",
+    "canonical": "https://yk-groupe.com/blog/reseaux-sociaux-pme-auvergne-par-ou-commencer/",
+    "userCanonical": ""
+  },
+  {
+    "path": "/blog/pic-cataroux-michelin-clermont-ferrand-digital/",
+    "verdict": "NEUTRAL",
+    "coverageState": "URL is unknown to Google",
+    "robotsTxt": "ROBOTS_TXT_STATE_UNSPECIFIED",
+    "crawledAs": "",
+    "lastCrawl": "jamais",
+    "canonical": "",
+    "userCanonical": ""
+  },
+  {
+    "path": "/blog/clermont-feira-2026-site-web-exposants/",
+    "verdict": "NEUTRAL",
+    "coverageState": "URL is unknown to Google",
+    "robotsTxt": "ROBOTS_TXT_STATE_UNSPECIFIED",
+    "crawledAs": "",
+    "lastCrawl": "jamais",
+    "canonical": "",
+    "userCanonical": ""
+  },
+  {
+    "path": "/blog/atouts-numeriques-2026-subvention-site-web-auvergne/",
+    "verdict": "NEUTRAL",
+    "coverageState": "URL is unknown to Google",
+    "robotsTxt": "ROBOTS_TXT_STATE_UNSPECIFIED",
+    "crawledAs": "",
+    "lastCrawl": "jamais",
+    "canonical": "",
+    "userCanonical": ""
+  },
+  {
+    "path": "/blog/ete-2026-clermont-ferrand-restaurants-commerces-google/",
+    "verdict": "NEUTRAL",
+    "coverageState": "URL is unknown to Google",
+    "robotsTxt": "ROBOTS_TXT_STATE_UNSPECIFIED",
+    "crawledAs": "",
+    "lastCrawl": "jamais",
+    "canonical": "",
+    "userCanonical": ""
+  }
+]

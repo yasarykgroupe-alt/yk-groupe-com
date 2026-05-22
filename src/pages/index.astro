@@ -1,18 +1,18 @@
----
+﻿---
 export const prerender = false;
 
 import BaseLayout from '@layouts/BaseLayout.astro';
-import Hero from '@components/sections/Hero.astro';
-import ClientLogos from '@components/sections/ClientLogos.astro';
-import Services from '@components/sections/Services.astro';
-import About from '@components/sections/About.astro';
-import Process from '@components/sections/Process.astro';
-import TestimonialsGrid from '@components/sections/TestimonialsGrid.astro';
-import BlogTeaser from '@components/sections/BlogTeaser.astro';
-import PortfolioTeaser from '@components/sections/PortfolioTeaser.astro';
-import ClientsMap from '@components/sections/ClientsMap.astro';
-import FaqTeaser from '@components/sections/FaqTeaser.astro';
-import CtaBand from '@components/sections/CtaBand.astro';
+import Hero from '@components/sections/home/Hero.astro';
+import ClientLogos from '@components/sections/home/ClientLogos.astro';
+import Services from '@components/sections/home/Services.astro';
+import About from '@components/sections/home/About.astro';
+import Process from '@components/sections/home/Process.astro';
+import TestimonialsGrid from '@components/sections/home/TestimonialsGrid.astro';
+import BlogTeaser from '@components/sections/home/BlogTeaser.astro';
+import PortfolioTeaser from '@components/sections/home/PortfolioTeaser.astro';
+import ClientsMap from '@components/sections/shared/ClientsMap.astro';
+import FaqTeaser from '@components/sections/shared/FaqTeaser.astro';
+import CtaBand from '@components/sections/shared/CtaBand.astro';
 import type { SeoFrontmatter } from '@lib/seo';
 import { logger } from '@lib/logger';
 
