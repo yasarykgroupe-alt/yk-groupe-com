@@ -175,26 +175,26 @@ const needsGoogleMaps = path === '/';
 
     <Footer />
 
-    <!-- ── Lenis : smooth scroll global premium (~2 KB gzip).
-         Désactivé sur mobile/touch (scroll natif perf) + prefers-reduced-motion. -->
+    <!-- ── Lenis : smooth scroll global premium.
+         Import dynamique : le bundle Lenis ne charge QUE sur desktop pointer (non-touch,
+         non reduced-motion). Sur mobile/touch/reduced, zéro byte téléchargé = TBT réduit. -->
     <script>
-      import Lenis from 'lenis';
-
       const isTouch = matchMedia('(hover: none) and (pointer: coarse)').matches;
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       if (!isTouch && !reduced) {
-        const lenis = new Lenis({
-          duration: 1.15,
-          easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          smoothWheel: true,
-        });
-
-        function raf(time: number) {
-          lenis.raf(time);
+        import('lenis').then(({ default: Lenis }) => {
+          const lenis = new Lenis({
+            duration: 1.15,
+            easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+          });
+          function raf(time: number) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          }
           requestAnimationFrame(raf);
-        }
-        requestAnimationFrame(raf);
+        });
       }
     </script>
 
