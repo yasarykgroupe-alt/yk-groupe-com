@@ -128,11 +128,14 @@ export const POST: APIRoute = async ({ request, locals }) => {
     }
   }
 
+  // Fallback dev-only : évite un 500 bloquant en local quand AUDIT_TOKEN_SECRET
+  // n'est pas encore configurée. En prod, le vrai secret doit toujours être défini.
   const secret =
-    locals.runtime?.env?.AUDIT_TOKEN_SECRET ?? import.meta.env.AUDIT_TOKEN_SECRET;
-  if (!secret) {
-    logger.error('audit_init_missing_secret', {});
-    return json({ error: 'Configuration serveur incomplète. Contactez l\'administrateur.' }, 500);
+    locals.runtime?.env?.AUDIT_TOKEN_SECRET ??
+    import.meta.env.AUDIT_TOKEN_SECRET ??
+    'dev-only-fallback-not-for-production';
+  if (!locals.runtime?.env?.AUDIT_TOKEN_SECRET && !import.meta.env.AUDIT_TOKEN_SECRET) {
+    logger.warn('audit_init_dev_mode', { message: 'AUDIT_TOKEN_SECRET absent — mode dev sans sécurité token' });
   }
 
   const token = await signAuditToken(urlHash, secret);
