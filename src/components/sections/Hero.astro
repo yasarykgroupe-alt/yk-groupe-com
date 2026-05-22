@@ -177,11 +177,11 @@ import yasarPhoto from '@/assets/photo-yasar.png';
     position: relative;
     background: var(--h-bg);
     overflow: hidden;
-    min-height: min(92svh, 960px);
+    min-height: calc(100svh - 68px); /* 68px = hauteur header fixe */
     display: flex;
     align-items: center;
-    padding-top: clamp(4.5rem, 8vh, 7rem);
-    padding-bottom: clamp(3rem, 6vh, 5rem);
+    padding-top: clamp(2rem, 4.5vh, 5rem);
+    padding-bottom: clamp(1.5rem, 3.5vh, 4rem);
   }
 
   /* Film grain overlay — SVG feTurbulence, 0 KB réseau */
@@ -232,11 +232,8 @@ import yasarPhoto from '@/assets/photo-yasar.png';
   @media (min-width: 1024px) {
     .hero-inner {
       grid-template-columns: 58fr 42fr;
-      gap: 4.5rem;
+      gap: clamp(2.5rem, 4vw, 5rem);
     }
-  }
-  @media (min-width: 1280px) {
-    .hero-inner { gap: 6rem; }
   }
 
   /* ── Eyebrow ── */
@@ -249,10 +246,10 @@ import yasarPhoto from '@/assets/photo-yasar.png';
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--h-text-dim);
-    margin: 0 0 1.75rem;
+    margin: 0 0 clamp(1rem, 1.8vh, 1.75rem);
   }
   @media (min-width: 640px) {
-    .hero-eyebrow { font-size: 0.75rem; margin-bottom: 2rem; }
+    .hero-eyebrow { font-size: 0.75rem; }
   }
 
   .hero-eyebrow-rule {
@@ -267,15 +264,14 @@ import yasarPhoto from '@/assets/photo-yasar.png';
 
   /* ── H1 ── */
   .hero-h1 {
-    font-size: clamp(2.25rem, 5.5vw, 5rem);
+    font-size: clamp(1.875rem, 3.5vw + 0.875rem, 4rem);
     font-weight: 800;
-    line-height: 1.08;
+    line-height: 1.1;
     letter-spacing: -0.03em;
     color: var(--h-text);
-    margin: 0 0 1.5rem;
+    margin: 0 0 clamp(0.875rem, 1.6vh, 1.5rem);
     text-wrap: balance;
   }
-  @media (min-width: 640px) { .hero-h1 { margin-bottom: 1.75rem; } }
 
   /* "résultats concrets" — animation signature */
   .hero-h1-accent {
@@ -311,9 +307,8 @@ import yasarPhoto from '@/assets/photo-yasar.png';
     font-size: clamp(0.7rem, 1.05vw, 0.8125rem);
     color: rgba(255, 255, 255, 0.7);
     line-height: 1.5;
-    margin: 0 0 1.5rem;
+    margin: 0 0 clamp(0.75rem, 1.4vh, 1.4rem);
   }
-  @media (min-width: 640px) { .hero-proof { margin-bottom: 1.75rem; } }
 
   .hero-proof-live {
     width: 6px;
@@ -340,7 +335,7 @@ import yasarPhoto from '@/assets/photo-yasar.png';
     line-height: 1.75;
     color: rgba(255, 255, 255, 0.58);
     max-width: 54ch;
-    margin: 0 0 2rem;
+    margin: 0 0 clamp(1.25rem, 2.2vh, 2rem);
   }
   .hero-sub strong {
     color: rgba(255, 255, 255, 0.88);
@@ -353,7 +348,7 @@ import yasarPhoto from '@/assets/photo-yasar.png';
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
-    margin-bottom: 1.75rem;
+    margin-bottom: clamp(1rem, 1.8vh, 1.75rem);
   }
   @media (min-width: 640px) { .hero-ctas { gap: 0.875rem; } }
 
@@ -439,7 +434,7 @@ import yasarPhoto from '@/assets/photo-yasar.png';
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
-    margin-bottom: 2rem;
+    margin-bottom: clamp(1.25rem, 2vh, 2rem);
   }
 
   .hero-trust-google {
@@ -510,7 +505,7 @@ import yasarPhoto from '@/assets/photo-yasar.png';
   /* ── Stats ── */
   .hero-stats {
     border-top: 1px solid var(--h-border);
-    padding-top: 1.5rem;
+    padding-top: clamp(1rem, 1.8vh, 1.5rem);
   }
 
   .hero-stats-grid {
