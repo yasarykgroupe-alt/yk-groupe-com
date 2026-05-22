@@ -42,12 +42,18 @@ const faqs = [
   <div class="yk-container relative z-10">
     <div class="mx-auto max-w-3xl">
       <div class="text-center" data-reveal>
-        <p class="yk-section-label mb-4">Questions fréquentes</p>
+        <p class="fq-eyebrow fq-eyebrow--center">
+          <span class="fq-eyebrow-rule" aria-hidden="true"></span>
+          QUESTIONS FRÉQUENTES
+          <span class="fq-eyebrow-rule" aria-hidden="true"></span>
+        </p>
         <h2
           id="faq-heading"
           class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+          style="font-weight:800;letter-spacing:-0.02em;"
         >
-          Vous vous demandez…
+          Les questions qu'on nous pose<br />
+          <em style="font-style:italic;color:var(--yk-accent);">le plus souvent</em>
         </h2>
         <div class="mt-5 flex flex-wrap justify-center gap-2">
           <span class="inline-flex items-center gap-1.5 rounded-full border border-yk-border px-3 py-1 text-xs font-medium text-yk-text-muted">
@@ -133,6 +139,27 @@ const faqs = [
 </section>
 
 <style>
+  /* DA eyebrow — version centrée avec règles des deux côtés */
+  .fq-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.875rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--yk-text-dim);
+    margin: 0 0 1.25rem;
+  }
+  .fq-eyebrow-rule {
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--yk-accent);
+    flex-shrink: 0;
+  }
+
   .yk-faq-item {
     position: relative;
   }

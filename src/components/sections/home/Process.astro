@@ -1,204 +1,533 @@
 ---
-/**
- * Process — 4 étapes numérotées pour expliquer la méthode YK Groupe.
- * Thème Nuit — fond surface secondaire, accents cyan.
- */
-import SectionCorners from '@components/ui/SectionCorners.astro';
-
 const steps = [
   {
-    label: 'ÉTAPE 01',
+    num: '01',
     title: 'Devis gratuit',
     description:
       'Partagez votre projet en quelques minutes via notre formulaire ou par téléphone. Nous analysons vos besoins et vous répondons avec une proposition détaillée, sans engagement.',
-    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>`,
     duration: 'Réponse sous 24h',
+    icon: 'M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z',
   },
   {
-    label: 'ÉTAPE 02',
+    num: '02',
     title: 'Stratégie & Plan',
     description:
       "Réunion de cadrage (en présentiel à Gerzat ou visio) pour définir ensemble vos objectifs business, votre cible, vos concurrents et le plan d'action le plus efficace.",
-    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M6 20V10M12 20V4M18 20v-6"/></svg>`,
     duration: '1 à 2 séances',
+    icon: 'M2 20h20M6 20V10M12 20V4M18 20v-6',
   },
   {
-    label: 'ÉTAPE 03',
+    num: '03',
     title: 'Réalisation',
     description:
       'Maquette → intégration → recette → livraison. Vous validez chaque étape avant la suivante. Accès à un lien de prévisualisation dès la première semaine.',
-    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
     duration: '3 à 8 semaines',
+    icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4',
   },
   {
-    label: 'ÉTAPE 04',
+    num: '04',
     title: 'Lancement & Suivi',
     description:
-      'Mise en ligne, formation à la gestion du contenu, tableau de bord de suivi des résultats SEO et conversions. Un interlocuteur unique disponible tout au long de la relation.',
-    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`,
+      'Mise en ligne, formation à la gestion du contenu, tableau de bord SEO et conversions. Un interlocuteur unique disponible tout au long de la relation.',
     duration: 'Suivi continu',
+    icon: 'M5 12h14M12 5l7 7-7 7',
   },
-];
+] as const;
 ---
 
-<style>
-  @keyframes proc-travel {
-    0%   { cx: 112; opacity: 0; }
-    5%   { opacity: 0.85; }
-    95%  { opacity: 0.85; }
-    100% { cx: 788; opacity: 0; }
-  }
-  .proc-dot { animation: proc-travel 4s cubic-bezier(0.4, 0, 0.6, 1) 1.5s infinite; }
-  @media (prefers-reduced-motion: reduce) { .proc-dot { animation: none; cx: 450; opacity: 0.85; } }
+<section class="proc" aria-labelledby="proc-heading">
 
-  .yk-process-card:hover {
-    box-shadow: 0 12px 40px rgba(var(--yk-accent-rgb), 0.10),
-                inset 0 1px 0 rgba(var(--yk-accent-rgb), 0.06);
-  }
+  <!-- shimmer top -->
+  <div class="proc-shimmer-top" aria-hidden="true"></div>
 
-  /* Numéro déco géant en fond de carte */
-  .yk-step-deco-num {
-    position: absolute;
-    bottom: -0.25rem;
-    right: 0.75rem;
-    font-size: clamp(2rem, 7vw, 7rem);
-    font-weight: 900;
-    line-height: 1;
-    color: color-mix(in srgb, var(--yk-accent) 5%, transparent);
-    pointer-events: none;
-    user-select: none;
-    transition: color 0.3s ease;
-  }
-  .yk-process-card:hover .yk-step-deco-num {
-    color: color-mix(in srgb, var(--yk-accent) 9%, transparent);
-  }
-</style>
+  <div class="proc-wrap">
 
-<section class="relative overflow-hidden bg-yk-bg py-24 lg:py-32" aria-labelledby="process-heading">
-  <!-- ░ Dot-grid fond -->
-  <div class="pointer-events-none absolute inset-0 yk-dot-grid opacity-[0.25]" aria-hidden="true"></div>
-  <!-- ░ Ambient orb top-right -->
-  <div class="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full hidden lg:block" style="background:radial-gradient(circle,rgba(var(--yk-accent-rgb),0.08) 0%,transparent 70%);filter:blur(60px);" aria-hidden="true"></div>
-  <!-- ░ Coins décoratifs -->
-  <SectionCorners opacity={16} />
-  <div class="yk-container relative z-10">
-    <!-- Header -->
-    <div class="max-w-3xl" data-reveal>
-      <p class="yk-section-label mb-4">Comment ça marche</p>
-      <h2
-        id="process-heading"
-        class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl lg:text-5xl"
-      >
-        Un processus simple et efficace,<br />
-        <span class="text-yk-text-2">de Gerzat à Clermont-Ferrand</span>
+    <!-- ── HEADER ── -->
+    <div class="proc-header" data-proc-reveal="header">
+      <p class="proc-eyebrow">
+        <span class="proc-eyebrow-rule" aria-hidden="true"></span>
+        NOTRE MÉTHODE
+      </p>
+      <h2 id="proc-heading" class="proc-h2">
+        4 étapes claires<br />
+        <em class="proc-h2-em">simples et transparentes</em>
       </h2>
-      <p class="mt-6 max-w-xl text-base leading-relaxed text-yk-text-muted">
-        Quatre étapes claires pour transformer votre présence en ligne, de la prise de contact
-        au suivi des résultats.
+      <p class="proc-sub">
+        De la prise de contact au suivi des résultats, un processus éprouvé
+        pour transformer votre présence en ligne.
       </p>
     </div>
 
-    <!-- Illustration SVG flux animé (md+) -->
-    <div class="mt-14 mb-2 hidden md:block" aria-hidden="true">
-      <svg viewBox="0 0 900 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full">
-        <!-- Labels étapes -->
-        <text x="112" y="14" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1.5" fill="color-mix(in srgb, var(--yk-accent) 55%, transparent)" font-family="ui-monospace,monospace">DEVIS</text>
-        <text x="337" y="14" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1.5" fill="color-mix(in srgb, var(--yk-accent) 45%, transparent)" font-family="ui-monospace,monospace">STRATÉGIE</text>
-        <text x="562" y="14" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1.5" fill="color-mix(in srgb, var(--yk-accent) 45%, transparent)" font-family="ui-monospace,monospace">RÉALISATION</text>
-        <text x="788" y="14" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1.5" fill="color-mix(in srgb, var(--yk-accent) 45%, transparent)" font-family="ui-monospace,monospace">LANCEMENT</text>
-        <!-- Ligne de connexion centrale -->
-        <line x1="112" y1="40" x2="788" y2="40" stroke="color-mix(in srgb, var(--yk-accent) 18%, transparent)" stroke-width="1" stroke-dasharray="6 4"/>
-        <!-- Flèche animée qui parcourt la ligne -->
-        <circle class="proc-dot" r="5" cy="40" fill="var(--yk-accent)" opacity="0.85"/>
-        <!-- Nœuds aux 4 positions -->
-        <circle cx="112" cy="40" r="10" fill="color-mix(in srgb, var(--yk-accent) 12%, transparent)" stroke="color-mix(in srgb, var(--yk-accent) 35%, transparent)" stroke-width="1.5"/>
-        <circle cx="112" cy="40" r="5" fill="var(--yk-accent)"/>
-        <circle cx="337" cy="40" r="10" fill="color-mix(in srgb, var(--yk-accent) 12%, transparent)" stroke="color-mix(in srgb, var(--yk-accent) 35%, transparent)" stroke-width="1.5"/>
-        <circle cx="337" cy="40" r="5" fill="var(--yk-accent)" opacity="0.7"/>
-        <circle cx="562" cy="40" r="10" fill="color-mix(in srgb, var(--yk-accent) 12%, transparent)" stroke="color-mix(in srgb, var(--yk-accent) 35%, transparent)" stroke-width="1.5"/>
-        <circle cx="562" cy="40" r="5" fill="var(--yk-accent)" opacity="0.7"/>
-        <circle cx="788" cy="40" r="10" fill="color-mix(in srgb, var(--yk-accent) 12%, transparent)" stroke="color-mix(in srgb, var(--yk-accent) 35%, transparent)" stroke-width="1.5"/>
-        <circle cx="788" cy="40" r="5" fill="var(--yk-accent)" opacity="0.7"/>
+    <!-- ── TIMELINE DESKTOP (SVG connector) ── -->
+    <div class="proc-connector" aria-hidden="true">
+      <svg class="proc-svg" viewBox="0 0 800 4" preserveAspectRatio="none">
+        <!-- Fond de ligne -->
+        <line x1="0" y1="2" x2="800" y2="2" stroke="var(--proc-line-bg)" stroke-width="1"/>
+        <!-- Ligne de progression (stroke-dashoffset animé au scroll) -->
+        <line
+          class="proc-progress-line"
+          x1="0" y1="2" x2="800" y2="2"
+          stroke="var(--yk-accent)"
+          stroke-width="2"
+          stroke-dasharray="800"
+          stroke-dashoffset="800"
+        />
       </svg>
     </div>
 
-    <!-- Grid 4 cards + CTA -->
-    <div class="mt-0 grid gap-px bg-yk-border md:grid-cols-2 lg:grid-cols-4">
-      {
-        steps.map((step, idx) => (
-          <div
-            class="yk-process-card group relative bg-yk-surface p-6 transition-all duration-300 hover:bg-yk-surface-2 hover:-translate-y-1 md:p-10"
-            data-reveal
-            data-reveal-delay={String(idx + 1) as "1" | "2" | "3" | "4"}
-            aria-label={`Étape ${idx + 1} sur ${steps.length} : ${step.title}, ${step.duration}`}
-          >
-            {/* Ligne verticale cyan à droite sur md+ (sauf dernier de chaque rangée) */}
-            {(idx === 0 || idx === 2) && (
-              <span
-                class="yk-connector pointer-events-none absolute right-0 top-[15%] hidden h-[70%] w-0.5 md:block lg:hidden"
-                aria-hidden="true"
-              />
-            )}
-            {idx < steps.length - 1 && (
-              <span
-                class="yk-connector pointer-events-none absolute right-0 top-[15%] hidden h-[70%] w-0.5 lg:block"
-                aria-hidden="true"
-              />
-            )}
-            {/* Séparateur bas sur sm/md (grille 2 cols) — uniquement ligne du haut */}
-            {idx < steps.length - 2 && (
-              <span
-                class="yk-connector-h pointer-events-none absolute bottom-0 left-[10%] h-0.5 w-[80%] hidden sm:block lg:hidden"
-                aria-hidden="true"
-              />
-            )}
-            {/* Séparateur vertical sur mobile (1 colonne) */}
-            {idx < steps.length - 1 && (
-              <span
-                class="yk-connector pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 w-[60%] sm:hidden"
-                aria-hidden="true"
-                style="background: linear-gradient(to right, transparent, color-mix(in srgb, var(--yk-accent) 35%, transparent), transparent);"
-              />
-            )}
+    <!-- ── STEPS ── -->
+    <div class="proc-steps" role="list">
+      {steps.map((step, i) => (
+        <article class="proc-step" data-proc-step={i} role="listitem">
 
-            {/* Icône + label étape */}
-            <div class="mb-6 flex items-start gap-4">
-              <span
-                class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-105"
-                style="background: linear-gradient(135deg, var(--yk-accent), color-mix(in srgb, var(--yk-accent) 70%, #A78BFA)); color: var(--yk-bg); box-shadow: 0 4px 16px color-mix(in srgb, var(--yk-accent) 35%, transparent);"
-                aria-hidden="true"
-                set:html={step.icon}
-              />
-              <div>
-                <p class="text-[10px] font-bold uppercase tracking-[2px] text-yk-accent">{step.label}</p>
-                <p class="mt-0.5 text-[11px] text-yk-text-dim">Étape {idx + 1} sur {steps.length}</p>
-                {'duration' in step && (
-                  <span class="mt-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-bold" style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent);">
-                    ⚡ {step.duration}
-                  </span>
-                )}
-              </div>
-            </div>
-            <h3 class="mb-3 text-xl font-bold leading-tight text-yk-text">{step.title}</h3>
-            <p class="text-sm leading-relaxed text-yk-text-muted">{step.description}</p>
-            {/* Numéro décoratif géant en fond */}
-            <span class="yk-step-deco-num" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
+          <!-- Number circle (desktop: above the SVG line) -->
+          <div class="proc-num-wrap" aria-hidden="true">
+            <span class="proc-num">{step.num}</span>
           </div>
-        ))
-      }
+
+          <!-- Card -->
+          <div class="proc-card">
+            <!-- Icon -->
+            <div class="proc-icon-wrap" aria-hidden="true">
+              <svg class="proc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d={step.icon}/>
+              </svg>
+            </div>
+
+            <h3 class="proc-card-title">{step.title}</h3>
+            <p class="proc-card-desc">{step.description}</p>
+            <span class="proc-badge">{step.duration}</span>
+          </div>
+
+          <!-- Vertical connector (mobile) -->
+          {i < steps.length - 1 && (
+            <div class="proc-vline" aria-hidden="true"></div>
+          )}
+        </article>
+      ))}
     </div>
 
-    <!-- CTA post-process -->
-    <div class="mt-10 text-center" data-reveal>
-      <a
-        href="/contact/"
-        class="yk-btn-primary inline-flex items-center gap-2"
-      >
+    <!-- ── CTA ── -->
+    <div class="proc-cta" data-proc-reveal="cta">
+      <a href="/contact/" class="proc-btn">
         Démarrer l'étape 1 : Devis gratuit
-        <span aria-hidden="true">→</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
       </a>
-      <p class="mt-3 text-xs text-yk-text-dim">Sans engagement · Réponse sous 24h ouvrés</p>
+      <p class="proc-cta-note">Sans engagement · Réponse sous 24h ouvrés</p>
     </div>
+
   </div>
 </section>
 
+<style>
+  /* ─── Tokens locaux ─── */
+  .proc {
+    --proc-line-bg: color-mix(in srgb, var(--yk-accent) 12%, transparent);
+  }
+
+  /* ─── Shell ─── */
+  .proc {
+    position: relative;
+    background: var(--yk-surface-2);
+    padding-block: clamp(4rem, 8vw, 7rem);
+    overflow: hidden;
+  }
+
+  /* Dot-grid background */
+  .proc::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--yk-accent) 15%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: 0.04;
+    pointer-events: none;
+  }
+
+  /* Shimmer top */
+  .proc-shimmer-top {
+    pointer-events: none;
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      color-mix(in srgb, var(--yk-accent) 20%, transparent) 35%,
+      color-mix(in srgb, var(--yk-accent) 32%, transparent) 50%,
+      color-mix(in srgb, var(--yk-accent) 20%, transparent) 65%,
+      transparent
+    );
+  }
+
+  /* ─── Container ─── */
+  .proc-wrap {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 5vw, 2.5rem);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── Header ─── */
+  .proc-header {
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .proc-header.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .proc-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--yk-text-dim);
+    margin: 0 0 1.25rem;
+  }
+  .proc-eyebrow-rule {
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--yk-accent);
+    flex-shrink: 0;
+  }
+
+  .proc-h2 {
+    font-size: clamp(1.75rem, 3vw + 0.5rem, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--yk-text);
+    margin: 0 0 1rem;
+  }
+  .proc-h2-em {
+    font-style: italic;
+    color: var(--yk-accent);
+  }
+  .proc-sub {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--yk-text-muted);
+    max-width: 480px;
+    margin: 0;
+  }
+
+  /* ─── SVG connector (desktop only) ─── */
+  .proc-connector {
+    display: none;
+    padding-inline: calc(100% / 8); /* centers the line under step circles */
+    margin-bottom: -1rem;
+  }
+  @media (min-width: 1024px) {
+    .proc-connector { display: block; }
+  }
+  .proc-svg {
+    width: 100%;
+    height: 4px;
+    overflow: visible;
+  }
+  .proc-progress-line {
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  /* ─── Steps container ─── */
+  .proc-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  @media (min-width: 1024px) {
+    .proc-steps {
+      flex-direction: row;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+  }
+
+  /* ─── Individual step ─── */
+  .proc-step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    position: relative;
+
+    /* Reveal */
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .proc-step.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ─── Number circle ─── */
+  .proc-num-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--yk-accent) 28%, transparent);
+    background: color-mix(in srgb, var(--yk-accent) 6%, var(--yk-surface));
+    margin-bottom: 1.25rem;
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    flex-shrink: 0;
+
+    /* Mobile: inline with card */
+  }
+  @media (max-width: 1023px) {
+    .proc-num-wrap {
+      position: absolute;
+      left: -1px;
+      top: 0;
+      width: 40px;
+      height: 40px;
+      margin-bottom: 0;
+    }
+  }
+
+  .proc-num {
+    font-size: 1rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--yk-accent);
+    line-height: 1;
+  }
+
+  .proc-step:hover .proc-num-wrap {
+    background: color-mix(in srgb, var(--yk-accent) 14%, var(--yk-surface));
+    border-color: color-mix(in srgb, var(--yk-accent) 55%, transparent);
+    transform: scale(1.06);
+  }
+
+  /* ─── Card ─── */
+  .proc-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    border: 1px solid var(--yk-border);
+    background: var(--yk-surface);
+    width: 100%;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+
+    /* shimmer top */
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Shimmer ::before */
+  .proc-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--yk-accent) 30%, rgba(167,139,250,0.8) 60%, transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .proc-step:hover .proc-card::before {
+    opacity: 1;
+    animation: proc-shimmer 1.6s linear infinite;
+  }
+  @keyframes proc-shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .proc-step:hover .proc-card {
+    border-color: rgba(0, 71, 255, 0.35);
+    box-shadow: 0 8px 32px rgba(0, 71, 255, 0.09), 0 2px 8px rgba(0, 0, 0, 0.04);
+    transform: translateY(-3px);
+  }
+
+  @media (max-width: 1023px) {
+    .proc-card {
+      margin-left: 3.25rem; /* leave space for num-wrap */
+    }
+  }
+
+  /* ─── Icon ─── */
+  .proc-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 0.625rem;
+    background: color-mix(in srgb, var(--yk-accent) 10%, transparent);
+    transition: background 0.3s ease;
+  }
+  .proc-step:hover .proc-icon-wrap {
+    background: color-mix(in srgb, var(--yk-accent) 18%, transparent);
+  }
+  .proc-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--yk-accent);
+  }
+
+  /* ─── Card text ─── */
+  .proc-card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--yk-text);
+    margin: 0;
+    transition: color 0.3s ease;
+  }
+  .proc-step:hover .proc-card-title {
+    color: var(--yk-accent);
+  }
+
+  .proc-card-desc {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--yk-text-muted);
+    margin: 0;
+  }
+
+  .proc-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    background: color-mix(in srgb, var(--yk-accent) 10%, transparent);
+    color: var(--yk-accent);
+    letter-spacing: 0.02em;
+    width: fit-content;
+  }
+
+  /* ─── Vertical connector (mobile) ─── */
+  .proc-vline {
+    width: 1px;
+    height: 2rem;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--yk-accent) 40%, transparent), transparent);
+    margin-left: calc(40px / 2); /* center under circle */
+    margin-block: 0.375rem;
+  }
+  @media (min-width: 1024px) {
+    .proc-vline { display: none; }
+  }
+
+  /* ─── CTA ─── */
+  .proc-cta {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    text-align: center;
+
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .proc-cta.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .proc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: 0.875rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    background: var(--yk-accent);
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(0, 71, 255, 0.28);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .proc-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+  .proc-btn:active {
+    transform: scale(0.98);
+  }
+
+  .proc-cta-note {
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    color: var(--yk-text-dim);
+  }
+
+  /* ─── prefers-reduced-motion ─── */
+  @media (prefers-reduced-motion: reduce) {
+    .proc-header,
+    .proc-step,
+    .proc-cta {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    .proc-card::before { animation: none !important; }
+    .proc-progress-line { transition: none !important; stroke-dashoffset: 0 !important; }
+  }
+</style>
+
+<script>
+  (function () {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const header   = document.querySelector('[data-proc-reveal="header"]');
+    const steps    = document.querySelectorAll<HTMLElement>('[data-proc-step]');
+    const cta      = document.querySelector('[data-proc-reveal="cta"]');
+    const progLine = document.querySelector<SVGLineElement>('.proc-progress-line');
+
+    if (reduced) {
+      header?.classList.add('is-visible');
+      steps.forEach((s) => s.classList.add('is-visible'));
+      cta?.classList.add('is-visible');
+      if (progLine) progLine.style.strokeDashoffset = '0';
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el  = entry.target as HTMLElement;
+          const idx = parseInt(el.dataset['procStep'] ?? '-1', 10);
+
+          if (idx >= 0) {
+            setTimeout(() => {
+              el.classList.add('is-visible');
+              /* Animate SVG progress line to reach this step */
+              if (progLine) {
+                const fraction = (idx + 1) / steps.length;
+                progLine.style.strokeDashoffset = String(800 * (1 - fraction));
+              }
+            }, idx * 130);
+          } else {
+            el.classList.add('is-visible');
+          }
+          io.unobserve(el);
+        });
+      },
+      { threshold: 0.10, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    if (header)  io.observe(header);
+    steps.forEach((s) => io.observe(s));
+    if (cta)     io.observe(cta);
+  })();
+</script>

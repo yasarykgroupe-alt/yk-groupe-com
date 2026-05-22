@@ -45,15 +45,19 @@ function formatDate(iso: string | null | undefined): string {
     <div class="yk-container relative z-10">
 
       <!-- En-tête de section -->
-      <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
         <div>
-          <p class="yk-section-label mb-3">Notre blog</p>
+          <p class="bt-eyebrow">
+            <span class="bt-eyebrow-rule" aria-hidden="true"></span>
+            ACTUALITÉS DIGITALES
+          </p>
           <h2
             id="blog-teaser-title"
             class="max-w-xl text-2xl font-extrabold leading-tight tracking-tight text-yk-text md:text-3xl lg:text-4xl"
+            style="font-weight:800;letter-spacing:-0.02em;"
           >
-            Conseils &amp; ressources pour<br />
-            <span style="color: var(--yk-accent);">votre présence en ligne</span>
+            Conseils &amp; tendances<br />
+            <em style="font-style:italic;color:var(--yk-accent);">pour votre visibilité</em>
           </h2>
         </div>
 
@@ -186,6 +190,26 @@ function formatDate(iso: string | null | undefined): string {
 )}
 
 <style>
+  /* DA eyebrow */
+  .bt-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--yk-text-dim);
+    margin: 0 0 1.25rem;
+  }
+  .bt-eyebrow-rule {
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--yk-accent);
+    flex-shrink: 0;
+  }
+
   .blog-card-img {
     object-fit: cover;
   }

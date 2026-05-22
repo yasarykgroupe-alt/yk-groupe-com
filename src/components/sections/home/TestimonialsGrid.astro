@@ -34,15 +34,19 @@ const staticTestimonials = REVIEWS;
   <div class="pointer-events-none absolute bottom-0 left-0 h-64 w-64 rounded-full hidden lg:block" style="background:radial-gradient(circle,rgba(167,139,250,.06) 0%,transparent 70%);filter:blur(48px);" aria-hidden="true"></div>
   <div class="yk-container relative z-10">
     <!-- Header -->
-    <div class="mb-16 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+    <div class="mb-16 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between" data-reveal>
       <div>
-        <p class="yk-section-label mb-4">Ce qu'ils disent</p>
+        <p class="tm-eyebrow">
+          <span class="tm-eyebrow-rule" aria-hidden="true"></span>
+          CE QU'ILS DISENT
+        </p>
         <h2
           id="testimonials-heading"
           class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl lg:text-5xl"
+          style="font-weight:800;letter-spacing:-0.02em;"
         >
           150+ clients satisfaits<br />
-          <span class="yk-gradient-text">en Auvergne</span>
+          <em style="font-style:italic;color:var(--yk-accent);">en Auvergne</em>
         </h2>
       </div>
 
@@ -216,6 +220,26 @@ const staticTestimonials = REVIEWS;
 </section>
 
 <style>
+  /* DA eyebrow — identique svc-eyebrow / pf-eyebrow */
+  .tm-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--yk-text-dim);
+    margin: 0 0 1.25rem;
+  }
+  .tm-eyebrow-rule {
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--yk-accent);
+    flex-shrink: 0;
+  }
+
   .yk-testimonial-shimmer {
     background: linear-gradient(90deg,
       transparent 0%,
