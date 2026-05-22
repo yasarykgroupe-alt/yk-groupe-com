@@ -17,6 +17,19 @@ const projects = propProjects ?? [];
 ---
 
 <style>
+  /*
+   * DA COHÉRENCE — Alignée sur Services.astro (section précédente)
+   * ─────────────────────────────────────────────────────────────
+   * ① Eyebrow avec rule line déco (identique à .svc-eyebrow)
+   * ② H2 accent en italique (identique à .svc-h2-em, pas gradient)
+   * ③ H2 font-weight 800 (idem .svc-h2)
+   * ④ Header align-items: end (idem .svc-header)
+   * ⑤ Shimmer ::before sur bord top au hover (idem .svc-card::before)
+   * ⑥ Hover border-color 0.35 (idem .svc-card:hover)
+   * ⑦ Reveal translateY(26px), stagger 130ms (idem Services)
+   * ⑧ Desktop grid gap 2rem (idem .svc-grid à 1100px+)
+   */
+
   /* ── Section ──────────────────────────────────────────────────────────── */
   .pf {
     position: relative;
@@ -26,63 +39,105 @@ const projects = propProjects ?? [];
     border-top: 1px solid var(--yk-border);
   }
 
-  /* ── 2-col asymmetric header ──────────────────────────────────────────── */
+  /* ── Header 2-col ─────────────────────────────────────────────────────── */
   .pf-header {
     display: grid;
-    gap: 2rem 4rem;
-    align-items: center;
-    margin-bottom: clamp(3rem, 5vw, 5rem);
+    gap: 2.5rem;
+    align-items: end; /* ④ */
+    margin-bottom: clamp(3rem, 6vw, 5rem); /* ⑨ aligned 6vw */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   }
+  .pf-header.is-visible { opacity: 1; transform: none; }
   @media (min-width: 1024px) {
-    .pf-header { grid-template-columns: 5fr 7fr; }
+    .pf-header { grid-template-columns: 1fr 1fr; gap: 4rem; } /* equal cols like .svc-header */
   }
 
-  .pf-title {
-    font-size: clamp(2.25rem, 5vw, 4rem);
-    font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    color: var(--yk-text);
+  /* ── ① Eyebrow (identique à .svc-eyebrow) ────────────────────────────── */
+  .pf-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--yk-text-dim);
+    margin: 0 0 1.25rem;
   }
-  .pf-title-accent {
+  .pf-eyebrow-rule {
     display: block;
-    margin-top: 0.1em;
+    width: 28px;
+    height: 1px;
+    background: var(--yk-accent);
+    flex-shrink: 0;
+  }
+
+  /* ── ②③ H2 (aligned to .svc-h2 style) ────────────────────────────────── */
+  .pf-title {
+    font-size: clamp(1.75rem, 3vw + 0.5rem, 3.5rem); /* same clamp as svc-h2 */
+    font-weight: 800; /* ③ was 900 */
+    line-height: 1.1;
+    letter-spacing: -0.02em; /* ③ was -0.03em */
+    color: var(--yk-text);
+    margin: 0;
+  }
+  .pf-title-em {
+    font-style: italic; /* ② was yk-gradient-text */
+    color: var(--yk-accent);
   }
 
   .pf-subtitle {
     font-size: 0.9375rem;
-    line-height: 1.65;
+    line-height: 1.7; /* aligned to .svc-sub */
     color: var(--yk-text-muted);
-    max-width: 38ch;
-    margin-top: 1rem;
-    margin-bottom: 1.5rem;
+    margin: 0 0 1.25rem;
+    max-width: 44ch; /* aligned to .svc-sub */
   }
+
+  /* ── Badges (font-size aligned to .svc-badge: 0.6875rem) ─────────────── */
+  .pf-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.6875rem; /* aligned */
+    font-weight: 600;
+    color: var(--yk-text-muted);
+    border: 1px solid var(--yk-border);
+    border-radius: 100px;
+    padding: 0.275rem 0.75rem; /* aligned to .svc-badge */
+    background: var(--yk-surface);
+  }
+  .pf-badge strong { color: var(--yk-accent); font-weight: 700; }
+
+  .pf-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
 
   .pf-cta-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.25rem;
     font-size: 0.875rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--yk-accent);
     text-decoration: none;
-    letter-spacing: 0.01em;
+    border-radius: 4px;
     transition: gap 0.2s ease;
   }
-  .pf-cta-link:hover { gap: 0.8rem; }
-  .pf-cta-link:focus-visible {
-    outline: 2px solid var(--yk-accent);
-    outline-offset: 4px;
-    border-radius: 4px;
-  }
+  .pf-cta-link:hover { gap: 0.5rem; }
+  .pf-cta-link:focus-visible { outline: 2px solid var(--yk-accent); outline-offset: 2px; }
+  .pf-cta-arrow { display: inline-block; transition: transform 0.2s ease; }
+  .pf-cta-link:hover .pf-cta-arrow { transform: translateX(4px); }
 
   /* ── Card grid ─────────────────────────────────────────────────────────── */
   .pf-grid {
     display: grid;
-    gap: 1.25rem;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
   }
   @media (min-width: 640px)  { .pf-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1024px) { .pf-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+  @media (min-width: 1100px) { .pf-grid { grid-template-columns: repeat(3, 1fr); gap: 2rem; } } /* ⑧ */
 
   /* ── Card ─────────────────────────────────────────────────────────────── */
   .pf-card {
@@ -90,26 +145,23 @@ const projects = propProjects ?? [];
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border-radius: 1.125rem;
+    border-radius: 16px; /* aligned to svc-card */
     border: 1px solid var(--yk-border);
     background: var(--yk-surface);
     text-decoration: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.04);
+    transition: border-color 0.3s ease,
+                transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     opacity: 0;
-    transform: translateY(22px);
-    /* hover transitions — reveal handled by is-visible class */
-    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.28s ease,
-                opacity 0.45s ease;
+    transform: translateY(26px); /* ⑦ was 22px */
   }
-  .pf-card.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .pf-card.is-visible { opacity: 1; transform: translateY(0); }
+
   .pf-card:hover {
+    border-color: rgba(0, 71, 255, 0.35); /* ⑥ was 0.26 */
     transform: translateY(-5px);
-    box-shadow: 0 20px 56px rgba(0, 71, 255, 0.10), 0 4px 12px rgba(0,0,0,0.06);
-    border-color: rgba(0, 71, 255, 0.26);
+    box-shadow: 0 12px 48px rgba(0, 71, 255, 0.10), 0 4px 16px rgba(0,0,0,0.06);
   }
   .pf-card:focus-visible {
     outline: 2px solid var(--yk-accent);
@@ -117,7 +169,31 @@ const projects = propProjects ?? [];
     border-color: rgba(0, 71, 255, 0.5);
   }
 
-  /* accent bar left edge */
+  /* ⑤ Shimmer top edge on hover (identique à .svc-card::before) */
+  .pf-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    right: -100%;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #0047FF 30%, rgba(167,139,250,0.8) 60%, transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 25;
+  }
+  .pf-card:hover::before {
+    opacity: 1;
+    animation: pf-shimmer 1.6s linear infinite;
+    left: 0;
+    right: 0;
+  }
+  @keyframes pf-shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Accent bar left edge (complément au shimmer, propre à PF) */
   .pf-accent-bar {
     position: absolute;
     left: 0;
@@ -152,7 +228,7 @@ const projects = propProjects ?? [];
   }
   .pf-card:hover .pf-img { transform: scale(1.06); }
 
-  /* project number badge */
+  /* Project number */
   .pf-num {
     position: absolute;
     left: 0.875rem;
@@ -167,7 +243,7 @@ const projects = propProjects ?? [];
     user-select: none;
   }
 
-  /* ── Stat panel (slides from bottom of image) ─────────────────────────── */
+  /* ── Stat panel ────────────────────────────────────────────────────────── */
   .pf-stat-panel {
     position: absolute;
     inset-x: 0;
@@ -222,7 +298,7 @@ const projects = propProjects ?? [];
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.9375rem 1.125rem;
+    padding: 1rem 1.25rem;
     border-top: 1px solid var(--yk-border);
     background: var(--yk-surface);
     flex-grow: 1;
@@ -231,7 +307,7 @@ const projects = propProjects ?? [];
   .pf-card:hover .pf-footer { border-color: rgba(0, 71, 255, 0.14); }
 
   .pf-category {
-    font-size: 9.5px;
+    font-size: 0.6875rem; /* aligned to .svc-badge font-size */
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.13em;
@@ -255,12 +331,12 @@ const projects = propProjects ?? [];
   }
   .pf-card:hover .pf-ext-icon { opacity: 1; color: var(--yk-accent); }
 
-  /* ── Bottom CTA ────────────────────────────────────────────────────────── */
+  /* ── Bottom CTA (bordure 10px comme .svc-inclus) ──────────────────────── */
   .pf-bottom-cta {
     display: inline-flex;
     align-items: center;
     gap: 0.625rem;
-    border-radius: 0.875rem;
+    border-radius: 10px; /* aligned to svc-inclus border-radius */
     border: 1px solid var(--yk-border);
     background: var(--yk-surface);
     padding: 0.75rem 1.5rem;
@@ -275,36 +351,26 @@ const projects = propProjects ?? [];
     background: var(--yk-surface-2);
     color: var(--yk-text);
   }
-  .pf-bottom-cta:focus-visible {
-    outline: 2px solid var(--yk-accent);
-    outline-offset: 2px;
-  }
-  .pf-bottom-cta-arrow {
-    transition: transform 0.2s ease;
-  }
+  .pf-bottom-cta:focus-visible { outline: 2px solid var(--yk-accent); outline-offset: 2px; }
+  .pf-bottom-cta-arrow { transition: transform 0.2s ease; }
   .pf-bottom-cta:hover .pf-bottom-cta-arrow { transform: translateX(3px); }
 
   /* ── Reduced motion ────────────────────────────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    .pf-card {
+    .pf-header, .pf-card {
       opacity: 1 !important;
       transform: none !important;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+      transition: none !important;
     }
     .pf-img { transition: none !important; }
     .pf-stat-panel { transform: none !important; transition: none !important; }
-    .pf-accent-bar { transition: none !important; }
-    .pf-ext-icon { transition: none !important; }
+    .pf-card::before { animation: none !important; }
+    .pf-accent-bar, .pf-ext-icon { transition: none !important; }
   }
 </style>
 
 <section class="pf" aria-labelledby="portfolio-heading">
-  <!-- ░ Ambient orbs -->
-  <div
-    class="pointer-events-none absolute -top-32 -right-20 h-96 w-96 rounded-full hidden lg:block"
-    style="background:radial-gradient(circle,rgba(0,71,255,0.05) 0%,transparent 70%);filter:blur(72px);"
-    aria-hidden="true"
-  ></div>
+  <!-- ░ Ambient orb -->
   <div
     class="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full hidden lg:block"
     style="background:radial-gradient(circle,rgba(167,139,250,0.06) 0%,transparent 70%);filter:blur(64px);"
@@ -313,37 +379,36 @@ const projects = propProjects ?? [];
 
   <div class="yk-container relative z-10">
 
-    <!-- ── Asymmetric 2-col header ─────────────────────────────────────── -->
-    <div class="pf-header" data-reveal>
-      <!-- left: eyebrow · subtitle · badges · inline CTA -->
+    <!-- ── 2-col header (aligned to svc-header layout) ─────────────────── -->
+    <div class="pf-header" data-pf-header>
+      <!-- left: eyebrow · subtitle · badges · CTA -->
       <div>
-        <p class="yk-section-label mb-4">Ils nous font confiance</p>
+        <!-- ① Eyebrow with rule line (same as .svc-eyebrow) -->
+        <p class="pf-eyebrow">
+          <span class="pf-eyebrow-rule" aria-hidden="true"></span>
+          Ils nous font confiance
+        </p>
         <p class="pf-subtitle">
           Sites internet pour TPE/PME, boutiques e-commerce et stratégies
           SEO pour les entreprises d'Auvergne.
         </p>
-        <div class="flex flex-wrap gap-2 mb-7">
-          {['150+ clients satisfaits', 'Résultats mesurables', "TPE & PME d'Auvergne"].map((badge) => (
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-yk-border bg-yk-surface px-3 py-1.5 text-xs font-medium text-yk-text-muted">
-              <span style="color: var(--yk-accent);" aria-hidden="true">✓</span>
-              {badge}
-            </span>
+        <div class="pf-badges">
+          {['150+ clients satisfaits', 'Résultats mesurables', "TPE & PME d'Auvergne"].map((b) => (
+            <span class="pf-badge"><strong>✓</strong> {b}</span>
           ))}
         </div>
         <a href="/nos-realisations/" class="pf-cta-link">
-          Voir les 150+ réalisations
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
+          Voir toutes les réalisations
+          <span class="pf-cta-arrow" aria-hidden="true">→</span>
         </a>
       </div>
 
-      <!-- right: big title -->
+      <!-- right: big H2 -->
       <div>
+        <!-- ②③ H2 italic accent, font-weight 800 (same as .svc-h2) -->
         <h2 id="portfolio-heading" class="pf-title">
-          Nos dernières<br class="hidden sm:block" />
-          réalisations
-          <span class="pf-title-accent yk-gradient-text">en Auvergne</span>
+          Nos dernières réalisations<br />
+          <em class="pf-title-em">en Auvergne</em>
         </h2>
       </div>
     </div>
@@ -359,10 +424,8 @@ const projects = propProjects ?? [];
             aria-label={`${project.title} — ${project.category}${project.stat ? ` — ${project.stat}${project.substat ? ` ${project.substat}` : ''}` : ''}`}
             {...(project.href.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           >
-            {/* Accent bar */}
             <span class="pf-accent-bar" aria-hidden="true" />
 
-            {/* Image */}
             <div class="pf-img-wrap">
               <img
                 src={project.img}
@@ -374,26 +437,21 @@ const projects = propProjects ?? [];
                 class="pf-img"
               />
 
-              {/* Project number */}
               <span class="pf-num" aria-hidden="true">
                 {String(idx + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
               </span>
 
-              {/* Stat panel */}
               {project.stat && (
                 <div class="pf-stat-panel" aria-hidden="true">
                   <div class="pf-stat-inner">
                     <span class="pf-stat-value">{project.stat}</span>
-                    {project.substat && (
-                      <span class="pf-stat-label">{project.substat}</span>
-                    )}
+                    {project.substat && <span class="pf-stat-label">{project.substat}</span>}
                     <span class="pf-stat-arrow">→</span>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Footer */}
             <div class="pf-footer">
               <div>
                 <p class="pf-category">{project.category}</p>
@@ -420,7 +478,6 @@ const projects = propProjects ?? [];
         ))}
       </div>
     ) : (
-      <!-- Fallback: no DB projects (dev local) -->
       <div class="mx-auto max-w-xl rounded-2xl border border-yk-border bg-yk-surface p-8 text-center shadow-sm md:p-10">
         <div
           class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full"
@@ -447,7 +504,7 @@ const projects = propProjects ?? [];
       </div>
     )}
 
-    <!-- ── Bottom CTA ──────────────────────────────────────────────────── -->
+    <!-- Bottom CTA -->
     <div class="mt-12 text-center">
       <a href="/nos-realisations/" class="pf-bottom-cta">
         Voir toutes nos réalisations
@@ -459,17 +516,36 @@ const projects = propProjects ?? [];
 </section>
 
 <script>
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target as HTMLElement;
-        const idx = parseInt(el.dataset['pfCard'] ?? '0', 10);
-        setTimeout(() => el.classList.add('is-visible'), idx * 90);
-        io.unobserve(el);
-      });
-    },
-    { threshold: 0.07, rootMargin: '0px 0px -20px 0px' }
-  );
-  document.querySelectorAll<HTMLElement>('[data-pf-card]').forEach((el) => io.observe(el));
+  (function () {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const header = document.querySelector<HTMLElement>('[data-pf-header]');
+    const cards  = document.querySelectorAll<HTMLElement>('[data-pf-card]');
+
+    if (reduced) {
+      header?.classList.add('is-visible');
+      cards.forEach((c) => c.classList.add('is-visible'));
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          const idx = parseInt(el.dataset['pfCard'] ?? '-1', 10);
+          if (idx >= 0) {
+            setTimeout(() => el.classList.add('is-visible'), idx * 130); /* ⑦ was 90ms */
+          } else {
+            el.classList.add('is-visible');
+          }
+          io.unobserve(el);
+        });
+      },
+      { threshold: 0.10, rootMargin: '0px 0px -30px 0px' } /* aligned to Services IO */
+    );
+
+    if (header) io.observe(header);
+    cards.forEach((c) => io.observe(c));
+  })();
 </script>
