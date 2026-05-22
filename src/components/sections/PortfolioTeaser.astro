@@ -1,12 +1,11 @@
 ---
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-
 interface ProjectItem {
   title: string;
   category: string;
   href: string;
-  img: ImageMetadata | string;
+  img: string;
+  stat?: string;
+  substat?: string;
 }
 
 interface Props {
@@ -14,153 +13,463 @@ interface Props {
 }
 
 const { projects: propProjects } = Astro.props;
-
-const results: Record<string, string> = {};
-const techStack: Record<string, string> = {};
-
 const projects = propProjects ?? [];
 ---
 
-<section class="relative overflow-hidden bg-yk-bg py-24 lg:py-32" aria-labelledby="portfolio-heading">
-  <!-- Shimmer top -->
-  <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
-  <!-- Ambient orb bottom-left (violet) -->
-  <div class="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full hidden lg:block"
-    style="background:radial-gradient(circle,rgba(167,139,250,0.07) 0%,transparent 70%);filter:blur(64px);"
-    aria-hidden="true"></div>
+<style>
+  /* ── Section ──────────────────────────────────────────────────────────── */
+  .pf {
+    position: relative;
+    overflow: hidden;
+    background: var(--yk-bg);
+    padding-block: clamp(5rem, 10vw, 9rem);
+    border-top: 1px solid var(--yk-border);
+  }
+
+  /* ── 2-col asymmetric header ──────────────────────────────────────────── */
+  .pf-header {
+    display: grid;
+    gap: 2rem 4rem;
+    align-items: center;
+    margin-bottom: clamp(3rem, 5vw, 5rem);
+  }
+  @media (min-width: 1024px) {
+    .pf-header { grid-template-columns: 5fr 7fr; }
+  }
+
+  .pf-title {
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--yk-text);
+  }
+  .pf-title-accent {
+    display: block;
+    margin-top: 0.1em;
+  }
+
+  .pf-subtitle {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--yk-text-muted);
+    max-width: 38ch;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .pf-cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--yk-accent);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: gap 0.2s ease;
+  }
+  .pf-cta-link:hover { gap: 0.8rem; }
+  .pf-cta-link:focus-visible {
+    outline: 2px solid var(--yk-accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  /* ── Card grid ─────────────────────────────────────────────────────────── */
+  .pf-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 640px)  { .pf-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .pf-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+
+  /* ── Card ─────────────────────────────────────────────────────────────── */
+  .pf-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.125rem;
+    border: 1px solid var(--yk-border);
+    background: var(--yk-surface);
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(22px);
+    /* hover transitions — reveal handled by is-visible class */
+    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.28s ease,
+                opacity 0.45s ease;
+  }
+  .pf-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .pf-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 56px rgba(0, 71, 255, 0.10), 0 4px 12px rgba(0,0,0,0.06);
+    border-color: rgba(0, 71, 255, 0.26);
+  }
+  .pf-card:focus-visible {
+    outline: 2px solid var(--yk-accent);
+    outline-offset: 2px;
+    border-color: rgba(0, 71, 255, 0.5);
+  }
+
+  /* accent bar left edge */
+  .pf-accent-bar {
+    position: absolute;
+    left: 0;
+    top: 15%;
+    height: 70%;
+    width: 2px;
+    background: var(--yk-accent);
+    border-radius: 2px;
+    opacity: 0;
+    z-index: 20;
+    transition: opacity 0.28s ease;
+    pointer-events: none;
+  }
+  .pf-card:hover .pf-accent-bar { opacity: 1; }
+
+  /* ── Image wrap ────────────────────────────────────────────────────────── */
+  .pf-img-wrap {
+    position: relative;
+    overflow: hidden;
+    height: 260px;
+    flex-shrink: 0;
+    background: var(--yk-surface-2);
+  }
+  @media (min-width: 1024px) { .pf-img-wrap { height: 280px; } }
+
+  .pf-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .pf-card:hover .pf-img { transform: scale(1.06); }
+
+  /* project number badge */
+  .pf-num {
+    position: absolute;
+    left: 0.875rem;
+    top: 0.875rem;
+    z-index: 10;
+    font-size: 9.5px;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.4);
+    font-family: ui-monospace, monospace;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ── Stat panel (slides from bottom of image) ─────────────────────────── */
+  .pf-stat-panel {
+    position: absolute;
+    inset-x: 0;
+    bottom: 0;
+    z-index: 10;
+    transform: translateY(100%);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .pf-card:hover .pf-stat-panel { transform: translateY(0); }
+
+  .pf-stat-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 1rem;
+    background: rgba(10, 14, 39, 0.93);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-top: 1px solid rgba(0, 71, 255, 0.35);
+  }
+
+  .pf-stat-value {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--yk-accent);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    flex-shrink: 0;
+    text-shadow: 0 0 24px rgba(0, 71, 255, 0.45);
+  }
+
+  .pf-stat-label {
+    font-size: 0.6875rem;
+    line-height: 1.45;
+    color: rgba(245, 245, 247, 0.65);
+    flex: 1;
+  }
+
+  .pf-stat-arrow {
+    flex-shrink: 0;
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.35);
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+  .pf-card:hover .pf-stat-arrow {
+    color: rgba(255, 255, 255, 0.8);
+    transform: translateX(3px);
+  }
+
+  /* ── Card footer ───────────────────────────────────────────────────────── */
+  .pf-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9375rem 1.125rem;
+    border-top: 1px solid var(--yk-border);
+    background: var(--yk-surface);
+    flex-grow: 1;
+    transition: border-color 0.28s ease;
+  }
+  .pf-card:hover .pf-footer { border-color: rgba(0, 71, 255, 0.14); }
+
+  .pf-category {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    color: var(--yk-text-muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .pf-client-name {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--yk-text);
+  }
+
+  .pf-ext-icon {
+    margin-left: auto;
+    flex-shrink: 0;
+    color: var(--yk-text-muted);
+    opacity: 0;
+    transition: opacity 0.22s ease, color 0.22s ease;
+  }
+  .pf-card:hover .pf-ext-icon { opacity: 1; color: var(--yk-accent); }
+
+  /* ── Bottom CTA ────────────────────────────────────────────────────────── */
+  .pf-bottom-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    border-radius: 0.875rem;
+    border: 1px solid var(--yk-border);
+    background: var(--yk-surface);
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--yk-text-2);
+    text-decoration: none;
+    transition: border-color 0.22s ease, background 0.22s ease, color 0.22s ease;
+  }
+  .pf-bottom-cta:hover {
+    border-color: var(--yk-border-2);
+    background: var(--yk-surface-2);
+    color: var(--yk-text);
+  }
+  .pf-bottom-cta:focus-visible {
+    outline: 2px solid var(--yk-accent);
+    outline-offset: 2px;
+  }
+  .pf-bottom-cta-arrow {
+    transition: transform 0.2s ease;
+  }
+  .pf-bottom-cta:hover .pf-bottom-cta-arrow { transform: translateX(3px); }
+
+  /* ── Reduced motion ────────────────────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    .pf-card {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+    }
+    .pf-img { transition: none !important; }
+    .pf-stat-panel { transform: none !important; transition: none !important; }
+    .pf-accent-bar { transition: none !important; }
+    .pf-ext-icon { transition: none !important; }
+  }
+</style>
+
+<section class="pf" aria-labelledby="portfolio-heading">
+  <!-- ░ Ambient orbs -->
+  <div
+    class="pointer-events-none absolute -top-32 -right-20 h-96 w-96 rounded-full hidden lg:block"
+    style="background:radial-gradient(circle,rgba(0,71,255,0.05) 0%,transparent 70%);filter:blur(72px);"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full hidden lg:block"
+    style="background:radial-gradient(circle,rgba(167,139,250,0.06) 0%,transparent 70%);filter:blur(64px);"
+    aria-hidden="true"
+  ></div>
+
   <div class="yk-container relative z-10">
-    <!-- Header -->
-    <div class="mx-auto max-w-2xl text-center">
-      <p class="yk-section-label mb-4">Ils nous font confiance</p>
-      <h2
-        id="portfolio-heading"
-        class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl lg:text-5xl"
-      >
-        Nos dernières réalisations <span class="text-yk-text-2">en Auvergne</span>
-      </h2>
-      <p class="mt-6 text-base leading-relaxed text-yk-text-muted">
-        Sites internet pour TPE/PME, boutiques e-commerce, stratégies SEO à Clermont-Ferrand.
-        Rejoignez nos 150+ clients satisfaits.
-      </p>
-      <div class="mt-6 flex flex-wrap justify-center gap-2">
-        {['6 projets récents', 'Résultats mesurables', 'TPE & PME d\'Auvergne'].map((badge) => (
-          <span class="inline-flex items-center gap-1 rounded-full border border-yk-border px-3 py-1 text-xs font-medium text-yk-text-muted">
-            <span style="color: var(--yk-accent);">✓</span> {badge}
-          </span>
-        ))}
+
+    <!-- ── Asymmetric 2-col header ─────────────────────────────────────── -->
+    <div class="pf-header" data-reveal>
+      <!-- left: eyebrow · subtitle · badges · inline CTA -->
+      <div>
+        <p class="yk-section-label mb-4">Ils nous font confiance</p>
+        <p class="pf-subtitle">
+          Sites internet pour TPE/PME, boutiques e-commerce et stratégies
+          SEO pour les entreprises d'Auvergne.
+        </p>
+        <div class="flex flex-wrap gap-2 mb-7">
+          {['150+ clients satisfaits', 'Résultats mesurables', "TPE & PME d'Auvergne"].map((badge) => (
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-yk-border bg-yk-surface px-3 py-1.5 text-xs font-medium text-yk-text-muted">
+              <span style="color: var(--yk-accent);" aria-hidden="true">✓</span>
+              {badge}
+            </span>
+          ))}
+        </div>
+        <a href="/nos-realisations/" class="pf-cta-link">
+          Voir les 150+ réalisations
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- right: big title -->
+      <div>
+        <h2 id="portfolio-heading" class="pf-title">
+          Nos dernières<br class="hidden sm:block" />
+          réalisations
+          <span class="pf-title-accent yk-gradient-text">en Auvergne</span>
+        </h2>
       </div>
     </div>
 
+    <!-- ── Cards grid ──────────────────────────────────────────────────── -->
     {projects.length > 0 ? (
-    <!-- Grid projets (depuis D1, prod) -->
-    <div class="mt-16 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
-      {
-        projects.map((project, idx) => (
+      <div class="pf-grid">
+        {projects.map((project, idx) => (
           <a
             href={project.href}
-            class="group relative flex h-[280px] flex-col justify-end overflow-hidden rounded-xl p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent sm:h-[300px] sm:p-6 lg:h-[320px]"
-            data-reveal
-            data-reveal-delay={String((idx % 3) + 1) as "1" | "2" | "3"}
+            class="pf-card"
+            data-pf-card={String(idx)}
+            aria-label={`${project.title} — ${project.category}${project.stat ? ` — ${project.stat}${project.substat ? ` ${project.substat}` : ''}` : ''}`}
+            {...(project.href.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           >
-            {/* Image réelle du projet */}
-            {typeof project.img === 'string' ? (
+            {/* Accent bar */}
+            <span class="pf-accent-bar" aria-hidden="true" />
+
+            {/* Image */}
+            <div class="pf-img-wrap">
               <img
                 src={project.img}
                 alt={`Réalisation YK Groupe : ${project.title}`}
                 width="640"
-                height="640"
-                class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                height="480"
                 loading="lazy"
                 decoding="async"
+                class="pf-img"
               />
-            ) : (
-              <Image
-                src={project.img}
-                alt={`Réalisation YK Groupe : ${project.title}`}
-                widths={[400, 640, 800]}
-                sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                width={640}
-                height={640}
-                class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
-                decoding="async"
-              />
-            )}
 
-            {/* Overlay gradient bas */}
-            <span
-              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"
-              aria-hidden="true"
-            />
-
-            {/* Barre accent gauche au hover */}
-            <span
-              class="pointer-events-none absolute left-0 top-[15%] h-[70%] w-0.5 bg-yk-accent opacity-0 transition-opacity group-hover:opacity-100"
-              aria-hidden="true"
-            />
-
-            {/* Numéro de projet décoratif (desktop) */}
-            <span class="pointer-events-none absolute left-4 top-4 z-20 hidden select-none text-[10px] font-black tracking-[2px] text-white/25 sm:block" aria-hidden="true">
-              {String(idx + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
-            </span>
-
-            {/* Badge résultat — toujours visible sur mobile, hover sur desktop */}
-            {results[project.title] && (
-              <span class="absolute right-4 top-4 z-20 rounded-full px-3 py-1.5 text-[10px] font-bold backdrop-blur-sm transition-all duration-300 sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100"
-                style="background: rgba(var(--yk-accent-rgb), 0.92); color: var(--yk-bg);">
-                {results[project.title]}
+              {/* Project number */}
+              <span class="pf-num" aria-hidden="true">
+                {String(idx + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
               </span>
-            )}
 
-            {/* Contenu */}
-            <div class="relative z-10">
-              <p class="text-[11px] font-semibold uppercase tracking-[1px] text-white/70">
-                {project.category}
-              </p>
-              <h3 class="mt-1.5 text-lg font-extrabold leading-tight tracking-tight text-white">
-                {project.title}
-              </h3>
-              {techStack[project.title] && (
-                <p class="mt-2 text-[10px] font-medium tracking-wide text-white/45">
-                  {techStack[project.title]}
-                </p>
+              {/* Stat panel */}
+              {project.stat && (
+                <div class="pf-stat-panel" aria-hidden="true">
+                  <div class="pf-stat-inner">
+                    <span class="pf-stat-value">{project.stat}</span>
+                    {project.substat && (
+                      <span class="pf-stat-label">{project.substat}</span>
+                    )}
+                    <span class="pf-stat-arrow">→</span>
+                  </div>
+                </div>
               )}
             </div>
+
+            {/* Footer */}
+            <div class="pf-footer">
+              <div>
+                <p class="pf-category">{project.category}</p>
+                <p class="pf-client-name">{project.title}</p>
+              </div>
+              <svg
+                class="pf-ext-icon"
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </div>
           </a>
-        ))
-      }
-    </div>
-    ) : (
-    <!-- Fallback : pas de projets en DB (dev local). Encart CTA vers page dédiée. -->
-    <div class="mt-16 mx-auto max-w-2xl rounded-2xl border border-yk-border bg-yk-surface p-8 text-center shadow-sm md:p-10">
-      <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full" style="background: color-mix(in srgb, var(--yk-accent) 12%, transparent); color: var(--yk-accent);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
-        </svg>
+        ))}
       </div>
-      <p class="text-base font-semibold text-yk-text">Plus de 150 réalisations en ligne</p>
-      <p class="mt-2 text-sm leading-relaxed text-yk-text-muted">
-        Sites vitrine, e-commerce et stratégies SEO pour les TPE/PME d'Auvergne. Découvrez le portfolio complet sur la page dédiée.
-      </p>
-      <a
-        href="/nos-realisations/"
-        class="mt-5 inline-flex items-center gap-2 rounded-xl bg-yk-accent px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
-      >
-        Découvrir nos réalisations
-        <span aria-hidden="true">→</span>
-      </a>
-    </div>
+    ) : (
+      <!-- Fallback: no DB projects (dev local) -->
+      <div class="mx-auto max-w-xl rounded-2xl border border-yk-border bg-yk-surface p-8 text-center shadow-sm md:p-10">
+        <div
+          class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full"
+          style="background: color-mix(in srgb, var(--yk-accent) 10%, transparent); color: var(--yk-accent);"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="M21 15l-5-5L5 21"/>
+          </svg>
+        </div>
+        <p class="text-base font-semibold text-yk-text">Plus de 150 réalisations en ligne</p>
+        <p class="mt-2 text-sm leading-relaxed text-yk-text-muted">
+          Sites vitrine, e-commerce et stratégies SEO pour les TPE/PME d'Auvergne.
+          Découvrez le portfolio complet sur la page dédiée.
+        </p>
+        <a
+          href="/nos-realisations/"
+          class="mt-5 inline-flex items-center gap-2 rounded-xl bg-yk-accent px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+        >
+          Découvrir nos réalisations
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
     )}
 
-    <!-- CTA vers page complète (toujours visible) -->
-    <div class="mt-14 text-center">
-      <a
-        href="/nos-realisations/"
-        class="group inline-flex items-center gap-2.5 rounded-xl border border-yk-border bg-yk-surface px-6 py-3 text-sm font-semibold text-yk-text-2 transition-all duration-200 hover:border-yk-border-2 hover:bg-yk-surface-2 hover:text-yk-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
-      >
+    <!-- ── Bottom CTA ──────────────────────────────────────────────────── -->
+    <div class="mt-12 text-center">
+      <a href="/nos-realisations/" class="pf-bottom-cta">
         Voir toutes nos réalisations
-        <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+        <span class="pf-bottom-cta-arrow" aria-hidden="true">→</span>
       </a>
     </div>
+
   </div>
 </section>
+
+<script>
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target as HTMLElement;
+        const idx = parseInt(el.dataset['pfCard'] ?? '0', 10);
+        setTimeout(() => el.classList.add('is-visible'), idx * 90);
+        io.unobserve(el);
+      });
+    },
+    { threshold: 0.07, rootMargin: '0px 0px -20px 0px' }
+  );
+  document.querySelectorAll<HTMLElement>('[data-pf-card]').forEach((el) => io.observe(el));
+</script>

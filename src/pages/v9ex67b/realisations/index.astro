@@ -17,6 +17,8 @@ interface Realisation {
   city: string;
   domain: string;
   description: string | null;
+  stat_main: string | null;
+  stat_sub: string | null;
   website_url: string | null;
   cover_image: string | null;
   lat: number | null;
@@ -236,6 +238,18 @@ const DOMAINS = [
           <div class="field full">
             <label for="f_description">Description (optionnel)</label>
             <textarea id="f_description" name="description" placeholder="Brève description du projet réalisé…"></textarea>
+          </div>
+
+          <!-- Stat principale -->
+          <div class="field">
+            <label for="f_stat_main">Résultat clé (chiffre affiché)</label>
+            <input type="text" id="f_stat_main" name="stat_main" maxlength="30" placeholder="Ex: +280%, Top 3, ×4"/>
+          </div>
+
+          <!-- Stat contexte -->
+          <div class="field">
+            <label for="f_stat_sub">Contexte du résultat</label>
+            <input type="text" id="f_stat_sub" name="stat_sub" maxlength="80" placeholder="Ex: de devis depuis la refonte"/>
           </div>
 
           <!-- Couleur -->
@@ -519,7 +533,8 @@ const DOMAINS = [
     if (!raw) return;
     let r: {
       id: number; client_name: string; city: string; domain: string;
-      description: string | null; website_url: string | null; cover_image: string | null;
+      description: string | null; stat_main: string | null; stat_sub: string | null;
+      website_url: string | null; cover_image: string | null;
       lat: number | null; lng: number | null; color: string; show_on_map: number; is_published: number;
     };
     try { r = JSON.parse(raw); } catch { return; }
@@ -529,6 +544,8 @@ const DOMAINS = [
     field('f_city')!.value = r.city;
     (document.getElementById('f_domain') as HTMLSelectElement | null)!.value = r.domain;
     (document.getElementById('f_description') as HTMLTextAreaElement | null)!.value = r.description ?? '';
+    field('f_stat_main')!.value = r.stat_main ?? '';
+    field('f_stat_sub')!.value = r.stat_sub ?? '';
     field('f_website_url')!.value = r.website_url ?? '';
     field('f_cover_image')!.value = r.cover_image ?? '';
     updatePreview(r.cover_image ?? '');
@@ -615,6 +632,8 @@ const DOMAINS = [
       city: (form['city'] as HTMLInputElement).value.trim(),
       domain: (form['domain'] as HTMLSelectElement).value,
       description: (form['description'] as HTMLTextAreaElement).value.trim() || null,
+      stat_main: (form['stat_main'] as HTMLInputElement).value.trim() || null,
+      stat_sub: (form['stat_sub'] as HTMLInputElement).value.trim() || null,
       website_url: (form['website_url'] as HTMLInputElement).value.trim() || null,
       cover_image: (form['cover_image'] as HTMLInputElement).value.trim() || null,
       lat: latVal ? parseFloat(latVal) : null,

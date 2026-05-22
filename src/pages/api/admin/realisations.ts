@@ -22,6 +22,8 @@ const realisationBaseSchema = z.object({
   city: z.string().trim().min(1, 'requis'),
   domain: z.string().trim().min(1, 'requis'),
   description: z.string().nullable().optional(),
+  stat_main: z.string().trim().max(30).nullable().optional(),
+  stat_sub: z.string().trim().max(80).nullable().optional(),
   website_url: httpsUrl.nullable().optional(),
   cover_image: httpsUrl.nullable().optional(),
   lat: z.number().min(-90).max(90).nullable().optional(),
@@ -50,6 +52,8 @@ interface RealisationRow {
   city: string;
   domain: string;
   description: string | null;
+  stat_main: string | null;
+  stat_sub: string | null;
   website_url: string | null;
   cover_image: string | null;
   lat: number | null;
@@ -96,14 +100,16 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
   try {
     const result = await db
       .prepare(
-        `INSERT INTO realisations (client_name, city, domain, description, website_url, cover_image, lat, lng, color, show_on_map, is_published)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        `INSERT INTO realisations (client_name, city, domain, description, stat_main, stat_sub, website_url, cover_image, lat, lng, color, show_on_map, is_published)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .bind(
         body.client_name,
         body.city,
         body.domain,
         body.description ?? null,
+        body.stat_main ?? null,
+        body.stat_sub ?? null,
         body.website_url ?? null,
         body.cover_image ?? null,
         body.lat ?? null,
@@ -142,6 +148,7 @@ export const PUT: APIRoute = async ({ request, locals, cookies }) => {
       .prepare(
         `UPDATE realisations SET
           client_name = ?, city = ?, domain = ?, description = ?,
+          stat_main = ?, stat_sub = ?,
           website_url = ?, cover_image = ?, lat = ?, lng = ?,
           color = ?, show_on_map = ?, is_published = ?
          WHERE id = ?`
@@ -151,6 +158,8 @@ export const PUT: APIRoute = async ({ request, locals, cookies }) => {
         body.city,
         body.domain,
         body.description ?? null,
+        body.stat_main ?? null,
+        body.stat_sub ?? null,
         body.website_url ?? null,
         body.cover_image ?? null,
         body.lat ?? null,
