@@ -527,6 +527,67 @@ const DOMAINS = [
     }, 2000);
   });
 
+  // ─── Helpers DOM partiel ─────────────────────────────────────────────────
+  function escHtml(s: string | null | undefined): string {
+    if (s == null) return '';
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  interface RealisationRow {
+    id: number; client_name: string; city: string; domain: string;
+    description: string | null; stat_main: string | null; stat_sub: string | null;
+    website_url: string | null; cover_image: string | null;
+    lat: number | null; lng: number | null; color: string;
+    show_on_map: number; is_published: number; created_at: string;
+  }
+
+  const EDIT_ICON = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
+  const DEL_ICON  = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`;
+
+  function buildRowHTML(r: RealisationRow): string {
+    const colorSafe = /^#[0-9A-Fa-f]{3,8}$/.test(r.color ?? '') ? r.color : 'var(--yk-accent)';
+    const onMap = r.show_on_map && r.lat;
+    const mapStyle = onMap ? 'background:#10B98120;color:#10B981' : 'background:#EF444420;color:#EF4444';
+    const pubStyle = r.is_published ? 'background:#10B98120;color:#10B981' : 'background:#8A8FAA20;color:#8A8FAA';
+    const websiteCell = r.website_url && /^https?:\/\//.test(r.website_url)
+      ? `<a href="${escHtml(r.website_url)}" target="_blank" rel="noopener noreferrer" class="cell-link">Voir <span aria-hidden="true">→</span></a>`
+      : `<span class="cell-meta" aria-label="Aucun site web renseigné">—</span>`;
+    const rJson = escHtml(JSON.stringify(r));
+    return `<tr data-id="${r.id}">
+      <td><div class="client-cell"><span class="color-dot" style="background:${escHtml(colorSafe)}"></span><span class="cell-primary">${escHtml(r.client_name)}</span></div></td>
+      <td><div class="cell-soft">${escHtml(r.city)}</div><div class="cell-meta">${escHtml(r.domain)}</div></td>
+      <td>${websiteCell}</td>
+      <td><span class="status-badge" style="${mapStyle}"><span aria-label="${onMap ? 'Affiché sur la carte' : 'Non affiché sur la carte'}">${onMap ? '✓' : '✗'}</span></span></td>
+      <td><span class="status-badge" style="${pubStyle}">${r.is_published ? 'Oui' : 'Non'}</span></td>
+      <td class="actions-cell">
+        <button class="btn-sm btn-edit" data-action="edit" data-id="${r.id}" data-realisation="${rJson}" aria-label="Éditer ${escHtml(r.client_name)}" title="Éditer">${EDIT_ICON}</button>
+        <button class="btn-sm btn-danger" data-action="delete" data-id="${r.id}" aria-label="Supprimer ${escHtml(r.client_name)}" title="Supprimer">${DEL_ICON}</button>
+      </td></tr>`;
+  }
+
+  function upsertRow(r: RealisationRow, isNew: boolean): boolean {
+    if (isNew) {
+      const tbody = document.querySelector<HTMLTableSectionElement>('tbody');
+      if (!tbody) return false;
+      const tpl = document.createElement('template');
+      tpl.innerHTML = buildRowHTML(r).trim();
+      const node = tpl.content.firstElementChild;
+      if (!node) return false;
+      tbody.prepend(node);
+      const badge = document.querySelector<HTMLElement>('.section-header .badge');
+      if (badge) badge.textContent = String(Number(badge.textContent ?? '0') + 1);
+    } else {
+      const tr = document.querySelector<HTMLTableRowElement>(`tr[data-id="${r.id}"]`);
+      if (!tr) return false;
+      const tpl = document.createElement('template');
+      tpl.innerHTML = buildRowHTML(r).trim();
+      const node = tpl.content.firstElementChild;
+      if (!node) return false;
+      tr.replaceWith(node);
+    }
+    return true;
+  }
+
   // ─── Éditer une réalisation ───────────────────────────────────────────────
   function editRealisation(btn: HTMLButtonElement): void {
     const raw = btn.dataset['realisation'];
@@ -654,8 +715,36 @@ const DOMAINS = [
       });
 
       if (res.ok) {
+        const data = await res.json().catch(() => ({})) as { success?: boolean; id?: number };
+        const newId = isEdit ? Number(idVal) : (data.id ?? 0);
+        // Preserve created_at for edit (re-read from the DOM button's data-realisation)
+        let createdAt = new Date().toISOString();
+        if (isEdit) {
+          const editBtn = document.querySelector<HTMLButtonElement>(`tr[data-id="${idVal}"] .btn-edit`);
+          try { createdAt = JSON.parse(editBtn?.dataset['realisation'] ?? '{}').created_at ?? createdAt; } catch { /* noop */ }
+        }
+        const row: RealisationRow = {
+          id: newId,
+          client_name: payload.client_name as string,
+          city: payload.city as string,
+          domain: payload.domain as string,
+          description: payload.description as string | null,
+          stat_main: payload.stat_main as string | null,
+          stat_sub: payload.stat_sub as string | null,
+          website_url: payload.website_url as string | null,
+          cover_image: payload.cover_image as string | null,
+          lat: payload.lat as number | null,
+          lng: payload.lng as number | null,
+          color: payload.color as string,
+          show_on_map: (payload.show_on_map as boolean) ? 1 : 0,
+          is_published: (payload.is_published as boolean) ? 1 : 0,
+          created_at: createdAt,
+        };
         closeModal();
-        window.location.reload();
+        const updated = upsertRow(row, !isEdit);
+        if (!updated) { window.location.reload(); return; }
+        const toast = (window as unknown as { showToast: (m: string, t?: 'success' | 'error' | 'info') => void }).showToast;
+        toast?.(isEdit ? 'Réalisation mise à jour' : 'Réalisation ajoutée', 'success');
       } else {
         const data = await res.json().catch(() => ({})) as { error?: string };
         if (modalError) { modalError.textContent = data.error ?? 'Erreur.'; modalError.hidden = false; }
