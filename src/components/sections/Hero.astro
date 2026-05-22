@@ -1,665 +1,705 @@
 ---
-import Button from '@components/ui/Button.astro';
-import SectionCorners from '@components/ui/SectionCorners.astro';
+import { Image } from 'astro:assets';
+import yasarPhoto from '@/assets/photo-yasar.png';
 ---
 
-<section
-  class="relative overflow-hidden h-[calc(100svh-68px)] flex items-center pt-7 sm:pt-8 lg:pt-10 pb-5 sm:pb-6 lg:pb-7"
-  style="background: linear-gradient(135deg, #07080D 0%, #0D1524 60%, #07080D 100%);"
-  data-theme="dark"
->
-  <!-- Orbe cyan animé (droite) — animation désactivée sur mobile via .yk-hero-orb -->
-  <div
-    class="yk-hero-orb pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[65%]"
-    aria-hidden="true"
-    style="background: radial-gradient(ellipse 90% 50% at 80% 40%, rgba(0,224,255,0.10) 0%, transparent 65%); animation: orb-drift 28s ease-in-out infinite;"
-  ></div>
-  <!-- Orbe violet animé (gauche) — animation désactivée sur mobile via .yk-hero-orb -->
-  <div
-    class="yk-hero-orb pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[40%]"
-    aria-hidden="true"
-    style="background: radial-gradient(ellipse 80% 50% at 10% 70%, rgba(167,139,250,0.08) 0%, transparent 70%); animation: orb-drift 35s ease-in-out infinite reverse;"
-  ></div>
-  <!-- Grid pattern subtil cyan -->
-  <div
-    class="pointer-events-none absolute inset-0 opacity-60"
-    aria-hidden="true"
-    style="
-      background-image:
-        linear-gradient(rgba(0,224,255,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,224,255,0.04) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
-    "
-  ></div>
-  <!-- ░ Dot-grid secondaire (accent) -->
-  <div class="pointer-events-none absolute inset-0 opacity-25 yk-dot-grid" aria-hidden="true"></div>
-  <!-- ░ Coins décoratifs viseur (blanc sur fond sombre) -->
-  <SectionCorners opacity={12} size={24} />
-  <!-- ░ Particule décorative unique (réduit de 3 à 1 : focus sur le chat animé) -->
-  <div class="pointer-events-none absolute left-[14%] top-[18%] hidden lg:block" aria-hidden="true">
-    <div class="h-2 w-2 rotate-45 yk-particle-a" style="background:rgba(0,224,255,0.22);"></div>
-  </div>
+<section class="hero">
 
-  <!-- ── Container full-width (px adaptatif, sort de yk-container max-w-7xl pour
-       laisser le H1 et le contenu profiter de toute la largeur du viewport) ── -->
-  <div class="relative z-10 w-full mx-auto px-4 sm:px-6 lg:px-12 xl:px-16 2xl:px-20">
+  <!-- Single ambient glow — behind the photo, right side -->
+  <div class="hero-glow" aria-hidden="true"></div>
 
-    <!-- ── Kicker éditorial (style magazine/presse) — remplace le pill "AI SaaS" ── -->
-    <div class="hero-kicker mb-3 sm:mb-4 lg:mb-5" style="animation: hero-fade-in 0.6s ease both;">
-      <span class="hero-kicker-line" aria-hidden="true"></span>
-      <p class="hero-kicker-text">Agence digitale · Gerzat → Auvergne</p>
-    </div>
+  <div class="hero-wrap">
+    <div class="hero-inner">
 
-    <h1
-      class="hero-h1 font-extrabold tracking-tight text-white"
-      style="animation: hero-fade-in 0.7s ease 0.1s both;"
-    >
-      Agence web <span class="whitespace-nowrap">Clermont-Ferrand</span> <span
-        class="hero-h1-grad bg-clip-text text-transparent"
-        style="background-image: linear-gradient(135deg, #00E0FF 0%, #A78BFA 50%, #FBBF24 100%)"
-      >qui génère des résultats concrets</span>
-    </h1>
+      <!-- ═══════ LEFT — Content ═══════ -->
+      <div class="hero-content">
 
-    <!-- ── Live proof bar : preuve quantifiée datée (anti-IA — un LLM ne génère
-         jamais de date précise). Mise à jour manuelle à chaque audit SERP. ── -->
-    <p class="hero-proof mt-3 lg:mt-4" style="animation: hero-fade-in 0.7s ease 0.15s both;">
-      <span class="hero-proof-pulse" aria-hidden="true"></span>
-      <strong class="text-white/85 font-semibold">47 mots-clés</strong>
-      <span class="text-white/35">trackés sur Google.fr ·</span>
-      <strong class="text-white/85 font-semibold">18 dans le top 10</strong>
-      <span class="text-white/35">· dont</span>
-      <strong class="text-[#FBBF24] font-semibold">7 en position #1</strong>
-      <span class="hero-proof-date">— audit du 12 mai 2026</span>
-    </p>
-
-    <!-- ── Comet trail : 1 segment de courbe + tête lumineuse qui glissent
-         le long d'un chemin sinusoïdal perpétuel (style motion UX Linear/Apple
-         Vision Pro). Effet "stylo qui dessine" en boucle. Animation via
-         stroke-dasharray + dashoffset (1 path support, 2 traceurs : segment
-         large gradient + tête point amber glow). ── -->
-    <div class="hero-comet mt-2 lg:mt-3" style="animation: hero-fade-in 0.8s ease 0.18s both;" aria-hidden="true">
-      <svg viewBox="0 0 480 40" class="hero-comet-svg" preserveAspectRatio="none">
-        <defs>
-          <!-- Gradient sur le segment (queue cyan → coeur violet → tête amber blanc) -->
-          <linearGradient id="comet-grad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%"   stop-color="#00E0FF" stop-opacity="0"/>
-            <stop offset="35%"  stop-color="#00E0FF" stop-opacity="0.55"/>
-            <stop offset="70%"  stop-color="#A78BFA" stop-opacity="0.85"/>
-            <stop offset="92%"  stop-color="#FBBF24" stop-opacity="1"/>
-            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
-          </linearGradient>
-        </defs>
-
-        <!-- Path support (rail invisible que les traceurs suivent) :
-             4 oscillations douces, longueur totale ~520px le long de la courbe -->
-        <path
-          id="hero-comet-rail"
-          d="M 0 20 Q 30 8 60 20 T 120 20 T 180 20 T 240 20 T 300 20 T 360 20 T 420 20 T 480 20"
-          stroke="rgba(255,255,255,0.04)"
-          stroke-width="0.5"
-          fill="none"
-        />
-
-        <!-- Trace principale : segment 90px avec gradient qui glisse en boucle -->
-        <path
-          d="M 0 20 Q 30 8 60 20 T 120 20 T 180 20 T 240 20 T 300 20 T 360 20 T 420 20 T 480 20"
-          stroke="url(#comet-grad)"
-          stroke-width="2.2"
-          fill="none"
-          stroke-linecap="round"
-          class="hero-comet-tail"
-        />
-
-        <!-- Tête lumineuse : mini-segment 5px amber glow qui devance la trace -->
-        <path
-          d="M 0 20 Q 30 8 60 20 T 120 20 T 180 20 T 240 20 T 300 20 T 360 20 T 420 20 T 480 20"
-          stroke="#FBBF24"
-          stroke-width="3.6"
-          fill="none"
-          stroke-linecap="round"
-          class="hero-comet-head"
-        />
-      </svg>
-    </div>
-
-    <!-- ── Bottom : grid texte (gauche) + illustration (bas-droite, lg+ uniquement) ──
-         items-end + suppression min-h chat = les 2 cols s'alignent sur le bas naturel
-         (plus de vide forcé en haut/bas). Marge top réduite pour remonter le bloc. -->
-    <div class="mt-3 sm:mt-3 lg:mt-3 grid lg:grid-cols-[58%_42%] lg:gap-10 lg:items-end">
-
-      <!-- Colonne texte -->
-      <div class="max-w-2xl">
-
-        <!-- Accroche en voix "je" — humanise vs ton corporate "on/nous" générique IA -->
-        <p
-          class="[font-size:clamp(0.78rem,1.15vw,0.95rem)] leading-relaxed text-white/75"
-          style="animation: hero-fade-in 0.7s ease 0.2s both;"
-        >
-          Je m'appelle <strong class="font-semibold text-white">Yasar</strong>. Depuis 2022 à Gerzat, j'aide 150 TPE/PME d'Auvergne à transformer leur site en commercial qui travaille 24/7. Création web, SEO local, Google Ads. Pas d'engagement, devis sous 24h.
+        <!-- Eyebrow -->
+        <p class="hero-eyebrow" data-anim>
+          <span class="hero-eyebrow-rule" aria-hidden="true"></span>
+          AGENCE DIGITALE · GERZAT → AUVERGNE
         </p>
 
-        <!-- CTAs hiérarchisés : devis (engagement principal) > visio (qualif live) > réalisations (exploratoire) -->
-        <div class="mt-3 sm:mt-4 lg:mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3" style="animation: hero-fade-in 0.7s ease 0.3s both;">
-          <Button href="/contact/" variant="primary" class="whitespace-nowrap">
+        <!-- H1 -->
+        <h1 class="hero-h1" data-anim data-anim-delay="1">
+          Agence web Clermont&#8209;Ferrand
+          qui génère des
+          <em class="hero-h1-accent">résultats concrets</em>
+        </h1>
+
+        <!-- Live proof bar -->
+        <p class="hero-proof" data-anim data-anim-delay="2">
+          <span class="hero-proof-live" aria-hidden="true"></span>
+          <strong>47 mots-clés</strong>
+          <span class="hero-proof-dim"> trackés sur Google.fr · </span>
+          <strong>18 dans le top 10</strong>
+          <span class="hero-proof-dim"> · dont </span>
+          <strong class="hero-proof-gold">7 en position #1</strong>
+          <em class="hero-proof-date"> — audit du 12 mai 2026</em>
+        </p>
+
+        <!-- Subtitle -->
+        <p class="hero-sub" data-anim data-anim-delay="3">
+          Je m'appelle <strong>Yasar</strong>. Depuis 2022 à Gerzat, j'aide 150&nbsp;TPE/PME
+          d'Auvergne à transformer leur site en commercial qui travaille 24/7.
+          Création web, SEO local, Google Ads. Pas d'engagement, devis sous 24h.
+        </p>
+
+        <!-- CTAs -->
+        <div class="hero-ctas" data-anim data-anim-delay="4">
+          <a href="/contact/" class="hero-cta-primary">
             Demander un devis gratuit
-            <span aria-hidden="true">→</span>
-          </Button>
-          <a
-            href="/contact/?intent=visio#booking"
-            class="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-white/20 bg-white/5 px-3.5 py-2.5 text-sm font-semibold text-white transition-all hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60 sm:px-4 sm:py-3"
-          >
-            <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <span class="hero-cta-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="/contact/?intent=visio#booking" class="hero-cta-ghost">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
             </svg>
-            Réservez 30 min en visio
+            Réserver 30 min en visio
           </a>
-          <a href="/nos-realisations/" class="text-sm font-semibold text-white/65 hover:text-white transition-colors duration-200 flex items-center gap-2 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50 rounded">
+          <a href="/nos-realisations/" class="hero-cta-link">
             <span aria-hidden="true">▶</span>
             Voir nos réalisations
           </a>
         </div>
 
-        <!-- Trust strip -->
-        <div
-          class="mt-3 sm:mt-4 lg:mt-5 flex flex-wrap items-center gap-x-2 gap-y-1.5 sm:gap-x-2.5"
-          style="animation: hero-fade-in 0.7s ease 0.4s both;"
-          aria-label="Indicateurs de confiance"
-        >
-          <div class="flex shrink-0 items-center gap-1.5">
-            <div class="flex items-center gap-0.5" role="img" aria-label="5 étoiles sur 5">
+        <!-- Trust signals -->
+        <div class="hero-trust" data-anim data-anim-delay="4" aria-label="Indicateurs de confiance">
+          <a
+            href="https://share.google/KsbGlbbG8nqofCRsN"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hero-trust-google"
+          >
+            <span class="hero-stars" role="img" aria-label="5 étoiles">
               {[1,2,3,4,5].map(() => (
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="#f59e0b" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="#f59e0b" aria-hidden="true">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
               ))}
-            </div>
-            <a href="https://share.google/KsbGlbbG8nqofCRsN" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-white/70 hover:text-white/90 transition-colors duration-200 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-white/50 rounded">4.9/5 · 12 avis Google →</a>
-          </div>
-          <span class="hidden sm:inline text-white/20" aria-hidden="true">·</span>
-          <!-- Badges : flex-wrap sur mobile (évite le débordement), nowrap à partir de sm -->
-          <div class="flex flex-wrap items-center gap-1.5 sm:flex-nowrap sm:gap-2">
-            <span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.06] px-2 py-0.5 text-[10px] font-medium text-white/70 sm:px-2.5 sm:py-1 sm:text-[11px]">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-slow" aria-hidden="true"></span>
+            </span>
+            <span class="hero-trust-label">4.9/5 · 12 avis Google →</span>
+          </a>
+
+          <span class="hero-trust-dot" aria-hidden="true"></span>
+
+          <div class="hero-badges">
+            <span class="hero-badge">
+              <span class="hero-badge-live" aria-hidden="true"></span>
               Devis sous 24h
             </span>
-            <span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.06] px-2 py-0.5 text-[10px] font-medium text-white/70 sm:px-2.5 sm:py-1 sm:text-[11px]">
-              <span class="text-emerald-400" aria-hidden="true">✓</span>
+            <span class="hero-badge">
+              <span aria-hidden="true" class="hero-badge-check">✓</span>
               Sans engagement
             </span>
-            <span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.06] px-2 py-0.5 text-[10px] font-medium text-white/70 sm:px-2.5 sm:py-1 sm:text-[11px]">
-              <span class="text-[#FBBF24]" aria-hidden="true">📍</span>
+            <span class="hero-badge">
+              <span aria-hidden="true">📍</span>
               Gerzat · Auvergne
             </span>
           </div>
         </div>
 
-        <!-- Stats — version compacte pour respecter la hauteur viewport sans crop -->
-        <div class="mt-4 border-t border-white/10 pt-3 sm:mt-5 sm:pt-4 lg:mt-6 lg:pt-5" id="hero-stats">
-          <dl class="grid grid-cols-3 gap-0">
-            <div class="group cursor-default pr-3 sm:pr-5 md:pr-6">
-              <dt class="text-[9px] uppercase tracking-wide text-white/65 sm:text-[10px]">Clients</dt>
-              <dd
-                class="mt-0.5 text-lg font-extrabold tracking-tight tabular-nums text-white transition-colors duration-300 group-hover:text-[#00E0FF] sm:text-2xl lg:text-[1.75rem]"
-                data-counter="150" data-suffix="+" aria-label="150+ clients accompagnés"
-              >150+</dd>
+        <!-- Stats -->
+        <div class="hero-stats" data-anim data-anim-delay="5">
+          <dl class="hero-stats-grid">
+            <div class="hero-stat">
+              <dt>Clients</dt>
+              <dd data-counter="150" data-suffix="+" aria-label="150 clients accompagnés">150+</dd>
             </div>
-            <div class="group cursor-default border-l border-white/10 px-2 sm:px-5 md:px-6">
-              <dt class="text-[9px] uppercase tracking-wide text-white/65 sm:text-[10px]">
-                <span class="sm:hidden">Ans</span>
-                <span class="hidden sm:inline">Expertise</span>
-              </dt>
-              <dd
-                class="mt-0.5 text-lg font-extrabold tracking-tight tabular-nums text-white transition-colors duration-300 group-hover:text-[#A78BFA] sm:text-2xl lg:text-[1.75rem]"
-                data-counter="4" data-suffix=" ans" aria-label="4 ans d'expertise locale"
-              >4 ans</dd>
+            <div class="hero-stat">
+              <dt>Expertise</dt>
+              <dd data-counter="4" data-suffix=" ans" aria-label="4 ans d'expertise locale">4 ans</dd>
             </div>
-            <div class="group cursor-default border-l border-white/10 pl-2 sm:pl-5 md:pl-6">
-              <dt class="text-[9px] uppercase tracking-wide text-white/65 sm:text-[10px]">
-                <span class="sm:hidden">Satisf.</span>
-                <span class="hidden sm:inline">Satisfaction</span>
-              </dt>
-              <dd
-                class="mt-0.5 text-lg font-extrabold tracking-tight tabular-nums text-white transition-colors duration-300 group-hover:text-[#FBBF24] sm:text-2xl lg:text-[1.75rem]"
-                data-counter="100" data-suffix="%" aria-label="100% satisfaction client"
-              >100%</dd>
+            <div class="hero-stat">
+              <dt>Satisfaction</dt>
+              <dd data-counter="100" data-suffix="%" aria-label="100% satisfaction client">100%</dd>
             </div>
           </dl>
         </div>
+
       </div>
 
-      <!-- ── Animation chat : conversation client → résultat (lg+ uniquement) ──
-           Remplace le SVG dashboard "AI-coded". Narratif, humain, anti-template.
-           Parle directement au pain point du prospect (prix excessif, invisibilité Google).
-           Animation séquentielle CSS pure (~0 KB JS). prefers-reduced-motion respecté.
-           min-h retiré : hauteur = contenu naturel → alignement bas avec col texte. -->
-      <div
-        class="hidden lg:flex lg:items-end lg:justify-center lg:px-4 xl:px-6 2xl:px-8"
-        style="animation: hero-fade-in 1s ease 0.55s both;"
-        aria-hidden="true"
-      >
-        <div class="hero-chat w-full max-w-[420px] xl:max-w-[460px]">
+      <!-- ═══════ RIGHT — Portrait ═══════ -->
+      <div class="hero-photo-col" data-anim data-anim-delay="5">
+        <div class="hero-photo-wrap">
 
-          <!-- Header messagerie : avatar Yasar + statut "actif" + icône appel -->
-          <header class="hero-chat-header">
-            <div class="hero-chat-avatar">Y</div>
-            <div class="flex-1 min-w-0">
-              <p class="text-sm font-bold text-white truncate">Yasar K. · YK Groupe</p>
-              <p class="flex items-center gap-1.5 text-[10px] text-white/55">
-                <span class="hero-chat-dot"></span>
-                actif maintenant
-              </p>
-            </div>
-            <span class="hero-chat-call" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-              </svg>
-            </span>
-          </header>
+          <!-- Decorative offset frame -->
+          <div class="hero-photo-deco" aria-hidden="true"></div>
 
-          <!-- Thread : bulles séquencées -->
-          <div class="hero-chat-thread">
-
-            <p class="hero-chat-date">Aujourd'hui · 14:23</p>
-
-            <!-- Msg 1 : pain client -->
-            <div class="hero-chat-msg hero-chat-msg-client hero-chat-anim-1">
-              Mon site est invisible sur Google. Mon agence actuelle veut <strong>18 000 €</strong>&nbsp;😬
-            </div>
-
-            <!-- Typing indicator (3 dots) avant réponse YK -->
-            <div class="hero-chat-typing hero-chat-anim-typing">
-              <span></span><span></span><span></span>
-            </div>
-
-            <!-- Msg 2 : réponse YK -->
-            <div class="hero-chat-msg hero-chat-msg-yk hero-chat-anim-2">
-              Chez nous : <strong>590 €</strong> et top 3 Google en 3 mois. Sans engagement.
-            </div>
-
-            <!-- Séparateur temporel + résultat -->
-            <p class="hero-chat-date hero-chat-anim-date">6 mois plus tard</p>
-
-            <!-- Msg 3 : résultat client (vert success) -->
-            <div class="hero-chat-msg hero-chat-msg-client hero-chat-msg-success hero-chat-anim-3">
-              <span class="hero-chat-emoji" aria-hidden="true">🎉</span>
-              <strong>+340 %</strong> de trafic. Tu peux me rappeler&nbsp;?
-            </div>
-
+          <!-- Portrait -->
+          <div class="hero-photo-frame">
+            <Image
+              src={yasarPhoto}
+              alt="Yasar Keskin, fondateur de YK Groupe — agence web à Gerzat, Clermont-Ferrand"
+              width={460}
+              height={580}
+              widths={[460, 720, 920]}
+              sizes="(max-width: 1023px) 0px, 42vw"
+              class="hero-photo-img"
+              loading="eager"
+              fetchpriority="high"
+            />
           </div>
+
+          <!-- Floating availability chip -->
+          <div class="hero-photo-chip" aria-hidden="true">
+            <span class="hero-chip-live"></span>
+            <span>Disponible · Réponse sous 24h</span>
+          </div>
+
         </div>
       </div>
-
 
     </div>
   </div>
 </section>
 
 <style>
-  /* ── Kicker éditorial : remplace le pill "AI SaaS" par un style magazine
-     (trait horizontal accent + caps espacés). Casse le pattern Linear/Vercel. */
-  .hero-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
+
+  /* ═══════════════════════════════════════════════════════════
+     HERO — Direction "Nuit éditoriale"
+     Fond quasi-noir #0A0A0F · Montserrat Variable · accent #0047FF
+     ═══════════════════════════════════════════════════════════ */
+
+  /* CSS variables exposées — faciles à modifier */
+  .hero {
+    --h-bg:          #0A0A0F;
+    --h-text:        #F5F5F7;
+    --h-text-dim:    rgba(255, 255, 255, 0.55);
+    --h-accent:      #0047FF;
+    --h-accent-glow: rgba(0, 71, 255, 0.18);
+    --h-border:      rgba(255, 255, 255, 0.09);
+    --h-pad-x:       1.5rem;
   }
-  .hero-kicker-line {
+
+  /* ── Section ── */
+  .hero {
+    position: relative;
+    background: var(--h-bg);
+    overflow: hidden;
+    min-height: min(92svh, 960px);
+    display: flex;
+    align-items: center;
+    padding-top: clamp(4.5rem, 8vh, 7rem);
+    padding-bottom: clamp(3rem, 6vh, 5rem);
+  }
+
+  /* Film grain overlay — SVG feTurbulence, 0 KB réseau */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    opacity: 0.024;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Ambient glow — right side, behind photo */
+  .hero-glow {
+    position: absolute;
+    right: -5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 55%;
+    height: 75%;
+    background: radial-gradient(ellipse 60% 60% at 70% 50%, var(--h-accent-glow) 0%, transparent 70%);
+    filter: blur(100px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Layout ── */
+  .hero-wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 var(--h-pad-x);
+  }
+  @media (min-width: 640px)  { .hero-wrap { --h-pad-x: 2.5rem; } }
+  @media (min-width: 1024px) { .hero-wrap { --h-pad-x: 4rem;   } }
+  @media (min-width: 1280px) { .hero-wrap { --h-pad-x: 5rem;   } }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .hero-inner {
+      grid-template-columns: 58fr 42fr;
+      gap: 4.5rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .hero-inner { gap: 6rem; }
+  }
+
+  /* ── Eyebrow ── */
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--h-text-dim);
+    margin: 0 0 1.75rem;
+  }
+  @media (min-width: 640px) {
+    .hero-eyebrow { font-size: 0.75rem; margin-bottom: 2rem; }
+  }
+
+  .hero-eyebrow-rule {
     display: block;
     width: 28px;
     height: 1px;
-    background: linear-gradient(90deg, rgba(0, 224, 255, 0.7), rgba(0, 224, 255, 0));
+    background: var(--h-accent);
+    opacity: 0.7;
     flex-shrink: 0;
   }
-  .hero-kicker-text {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.65);
-    margin: 0;
-  }
-  @media (min-width: 640px) {
-    .hero-kicker-line { width: 36px; }
-    .hero-kicker-text { font-size: 0.75rem; letter-spacing: 0.2em; }
-  }
+  @media (min-width: 640px) { .hero-eyebrow-rule { width: 36px; } }
 
-  /* ── Live proof bar : preuve quantifiée datée entre H1 et accroche.
-     Comble le vide vertical avec une donnée FRAÎCHE qu'aucun LLM ne génère
-     (date précise + chiffres SERP réels du moment). */
-  .hero-proof {
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    font-size: clamp(0.72rem, 1vw, 0.8125rem);
-    color: rgba(255, 255, 255, 0.55);
-    line-height: 1.5;
-  }
-  .hero-proof-pulse {
-    width: 6px;
-    height: 6px;
-    border-radius: 9999px;
-    background: #4ade80;
-    box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
-    animation: hero-proof-pulse 2.4s ease-in-out infinite;
-    margin-right: 0.25rem;
-    flex-shrink: 0;
-  }
-  @keyframes hero-proof-pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50%      { opacity: 0.4; transform: scale(0.8); }
-  }
-  .hero-proof-date {
-    font-style: italic;
-    color: rgba(255, 255, 255, 0.35);
-    margin-left: 0.25rem;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-proof-pulse { animation: none; }
-  }
-
-  /* ── Hero comet : motion UX premium — 1 segment de courbe + 1 tête lumineuse
-     glissent en boucle le long d'un chemin sinusoïdal commun. Effet "stylo
-     qui dessine en perpétuel". Tech : stroke-dasharray crée un segment
-     visible suivi d'un gap énorme ; dashoffset négatif anime le glissement.
-     Originale (référence Linear / Apple Vision Pro), centrée par rapport
-     à la colonne texte gauche. */
-  .hero-comet {
-    max-width: 480px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .hero-comet-svg {
-    width: 100%;
-    height: 40px;
-    overflow: visible;
-  }
-
-  /* La longueur totale du path support ≈ 524px (calculée empiriquement
-     pour 8 segments quadratiques de 60px avec amplitude ~12px). On utilise
-     560 comme distance de loop pour garantir un seamless cycle. */
-  .hero-comet-tail {
-    stroke-dasharray: 90 470;   /* segment 90px visible, gap 470 invisible */
-    stroke-dashoffset: 0;
-    animation: hero-comet-flow 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-    filter:
-      drop-shadow(0 0 4px rgba(0, 224, 255, 0.5))
-      drop-shadow(0 0 10px rgba(167, 139, 250, 0.35));
-    will-change: stroke-dashoffset;
-  }
-  .hero-comet-head {
-    stroke-dasharray: 5 555;    /* point 5px ultra-lumineux à la tête */
-    stroke-dashoffset: 0;
-    animation: hero-comet-flow 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-    filter:
-      drop-shadow(0 0 4px rgba(251, 191, 36, 0.95))
-      drop-shadow(0 0 12px rgba(251, 191, 36, 0.6))
-      drop-shadow(0 0 18px rgba(251, 191, 36, 0.3));
-    will-change: stroke-dashoffset;
-  }
-  @keyframes hero-comet-flow {
-    from { stroke-dashoffset: 0; }
-    to   { stroke-dashoffset: -560; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-comet-tail, .hero-comet-head {
-      animation: none;
-      will-change: auto;
-    }
-  }
-
-  /* ── H1 Hero : 1 ligne sur lg+ (PC), wrap naturel sur mobile/tablet ──
-     Phrase complète "Agence web Clermont-Ferrand qui génère des résultats
-     concrets" (62 chars). Avec container Hero full-width (px-12/16/20),
-     font-size calibrée pour tenir sur 1 ligne dès 1024px → comble l'espace
-     vide au-dessus de l'illustration en bas-droite. Mobile <640px : wrap
-     naturel sur 2-3 lignes (gradient reste inline, lecture fluide). */
+  /* ── H1 ── */
   .hero-h1 {
-    font-size: clamp(1.05rem, 2.4vw, 2.8rem);
-    line-height: 1.2;
-    letter-spacing: -0.018em;
+    font-size: clamp(2.25rem, 5.5vw, 5rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--h-text);
+    margin: 0 0 1.5rem;
     text-wrap: balance;
   }
-  .hero-h1-grad {
+  @media (min-width: 640px) { .hero-h1 { margin-bottom: 1.75rem; } }
+
+  /* "résultats concrets" — animation signature */
+  .hero-h1-accent {
+    color: var(--h-accent);
+    font-style: italic;
+    position: relative;
     display: inline;
+    white-space: nowrap;
   }
-  @media (min-width: 1024px) {
-    .hero-h1 {
-      line-height: 1.15;
-      letter-spacing: -0.024em;
-      text-wrap: nowrap;
-    }
+  .hero-h1-accent::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--h-accent);
+    transform-origin: left center;
+    transform: scaleX(0);
+    animation: h-underline 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
   }
-
-  /* ─────────────────────────────────────────────────────────────────────
-     ANIMATION CHAT — Conversation client → résultat
-     ─────────────────────────────────────────────────────────────────────
-     Carte messagerie premium (glassmorphisme léger) avec 3 bulles séquencées
-     en CSS pur (0 KB JS). Narratif anti-template : parle au pain point réel
-     du prospect (prix excessif, invisibilité Google) et montre la résolution.
-     ───────────────────────────────────────────────────────────────────── */
-  .hero-chat {
-    background: rgba(7, 8, 13, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 1.5rem;
-    padding: 1rem 1.25rem 1.25rem;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow:
-      0 24px 60px -20px rgba(0, 0, 0, 0.55),
-      0 0 0 1px rgba(0, 224, 255, 0.04);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  @keyframes h-underline {
+    to { transform: scaleX(1); }
   }
 
-  /* Header messagerie (avatar + nom + statut + appel) */
-  .hero-chat-header {
+  /* ── Live proof bar ── */
+  .hero-proof {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem;
-    padding-bottom: 0.875rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    gap: 0.3rem;
+    font-size: clamp(0.7rem, 1.05vw, 0.8125rem);
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+    margin: 0 0 1.5rem;
   }
-  .hero-chat-avatar {
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 9999px;
-    background: linear-gradient(135deg, #00E0FF, #00B8D4);
-    color: #07080D;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 900;
-    font-size: 0.95rem;
-    flex-shrink: 0;
-    box-shadow: 0 4px 14px -2px rgba(0, 224, 255, 0.35);
-  }
-  .hero-chat-dot {
+  @media (min-width: 640px) { .hero-proof { margin-bottom: 1.75rem; } }
+
+  .hero-proof-live {
     width: 6px;
     height: 6px;
     border-radius: 9999px;
     background: #4ade80;
     box-shadow: 0 0 8px rgba(74, 222, 128, 0.55);
-    animation: hero-chat-pulse 2.2s ease-in-out infinite;
+    animation: h-pulse 2.5s ease-in-out infinite;
     flex-shrink: 0;
+    margin-right: 0.2rem;
   }
-  @keyframes hero-chat-pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50%      { opacity: 0.45; transform: scale(0.85); }
-  }
-  .hero-chat-call {
-    width: 2rem;
-    height: 2rem;
-    border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.06);
-    color: rgba(255, 255, 255, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+  @keyframes h-pulse {
+    0%, 100% { opacity: 1;   transform: scale(1);    }
+    50%       { opacity: 0.4; transform: scale(0.75); }
   }
 
-  /* Thread bulles */
-  .hero-chat-thread {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding-top: 1rem;
+  .hero-proof-dim  { color: rgba(255, 255, 255, 0.4); }
+  .hero-proof-gold { color: #f59e0b; }
+  .hero-proof-date { font-style: italic; color: rgba(255, 255, 255, 0.3); }
+
+  /* ── Subtitle ── */
+  .hero-sub {
+    font-size: clamp(0.9rem, 1.3vw, 1.0625rem);
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.58);
+    max-width: 54ch;
+    margin: 0 0 2rem;
   }
-  .hero-chat-date {
-    text-align: center;
-    font-size: 0.625rem;
-    color: rgba(255, 255, 255, 0.4);
+  .hero-sub strong {
+    color: rgba(255, 255, 255, 0.88);
     font-weight: 600;
-    letter-spacing: 0.5px;
-    margin: 0.25rem 0;
-    text-transform: uppercase;
-  }
-  .hero-chat-msg {
-    font-size: 0.85rem;
-    line-height: 1.45;
-    padding: 0.625rem 0.9rem;
-    border-radius: 1.1rem;
-    max-width: 90%;
-    opacity: 0;
-    word-wrap: break-word;
-  }
-  .hero-chat-msg strong {
-    font-weight: 700;
-  }
-  .hero-chat-msg-client {
-    align-self: flex-start;
-    background: rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.92);
-    border-bottom-left-radius: 0.375rem;
-  }
-  .hero-chat-msg-yk {
-    align-self: flex-end;
-    background: var(--yk-accent);
-    color: #07080D;
-    border-bottom-right-radius: 0.375rem;
-    font-weight: 500;
-    box-shadow: 0 4px 16px -4px rgba(0, 224, 255, 0.35);
-  }
-  .hero-chat-msg-success {
-    background: linear-gradient(135deg, rgba(74, 222, 128, 0.18), rgba(74, 222, 128, 0.08));
-    border: 1px solid rgba(74, 222, 128, 0.32);
-    color: rgba(255, 255, 255, 0.95);
-  }
-  .hero-chat-emoji {
-    font-size: 1rem;
-    margin-right: 0.25rem;
-    display: inline-block;
   }
 
-  /* Typing indicator (3 dots qui rebondissent) */
-  .hero-chat-typing {
-    align-self: flex-start;
+  /* ── CTAs ── */
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+  }
+  @media (min-width: 640px) { .hero-ctas { gap: 0.875rem; } }
+
+  .hero-cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--h-accent);
+    color: #ffffff;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    padding: 0.875rem 1.75rem;
+    border-radius: 0.625rem;
+    text-decoration: none;
+    min-height: 48px;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 24px rgba(0, 71, 255, 0.3);
+    white-space: nowrap;
+  }
+  .hero-cta-primary:hover {
+    background: #1a5bff;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 32px rgba(0, 71, 255, 0.45);
+  }
+  .hero-cta-primary:focus-visible {
+    outline: 2px solid var(--h-accent);
+    outline-offset: 3px;
+  }
+  .hero-cta-arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+  .hero-cta-primary:hover .hero-cta-arrow { transform: translateX(4px); }
+
+  .hero-cta-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--h-border);
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.8125rem 1.25rem;
+    border-radius: 0.625rem;
+    text-decoration: none;
+    min-height: 48px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
+  }
+  .hero-cta-ghost:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.20);
+  }
+  .hero-cta-ghost:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.4);
+    outline-offset: 3px;
+    border-radius: 0.625rem;
+  }
+
+  .hero-cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.45);
+    text-decoration: none;
+    min-height: 48px;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+  }
+  .hero-cta-link:hover { color: rgba(255, 255, 255, 0.85); }
+  .hero-cta-link:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.3);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* ── Trust signals ── */
+  .hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-trust-google {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+  .hero-trust-google:hover { opacity: 0.85; }
+  .hero-trust-google:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.4);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .hero-stars {
     display: flex;
     align-items: center;
-    gap: 4px;
-    padding: 0.75rem 1rem;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 1.1rem;
-    border-bottom-left-radius: 0.375rem;
-    opacity: 0;
-    width: max-content;
+    gap: 1px;
   }
-  .hero-chat-typing span {
+
+  .hero-trust-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .hero-trust-dot {
+    display: none;
+    width: 3px;
+    height: 3px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+  @media (min-width: 640px) { .hero-trust-dot { display: block; } }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.55);
+    border: 1px solid var(--h-border);
+    border-radius: 9999px;
+    padding: 0.3rem 0.75rem;
+    white-space: nowrap;
+  }
+
+  .hero-badge-live {
     width: 6px;
     height: 6px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.55);
-    animation: hero-chat-typing-bounce 1.2s ease infinite;
-  }
-  .hero-chat-typing span:nth-child(2) { animation-delay: 0.15s; }
-  .hero-chat-typing span:nth-child(3) { animation-delay: 0.3s; }
-  @keyframes hero-chat-typing-bounce {
-    0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
-    30%           { transform: translateY(-5px); opacity: 1; }
+    border-radius: 9999px;
+    background: #4ade80;
+    box-shadow: 0 0 6px rgba(74, 222, 128, 0.5);
+    animation: h-pulse 2.5s ease-in-out 0.8s infinite;
   }
 
-  /* Séquence d'apparition (timeline narrative) */
-  @keyframes hero-chat-msg-in {
-    from { opacity: 0; transform: translateY(10px) scale(0.96); }
-    to   { opacity: 1; transform: translateY(0)    scale(1); }
+  .hero-badge-check { color: #4ade80; }
+
+  /* ── Stats ── */
+  .hero-stats {
+    border-top: 1px solid var(--h-border);
+    padding-top: 1.5rem;
   }
-  @keyframes hero-chat-typing-in {
-    from { opacity: 0; transform: translateY(8px); }
+
+  .hero-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero-stat {
+    padding-right: 1.5rem;
+  }
+  .hero-stat + .hero-stat {
+    border-left: 1px solid var(--h-border);
+    padding-left: 1.5rem;
+    padding-right: 0;
+  }
+
+  .hero-stat dt {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-stat dd {
+    font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--h-text);
+    margin: 0;
+    line-height: 1;
+    transition: color 0.3s ease;
+    tabular-nums: true;
+  }
+  .hero-stat:hover dd { color: var(--h-accent); }
+
+  /* ═══════ PHOTO COLUMN ═══════ */
+
+  .hero-photo-col {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .hero-photo-col {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  .hero-photo-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+  }
+  @media (min-width: 1280px) { .hero-photo-wrap { max-width: 460px; } }
+
+  /* Decorative offset rectangle — behind the photo, Brittany Chiang style */
+  .hero-photo-deco {
+    position: absolute;
+    inset: 0;
+    border-radius: 1.5rem;
+    border: 1.5px solid rgba(0, 71, 255, 0.35);
+    transform: translate(14px, 14px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Photo frame */
+  .hero-photo-frame {
+    position: relative;
+    z-index: 1;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    transform: rotate(-1.5deg);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow:
+      0 32px 80px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(0, 71, 255, 0.12),
+      0 0 80px rgba(0, 71, 255, 0.08);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hero-photo-frame:hover {
+    transform: rotate(0deg) scale(1.01);
+  }
+
+  .hero-photo-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: center top;
+    filter: contrast(1.05) brightness(0.95);
+  }
+
+  /* Floating availability chip */
+  .hero-photo-chip {
+    position: absolute;
+    bottom: 1.5rem;
+    left: -1rem;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(10, 10, 15, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9999px;
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    white-space: nowrap;
+  }
+
+  .hero-chip-live {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: #4ade80;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
+    animation: h-pulse 2.5s ease-in-out 1.2s infinite;
+    flex-shrink: 0;
+  }
+
+  /* ═══════ ENTRY ANIMATIONS ═══════ */
+
+  [data-anim] {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: h-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  [data-anim][data-anim-delay="1"] { animation-delay: 0.10s; }
+  [data-anim][data-anim-delay="2"] { animation-delay: 0.20s; }
+  [data-anim][data-anim-delay="3"] { animation-delay: 0.28s; }
+  [data-anim][data-anim-delay="4"] { animation-delay: 0.36s; }
+  [data-anim][data-anim-delay="5"] { animation-delay: 0.44s; }
+
+  @keyframes h-in {
+    from { opacity: 0; transform: translateY(18px); }
     to   { opacity: 1; transform: translateY(0); }
   }
-  @keyframes hero-chat-typing-out {
-    from { opacity: 1; max-height: 50px; padding-top: 0.75rem; padding-bottom: 0.75rem; }
-    to   { opacity: 0; max-height: 0;    padding-top: 0;        padding-bottom: 0; margin: 0; }
-  }
 
-  .hero-chat-anim-1 {
-    animation: hero-chat-msg-in 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) 1.3s both;
-  }
-  .hero-chat-anim-typing {
-    animation:
-      hero-chat-typing-in  0.3s ease 2.4s both,
-      hero-chat-typing-out 0.4s ease 3.3s forwards;
-    max-height: 50px;
-    overflow: hidden;
-  }
-  .hero-chat-anim-2 {
-    animation: hero-chat-msg-in 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) 3.5s both;
-  }
-  .hero-chat-anim-date {
-    animation: hero-chat-msg-in 0.4s ease 4.7s both;
-    opacity: 0;
-  }
-  .hero-chat-anim-3 {
-    animation: hero-chat-msg-in 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) 5.2s both;
-  }
-
-  /* Accessibilité : prefers-reduced-motion */
+  /* ── prefers-reduced-motion ── */
   @media (prefers-reduced-motion: reduce) {
-    .hero-chat-dot,
-    .hero-chat-typing span,
-    .hero-chat-anim-1,
-    .hero-chat-anim-typing,
-    .hero-chat-anim-2,
-    .hero-chat-anim-date,
-    .hero-chat-anim-3 {
-      animation: none;
+    [data-anim] {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
     }
-    .hero-chat-anim-1,
-    .hero-chat-anim-2,
-    .hero-chat-anim-date,
-    .hero-chat-anim-3 {
-      opacity: 1;
+    .hero-h1-accent::after {
+      animation: none !important;
+      transform: scaleX(1) !important;
     }
-    .hero-chat-anim-typing { display: none; }
+    .hero-proof-live,
+    .hero-badge-live,
+    .hero-chip-live {
+      animation: none !important;
+    }
   }
+
 </style>
 
 <script>
+  /* Count-up animation on stats — triggered once when visible */
   const counterEls = document.querySelectorAll<HTMLElement>('[data-counter]');
   if (counterEls.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const animate = (el: HTMLElement) => {
       const target = parseInt(el.dataset.counter ?? '0', 10);
       const suffix = el.dataset.suffix ?? '';
-      const duration = 1800;
+      const duration = 1600;
       const start = performance.now();
-      const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+      const ease = (t: number) => 1 - Math.pow(1 - t, 3);
       const tick = (now: number) => {
-        const progress = Math.min((now - start) / duration, 1);
-        el.textContent = Math.round(easeOut(progress) * target) + suffix;
-        if (progress < 1) requestAnimationFrame(tick);
+        const p = Math.min((now - start) / duration, 1);
+        el.textContent = Math.round(ease(p) * target) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
     };
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            animate(entry.target as HTMLElement);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
+    const obs = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { animate(e.target as HTMLElement); obs.unobserve(e.target); } }),
       { threshold: 0.5 }
     );
-    counterEls.forEach((el) => observer.observe(el));
+    counterEls.forEach((el) => obs.observe(el));
   }
 </script>
