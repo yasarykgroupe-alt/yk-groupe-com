@@ -1119,6 +1119,160 @@ dialog.confirm-dialog .confirm-actions {
   }
 }
 
+/* ─── Alias --adm-* → --yk-* (compatibilité pages existantes) ──────── */
+/* Certaines pages utilisent var(--adm-text), var(--adm-accent) etc. via
+   des classes Tailwind arbitraires. Ces alias évitent de les réécrire toutes. */
+:root {
+  --adm-text:       var(--yk-text);
+  --adm-text-muted: var(--yk-text-muted);
+  --adm-text-soft:  var(--yk-text-soft);
+  --adm-accent:     var(--yk-accent);
+  --adm-surface:    var(--yk-surface);
+  --adm-surface-2:  var(--yk-surface-2);
+  --adm-border:     var(--yk-border);
+  --adm-border-strong: var(--yk-border-strong);
+}
+
+/* ─── Inline code ────────────────────────────────────────────────────── */
+.inline-code, code.inline-code {
+  display: inline;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.875em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(0,224,255,.10);
+  border: 1px solid rgba(0,224,255,.20);
+  color: var(--yk-accent);
+}
+
+/* ─── Notice inline (non-bloquante, dans flux) ────────────────────────── */
+.adm-notice {
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  border: 1px solid;
+}
+.adm-notice-warn {
+  background: linear-gradient(135deg, rgba(251,191,36,.10), rgba(251,191,36,.04));
+  border-color: rgba(251,191,36,.28);
+  color: #FCD34D;
+}
+.adm-notice-info {
+  background: linear-gradient(135deg, rgba(0,224,255,.08), rgba(0,224,255,.03));
+  border-color: rgba(0,224,255,.22);
+  color: var(--yk-accent);
+}
+
+/* ─── Empty state premium ────────────────────────────────────────────── */
+.adm-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 32px;
+  color: var(--yk-text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  gap: 4px;
+}
+.adm-empty-state svg {
+  filter: drop-shadow(0 0 20px rgba(0,224,255,.12));
+}
+
+/* ─── Table wrap + table premium ─────────────────────────────────────── */
+.adm-table-wrap { overflow-x: auto; width: 100%; }
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 600px;
+}
+.adm-table thead th {
+  text-align: left;
+  padding: 16px 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--yk-text-muted);
+  border-bottom: 1px solid var(--yk-border);
+  position: sticky;
+  top: 0;
+  background: rgba(15,16,24,.90);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 2;
+}
+.adm-table thead th.text-right { text-align: right; }
+.adm-table tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,.025);
+  transition: background .2s var(--yk-ease-out);
+}
+.adm-table tbody tr:last-child { border-bottom: none; }
+.adm-table tbody tr:hover { background: rgba(0,224,255,.04); }
+.adm-table tbody td { padding: 16px 20px; vertical-align: middle; }
+.adm-table tbody td.text-right { text-align: right; }
+
+/* ─── Icon action buttons ─────────────────────────────────────────────── */
+.adm-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--yk-border);
+  background: rgba(255,255,255,.02);
+  color: var(--yk-text-muted);
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition:
+    background .2s var(--yk-ease-out),
+    border-color .2s var(--yk-ease-out),
+    color .2s var(--yk-ease-out),
+    transform .18s var(--yk-ease-out);
+}
+.adm-icon-btn:hover {
+  background: rgba(0,224,255,.10);
+  border-color: rgba(0,224,255,.30);
+  color: var(--yk-accent);
+  transform: translateY(-1px);
+}
+.adm-icon-btn:active { transform: translateY(0); }
+.adm-icon-btn-danger:hover {
+  background: rgba(239,68,68,.12) !important;
+  border-color: rgba(239,68,68,.35) !important;
+  color: #FCA5A5 !important;
+}
+
+/* ─── Status variants blog (publié / brouillon) ──────────────────────── */
+.status-confirmed {
+  background: rgba(16,185,129,.15);
+  color: #6EE7B7;
+  border: 1px solid rgba(16,185,129,.30);
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.status-cancelled {
+  background: rgba(251,191,36,.12);
+  color: #FCD34D;
+  border: 1px solid rgba(251,191,36,.28);
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
 /* ─── KPI cards blog (grille à 4 colonnes) ─────────────────────────── */
 .adm-kpi-card {
   position: relative;
