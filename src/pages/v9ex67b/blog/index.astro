@@ -53,7 +53,7 @@ const totalReadMin = articles.reduce((s, a) => s + a.reading_time_min, 0);
 
   <!-- Sous-stats -->
   {articles.length > 0 && (
-    <div class="flex flex-wrap gap-x-5 gap-y-1 mb-6 text-xs text-[var(--adm-text-muted)]">
+    <div class="flex flex-wrap gap-x-5 gap-y-1 mb-6 text-xs text-[var(--yk-text-muted)]">
       <span>{totalWords.toLocaleString('fr-FR')} mots au total</span>
       <span>·</span>
       <span>{totalReadMin} min de lecture cumulées</span>

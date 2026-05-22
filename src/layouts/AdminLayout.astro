@@ -9,7 +9,7 @@ interface Props {
   subtitle?: string;
 }
 
-const { title, pageTitle, currentPage, subtitle } = Astro.props;
+const { title, currentPage, subtitle } = Astro.props;
 
 // ─── Auth NOTE ──────────────────────────────────────────────────────────────
 // Le check `isAdmin` ne peut PAS être fait ici : `Astro.redirect()` retourné
@@ -36,7 +36,7 @@ const { title, pageTitle, currentPage, subtitle } = Astro.props;
 <a href="#admin-main" class="skip-link">Aller au contenu principal</a>
 
 <!-- Sidebar de navigation -->
-<aside class="adm-sidebar">
+<aside class="adm-sidebar" id="adminSidebar">
   <div class="adm-logo">
     <img src="/images/logo-yk-groupe-white.svg" alt="YK Groupe" width="140" height="44" loading="eager" fetchpriority="high" decoding="async" style="height:44px;width:auto"/>
   </div>
@@ -161,14 +161,23 @@ const { title, pageTitle, currentPage, subtitle } = Astro.props;
 <!-- Contenu principal -->
 <main class="adm-content" id="admin-main" tabindex="-1">
   <div class="adm-topbar">
-    <h1>{title}</h1>
-    {subtitle && <div class="topbar-sub">{subtitle}</div>}
+    <button class="adm-menu-btn" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="adminSidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+    <div class="adm-topbar-info">
+      <h1>{title}</h1>
+      {subtitle && <div class="topbar-sub">{subtitle}</div>}
+    </div>
   </div>
   <div class="adm-body">
-    {pageTitle && <h1 class="text-2xl font-bold text-white mb-6">{pageTitle}</h1>}
     <slot/>
   </div>
 </main>
+
+<!-- Overlay mobile (ferme la sidebar au clic extérieur) -->
+<div class="adm-sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
 <!-- ── Dialog de confirmation accessible (remplace confirm() natif) ────────── -->
 <dialog class="confirm-dialog" id="confirmDialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
@@ -301,6 +310,37 @@ const { title, pageTitle, currentPage, subtitle } = Astro.props;
   }
 
   (window as unknown as { showToast: typeof showToast }).showToast = showToast;
+
+  // ─── Mobile sidebar toggle ─────────────────────────────────────────────────
+  const menuToggle  = document.getElementById('menuToggle');
+  const sidebar     = document.getElementById('adminSidebar');
+  const overlay     = document.getElementById('sidebarOverlay');
+
+  function openSidebar(): void {
+    sidebar?.classList.add('is-open');
+    overlay?.classList.add('is-visible');
+    menuToggle?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar(): void {
+    sidebar?.classList.remove('is-open');
+    overlay?.classList.remove('is-visible');
+    menuToggle?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  menuToggle?.addEventListener('click', () => {
+    if (sidebar?.classList.contains('is-open')) closeSidebar();
+    else openSidebar();
+  });
+  overlay?.addEventListener('click', closeSidebar);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeSidebar();
+  });
+  // Close sidebar on nav link click (mobile navigation)
+  sidebar?.querySelectorAll('.nav-item').forEach((link) => {
+    link.addEventListener('click', closeSidebar);
+  });
 </script>
 
 </html>
