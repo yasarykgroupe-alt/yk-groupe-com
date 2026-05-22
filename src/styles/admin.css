@@ -1129,8 +1129,10 @@ dialog.confirm-dialog .confirm-actions {
   --adm-accent:     var(--yk-accent);
   --adm-surface:    var(--yk-surface);
   --adm-surface-2:  var(--yk-surface-2);
+  --adm-bg:         var(--yk-bg);
   --adm-border:     var(--yk-border);
   --adm-border-strong: var(--yk-border-strong);
+  --adm-accent-rgb: 0,224,255; /* #00E0FF admin cyan */
 }
 
 /* ─── Inline code ────────────────────────────────────────────────────── */
@@ -1722,4 +1724,133 @@ dialog.confirm-dialog .confirm-actions {
   th, td { padding: 12px 12px !important; font-size: 12.5px; }
   .btn-sm { font-size: 11px; padding: 7px 10px; }
   .section-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+
+/* ─── Classes utilitaires manquantes ────────────────────────────────── */
+
+/* Alias cell-soft */
+.cell-secondary { color: var(--yk-text-soft); font-size: 13.5px; }
+
+/* Bouton icône — carré compact sans texte */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--yk-border);
+  color: var(--yk-text-muted);
+  cursor: pointer;
+  transition: background .18s var(--yk-ease-out), border-color .18s var(--yk-ease-out), color .18s var(--yk-ease-out);
+}
+.btn-icon:hover {
+  background: rgba(255,255,255,.07);
+  border-color: var(--yk-border-strong);
+  color: var(--yk-text);
+}
+.btn-icon:focus-visible { outline: 2px solid var(--yk-accent); outline-offset: 2px; }
+
+/* Bouton ghost — transparent, texte accent */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--yk-text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .18s var(--yk-ease-out), color .18s var(--yk-ease-out), border-color .18s var(--yk-ease-out);
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,.04);
+  border-color: var(--yk-border);
+  color: var(--yk-text);
+}
+
+/* Formulaires blog/tarifs — nomenclature form-group/form-label/form-input */
+.form-group { display: flex; flex-direction: column; margin-bottom: 1.25rem; }
+.form-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--yk-text-muted);
+  margin-bottom: 0.5rem;
+  letter-spacing: .02em;
+}
+.form-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--yk-border);
+  background: var(--yk-surface);
+  color: var(--yk-text);
+  font-family: inherit;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color .18s, box-shadow .18s;
+}
+.form-input:focus { border-color: var(--yk-accent); box-shadow: 0 0 0 3px var(--yk-accent-glow); }
+.form-input::placeholder { color: var(--yk-text-muted); opacity: .7; }
+.form-hint { font-size: 0.75rem; color: var(--yk-text-muted); margin-top: 0.375rem; line-height: 1.5; }
+
+/* Badges statut actif/inactif — tarifs */
+.status-active {
+  background: rgba(16,185,129,.14);
+  color: #10B981;
+  border: 1px solid rgba(16,185,129,.25);
+}
+.status-inactive {
+  background: rgba(156,162,190,.10);
+  color: var(--yk-text-muted);
+  border: 1px solid var(--yk-border);
+}
+
+/* Modal structurée (header/body/footer) — tarifs & estimator */
+.modal-card {
+  background: var(--yk-surface);
+  border: 1px solid var(--yk-border-strong);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0,0,0,.75);
+  animation: modalIn .28s var(--yk-ease-out);
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--yk-border);
+  flex-shrink: 0;
+}
+.modal-header h2, .modal-header h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--yk-text);
+  letter-spacing: -.015em;
+  margin: 0;
+}
+.modal-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--yk-text);
+}
+.modal-footer {
+  padding: 16px 24px 20px;
+  border-top: 1px solid var(--yk-border);
+  flex-shrink: 0;
 }
