@@ -1,23 +1,13 @@
 ---
-/**
- * Services — 3 cartes dark premium avec illustrations SVG animées.
- * Cohérence totale avec Hero (même palette #0A0A0F, accent #0047FF, Montserrat).
- */
+const star = "M0,-5 L1.18,-1.62 L4.76,-1.55 L1.91,0.62 L2.94,4.05 L0,2.11 L-2.94,4.05 L-1.91,0.62 L-4.76,-1.55 L-1.18,-1.62Z";
 ---
 
 <section class="svc" aria-labelledby="svc-heading">
-
-  <!-- Film grain overlay -->
-  <div class="svc-grain" aria-hidden="true"></div>
-
-  <!-- Ambient glow left -->
-  <div class="svc-glow" aria-hidden="true"></div>
-
   <div class="svc-wrap">
 
     <!-- ── HEADER ── -->
     <div class="svc-header" data-svc-reveal>
-      <div class="svc-header-left">
+      <div class="svc-header-l">
         <p class="svc-eyebrow">
           <span class="svc-eyebrow-rule" aria-hidden="true"></span>
           NOS SERVICES
@@ -28,7 +18,7 @@
           en Auvergne
         </h2>
       </div>
-      <div class="svc-header-right">
+      <div class="svc-header-r">
         <p class="svc-sub">
           Création web, référencement SEO et marketing digital à Clermont-Ferrand.
           Tout ce dont votre entreprise a besoin pour croître en ligne en Auvergne.
@@ -44,60 +34,207 @@
     <!-- ── CARDS ── -->
     <div class="svc-grid">
 
-      <!-- ═══ 01 — Site Vitrine ═══ -->
+      <!-- ══════════════════════════════════════════
+           CARD 01 — Site Vitrine
+           Illustration : navigateur Chrome avec
+           contenu de site + badge Lighthouse 100
+      ══════════════════════════════════════════ -->
       <article class="svc-card" data-svc-card="0" aria-label="Service Site Vitrine">
-        <span class="svc-deco-num" aria-hidden="true">01</span>
+        <span class="svc-num" aria-hidden="true">01</span>
 
-        <!-- Illustration: browser + Lighthouse score -->
-        <div class="svc-illo" aria-hidden="true">
-          <svg class="svc-svg" viewBox="0 0 140 112" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Browser chrome -->
-            <rect class="svc-draw" x="4" y="4" width="132" height="88" rx="7"
-              stroke="rgba(255,255,255,0.18)" stroke-width="1.5"
-              stroke-dasharray="440" stroke-dashoffset="440"/>
-            <!-- Top bar separator -->
-            <line class="svc-draw svc-d1" x1="4" y1="24" x2="136" y2="24"
-              stroke="rgba(255,255,255,0.12)" stroke-width="1"
-              stroke-dasharray="132" stroke-dashoffset="132"/>
-            <!-- Dots -->
-            <circle class="svc-dot svc-d2" cx="18" cy="14" r="3.5" fill="rgba(255,255,255,0.25)"/>
-            <circle class="svc-dot svc-d2" cx="30" cy="14" r="3.5" fill="rgba(255,255,255,0.15)"/>
-            <circle class="svc-dot svc-d2" cx="42" cy="14" r="3.5" fill="rgba(255,255,255,0.10)"/>
-            <!-- URL bar -->
-            <rect class="svc-draw svc-d2" x="56" y="8" width="64" height="12" rx="6"
-              stroke="rgba(255,255,255,0.10)" stroke-width="1"
-              stroke-dasharray="160" stroke-dashoffset="160"/>
-            <!-- Content lines -->
-            <rect class="svc-draw svc-d3" x="16" y="36" width="80" height="8" rx="3"
-              fill="rgba(255,255,255,0.08)"
-              stroke="none"/>
-            <rect class="svc-draw svc-d4" x="16" y="52" width="108" height="5" rx="2.5"
-              fill="rgba(255,255,255,0.05)"
-              stroke="none"/>
-            <rect class="svc-draw svc-d5" x="16" y="63" width="90" height="5" rx="2.5"
-              fill="rgba(255,255,255,0.04)"
-              stroke="none"/>
-            <!-- Lighthouse score badge -->
-            <circle class="svc-score-ring" cx="114" cy="76" r="14"
-              stroke="rgba(0,71,255,0.20)" stroke-width="2" fill="none"/>
-            <circle class="svc-score-arc" cx="114" cy="76" r="14"
-              stroke="#0047FF" stroke-width="2" fill="none"
-              stroke-dasharray="87.96" stroke-dashoffset="87.96"
+        <figure class="svc-illo" aria-hidden="true">
+          <svg class="svc-svg" viewBox="0 0 220 162" fill="none">
+
+            <!-- ░░ Ombre portée ░░ -->
+            <rect x="6" y="10" width="212" height="146" rx="11" fill="rgba(0,71,255,0.06)"/>
+
+            <!-- ░░ Cadre navigateur ░░ -->
+            <rect class="svc-draw svc-p0"
+              x="3" y="5" width="212" height="146" rx="10"
+              fill="white" stroke="#CBD0DC" stroke-width="1.5"
+              stroke-dasharray="720" stroke-dashoffset="720"/>
+
+            <!-- Chrome row 1 background -->
+            <rect class="svc-fi svc-p0" x="4" y="6" width="210" height="19" rx="9" fill="#F0F2F8"/>
+            <rect class="svc-fi svc-p0" x="4" y="19" width="210" height="6" fill="#F0F2F8"/>
+
+            <!-- Feux tricolores -->
+            <circle class="svc-fi svc-p1" cx="18" cy="15" r="4.5" fill="#FC605B"/>
+            <path class="svc-fi svc-p1" d="M15.8 12.8 L20.2 17.2 M20.2 12.8 L15.8 17.2" stroke="rgba(0,0,0,0.25)" stroke-width="1" stroke-linecap="round"/>
+            <circle class="svc-fi svc-p1" cx="31" cy="15" r="4.5" fill="#FDBC40"/>
+            <circle class="svc-fi svc-p1" cx="44" cy="15" r="4.5" fill="#34C749"/>
+
+            <!-- Barre d'adresse -->
+            <rect class="svc-draw svc-p1"
+              x="60" y="9" width="122" height="12" rx="6"
+              fill="white" stroke="#E5E7EE" stroke-width="1"
+              stroke-dasharray="270" stroke-dashoffset="270"/>
+            <!-- Cadenas -->
+            <path class="svc-fi svc-p2" d="M68 14v-2a3 3 0 016 0v2" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round" fill="none"/>
+            <rect class="svc-fi svc-p2" x="66.5" y="13.5" width="9" height="6" rx="1.5" fill="#9CA3AF"/>
+            <!-- URL text -->
+            <rect class="svc-fi svc-p2" x="79" y="13" width="54" height="3.5" rx="1.75" fill="rgba(10,14,39,0.25)"/>
+            <!-- HTTPs badge vert -->
+            <rect class="svc-fi svc-p2" x="137" y="12.5" width="24" height="4.5" rx="2.25" fill="rgba(34,197,94,0.22)" stroke="rgba(34,197,94,0.40)" stroke-width="0.5"/>
+            <rect class="svc-fi svc-p2" x="140" y="14" width="18" height="2" rx="1" fill="rgba(22,163,74,0.55)"/>
+
+            <!-- Boutons navigateur droite -->
+            <circle class="svc-fi svc-p1" cx="194" cy="15" r="5.5" fill="#E5E7EE"/>
+            <path class="svc-fi svc-p2" d="M191.8 15 a2.5 2.5 0 104-1.8" stroke="#717A8F" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+            <path class="svc-fi svc-p2" d="M194 13.5 L196.2 11.8 L196.2 15.2Z" fill="#717A8F"/>
+            <circle class="svc-fi svc-p1" cx="208" cy="15" r="5.5" fill="#E5E7EE"/>
+            <circle class="svc-fi svc-p2" cx="208" cy="15" r="2.5" stroke="#717A8F" stroke-width="1.2" fill="none"/>
+            <circle class="svc-fi svc-p2" cx="208" cy="15" r="1" fill="#717A8F"/>
+
+            <!-- ─── Rangée d'onglets ─── -->
+            <rect class="svc-fi svc-p1" x="4" y="25" width="210" height="12" fill="#F0F2F8"/>
+            <!-- Onglet actif -->
+            <path class="svc-fi svc-p1"
+              d="M8 37 L8 29 Q8 27 11 27 L90 27 Q93 27 93 29 L93 37 Z"
+              fill="white" stroke="#E5E7EE" stroke-width="0.75"/>
+            <rect class="svc-fi svc-p2" x="14" y="30" width="8" height="8" rx="2" fill="rgba(0,71,255,0.50)"/>
+            <rect class="svc-fi svc-p2" x="26" y="31" width="44" height="4" rx="2" fill="rgba(10,14,39,0.22)"/>
+            <circle class="svc-fi svc-p2" cx="87" cy="33" r="3" fill="rgba(10,14,39,0.10)"/>
+            <!-- Onglet inactif -->
+            <path class="svc-fi svc-p1"
+              d="M97 37 L97 29 Q97 27 100 27 L162 27 Q165 27 165 29 L165 37 Z"
+              fill="rgba(10,14,39,0.02)" stroke="#E5E7EE" stroke-width="0.5"/>
+            <rect class="svc-fi svc-p2" x="103" y="31" width="40" height="3.5" rx="1.75" fill="rgba(10,14,39,0.12)"/>
+            <!-- Nouveau onglet -->
+            <circle class="svc-fi svc-p2" cx="174" cy="33" r="5.5" fill="rgba(10,14,39,0.04)" stroke="#E5E7EE" stroke-width="0.75"/>
+            <path class="svc-fi svc-p2" d="M171.5 33 H176.5 M174 30.5 V35.5" stroke="#9CA3AF" stroke-width="1.2" stroke-linecap="round"/>
+
+            <!-- Séparateur chrome / contenu -->
+            <line class="svc-draw svc-p1"
+              x1="3" y1="37" x2="215" y2="37"
+              stroke="#E5E7EE" stroke-width="1"
+              stroke-dasharray="213" stroke-dashoffset="213"/>
+
+            <!-- ─── Barre de navigation du site ─── -->
+            <rect class="svc-fi svc-p2" x="4" y="38" width="210" height="17" fill="rgba(10,14,39,0.015)"/>
+            <!-- Logo -->
+            <rect class="svc-fi svc-p2" x="12" y="43.5" width="26" height="6" rx="2" fill="rgba(0,71,255,0.60)"/>
+            <rect class="svc-fi svc-p2" x="40" y="45" width="10" height="3" rx="1.5" fill="rgba(0,71,255,0.25)"/>
+            <!-- Liens nav -->
+            <rect class="svc-fi svc-p3" x="76" y="45" width="18" height="3.5" rx="1.75" fill="rgba(10,14,39,0.20)"/>
+            <rect class="svc-fi svc-p3" x="100" y="45" width="18" height="3.5" rx="1.75" fill="rgba(10,14,39,0.13)"/>
+            <rect class="svc-fi svc-p3" x="124" y="45" width="18" height="3.5" rx="1.75" fill="rgba(10,14,39,0.13)"/>
+            <rect class="svc-fi svc-p3" x="148" y="45" width="18" height="3.5" rx="1.75" fill="rgba(10,14,39,0.10)"/>
+            <!-- Bouton CTA nav -->
+            <rect class="svc-draw svc-p3"
+              x="172" y="41" width="34" height="12" rx="4"
+              fill="rgba(0,71,255,0.09)" stroke="rgba(0,71,255,0.45)" stroke-width="1"
+              stroke-dasharray="94" stroke-dashoffset="94"/>
+            <rect class="svc-fi svc-p4" x="177" y="44.5" width="24" height="4" rx="2" fill="rgba(0,71,255,0.65)"/>
+
+            <!-- Séparateur nav/contenu -->
+            <line class="svc-fi svc-p2" x1="4" y1="55" x2="214" y2="55" stroke="#E5E7EE" stroke-width="0.75"/>
+
+            <!-- ─── SECTION HÉRO GAUCHE (x=12 à x=110) ─── -->
+
+            <!-- Eyebrow chip -->
+            <rect class="svc-fi svc-p3" x="12" y="60" width="52" height="9" rx="4.5" fill="rgba(0,71,255,0.09)"/>
+            <rect class="svc-fi svc-p3" x="17" y="62.5" width="42" height="4" rx="2" fill="rgba(0,71,255,0.55)"/>
+
+            <!-- H1 ligne 1 -->
+            <rect class="svc-fi svc-p3" x="12" y="74" width="88" height="8" rx="2.5" fill="rgba(10,14,39,0.22)"/>
+            <!-- H1 ligne 2 -->
+            <rect class="svc-fi svc-p4" x="12" y="85" width="70" height="8" rx="2.5" fill="rgba(10,14,39,0.18)"/>
+            <!-- H1 mot accent (bleu) -->
+            <rect class="svc-fi svc-p4" x="12" y="96" width="52" height="8" rx="2.5" fill="rgba(0,71,255,0.70)"/>
+            <!-- Soulignement animé accent -->
+            <rect class="svc-underline svc-fi svc-p5" x="12" y="106" width="52" height="2.5" rx="1.25" fill="#0047FF"/>
+
+            <!-- Corps de texte -->
+            <rect class="svc-fi svc-p4" x="12" y="112" width="90" height="3.5" rx="1.75" fill="rgba(10,14,39,0.14)"/>
+            <rect class="svc-fi svc-p5" x="12" y="118" width="76" height="3.5" rx="1.75" fill="rgba(10,14,39,0.10)"/>
+            <rect class="svc-fi svc-p5" x="12" y="124" width="60" height="3.5" rx="1.75" fill="rgba(10,14,39,0.07)"/>
+
+            <!-- Bouton CTA principal -->
+            <rect class="svc-draw svc-p5"
+              x="12" y="133" width="60" height="14" rx="5"
+              fill="#0047FF" stroke="none"
+              stroke-dasharray="152" stroke-dashoffset="152"/>
+            <rect class="svc-fi svc-p6" x="17" y="137" width="50" height="5.5" rx="2.75" fill="rgba(255,255,255,0.92)"/>
+            <!-- Lien secondaire -->
+            <rect class="svc-fi svc-p6" x="78" y="139" width="30" height="3" rx="1.5" fill="rgba(0,71,255,0.40)"/>
+            <path class="svc-fi svc-p6" d="M109 140.5 L113 140.5 M111 138.5 L113 140.5 L111 142.5" stroke="#0047FF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+            <!-- ─── IMAGE HÉRO DROITE (x=116 à x=211) ─── -->
+            <rect class="svc-draw svc-p3"
+              x="116" y="58" width="96" height="94" rx="8"
+              fill="rgba(10,14,39,0.025)" stroke="#CBD0DC" stroke-width="1.5"
+              stroke-dasharray="390" stroke-dashoffset="390"/>
+
+            <!-- Fond image -->
+            <rect class="svc-fi svc-p4" x="117" y="59" width="94" height="52" rx="7" fill="rgba(10,14,39,0.04)"/>
+            <!-- Ciel / dégradé arrière -->
+            <rect class="svc-fi svc-p4" x="117" y="59" width="94" height="28" rx="7" fill="rgba(0,71,255,0.04)"/>
+            <!-- Silhouette bâtiment -->
+            <rect class="svc-fi svc-p5" x="142" y="72" width="22" height="39" rx="2" fill="rgba(10,14,39,0.10)"/>
+            <rect class="svc-fi svc-p5" x="152" y="65" width="10" height="46" rx="2" fill="rgba(10,14,39,0.13)"/>
+            <!-- Fenêtres -->
+            <rect class="svc-fi svc-p5" x="154" y="68" width="3" height="3" rx="0.5" fill="rgba(0,71,255,0.45)"/>
+            <rect class="svc-fi svc-p5" x="159" y="68" width="3" height="3" rx="0.5" fill="rgba(0,71,255,0.25)"/>
+            <rect class="svc-fi svc-p5" x="154" y="74" width="3" height="3" rx="0.5" fill="rgba(0,71,255,0.35)"/>
+            <rect class="svc-fi svc-p5" x="159" y="74" width="3" height="3" rx="0.5" fill="rgba(255,255,255,0.45)"/>
+            <!-- Sol -->
+            <rect class="svc-fi svc-p5" x="117" y="97" width="94" height="14" rx="0" fill="rgba(10,14,39,0.06)"/>
+            <!-- Ligne d'horizon accent -->
+            <rect class="svc-fi svc-p5" x="117" y="97" width="94" height="1.5" fill="rgba(0,71,255,0.18)"/>
+
+            <!-- Zone caption sous image -->
+            <rect class="svc-fi svc-p5" x="117" y="111" width="94" height="40" fill="white"/>
+            <rect class="svc-fi svc-p6" x="123" y="117" width="56" height="5.5" rx="2.75" fill="rgba(10,14,39,0.20)"/>
+            <rect class="svc-fi svc-p6" x="123" y="126" width="40" height="4" rx="2" fill="rgba(10,14,39,0.12)"/>
+            <!-- Stars (4.9/5) -->
+            {[0,1,2,3].map((i) => (
+              <path class="svc-fi svc-p6"
+                d={star}
+                fill="rgba(245,158,11,0.85)"
+                transform={`translate(${123 + i * 10}, 138) scale(0.85)`}
+              />
+            ))}
+            <path class="svc-fi svc-p6" d={star} fill="rgba(245,158,11,0.35)" transform="translate(163, 138) scale(0.85)"/>
+            <rect class="svc-fi svc-p6" x="175" y="135" width="28" height="6" rx="3" fill="rgba(10,14,39,0.08)"/>
+
+            <!-- ─── BADGE LIGHTHOUSE (flottant, coin bas-droit) ─── -->
+            <!-- Ombre -->
+            <circle cx="203" cy="146" r="17" fill="rgba(0,71,255,0.10)" class="svc-fi svc-p6"/>
+            <!-- Fond blanc -->
+            <circle class="svc-fi svc-p6" cx="201" cy="144" r="16" fill="white" stroke="#E5E7EE" stroke-width="1"/>
+            <!-- Anneau fond -->
+            <circle class="svc-fi svc-p6" cx="201" cy="144" r="11" stroke="rgba(0,71,255,0.15)" stroke-width="2.5" fill="none"/>
+            <!-- Arc animé (plein cercle = 100/100) -->
+            <circle class="svc-arc"
+              cx="201" cy="144" r="11"
+              stroke="#0047FF" stroke-width="2.5" fill="none"
+              stroke-dasharray="69.1" stroke-dashoffset="69.1"
               stroke-linecap="round"
-              transform="rotate(-90 114 76)"/>
-            <text class="svc-score-text" x="114" y="80" text-anchor="middle"
-              font-size="9" font-weight="700" fill="#0047FF" font-family="inherit">100</text>
-            <!-- Cursor blink -->
-            <rect class="svc-cursor" x="98" y="58" width="1.5" height="10" rx="0.75" fill="#0047FF"/>
-          </svg>
-        </div>
+              transform="rotate(-90 201 144)"/>
+            <!-- Score -->
+            <text class="svc-arc-text" x="201" y="148"
+              text-anchor="middle" font-size="8.5" font-weight="800"
+              fill="#0047FF" font-family="ui-monospace,monospace">100</text>
 
-        <div class="svc-card-body">
+            <!-- ─── CURSEUR (dans la page) ─── -->
+            <path class="svc-fi svc-p6"
+              d="M168 112 L168 124 L171.2 120.8 L174.8 127 L176.8 126 L173.2 119.8 L177.2 118.6 Z"
+              fill="rgba(10,14,39,0.80)" stroke="white" stroke-width="0.75"
+              stroke-linejoin="round"/>
+            <!-- Click ripple -->
+            <circle class="svc-ripple" cx="170" cy="120" r="4"
+              stroke="#0047FF" stroke-width="1" fill="none"/>
+
+          </svg>
+        </figure>
+
+        <div class="svc-body">
           <h3 class="svc-title">Site Vitrine</h3>
           <p class="svc-desc">Sites vitrine professionnels, rapides, optimisés SEO dès la livraison et conçus pour convertir à Clermont-Ferrand.</p>
           <div class="svc-meta">
-            <span class="svc-price">À partir de <strong>590€</strong> <span class="svc-ht">HT</span></span>
-            <span class="svc-sep" aria-hidden="true">·</span>
+            <span class="svc-price">À partir de <strong>590€</strong> <em>HT</em></span>
+            <span class="svc-dot" aria-hidden="true">·</span>
             <span class="svc-delay">3-4 semaines</span>
           </div>
           <div class="svc-ctas">
@@ -106,63 +243,158 @@
               En savoir plus <span class="svc-arrow" aria-hidden="true">→</span>
             </a>
             <a href="/contact/?service=site-vitrine" class="svc-btn"
-              aria-label="Demander un devis gratuit pour un site vitrine">
+              aria-label="Devis gratuit pour un site vitrine">
               Devis gratuit
             </a>
           </div>
         </div>
       </article>
 
-      <!-- ═══ 02 — Site E-Commerce ═══ -->
+      <!-- ══════════════════════════════════════════
+           CARD 02 — Site E-Commerce
+           Illustration : carte produit avec panier
+      ══════════════════════════════════════════ -->
       <article class="svc-card" data-svc-card="1" aria-label="Service Site E-Commerce">
-        <span class="svc-deco-num" aria-hidden="true">02</span>
+        <span class="svc-num" aria-hidden="true">02</span>
 
-        <!-- Illustration: product card + add to cart -->
-        <div class="svc-illo" aria-hidden="true">
-          <svg class="svc-svg" viewBox="0 0 140 112" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Product card outer -->
-            <rect class="svc-draw" x="32" y="6" width="76" height="100" rx="8"
-              stroke="rgba(255,255,255,0.18)" stroke-width="1.5"
-              stroke-dasharray="360" stroke-dashoffset="360"/>
-            <!-- Product image area -->
-            <rect class="svc-draw svc-d1" x="40" y="14" width="60" height="44" rx="4"
-              fill="rgba(255,255,255,0.05)"
-              stroke="rgba(255,255,255,0.10)" stroke-width="1"
-              stroke-dasharray="216" stroke-dashoffset="216"/>
-            <!-- Photo diagonal lines (placeholder) -->
-            <line class="svc-draw svc-d2" x1="40" y1="14" x2="100" y2="58"
-              stroke="rgba(255,255,255,0.06)" stroke-width="1"
-              stroke-dasharray="74" stroke-dashoffset="74"/>
-            <line class="svc-draw svc-d2" x1="100" y1="14" x2="40" y2="58"
-              stroke="rgba(255,255,255,0.06)" stroke-width="1"
-              stroke-dasharray="74" stroke-dashoffset="74"/>
-            <!-- Product name line -->
-            <rect class="svc-draw svc-d3" x="40" y="65" width="50" height="6" rx="3"
-              fill="rgba(255,255,255,0.10)" stroke="none"/>
-            <!-- Price -->
-            <rect class="svc-draw svc-d3" x="40" y="76" width="30" height="5" rx="2.5"
-              fill="rgba(0,71,255,0.35)" stroke="none"/>
-            <!-- Add to cart button -->
-            <rect class="svc-btn-rect svc-d4" x="40" y="88" width="60" height="13" rx="6"
-              fill="rgba(0,71,255,0.15)"
-              stroke="#0047FF" stroke-width="1"
-              stroke-dasharray="148" stroke-dashoffset="148"/>
-            <text class="svc-btn-txt svc-d4" x="70" y="98" text-anchor="middle"
-              font-size="7.5" font-weight="700" fill="#0047FF" font-family="inherit">Ajouter →</text>
-            <!-- Cart badge -->
-            <circle class="svc-cart-badge" cx="104" cy="16" r="9"
-              fill="#0047FF" opacity="0"/>
-            <text class="svc-cart-num" x="104" y="20" text-anchor="middle"
-              font-size="8" font-weight="800" fill="white" font-family="inherit" opacity="0">+1</text>
+        <figure class="svc-illo" aria-hidden="true">
+          <svg class="svc-svg" viewBox="0 0 220 162" fill="none">
+
+            <!-- Ombre portée -->
+            <rect x="33" y="8" width="160" height="151" rx="11" fill="rgba(0,71,255,0.06)"/>
+
+            <!-- ░░ Carte produit principale ░░ -->
+            <rect class="svc-draw svc-p0"
+              x="30" y="4" width="160" height="152" rx="10"
+              fill="white" stroke="#CBD0DC" stroke-width="1.5"
+              stroke-dasharray="625" stroke-dashoffset="625"/>
+
+            <!-- ─── Zone image produit ─── -->
+            <rect class="svc-draw svc-p1"
+              x="38" y="12" width="144" height="82" rx="7"
+              fill="#F6F7FB" stroke="#E5E7EE" stroke-width="1"
+              stroke-dasharray="454" stroke-dashoffset="454"/>
+
+            <!-- Fond dégradé image -->
+            <rect class="svc-fi svc-p2" x="39" y="13" width="142" height="40" rx="6" fill="rgba(0,71,255,0.04)"/>
+            <rect class="svc-fi svc-p2" x="39" y="53" width="142" height="40" rx="0" fill="rgba(10,14,39,0.025)"/>
+
+            <!-- Produit : boîte / objet stylisé -->
+            <!-- Boîte principale -->
+            <rect class="svc-fi svc-p3" x="78" y="22" width="64" height="58" rx="6" fill="rgba(10,14,39,0.07)"/>
+            <!-- Face avant -->
+            <rect class="svc-fi svc-p3" x="84" y="32" width="52" height="48" rx="4" fill="white" stroke="#E5E7EE" stroke-width="0.75"/>
+            <!-- Étiquette logo sur boîte -->
+            <rect class="svc-fi svc-p4" x="94" y="44" width="32" height="8" rx="3" fill="rgba(0,71,255,0.55)"/>
+            <rect class="svc-fi svc-p4" x="99" y="54" width="22" height="3.5" rx="1.75" fill="rgba(10,14,39,0.18)"/>
+            <rect class="svc-fi svc-p4" x="103" y="60" width="14" height="3" rx="1.5" fill="rgba(10,14,39,0.10)"/>
+            <!-- Ombre sous le produit -->
+            <ellipse class="svc-fi svc-p3" cx="110" cy="92" rx="34" ry="5" fill="rgba(10,14,39,0.08)"/>
+
+            <!-- Reflet supérieur produit -->
+            <path class="svc-fi svc-p3"
+              d="M84 36 Q88 33 110 33 Q132 33 136 36 L136 42 Q132 40 110 40 Q88 40 84 42 Z"
+              fill="rgba(255,255,255,0.40)"/>
+
+            <!-- Badge "NOUVEAU" -->
+            <rect class="svc-fi svc-p3" x="42" y="18" width="38" height="13" rx="4"
+              fill="#0047FF"/>
+            <rect class="svc-fi svc-p4" x="46" y="22" width="30" height="5" rx="2.5" fill="rgba(255,255,255,0.90)"/>
+
+            <!-- ─── Infos produit (sous l'image) ─── -->
+
+            <!-- Étoiles (4.8/5) -->
+            {[0,1,2,3].map((i) => (
+              <path class="svc-fi svc-p3" d={star}
+                fill="rgba(245,158,11,0.90)"
+                transform={`translate(${42 + i * 11}, 103) scale(0.88)`}/>
+            ))}
+            <path class="svc-fi svc-p3" d={star} fill="rgba(245,158,11,0.25)"
+              transform="translate(86, 103) scale(0.88)"/>
+            <rect class="svc-fi svc-p3" x="98" y="100" width="20" height="5.5" rx="2.75" fill="rgba(10,14,39,0.10)"/>
+            <rect class="svc-fi svc-p3" x="120" y="100" width="30" height="5.5" rx="2.75" fill="rgba(10,14,39,0.07)"/>
+
+            <!-- Nom produit -->
+            <rect class="svc-fi svc-p3" x="38" y="112" width="96" height="6.5" rx="3" fill="rgba(10,14,39,0.22)"/>
+            <rect class="svc-fi svc-p4" x="38" y="121" width="72" height="5.5" rx="2.75" fill="rgba(10,14,39,0.14)"/>
+
+            <!-- Prix : barré + nouveau prix -->
+            <rect class="svc-fi svc-p4" x="38" y="133" width="34" height="4.5" rx="2.25" fill="rgba(10,14,39,0.14)"/>
+            <!-- Ligne de barrement -->
+            <line class="svc-fi svc-p4" x1="37" y1="135.5" x2="73" y2="135.5" stroke="rgba(10,14,39,0.30)" stroke-width="1"/>
+            <!-- Nouveau prix (accent) -->
+            <rect class="svc-fi svc-p4" x="82" y="130" width="52" height="9" rx="3" fill="rgba(0,71,255,0.12)"/>
+            <rect class="svc-fi svc-p5" x="87" y="133" width="42" height="4.5" rx="2.25" fill="#0047FF"/>
+
+            <!-- Variantes couleur -->
+            <circle class="svc-fi svc-p4" cx="44" cy="146" r="7" fill="#0047FF"/>
+            <circle class="svc-fi svc-p4" cx="44" cy="146" r="9" stroke="#0047FF" stroke-width="1.5" fill="none"/>
+            <circle class="svc-fi svc-p4" cx="62" cy="146" r="7" fill="#111827"/>
+            <circle class="svc-fi svc-p4" cx="80" cy="146" r="7" fill="rgba(10,14,39,0.18)"/>
+
+            <!-- Badge stock -->
+            <rect class="svc-fi svc-p4" x="98" y="140" width="60" height="12" rx="4"
+              fill="rgba(22,163,74,0.10)" stroke="rgba(22,163,74,0.30)" stroke-width="0.75"/>
+            <circle class="svc-fi svc-p5" cx="106" cy="146" r="2.5" fill="#16A34A"/>
+            <rect class="svc-fi svc-p5" x="111" y="143.5" width="38" height="4" rx="2" fill="rgba(22,163,74,0.60)"/>
+
+            <!-- Bouton Ajouter au panier -->
+            <rect class="svc-draw svc-p5"
+              x="38" y="155" width="144" height="4" rx="0"
+              fill="none" stroke="none"
+              stroke-dasharray="0" stroke-dashoffset="0"/>
+            <!-- (dummy, le vrai bouton ci-dessous) -->
+            <rect class="svc-draw svc-p4"
+              x="38" y="154" width="144" height="0" rx="0"
+              fill="none" stroke="none"
+              stroke-dasharray="0" stroke-dashoffset="0"/>
+            <!-- Bouton réel -->
+            <rect class="svc-draw svc-p5"
+              x="38" y="153" width="144" height="0" rx="0"
+              fill="none" stroke="none"
+              stroke-dasharray="0" stroke-dashoffset="0"/>
+            <!-- Bouton ATC -->
+            <rect class="svc-btn-anim"
+              x="38" y="152" width="144" height="1" rx="0" fill="none"/>
+            <rect class="svc-draw svc-p5"
+              x="38" y="0" width="0" height="0" rx="0" fill="none" stroke="none"
+              stroke-dasharray="0" stroke-dashoffset="0"/>
+
+            <!-- Bouton ATC véritable -->
+            <rect class="svc-draw svc-p5"
+              x="38" y="152" width="144" height="7" rx="4"
+              fill="none" stroke="#0047FF" stroke-width="0"
+              stroke-dasharray="0" stroke-dashoffset="0"/>
+
+            <!-- Bouton ATC -->
+            <rect class="svc-atc-bg svc-fi svc-p5"
+              x="38" y="152" width="144" height="7" rx="3.5"
+              fill="#0047FF"/>
+            <rect class="svc-fi svc-p6"
+              x="68" y="154" width="84" height="3.5" rx="1.75"
+              fill="rgba(255,255,255,0.90)"/>
+
+            <!-- ─── Badge panier (haut-droite de la carte) ─── -->
+            <circle class="svc-cart-badge" cx="188" cy="16" r="12" fill="#0047FF"/>
+            <text class="svc-cart-txt" x="188" y="20.5"
+              text-anchor="middle" font-size="9" font-weight="800"
+              fill="white" font-family="ui-monospace,monospace">+1</text>
+            <!-- Icône panier dans le badge -->
+            <path class="svc-cart-icon"
+              d="M182 13 L184 13 L186.5 19 L191.5 19 L193 14"
+              stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle class="svc-cart-icon" cx="187" cy="21" r="1" fill="white"/>
+            <circle class="svc-cart-icon" cx="191" cy="21" r="1" fill="white"/>
+
           </svg>
-        </div>
+        </figure>
 
-        <div class="svc-card-body">
+        <div class="svc-body">
           <h3 class="svc-title">Site E-Commerce</h3>
           <p class="svc-desc">Boutiques e-commerce WooCommerce performantes, sécurisées et pensées pour maximiser vos conversions en Auvergne.</p>
           <div class="svc-meta">
-            <span class="svc-price">À partir de <strong>1 900€</strong> <span class="svc-ht">HT</span></span>
-            <span class="svc-sep" aria-hidden="true">·</span>
+            <span class="svc-price">À partir de <strong>1 900€</strong> <em>HT</em></span>
+            <span class="svc-dot" aria-hidden="true">·</span>
             <span class="svc-delay">4-8 semaines</span>
           </div>
           <div class="svc-ctas">
@@ -171,76 +403,140 @@
               En savoir plus <span class="svc-arrow" aria-hidden="true">→</span>
             </a>
             <a href="/contact/?service=site-ecommerce" class="svc-btn"
-              aria-label="Demander un devis gratuit pour un site e-commerce">
+              aria-label="Devis gratuit pour un site e-commerce">
               Devis gratuit
             </a>
           </div>
         </div>
       </article>
 
-      <!-- ═══ 03 — SEO & Google Ads ═══ -->
+      <!-- ══════════════════════════════════════════
+           CARD 03 — SEO & Google Ads
+           Illustration : résultats SERP + courbe trafic
+      ══════════════════════════════════════════ -->
       <article class="svc-card" data-svc-card="2" aria-label="Service Référencement SEO et Google Ads">
-        <span class="svc-deco-num" aria-hidden="true">03</span>
+        <span class="svc-num" aria-hidden="true">03</span>
 
-        <!-- Illustration: SERP results + rank #1 + curve -->
-        <div class="svc-illo" aria-hidden="true">
-          <svg class="svc-svg" viewBox="0 0 140 112" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Result row 1 — accent (top rank) -->
-            <rect class="svc-draw svc-serp1" x="8" y="8" width="124" height="24" rx="5"
-              fill="rgba(0,71,255,0.08)"
-              stroke="rgba(0,71,255,0.30)" stroke-width="1"
-              stroke-dasharray="300" stroke-dashoffset="300"/>
-            <circle cx="22" cy="20" r="6" fill="rgba(0,71,255,0.25)" class="svc-d1"/>
-            <rect class="svc-d1" x="34" y="14" width="50" height="5" rx="2.5"
-              fill="#0047FF" opacity="0.8"/>
-            <rect class="svc-d1" x="34" y="22" width="34" height="3.5" rx="1.75"
-              fill="rgba(255,255,255,0.20)"/>
-            <!-- #1 badge -->
-            <rect class="svc-rank-badge svc-d1" x="108" y="12" width="18" height="16" rx="4"
-              fill="#0047FF" opacity="0"/>
-            <text class="svc-rank-text svc-d1" x="117" y="23" text-anchor="middle"
-              font-size="7" font-weight="800" fill="white" font-family="inherit" opacity="0">#1</text>
+        <figure class="svc-illo" aria-hidden="true">
+          <svg class="svc-svg" viewBox="0 0 220 162" fill="none">
 
-            <!-- Result row 2 -->
-            <rect class="svc-draw svc-d2" x="8" y="38" width="124" height="20" rx="5"
-              fill="rgba(255,255,255,0.03)"
-              stroke="rgba(255,255,255,0.09)" stroke-width="1"
-              stroke-dasharray="290" stroke-dashoffset="290"/>
-            <rect class="svc-d2" x="22" y="43" width="44" height="4" rx="2" fill="rgba(255,255,255,0.12)"/>
-            <rect class="svc-d2" x="22" y="50" width="30" height="3" rx="1.5" fill="rgba(255,255,255,0.07)"/>
+            <!-- ─── Barre de recherche Google ─── -->
+            <rect class="svc-draw svc-p0"
+              x="4" y="4" width="212" height="22" rx="11"
+              fill="white" stroke="#CBD0DC" stroke-width="1.5"
+              stroke-dasharray="470" stroke-dashoffset="470"/>
+            <!-- Icône loupe -->
+            <circle class="svc-fi svc-p1" cx="17" cy="15" r="5.5" stroke="#9CA3AF" stroke-width="1.5" fill="none"/>
+            <line class="svc-fi svc-p1" x1="21" y1="19" x2="24.5" y2="22.5" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Texte de recherche -->
+            <rect class="svc-fi svc-p1" x="30" y="12.5" width="100" height="5" rx="2.5" fill="rgba(10,14,39,0.22)"/>
+            <rect class="svc-fi svc-p1" x="134" y="13" width="44" height="4" rx="2" fill="rgba(10,14,39,0.10)"/>
+            <!-- Micro -->
+            <circle class="svc-fi svc-p2" cx="202" cy="15" r="6" fill="#F0F2F8"/>
+            <rect class="svc-fi svc-p2" x="200" y="11" width="4" height="6" rx="2" fill="#9CA3AF"/>
+            <path class="svc-fi svc-p2" d="M198 15 a4 4 0 008 0" stroke="#9CA3AF" stroke-width="1" fill="none" stroke-linecap="round"/>
+            <!-- Caméra -->
+            <circle class="svc-fi svc-p2" cx="213" cy="15" r="5.5" fill="#F0F2F8"/>
+            <rect class="svc-fi svc-p2" x="209.5" y="12.5" width="7" height="5" rx="1.5" stroke="#9CA3AF" stroke-width="1" fill="none"/>
+            <circle class="svc-fi svc-p2" cx="213" cy="15" r="1.5" stroke="#9CA3AF" stroke-width="1" fill="none"/>
 
-            <!-- Result row 3 -->
-            <rect class="svc-draw svc-d3" x="8" y="64" width="124" height="20" rx="5"
-              fill="rgba(255,255,255,0.02)"
-              stroke="rgba(255,255,255,0.06)" stroke-width="1"
-              stroke-dasharray="290" stroke-dashoffset="290"/>
-            <rect class="svc-d3" x="22" y="69" width="38" height="4" rx="2" fill="rgba(255,255,255,0.08)"/>
-            <rect class="svc-d3" x="22" y="76" width="25" height="3" rx="1.5" fill="rgba(255,255,255,0.05)"/>
+            <!-- Compteur résultats -->
+            <rect class="svc-fi svc-p2" x="4" y="31" width="100" height="3.5" rx="1.75" fill="rgba(10,14,39,0.10)"/>
+            <rect class="svc-fi svc-p2" x="108" y="31" width="60" height="3.5" rx="1.75" fill="rgba(10,14,39,0.07)"/>
 
-            <!-- Traffic curve -->
-            <polyline class="svc-curve" points="8,106 36,100 60,92 84,78 108,62 132,38"
-              stroke="#0047FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-              stroke-dasharray="200" stroke-dashoffset="200" fill="none"/>
-            <!-- Curve endpoint dot -->
-            <circle class="svc-curve-dot" cx="132" cy="38" r="3.5" fill="#0047FF" opacity="0"/>
+            <!-- ─── RÉSULTAT #1 (mis en avant, fond bleu) ─── -->
+            <rect class="svc-draw svc-p2"
+              x="4" y="39" width="212" height="36" rx="7"
+              fill="rgba(0,71,255,0.06)" stroke="rgba(0,71,255,0.35)" stroke-width="1.5"
+              stroke-dasharray="500" stroke-dashoffset="500"/>
+            <!-- Favicon -->
+            <circle class="svc-fi svc-p3" cx="16" cy="51" r="6" fill="rgba(0,71,255,0.15)"/>
+            <rect class="svc-fi svc-p3" x="12.5" y="48.5" width="7" height="5" rx="1.5" fill="rgba(0,71,255,0.55)"/>
+            <!-- URL breadcrumb -->
+            <rect class="svc-fi svc-p3" x="27" y="44" width="34" height="3.5" rx="1.75" fill="rgba(22,163,74,0.70)"/>
+            <rect class="svc-fi svc-p3" x="65" y="44" width="4" height="3.5" rx="1" fill="rgba(22,163,74,0.40)"/>
+            <rect class="svc-fi svc-p3" x="72" y="44" width="28" height="3.5" rx="1.75" fill="rgba(22,163,74,0.50)"/>
+            <!-- Titre (fort, accent) -->
+            <rect class="svc-fi svc-p3" x="27" y="51" width="118" height="6.5" rx="2.5" fill="rgba(0,71,255,0.75)"/>
+            <!-- Description -->
+            <rect class="svc-fi svc-p3" x="27" y="61" width="160" height="4" rx="2" fill="rgba(10,14,39,0.18)"/>
+            <rect class="svc-fi svc-p4" x="27" y="68" width="130" height="4" rx="2" fill="rgba(10,14,39,0.12)"/>
+
+            <!-- Badge #1 (slide depuis la droite) -->
+            <rect class="svc-rank-bg" x="158" y="44" width="56" height="20" rx="5"
+              fill="#0047FF"/>
+            <text class="svc-rank-txt" x="186" y="58"
+              text-anchor="middle" font-size="12" font-weight="900"
+              fill="white" font-family="ui-monospace,monospace">#1</text>
+
+            <!-- ─── RÉSULTAT #2 ─── -->
+            <rect class="svc-draw svc-p3"
+              x="4" y="80" width="212" height="28" rx="6"
+              fill="rgba(10,14,39,0.02)" stroke="#E5E7EE" stroke-width="1"
+              stroke-dasharray="482" stroke-dashoffset="482"/>
+            <circle class="svc-fi svc-p4" cx="16" cy="90" r="5.5" fill="rgba(10,14,39,0.08)"/>
+            <rect class="svc-fi svc-p4" x="26" y="84" width="60" height="4" rx="2" fill="rgba(22,163,74,0.45)"/>
+            <rect class="svc-fi svc-p4" x="26" y="91" width="100" height="5.5" rx="2" fill="rgba(10,14,39,0.18)"/>
+            <rect class="svc-fi svc-p4" x="26" y="100" width="150" height="3.5" rx="1.75" fill="rgba(10,14,39,0.10)"/>
+
+            <!-- ─── RÉSULTAT #3 (pub Google Ads) ─── -->
+            <rect class="svc-draw svc-p4"
+              x="4" y="113" width="212" height="24" rx="5"
+              fill="rgba(10,14,39,0.015)" stroke="#E5E7EE" stroke-width="0.75"
+              stroke-dasharray="474" stroke-dashoffset="474"/>
+            <!-- Label "Annonce" -->
+            <rect class="svc-fi svc-p5" x="10" y="117" width="30" height="7" rx="2"
+              fill="rgba(10,14,39,0.06)" stroke="rgba(10,14,39,0.15)" stroke-width="0.5"/>
+            <rect class="svc-fi svc-p5" x="12" y="119.5" width="26" height="3" rx="1.5" fill="rgba(10,14,39,0.25)"/>
+            <circle class="svc-fi svc-p5" cx="50" cy="122" r="5" fill="rgba(10,14,39,0.06)"/>
+            <rect class="svc-fi svc-p5" x="58" y="118" width="60" height="4" rx="2" fill="rgba(22,163,74,0.40)"/>
+            <rect class="svc-fi svc-p5" x="58" y="125" width="96" height="5" rx="2" fill="rgba(10,14,39,0.15)"/>
+
+            <!-- ─── COURBE DE TRAFIC ─── -->
+            <!-- Zone courbe fond -->
+            <rect class="svc-fi svc-p4" x="4" y="140" width="212" height="20" rx="4" fill="rgba(0,71,255,0.04)"/>
+            <!-- Grille -->
+            <line class="svc-fi svc-p5" x1="4" y1="155" x2="216" y2="155" stroke="#E5E7EE" stroke-width="0.5"/>
+            <line class="svc-fi svc-p5" x1="4" y1="148" x2="216" y2="148" stroke="#E5E7EE" stroke-width="0.5"/>
+            <!-- Aire sous la courbe -->
+            <path class="svc-curve-fill svc-fi svc-p5"
+              d="M6 158 L32 152 L62 146 L92 141 L122 144 L152 138 L182 131 L210 122 L210 158 Z"
+              fill="rgba(0,71,255,0.08)"/>
+            <!-- Courbe principale -->
+            <polyline class="svc-curve"
+              points="6,158 32,152 62,146 92,141 122,144 152,138 182,131 210,122"
+              stroke="#0047FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              stroke-dasharray="250" stroke-dashoffset="250" fill="none"/>
+            <!-- Points de données -->
+            {[[6,158],[32,152],[62,146],[92,141],[122,144],[152,138],[182,131]].map(([x,y]) => (
+              <circle class="svc-fi svc-p6"
+                cx={x} cy={y} r="2.5"
+                fill="white" stroke="#0047FF" stroke-width="1.5"/>
+            ))}
+            <!-- Point final (pulsant) -->
+            <circle class="svc-curve-dot" cx="210" cy="122" r="4"
+              fill="#0047FF"/>
+            <circle class="svc-curve-dot-ring" cx="210" cy="122" r="4"
+              stroke="#0047FF" stroke-width="1.5" fill="none"/>
+
           </svg>
-        </div>
+        </figure>
 
-        <div class="svc-card-body">
+        <div class="svc-body">
           <h3 class="svc-title">Référencement SEO & Google Ads</h3>
           <p class="svc-desc">Visibilité Google durable avec le SEO local à Clermont-Ferrand et campagnes Google Ads ciblées sur votre zone.</p>
           <div class="svc-meta">
-            <span class="svc-price">À partir de <strong>190€</strong><span class="svc-ht">/mois HT</span></span>
-            <span class="svc-sep" aria-hidden="true">·</span>
+            <span class="svc-price">À partir de <strong>190€</strong><em>/mois HT</em></span>
+            <span class="svc-dot" aria-hidden="true">·</span>
             <span class="svc-delay">Résultats 3 mois</span>
           </div>
           <div class="svc-ctas">
             <a href="/strategie-digitale/referencement-seo/" class="svc-link"
-              aria-label="En savoir plus sur le service Référencement SEO et Google Ads">
+              aria-label="En savoir plus sur le service SEO et Google Ads">
               En savoir plus <span class="svc-arrow" aria-hidden="true">→</span>
             </a>
             <a href="/contact/?service=referencement-seo" class="svc-btn"
-              aria-label="Demander un devis gratuit pour le référencement SEO">
+              aria-label="Devis gratuit pour le référencement SEO">
               Devis gratuit
             </a>
           </div>
@@ -249,8 +545,8 @@
 
     </div><!-- /svc-grid -->
 
-    <!-- ── INCLUS ── -->
-    <div class="svc-inclus" data-svc-reveal data-svc-reveal-delay="3">
+    <!-- ── INCLUS DANS CHAQUE PROJET ── -->
+    <div class="svc-inclus" data-svc-inclus>
       <p class="svc-inclus-label">Inclus dans chaque projet</p>
       <ul class="svc-inclus-list">
         {[
@@ -262,9 +558,9 @@
           'Support 30 jours',
         ].map((item) => (
           <li class="svc-inclus-item">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <circle cx="7" cy="7" r="6.5" stroke="rgba(0,71,255,0.35)"/>
-              <path d="M4.5 7l1.8 1.8L9.5 5" stroke="#0047FF" stroke-width="1.5"
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="7.5" stroke="rgba(0,71,255,0.30)"/>
+              <path d="M5 8 L7 10 L11 6" stroke="#0047FF" stroke-width="1.5"
                 stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             {item}
@@ -277,61 +573,27 @@
 </section>
 
 <style>
-  /* ═══════════════════════════════════════════════════════════
-     SERVICES — Dark premium, cohérence Hero
-     ═══════════════════════════════════════════════════════════ */
-
-  .svc {
-    --s-bg:          #0D0D14;
-    --s-card-bg:     #111118;
-    --s-card-bg-h:   #14141E;
-    --s-text:        #F5F5F7;
-    --s-text-dim:    rgba(255,255,255,0.55);
-    --s-text-muted:  rgba(255,255,255,0.38);
-    --s-accent:      #0047FF;
-    --s-accent-glow: rgba(0,71,255,0.16);
-    --s-border:      rgba(255,255,255,0.08);
-    --s-border-h:    rgba(0,71,255,0.45);
-    --s-pad-x:       1.5rem;
-  }
+  /* ═══════════════════════════════════════════════
+     SERVICES — Light mode premium
+     Fond #F6F7FB · cartes blanches · accent #0047FF
+  ═══════════════════════════════════════════════ */
 
   .svc {
     position: relative;
-    background: var(--s-bg);
+    background: var(--yk-bg);
     overflow: hidden;
-    padding-block: clamp(5rem, 10vw, 10rem);
+    padding-block: clamp(5rem, 10vw, 9rem);
+    border-top: 1px solid var(--yk-border);
   }
 
-  /* Grain overlay */
-  .svc-grain {
-    position: absolute; inset: 0; pointer-events: none; z-index: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 200px 200px;
-    opacity: 0.020;
-  }
-
-  /* Ambient glow */
-  .svc-glow {
-    position: absolute; left: -10%; top: 40%; width: 50%; height: 60%;
-    background: radial-gradient(ellipse 60% 60% at 30% 50%, var(--s-accent-glow) 0%, transparent 70%);
-    filter: blur(120px); pointer-events: none; z-index: 0;
-  }
-
-  /* ── Wrap ── */
   .svc-wrap {
-    position: relative; z-index: 1;
-    width: 100%; max-width: 1440px;
-    margin: 0 auto;
-    padding: 0 var(--s-pad-x);
+    max-width: 1440px; margin: 0 auto;
+    padding-inline: clamp(1.5rem, 5vw, 5rem);
   }
-  @media (min-width: 640px)  { .svc { --s-pad-x: 2.5rem; } }
-  @media (min-width: 1024px) { .svc { --s-pad-x: 4rem;   } }
-  @media (min-width: 1280px) { .svc { --s-pad-x: 5rem;   } }
 
   /* ── HEADER ── */
   .svc-header {
-    display: grid;
-    gap: 2.5rem;
+    display: grid; gap: 2.5rem;
     margin-bottom: clamp(3rem, 6vw, 5rem);
     opacity: 0; transform: translateY(20px);
     transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1),
@@ -345,249 +607,273 @@
   .svc-eyebrow {
     display: flex; align-items: center; gap: 0.875rem;
     font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.2em;
-    text-transform: uppercase; color: var(--s-text-dim);
+    text-transform: uppercase; color: var(--yk-text-dim);
     margin: 0 0 1.25rem;
   }
   .svc-eyebrow-rule {
-    display: block; width: 28px; height: 1px; background: var(--s-accent);
-    flex-shrink: 0;
+    display: block; width: 28px; height: 1px;
+    background: var(--yk-accent); flex-shrink: 0;
   }
 
   .svc-h2 {
-    font-size: clamp(1.75rem, 3vw + 0.75rem, 3.5rem);
+    font-size: clamp(1.75rem, 3vw + 0.5rem, 3.5rem);
     font-weight: 800; line-height: 1.1;
-    letter-spacing: -0.02em; color: var(--s-text);
-    margin: 0;
+    letter-spacing: -0.02em; color: var(--yk-text); margin: 0;
   }
-  .svc-h2-em {
-    font-style: italic; color: var(--s-accent);
-  }
+  .svc-h2-em { font-style: italic; color: var(--yk-accent); }
 
   .svc-sub {
     font-size: 0.9375rem; line-height: 1.7;
-    color: var(--s-text-dim); margin: 0 0 1.25rem;
-    max-width: 42ch;
+    color: var(--yk-text-muted); margin: 0 0 1.25rem; max-width: 44ch;
   }
   .svc-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .svc-badge {
-    display: inline-flex; align-items: center; gap: 0.375rem;
-    font-size: 0.6875rem; font-weight: 600; color: var(--s-text-dim);
-    border: 1px solid var(--s-border);
-    border-radius: 100px; padding: 0.25rem 0.75rem;
-    background: rgba(255,255,255,0.03);
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.6875rem; font-weight: 600;
+    color: var(--yk-text-muted);
+    border: 1px solid var(--yk-border);
+    border-radius: 100px; padding: 0.275rem 0.75rem;
+    background: var(--yk-surface);
   }
-  .svc-badge strong { color: var(--s-accent); font-weight: 700; }
+  .svc-badge strong { color: var(--yk-accent); font-weight: 700; }
 
   /* ── GRID ── */
   .svc-grid {
-    display: grid;
-    gap: 1.5rem;
+    display: grid; gap: 1.5rem;
     grid-template-columns: 1fr;
   }
   @media (min-width: 768px)  { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1100px) { .svc-grid { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; } }
+  @media (min-width: 1100px) { .svc-grid { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
 
   /* ── CARD ── */
   .svc-card {
-    position: relative;
-    background: var(--s-card-bg);
-    border: 1px solid var(--s-border);
-    border-radius: 14px;
-    padding: clamp(1.75rem, 3vw, 2.5rem);
-    overflow: hidden;
+    position: relative; overflow: hidden;
+    background: var(--yk-surface);
+    border: 1px solid var(--yk-border);
+    border-radius: 16px;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
     display: flex; flex-direction: column;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.04);
     transition:
-      background 0.3s ease,
       border-color 0.3s ease,
       transform 0.4s cubic-bezier(0.16,1,0.3,1),
       box-shadow 0.4s cubic-bezier(0.16,1,0.3,1);
-    cursor: default;
+    /* reveal */
+    opacity: 0; transform: translateY(26px);
+  }
+  .svc-card.is-visible { opacity: 1; transform: translateY(0); }
 
-    /* reveal state */
-    opacity: 0; transform: translateY(24px);
-  }
-  .svc-card.is-visible {
-    opacity: 1; transform: translateY(0);
-  }
   .svc-card:hover {
-    background: var(--s-card-bg-h);
-    border-color: var(--s-border-h);
-    transform: translateY(-4px);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.5),
-                0 0 0 1px rgba(0,71,255,0.12),
-                0 0 60px rgba(0,71,255,0.08);
+    border-color: rgba(0,71,255,0.35);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 48px rgba(0,71,255,0.10), 0 4px 16px rgba(0,0,0,0.06);
   }
 
   /* Shimmer top edge on hover */
   .svc-card::before {
     content: '';
-    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    position: absolute; top: 0; left: -100%; right: -100%; height: 1.5px;
     background: linear-gradient(90deg, transparent, #0047FF 30%, rgba(167,139,250,0.8) 60%, transparent);
-    background-size: 200% 100%;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+    opacity: 0; transition: opacity 0.3s ease;
   }
   .svc-card:hover::before {
     opacity: 1;
-    animation: svc-shimmer 1.8s linear infinite;
+    animation: svc-shimmer 1.6s linear infinite;
+    left: 0; right: 0;
   }
   @keyframes svc-shimmer {
-    0%   { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
   }
 
-  /* Deco number */
-  .svc-deco-num {
+  /* Numéro déco */
+  .svc-num {
     position: absolute; top: 1rem; right: 1.25rem;
-    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-size: clamp(3.5rem, 7vw, 6rem);
     font-weight: 900; line-height: 1;
-    color: rgba(255,255,255,0.04);
+    color: rgba(10,14,39,0.04);
     pointer-events: none; user-select: none;
     transition: color 0.3s ease;
   }
-  .svc-card:hover .svc-deco-num { color: rgba(255,255,255,0.065); }
+  .svc-card:hover .svc-num { color: rgba(0,71,255,0.06); }
 
   /* ── ILLUSTRATION ── */
   .svc-illo {
-    margin-bottom: 1.5rem;
-    height: 112px;
+    margin: 0 0 1.5rem; padding: 0;
+    height: 162px;
     display: flex; align-items: center; justify-content: center;
   }
-  .svc-svg {
-    width: 140px; height: 112px;
-    overflow: visible;
-  }
+  .svc-svg { width: 100%; height: 162px; overflow: visible; }
 
-  /* Draw animation — stroke-dashoffset to 0 */
+  /* ── ANIMATIONS SVG ──
+     .svc-draw : stroke-dashoffset → 0
+     .svc-fi   : opacity 0 → 1
+     .svc-pN   : délai de phase
+  */
+
+  /* Draw (stroke) */
   .svc-draw {
-    transition: stroke-dashoffset 0.7s cubic-bezier(0.16,1,0.3,1);
+    transition: stroke-dashoffset 0.75s cubic-bezier(0.16,1,0.3,1);
   }
-  .svc-card.is-visible .svc-draw         { stroke-dashoffset: 0 !important; transition-delay: 0.05s; }
-  .svc-card.is-visible .svc-draw.svc-d1  { transition-delay: 0.20s; }
-  .svc-card.is-visible .svc-draw.svc-d2  { transition-delay: 0.35s; }
-  .svc-card.is-visible .svc-draw.svc-d3  { transition-delay: 0.50s; }
-  .svc-card.is-visible .svc-draw.svc-d4  { transition-delay: 0.65s; }
-  .svc-card.is-visible .svc-draw.svc-d5  { transition-delay: 0.75s; }
+  .svc-card.is-visible .svc-draw                { stroke-dashoffset: 0 !important; }
+  .svc-card.is-visible .svc-draw.svc-p0 { transition-delay: 0.04s; }
+  .svc-card.is-visible .svc-draw.svc-p1 { transition-delay: 0.16s; }
+  .svc-card.is-visible .svc-draw.svc-p2 { transition-delay: 0.28s; }
+  .svc-card.is-visible .svc-draw.svc-p3 { transition-delay: 0.42s; }
+  .svc-card.is-visible .svc-draw.svc-p4 { transition-delay: 0.56s; }
+  .svc-card.is-visible .svc-draw.svc-p5 { transition-delay: 0.70s; }
+  .svc-card.is-visible .svc-draw.svc-p6 { transition-delay: 0.84s; }
 
-  /* Block fills (rects without stroke-dasharray) — fade in */
-  .svc-d1, .svc-d2, .svc-d3, .svc-d4, .svc-d5 {
+  /* Fade-in (fill) */
+  .svc-fi {
     opacity: 0;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.40s ease;
   }
-  .svc-card.is-visible .svc-d1 { opacity: 1; transition-delay: 0.22s; }
-  .svc-card.is-visible .svc-d2 { opacity: 1; transition-delay: 0.37s; }
-  .svc-card.is-visible .svc-d3 { opacity: 1; transition-delay: 0.52s; }
-  .svc-card.is-visible .svc-d4 { opacity: 1; transition-delay: 0.67s; }
-  .svc-card.is-visible .svc-d5 { opacity: 1; transition-delay: 0.77s; }
+  .svc-card.is-visible .svc-fi                { opacity: 1; }
+  .svc-card.is-visible .svc-fi.svc-p0 { transition-delay: 0.06s; }
+  .svc-card.is-visible .svc-fi.svc-p1 { transition-delay: 0.18s; }
+  .svc-card.is-visible .svc-fi.svc-p2 { transition-delay: 0.30s; }
+  .svc-card.is-visible .svc-fi.svc-p3 { transition-delay: 0.44s; }
+  .svc-card.is-visible .svc-fi.svc-p4 { transition-delay: 0.58s; }
+  .svc-card.is-visible .svc-fi.svc-p5 { transition-delay: 0.72s; }
+  .svc-card.is-visible .svc-fi.svc-p6 { transition-delay: 0.88s; }
 
-  /* Dot (browser chrome) */
-  .svc-dot { opacity: 0; transition: opacity 0.3s ease; }
-  .svc-card.is-visible .svc-dot { opacity: 1; }
-
-  /* Card 01 — Lighthouse score arc */
-  .svc-score-ring { opacity: 0; transition: opacity 0.3s ease 0.55s; }
-  .svc-score-text { opacity: 0; transition: opacity 0.3s ease 0.90s; }
-  .svc-score-arc  {
-    transition: stroke-dashoffset 0.9s cubic-bezier(0.16,1,0.3,1) 0.65s;
+  /* ── CARD 01 : Arc Lighthouse ── */
+  .svc-arc {
+    opacity: 0;
+    transition: stroke-dashoffset 1.1s cubic-bezier(0.16,1,0.3,1),
+                opacity 0.3s ease;
   }
-  .svc-card.is-visible .svc-score-ring { opacity: 1; }
-  .svc-card.is-visible .svc-score-text { opacity: 1; }
-  .svc-card.is-visible .svc-score-arc  { stroke-dashoffset: 0 !important; }
-
-  /* Card 01 — cursor blink */
-  .svc-cursor { opacity: 0; }
-  .svc-card.is-visible .svc-cursor {
+  .svc-card.is-visible .svc-arc {
     opacity: 1;
-    animation: svc-blink 1s step-end 1.2s infinite;
+    stroke-dashoffset: 0 !important;
+    transition-delay: 0.90s;
   }
-  @keyframes svc-blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  .svc-arc-text {
+    opacity: 0;
+    transition: opacity 0.35s ease 2.0s;
+  }
+  .svc-card.is-visible .svc-arc-text { opacity: 1; }
 
-  /* Card 02 — cart badge */
-  .svc-cart-badge, .svc-cart-num { opacity: 0; }
+  /* Cursor blink */
+  .svc-ripple {
+    opacity: 0;
+  }
+  .svc-card.is-visible .svc-ripple {
+    animation: svc-ripple-anim 1.6s ease-out 1.5s infinite;
+  }
+  @keyframes svc-ripple-anim {
+    0%   { r: 4; opacity: 0.7; }
+    100% { r: 12; opacity: 0; }
+  }
+
+  /* ── CARD 02 : Badge panier ── */
+  .svc-cart-badge,
+  .svc-cart-txt,
+  .svc-cart-icon {
+    opacity: 0;
+  }
   .svc-card.is-visible .svc-cart-badge {
-    animation: svc-badge-pop 0.45s cubic-bezier(0.34,1.56,0.64,1) 1.1s both;
+    animation: svc-cart-pop 0.50s cubic-bezier(0.34,1.56,0.64,1) 1.25s both;
   }
-  .svc-card.is-visible .svc-cart-num {
-    animation: svc-badge-pop 0.45s cubic-bezier(0.34,1.56,0.64,1) 1.15s both;
+  .svc-card.is-visible .svc-cart-txt {
+    animation: svc-cart-pop 0.50s cubic-bezier(0.34,1.56,0.64,1) 1.30s both;
   }
-  @keyframes svc-badge-pop {
-    from { opacity: 0; transform: scale(0.5) translateY(4px); }
+  .svc-card.is-visible .svc-cart-icon {
+    animation: svc-fade 0.3s ease 1.35s both;
+  }
+  @keyframes svc-cart-pop {
+    from { opacity: 0; transform: scale(0.4) translateY(6px); }
     to   { opacity: 1; transform: scale(1) translateY(0); }
   }
+  @keyframes svc-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
 
-  /* Card 03 — SERP first row highlight */
-  .svc-serp1 { transition: stroke 0.4s ease 0.10s, fill 0.4s ease 0.10s, stroke-dashoffset 0.7s cubic-bezier(0.16,1,0.3,1) 0.05s; }
-  .svc-rank-badge { opacity: 0; transition: opacity 0.4s ease 0.70s; }
-  .svc-rank-text  { opacity: 0; transition: opacity 0.4s ease 0.80s; }
-  .svc-card.is-visible .svc-rank-badge { opacity: 1; }
-  .svc-card.is-visible .svc-rank-text  { opacity: 1; }
+  /* ── CARD 03 : Badge #1 + courbe ── */
+  .svc-rank-bg,
+  .svc-rank-txt {
+    opacity: 0;
+  }
+  .svc-card.is-visible .svc-rank-bg {
+    animation: svc-rank-slide 0.45s cubic-bezier(0.16,1,0.3,1) 0.80s both;
+  }
+  .svc-card.is-visible .svc-rank-txt {
+    animation: svc-rank-slide 0.45s cubic-bezier(0.16,1,0.3,1) 0.86s both;
+  }
+  @keyframes svc-rank-slide {
+    from { opacity: 0; transform: translateX(18px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
 
-  /* Card 03 — traffic curve */
   .svc-curve {
-    transition: stroke-dashoffset 1.1s cubic-bezier(0.16,1,0.3,1) 0.70s;
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.16,1,0.3,1) 0.70s;
   }
   .svc-card.is-visible .svc-curve { stroke-dashoffset: 0 !important; }
-  .svc-curve-dot { opacity: 0; transition: opacity 0.3s ease 1.70s; }
-  .svc-card.is-visible .svc-curve-dot {
-    opacity: 1;
-    animation: svc-pulse-dot 2s ease-in-out 1.9s infinite;
-  }
-  @keyframes svc-pulse-dot {
-    0%,100% { r: 3.5; opacity: 1; }
-    50% { r: 5.5; opacity: 0.6; }
-  }
 
-  /* Hover: replay illustration pulse on card hover */
-  .svc-card:hover .svc-cursor { animation-play-state: running; }
+  .svc-curve-fill { opacity: 0; transition: opacity 0.5s ease 0.72s; }
+  .svc-card.is-visible .svc-curve-fill { opacity: 1; }
+
+  .svc-curve-dot,
+  .svc-curve-dot-ring {
+    opacity: 0;
+  }
+  .svc-card.is-visible .svc-curve-dot {
+    animation: svc-fade 0.3s ease 1.85s both;
+  }
+  .svc-card.is-visible .svc-curve-dot-ring {
+    animation: svc-curve-pulse 2s ease-in-out 2.1s infinite;
+  }
+  @keyframes svc-curve-pulse {
+    0%   { r: 4; opacity: 0.8; }
+    100% { r: 14; opacity: 0; }
+  }
 
   /* ── CARD BODY ── */
-  .svc-card-body { display: flex; flex-direction: column; flex: 1; }
+  .svc-body { display: flex; flex-direction: column; flex: 1; }
 
   .svc-title {
-    font-size: 1.1875rem; font-weight: 700;
-    line-height: 1.25; color: var(--s-text);
-    margin: 0 0 0.625rem;
-    letter-spacing: -0.01em;
+    font-size: 1.125rem; font-weight: 700;
+    line-height: 1.25; color: var(--yk-text);
+    margin: 0 0 0.625rem; letter-spacing: -0.01em;
   }
-  @media (min-width: 768px) { .svc-title { font-size: 1.3125rem; } }
+  @media (min-width: 768px) { .svc-title { font-size: 1.25rem; } }
 
   .svc-desc {
-    font-size: 0.875rem; line-height: 1.65;
-    color: var(--s-text-dim); margin: 0 0 1.25rem;
-    flex: 1;
+    font-size: 0.875rem; line-height: 1.68;
+    color: var(--yk-text-muted); margin: 0 0 1.25rem; flex: 1;
   }
 
   .svc-meta {
-    display: flex; align-items: center; gap: 0.625rem;
-    margin-bottom: 1.25rem;
+    display: flex; align-items: center;
+    gap: 0.5rem; margin-bottom: 1.25rem;
+    flex-wrap: wrap;
   }
-  .svc-price {
-    font-size: 0.8125rem; color: var(--s-text-dim);
-  }
-  .svc-price strong { font-weight: 700; color: var(--s-accent); }
-  .svc-ht { font-size: 0.75rem; color: var(--s-text-muted); }
-  .svc-sep { color: var(--s-text-muted); font-size: 0.75rem; }
-  .svc-delay { font-size: 0.8125rem; color: var(--s-text-muted); }
+  .svc-price { font-size: 0.8125rem; color: var(--yk-text-dim); }
+  .svc-price strong { font-weight: 700; color: var(--yk-accent); }
+  .svc-price em { font-style: normal; font-size: 0.75rem; color: var(--yk-text-muted); }
+  .svc-dot { color: var(--yk-text-muted); font-size: 0.75rem; }
+  .svc-delay { font-size: 0.8125rem; color: var(--yk-text-muted); }
 
   /* CTAs */
   .svc-ctas {
-    display: flex; align-items: center; gap: 0.875rem;
+    display: flex; align-items: center;
+    gap: 0.875rem; flex-wrap: wrap;
     padding-top: 1.125rem;
-    border-top: 1px solid rgba(255,255,255,0.07);
-    flex-wrap: wrap;
+    border-top: 1px solid var(--yk-border);
   }
 
   .svc-link {
-    font-size: 0.875rem; font-weight: 600;
-    color: var(--s-accent); text-decoration: none;
     display: inline-flex; align-items: center; gap: 0.25rem;
-    transition: gap 0.2s ease;
+    font-size: 0.875rem; font-weight: 600;
+    color: var(--yk-accent); text-decoration: none;
     border-radius: 4px;
+    transition: gap 0.2s ease;
   }
   .svc-link:hover { gap: 0.5rem; }
-  .svc-link:focus-visible {
-    outline: 2px solid var(--s-accent); outline-offset: 2px;
-  }
+  .svc-link:focus-visible { outline: 2px solid var(--yk-accent); outline-offset: 2px; }
+
   .svc-arrow { display: inline-block; transition: transform 0.2s ease; }
   .svc-link:hover .svc-arrow { transform: translateX(4px); }
 
@@ -595,30 +881,28 @@
     margin-left: auto; flex-shrink: 0;
     display: inline-flex; align-items: center;
     font-size: 0.8125rem; font-weight: 700;
-    color: var(--s-accent);
-    border: 1px solid rgba(0,71,255,0.35);
-    background: rgba(0,71,255,0.08);
+    color: var(--yk-accent);
+    border: 1px solid rgba(0,71,255,0.30);
+    background: rgba(0,71,255,0.06);
     border-radius: 8px; padding: 0.4rem 0.875rem;
-    text-decoration: none;
+    text-decoration: none; min-height: 36px;
     transition: background 0.2s ease, border-color 0.2s ease;
-    min-height: 36px;
   }
   .svc-btn:hover {
-    background: rgba(0,71,255,0.16);
-    border-color: rgba(0,71,255,0.55);
+    background: rgba(0,71,255,0.12);
+    border-color: rgba(0,71,255,0.50);
   }
-  .svc-btn:focus-visible {
-    outline: 2px solid var(--s-accent); outline-offset: 2px;
-  }
+  .svc-btn:focus-visible { outline: 2px solid var(--yk-accent); outline-offset: 2px; }
 
   /* ── INCLUS ── */
   .svc-inclus {
-    margin-top: clamp(2rem, 4vw, 3.5rem);
-    padding: 1.25rem clamp(1rem, 3vw, 2rem);
-    border: 1px solid var(--s-border);
+    margin-top: clamp(2rem, 4vw, 3rem);
+    display: flex; align-items: center;
+    gap: 1.25rem 2rem; flex-wrap: wrap;
+    padding: 1.125rem clamp(1rem, 3vw, 1.75rem);
+    border: 1px solid var(--yk-border);
     border-radius: 10px;
-    display: flex; align-items: center; gap: 1.5rem;
-    flex-wrap: wrap;
+    background: var(--yk-surface);
     opacity: 0; transform: translateY(16px);
     transition: opacity 0.55s ease, transform 0.55s ease;
   }
@@ -627,19 +911,19 @@
   .svc-inclus-label {
     font-size: 0.625rem; font-weight: 700;
     letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--s-text-muted); flex-shrink: 0;
-    margin: 0;
+    color: var(--yk-text-dim); flex-shrink: 0; margin: 0;
+    white-space: nowrap;
   }
 
   .svc-inclus-list {
     display: flex; flex-wrap: wrap;
-    gap: 0.625rem 1.25rem;
+    gap: 0.5rem 1.5rem;
     list-style: none; margin: 0; padding: 0; flex: 1;
   }
   .svc-inclus-item {
     display: flex; align-items: center; gap: 0.5rem;
     font-size: 0.8125rem; font-weight: 500;
-    color: var(--s-text-dim);
+    color: var(--yk-text-muted);
   }
 
   /* ── REDUCED MOTION ── */
@@ -649,55 +933,50 @@
       transition: none !important;
     }
     .svc-draw { stroke-dashoffset: 0 !important; transition: none !important; }
-    .svc-d1, .svc-d2, .svc-d3, .svc-d4, .svc-d5 {
-      opacity: 1 !important; transition: none !important;
-    }
-    .svc-dot, .svc-score-ring, .svc-score-text, .svc-rank-badge,
-    .svc-rank-text, .svc-curve-dot { opacity: 1 !important; }
-    .svc-score-arc { stroke-dashoffset: 0 !important; }
-    .svc-curve { stroke-dashoffset: 0 !important; }
-    .svc-cart-badge, .svc-cart-num { opacity: 1 !important; }
-    .svc-cursor { opacity: 1 !important; animation: none !important; }
-    .svc-curve-dot { animation: none !important; }
+    .svc-fi   { opacity: 1 !important; transition: none !important; }
+    .svc-arc  { opacity: 1 !important; stroke-dashoffset: 0 !important; transition: none !important; }
+    .svc-arc-text, .svc-cart-badge, .svc-cart-txt, .svc-cart-icon,
+    .svc-rank-bg, .svc-rank-txt, .svc-curve-fill,
+    .svc-curve-dot, .svc-curve-dot-ring { opacity: 1 !important; animation: none !important; }
+    .svc-curve { stroke-dashoffset: 0 !important; transition: none !important; }
+    .svc-ripple { animation: none !important; }
   }
 </style>
 
 <script>
   (function () {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Cards — staggered reveal
-    const cards = document.querySelectorAll<HTMLElement>('[data-svc-card]');
     const header = document.querySelector<HTMLElement>('[data-svc-reveal]');
-    const inclus = document.querySelector<HTMLElement>('.svc-inclus');
+    const inclus = document.querySelector<HTMLElement>('[data-svc-inclus]');
+    const cards  = document.querySelectorAll<HTMLElement>('[data-svc-card]');
+
+    if (reduced) {
+      header?.classList.add('is-visible');
+      inclus?.classList.add('is-visible');
+      cards.forEach(c => c.classList.add('is-visible'));
+      return;
+    }
 
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const el = entry.target as HTMLElement;
-          const delay = parseInt(el.dataset.svcCard ?? '-1', 10);
-          if (delay >= 0) {
-            // stagger cards
-            setTimeout(() => el.classList.add('is-visible'), delay * 120);
+          const idx = parseInt(el.dataset.svcCard ?? '-1', 10);
+          if (idx >= 0) {
+            setTimeout(() => el.classList.add('is-visible'), idx * 130);
           } else {
             el.classList.add('is-visible');
           }
           io.unobserve(el);
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.10, rootMargin: '0px 0px -30px 0px' }
     );
 
-    if (prefersReduced) {
-      cards.forEach(c => c.classList.add('is-visible'));
-      if (header) header.classList.add('is-visible');
-      if (inclus) inclus.classList.add('is-visible');
-      return;
-    }
-
-    cards.forEach(c => io.observe(c));
     if (header) io.observe(header);
     if (inclus) io.observe(inclus);
+    cards.forEach(c => io.observe(c));
   })();
 </script>
