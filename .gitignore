@@ -43,3 +43,10 @@ screenshots-iphone15/
 
 # Credentials Google Service Account (jamais commiter !)
 secrets/
+
+# Skills clonés depuis GitHub — dépôts externes avec leur propre .git
+# (trop lourds + causent des erreurs submodule sur Cloudflare Pages)
+.claude/skills/clean-code-js/
+.claude/skills/frontend-checklist/
+.claude/skills/karpathy-skills/
+.claude/skills/nodebestpractices/
