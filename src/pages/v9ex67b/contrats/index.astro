@@ -1,0 +1,570 @@
+---
+export const prerender = false;
+
+import AdminLayout from '@layouts/AdminLayout.astro';
+import { isAdmin } from '@lib/admin-auth';
+import { getDb } from '@lib/db';
+
+if (!(await isAdmin(Astro.cookies, Astro.locals.runtime?.env))) {
+  return Astro.redirect('/v9ex67b/login/');
+}
+
+interface ContractRow {
+  id: number;
+  client_name: string;
+  contract_type: string;
+  service: string | null;
+  amount_monthly: number | null;
+  status: string;
+  start_date: string | null;
+  delivered_at: string | null;
+  notes: string | null;
+  created_at: string;
+}
+
+let contracts: ContractRow[] = [];
+let mrr = 0;
+let dbConfigured = false;
+let dbError = '';
+
+try {
+  const db = getDb(Astro.locals);
+  dbConfigured = true;
+  const [rows, mrrRow] = await Promise.all([
+    db.prepare('SELECT * FROM client_contracts ORDER BY created_at DESC').all<ContractRow>(),
+    db.prepare(`SELECT COALESCE(SUM(amount_monthly),0) as mrr FROM client_contracts WHERE contract_type='recurring' AND status='active'`).first<{ mrr: number }>(),
+  ]);
+  contracts = rows.results ?? [];
+  mrr = mrrRow?.mrr ?? 0;
+} catch (e) {
+  dbError = e instanceof Error ? e.message : String(e);
+}
+
+const activeRecurring = contracts.filter((c) => c.contract_type === 'recurring' && c.status === 'active');
+const totalRecurring = contracts.filter((c) => c.contract_type === 'recurring');
+const totalOneShot = contracts.filter((c) => c.contract_type === 'one-shot');
+
+const statusLabel = (s: string) =>
+  s === 'active' ? 'Actif' : s === 'paused' ? 'Pausé' : 'Churné';
+const statusColor = (s: string) =>
+  s === 'active' ? '#10B981' : s === 'paused' ? '#F59E0B' : '#EF4444';
+const typeLabel = (t: string) => t === 'recurring' ? 'Récurrent' : 'One-shot';
+const typeColor = (t: string) => t === 'recurring' ? '#818CF8' : '#94A3B8';
+---
+
+<AdminLayout title="Contrats clients" pageTitle="Contrats clients" currentPage="contrats" subtitle="MRR récurrents + suivi des engagements clients">
+
+  {!dbConfigured && (
+    <div class="alert alert-warn">
+      <strong>Base de données non configurée</strong><br/>
+      {dbError || 'Ajoutez le binding D1 "DB" dans Cloudflare Pages > Settings > Functions.'}
+    </div>
+  )}
+
+  <!-- KPI -->
+  <div class="stats">
+    <div class="stat stat-violet">
+      <div class="stat-val">{mrr.toLocaleString('fr-FR')} €</div>
+      <div class="stat-label">MRR actuel</div>
+    </div>
+    <div class="stat stat-green">
+      <div class="stat-val">{activeRecurring.length}</div>
+      <div class="stat-label">Récurrents actifs</div>
+    </div>
+    <div class="stat stat-cyan">
+      <div class="stat-val">{totalOneShot.length}</div>
+      <div class="stat-label">One-shot</div>
+    </div>
+    <div class="stat stat-amber">
+      <div class="stat-val">{contracts.filter((c) => c.status === 'churned').length}</div>
+      <div class="stat-label">Résiliés</div>
+    </div>
+  </div>
+
+  <!-- Formulaire ajout -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Nouveau contrat</h2>
+    </div>
+    <div class="card">
+      <form id="addForm" class="contract-form">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="f_client_name">Client *</label>
+            <input id="f_client_name" name="client_name" type="text" required maxlength="200"
+              placeholder="Nom du client ou de l'entreprise"/>
+          </div>
+          <div class="form-field">
+            <label for="f_contract_type">Type *</label>
+            <select id="f_contract_type" name="contract_type" required>
+              <option value="recurring">Récurrent (MRR)</option>
+              <option value="one-shot">One-shot (projet)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="f_service">Service</label>
+            <select id="f_service" name="service">
+              <option value="">— Sélectionner —</option>
+              <option value="Hébergement">Hébergement</option>
+              <option value="Site vitrine">Site vitrine</option>
+              <option value="Site e-commerce">Site e-commerce</option>
+              <option value="SEO">SEO</option>
+              <option value="Google Ads">Google Ads</option>
+              <option value="Réseaux sociaux">Réseaux sociaux</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="f_amount">Montant mensuel (€)</label>
+            <input id="f_amount" name="amount_monthly" type="number" min="0" max="99999"
+              placeholder="Ex: 290" class="f-amount"/>
+          </div>
+          <div class="form-field">
+            <label for="f_status">Statut *</label>
+            <select id="f_status" name="status">
+              <option value="active">Actif</option>
+              <option value="paused">Pausé</option>
+              <option value="churned">Résilié</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="f_start_date">Date de début</label>
+            <input id="f_start_date" name="start_date" type="date"/>
+          </div>
+          <div class="form-field form-field--full">
+            <label for="f_notes">Notes</label>
+            <textarea id="f_notes" name="notes" rows="2" maxlength="2000"
+              placeholder="Notes internes (non visible client)"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="addBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Ajouter le contrat
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Liste des contrats -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">
+        Tous les contrats
+        <span class="badge">{contracts.length}</span>
+      </h2>
+      <div class="filter-tabs" role="tablist" aria-label="Filtrer par type">
+        <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">Tous</button>
+        <button class="filter-tab" data-filter="recurring" role="tab" aria-selected="false">Récurrents ({totalRecurring.length})</button>
+        <button class="filter-tab" data-filter="one-shot" role="tab" aria-selected="false">One-shot ({totalOneShot.length})</button>
+      </div>
+    </div>
+    <div class="card">
+      {contracts.length === 0 ? (
+        <div class="empty">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+          <span>{dbConfigured ? 'Aucun contrat. Ajoutez le premier ci-dessus.' : 'DB non configurée.'}</span>
+        </div>
+      ) : (
+        <div class="overflow-x-auto w-full">
+          <table id="contractsTable">
+            <thead>
+              <tr>
+                <th scope="col">Client</th>
+                <th scope="col">Type</th>
+                <th scope="col">Service</th>
+                <th scope="col">Montant/mois</th>
+                <th scope="col">Statut</th>
+                <th scope="col">Début</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {contracts.map((c) => (
+                <tr data-id={c.id} data-type={c.contract_type} class="contract-row"
+                    data-contract={JSON.stringify(c)}>
+                  <td>
+                    <div class="cell-primary">{c.client_name}</div>
+                    {c.notes && <div class="cell-meta notes-preview">{c.notes}</div>}
+                  </td>
+                  <td>
+                    <span class="status-badge" style={`background:${typeColor(c.contract_type)}20;color:${typeColor(c.contract_type)}`}>
+                      {typeLabel(c.contract_type)}
+                    </span>
+                  </td>
+                  <td class="cell-soft">{c.service ?? '—'}</td>
+                  <td class="cell-primary amount">
+                    {c.amount_monthly ? `${c.amount_monthly.toLocaleString('fr-FR')} €` : '—'}
+                  </td>
+                  <td>
+                    <span class="status-badge" style={`background:${statusColor(c.status)}20;color:${statusColor(c.status)}`}>
+                      {statusLabel(c.status)}
+                    </span>
+                  </td>
+                  <td class="cell-meta">{c.start_date ?? '—'}</td>
+                  <td class="actions-cell">
+                    <button class="btn-edit" data-id={c.id} aria-label={`Modifier le contrat de ${c.client_name}`}>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                      </svg>
+                    </button>
+                    <button class="btn-delete" data-id={c.id} aria-label={`Supprimer le contrat de ${c.client_name}`}>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                        <path d="M10 11v6"/><path d="M14 11v6"/>
+                        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                      </svg>
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Modal édition -->
+  <div id="editModal" class="modal-overlay" aria-modal="true" aria-label="Modifier le contrat" hidden>
+    <div class="modal-box" role="dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Modifier le contrat</h3>
+        <button class="modal-close" id="editClose" aria-label="Fermer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="editForm" class="contract-form">
+        <input type="hidden" id="e_id" name="id"/>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="e_client_name">Client *</label>
+            <input id="e_client_name" name="client_name" type="text" required maxlength="200"/>
+          </div>
+          <div class="form-field">
+            <label for="e_contract_type">Type *</label>
+            <select id="e_contract_type" name="contract_type" required>
+              <option value="recurring">Récurrent (MRR)</option>
+              <option value="one-shot">One-shot (projet)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="e_service">Service</label>
+            <select id="e_service" name="service">
+              <option value="">— Sélectionner —</option>
+              <option value="Hébergement">Hébergement</option>
+              <option value="Site vitrine">Site vitrine</option>
+              <option value="Site e-commerce">Site e-commerce</option>
+              <option value="SEO">SEO</option>
+              <option value="Google Ads">Google Ads</option>
+              <option value="Réseaux sociaux">Réseaux sociaux</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="e_amount">Montant mensuel (€)</label>
+            <input id="e_amount" name="amount_monthly" type="number" min="0" max="99999"/>
+          </div>
+          <div class="form-field">
+            <label for="e_status">Statut *</label>
+            <select id="e_status" name="status">
+              <option value="active">Actif</option>
+              <option value="paused">Pausé</option>
+              <option value="churned">Résilié</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="e_start_date">Date de début</label>
+            <input id="e_start_date" name="start_date" type="date"/>
+          </div>
+          <div class="form-field form-field--full">
+            <label for="e_notes">Notes</label>
+            <textarea id="e_notes" name="notes" rows="2" maxlength="2000"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" id="editCancelBtn">Annuler</button>
+          <button type="submit" class="btn-primary">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</AdminLayout>
+
+<style>
+  .contract-form { display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 680px) { .form-grid { grid-template-columns: 1fr; } }
+
+  .form-field { display: flex; flex-direction: column; gap: 0.375rem; }
+  .form-field--full { grid-column: 1 / -1; }
+
+  .form-field label {
+    font-size: 12px; font-weight: 600;
+    color: var(--yk-text-muted); text-transform: uppercase; letter-spacing: 0.05em;
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    background: var(--yk-bg);
+    border: 1px solid var(--yk-border);
+    border-radius: 8px;
+    color: var(--yk-text);
+    font-size: 14px;
+    padding: 0.5rem 0.75rem;
+    width: 100%;
+    transition: border-color 0.2s;
+  }
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    outline: none;
+    border-color: var(--yk-accent);
+    box-shadow: 0 0 0 2px rgba(79,138,255,0.20);
+  }
+  .form-field textarea { resize: vertical; min-height: 60px; }
+
+  .form-actions {
+    display: flex; gap: 0.75rem; justify-content: flex-end;
+    border-top: 1px solid var(--yk-border); padding-top: 1rem;
+  }
+
+  .filter-tabs { display: flex; gap: 0.375rem; }
+  .filter-tab {
+    background: var(--yk-bg); border: 1px solid var(--yk-border);
+    border-radius: 6px; color: var(--yk-text-muted);
+    cursor: pointer; font-size: 12px; font-weight: 500;
+    padding: 0.3rem 0.7rem; transition: all 0.18s;
+  }
+  .filter-tab:hover { border-color: var(--yk-border-strong); color: var(--yk-text); }
+  .filter-tab.active {
+    background: rgba(79,138,255,0.12);
+    border-color: rgba(79,138,255,0.40);
+    color: var(--yk-accent);
+    font-weight: 600;
+  }
+
+  .notes-preview {
+    max-width: 22ch; overflow: hidden;
+    text-overflow: ellipsis; white-space: nowrap;
+  }
+
+  .amount { font-variant-numeric: tabular-nums; }
+
+  .actions-cell { display: flex; gap: 0.375rem; }
+
+  .btn-edit, .btn-delete {
+    background: transparent; border: 1px solid var(--yk-border);
+    border-radius: 6px; color: var(--yk-text-muted);
+    cursor: pointer; display: inline-flex; align-items: center;
+    padding: 0.35rem 0.5rem; transition: all 0.18s;
+  }
+  .btn-edit:hover { border-color: var(--yk-accent); color: var(--yk-accent); }
+  .btn-delete:hover { border-color: #EF4444; color: #EF4444; }
+
+  /* ── Modal édition ── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.55); display: flex;
+    align-items: center; justify-content: center; padding: 1rem;
+  }
+  .modal-overlay[hidden] { display: none; }
+  .modal-box {
+    background: var(--yk-surface);
+    border: 1px solid var(--yk-border-strong);
+    border-radius: 16px; max-height: 90vh; overflow-y: auto;
+    padding: 1.5rem; width: 100%; max-width: 640px;
+  }
+  .modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+  .modal-title { font-size: 16px; font-weight: 700; color: var(--yk-text); margin: 0; }
+  .modal-close {
+    background: transparent; border: none; color: var(--yk-text-muted);
+    cursor: pointer; display: flex; align-items: center;
+    border-radius: 6px; padding: 0.35rem;
+    transition: color 0.18s, background 0.18s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.06); color: var(--yk-text); }
+</style>
+
+<script>
+  // ── Filtre ──────────────────────────────────────────────────────────────────
+  const filterTabs = document.querySelectorAll<HTMLButtonElement>('.filter-tab');
+  const rows = document.querySelectorAll<HTMLTableRowElement>('.contract-row');
+
+  filterTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      filterTabs.forEach((t) => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      const filter = tab.dataset.filter ?? 'all';
+      rows.forEach((row) => {
+        row.style.display = filter === 'all' || row.dataset.type === filter ? '' : 'none';
+      });
+    });
+  });
+
+  // ── Toast helper (reprend le pattern AdminLayout) ────────────────────────
+  function showToast(msg: string, type: 'success' | 'error' = 'success') {
+    const region = document.getElementById('toastRegion');
+    if (!region) return;
+    const t = document.createElement('div');
+    t.className = `toast toast-${type}`;
+    t.textContent = msg;
+    region.appendChild(t);
+    requestAnimationFrame(() => t.classList.add('toast-visible'));
+    setTimeout(() => { t.classList.remove('toast-visible'); setTimeout(() => t.remove(), 400); }, 3500);
+  }
+
+  // ── Ajout ────────────────────────────────────────────────────────────────
+  const addForm = document.getElementById('addForm') as HTMLFormElement | null;
+  const addBtn = document.getElementById('addBtn') as HTMLButtonElement | null;
+
+  addForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!addBtn) return;
+    addBtn.disabled = true;
+    addBtn.textContent = 'Enregistrement…';
+
+    const fd = new FormData(addForm);
+    const payload = {
+      client_name: fd.get('client_name') as string,
+      contract_type: fd.get('contract_type') as string,
+      service: (fd.get('service') as string) || null,
+      amount_monthly: fd.get('amount_monthly') ? Number(fd.get('amount_monthly')) : null,
+      status: fd.get('status') as string,
+      start_date: (fd.get('start_date') as string) || null,
+      notes: (fd.get('notes') as string) || null,
+    };
+
+    try {
+      const res = await fetch('/api/admin/contrats', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json() as { success?: boolean; error?: string };
+      if (!res.ok || !data.success) throw new Error(data.error ?? 'Erreur');
+      showToast('Contrat ajouté avec succès');
+      setTimeout(() => location.reload(), 800);
+    } catch (err) {
+      showToast((err as Error).message || 'Erreur lors de l\'ajout', 'error');
+      addBtn.disabled = false;
+      addBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Ajouter le contrat';
+    }
+  });
+
+  // ── Suppression ──────────────────────────────────────────────────────────
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>('.btn-delete');
+    if (!btn) return;
+    const id = Number(btn.dataset.id);
+    if (!id) return;
+
+    const dialog = document.getElementById('confirmDialog') as HTMLDialogElement | null;
+    const msgEl = document.getElementById('confirmMessage');
+    if (!dialog || !msgEl) return;
+
+    const clientName = btn.closest('tr')?.querySelector('.cell-primary')?.textContent?.trim() ?? '';
+    msgEl.textContent = `Supprimer le contrat de « ${clientName} » ? Cette action est irréversible.`;
+    dialog.showModal();
+
+    const okBtn = document.getElementById('confirmOk') as HTMLButtonElement | null;
+    const handler = async () => {
+      dialog.close();
+      okBtn?.removeEventListener('click', handler);
+      try {
+        const res = await fetch('/api/admin/contrats', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id }),
+        });
+        const data = await res.json() as { success?: boolean; error?: string };
+        if (!res.ok || !data.success) throw new Error(data.error ?? 'Erreur');
+        showToast('Contrat supprimé');
+        btn.closest('tr')?.remove();
+      } catch (err) {
+        showToast((err as Error).message || 'Erreur lors de la suppression', 'error');
+      }
+    };
+    okBtn?.addEventListener('click', handler);
+  });
+
+  // ── Édition ───────────────────────────────────────────────────────────────
+  const editModal = document.getElementById('editModal') as HTMLElement | null;
+  const editForm = document.getElementById('editForm') as HTMLFormElement | null;
+  const editClose = document.getElementById('editClose');
+  const editCancelBtn = document.getElementById('editCancelBtn');
+
+  function closeEditModal() {
+    if (editModal) editModal.hidden = true;
+  }
+
+  editClose?.addEventListener('click', closeEditModal);
+  editCancelBtn?.addEventListener('click', closeEditModal);
+  editModal?.addEventListener('click', (e) => { if (e.target === editModal) closeEditModal(); });
+
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>('.btn-edit');
+    if (!btn || !editModal || !editForm) return;
+    const row = btn.closest<HTMLTableRowElement>('.contract-row');
+    if (!row) return;
+    const c = JSON.parse(row.dataset.contract ?? '{}') as Record<string, unknown>;
+
+    (document.getElementById('e_id') as HTMLInputElement).value = String(c.id ?? '');
+    (document.getElementById('e_client_name') as HTMLInputElement).value = (c.client_name as string) ?? '';
+    (document.getElementById('e_contract_type') as HTMLSelectElement).value = (c.contract_type as string) ?? 'recurring';
+    (document.getElementById('e_service') as HTMLSelectElement).value = (c.service as string) ?? '';
+    (document.getElementById('e_amount') as HTMLInputElement).value = c.amount_monthly != null ? String(c.amount_monthly) : '';
+    (document.getElementById('e_status') as HTMLSelectElement).value = (c.status as string) ?? 'active';
+    (document.getElementById('e_start_date') as HTMLInputElement).value = (c.start_date as string) ?? '';
+    (document.getElementById('e_notes') as HTMLTextAreaElement).value = (c.notes as string) ?? '';
+
+    editModal.hidden = false;
+    (document.getElementById('e_client_name') as HTMLInputElement).focus();
+  });
+
+  editForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(editForm);
+    const payload = {
+      id: Number(fd.get('id')),
+      client_name: fd.get('client_name') as string,
+      contract_type: fd.get('contract_type') as string,
+      service: (fd.get('service') as string) || null,
+      amount_monthly: fd.get('amount_monthly') ? Number(fd.get('amount_monthly')) : null,
+      status: fd.get('status') as string,
+      start_date: (fd.get('start_date') as string) || null,
+      notes: (fd.get('notes') as string) || null,
+    };
+
+    try {
+      const res = await fetch('/api/admin/contrats', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json() as { success?: boolean; error?: string };
+      if (!res.ok || !data.success) throw new Error(data.error ?? 'Erreur');
+      showToast('Contrat mis à jour');
+      closeEditModal();
+      setTimeout(() => location.reload(), 800);
+    } catch (err) {
+      showToast((err as Error).message || 'Erreur lors de la mise à jour', 'error');
+    }
+  });
+</script>

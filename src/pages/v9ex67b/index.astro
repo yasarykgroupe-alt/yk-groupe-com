@@ -30,20 +30,23 @@ interface Realisation {
 let upcoming: Booking[] = [];
 let past: Booking[] = [];
 let realisations: Realisation[] = [];
+let mrr = 0;
 let dbConfigured = false;
 let dbError = '';
 
 try {
   const db = getDb(Astro.locals);
   dbConfigured = true;
-  const [u, p, r] = await Promise.all([
+  const [u, p, r, mrrRow] = await Promise.all([
     getUpcomingBookings(db),
     getPastBookings(db),
     db.prepare('SELECT * FROM realisations ORDER BY created_at DESC LIMIT 20').all<Realisation>(),
+    db.prepare(`SELECT COALESCE(SUM(amount_monthly),0) as mrr FROM client_contracts WHERE contract_type='recurring' AND status='active'`).first<{ mrr: number }>(),
   ]);
   upcoming = u;
   past = p;
   realisations = r.results ?? [];
+  mrr = mrrRow?.mrr ?? 0;
 } catch (e) {
   dbError = e instanceof Error ? e.message : String(e);
 }
@@ -73,17 +76,21 @@ const recentFive = realisations.slice(0, 5);
 
   <!-- Stats cards -->
   <div class="stats">
+    <div class="stat stat-violet">
+      <div class="stat-val">
+        <a href="/v9ex67b/contrats/" class="stat-link" aria-label="Voir les contrats MRR">
+          {mrr.toLocaleString('fr-FR')} €
+        </a>
+      </div>
+      <div class="stat-label">MRR récurrents</div>
+    </div>
     <div class="stat stat-cyan">
       <div class="stat-val">{upcomingConfirmed.length}</div>
       <div class="stat-label">RDV à venir</div>
     </div>
-    <div class="stat stat-violet">
-      <div class="stat-val">{realisations.length}</div>
-      <div class="stat-label">Total réalisations</div>
-    </div>
     <div class="stat stat-green">
       <div class="stat-val">{realisations.filter((r) => r.is_published).length}</div>
-      <div class="stat-label">Publiées</div>
+      <div class="stat-label">Réalisations publiées</div>
     </div>
     <div class="stat stat-amber">
       <div class="stat-val">{realisations.filter((r) => r.show_on_map && r.lat).length}</div>
