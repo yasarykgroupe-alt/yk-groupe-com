@@ -75,7 +75,7 @@ const pricing = [
             <span
               class="wy-metric-num"
               data-wy-target={r.metric}
-              data-wy-numeric={r.metric.replace(/[^0-9]/g, '') || '0'}
+              data-wy-numeric={/^\d+[\+%h]?$/.test(r.metric) ? r.metric.replace(/[^0-9]/g, '') : '0'}
               aria-label={`${r.metric} ${r.metricLabel}`}
             >
               {r.metric}

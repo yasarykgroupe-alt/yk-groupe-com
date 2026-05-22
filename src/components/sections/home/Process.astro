@@ -58,25 +58,23 @@ const steps = [
       </p>
     </div>
 
-    <!-- ── TIMELINE DESKTOP (SVG connector) ── -->
-    <div class="proc-connector" aria-hidden="true">
-      <svg class="proc-svg" viewBox="0 0 800 4" preserveAspectRatio="none">
-        <!-- Fond de ligne -->
-        <line x1="0" y1="2" x2="800" y2="2" stroke="var(--proc-line-bg)" stroke-width="1"/>
-        <!-- Ligne de progression (stroke-dashoffset animé au scroll) -->
-        <line
-          class="proc-progress-line"
-          x1="0" y1="2" x2="800" y2="2"
-          stroke="var(--yk-accent)"
-          stroke-width="2"
-          stroke-dasharray="800"
-          stroke-dashoffset="800"
-        />
-      </svg>
-    </div>
-
     <!-- ── STEPS ── -->
     <div class="proc-steps" role="list">
+
+      <!-- ── TIMELINE DESKTOP (SVG connector, absolute overlay) ── -->
+      <div class="proc-connector" aria-hidden="true">
+        <svg class="proc-svg" viewBox="0 0 800 4" preserveAspectRatio="none">
+          <line x1="0" y1="2" x2="800" y2="2" stroke="var(--proc-line-bg)" stroke-width="1"/>
+          <line
+            class="proc-progress-line"
+            x1="0" y1="2" x2="800" y2="2"
+            stroke="var(--yk-accent)"
+            stroke-width="2"
+            stroke-dasharray="800"
+            stroke-dashoffset="800"
+          />
+        </svg>
+      </div>
       {steps.map((step, i) => (
         <article class="proc-step" data-proc-step={i} role="listitem">
 
@@ -223,14 +221,20 @@ const steps = [
     margin: 0;
   }
 
-  /* ─── SVG connector (desktop only) ─── */
+  /* ─── SVG connector (desktop only, absolute inside proc-steps) ─── */
   .proc-connector {
     display: none;
-    padding-inline: calc(100% / 8); /* centers the line under step circles */
-    margin-bottom: -1rem;
   }
   @media (min-width: 1024px) {
-    .proc-connector { display: block; }
+    .proc-connector {
+      display: block;
+      position: absolute;
+      top: 26px; /* center of 52px circle */
+      left: 12.5%; /* center of first flex child (100% / 4 / 2) */
+      right: 12.5%; /* center of last flex child */
+      pointer-events: none;
+      z-index: 0;
+    }
   }
   .proc-svg {
     width: 100%;
@@ -246,6 +250,7 @@ const steps = [
     display: flex;
     flex-direction: column;
     gap: 0;
+    position: relative;
   }
   @media (min-width: 1024px) {
     .proc-steps {
@@ -262,6 +267,7 @@ const steps = [
     align-items: flex-start;
     flex: 1;
     position: relative;
+    z-index: 1;
 
     /* Reveal */
     opacity: 0;
