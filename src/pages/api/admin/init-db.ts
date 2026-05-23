@@ -154,12 +154,6 @@ const SCHEMA = [
     (45,'Cabinet Paris 8','Paris','Conseil',NULL,NULL,48.877,2.308,'#A78BFA',1,0),
     (46,'Restaurant du Vieux Port','Marseille','Restauration',NULL,NULL,43.296,5.381,'#FBBF24',1,0),
     (47,'Commerce Marseille Sud','Marseille','Commerce',NULL,NULL,43.302,5.374,'#F472B6',1,0)`,
-  `UPDATE realisations SET stat_main='Top 3', stat_sub='sur Google en 3 mois' WHERE id=1 AND stat_main IS NULL`,
-  `UPDATE realisations SET stat_main='+280%', stat_sub='de devis depuis la refonte' WHERE id=2 AND stat_main IS NULL`,
-  `UPDATE realisations SET stat_main='200+', stat_sub='avis positifs en ligne' WHERE id=3 AND stat_main IS NULL`,
-  `UPDATE realisations SET stat_main='×4', stat_sub='leads qualifiés en 6 mois' WHERE id=4 AND stat_main IS NULL`,
-  `UPDATE realisations SET stat_main='50+', stat_sub='commandes par mois' WHERE id=5 AND stat_main IS NULL`,
-  `UPDATE realisations SET stat_main='2 mois', stat_sub='calendrier complet' WHERE id=26 AND stat_main IS NULL`,
   `UPDATE realisations
    SET cover_image = REPLACE(cover_image, '/images/', 'https://pub-ea0b0db2b9ec4efda66f8d5962932176.r2.dev/site/')
    WHERE cover_image LIKE '/images/%'`,
@@ -326,15 +320,22 @@ const SCHEMA = [
     (18,'Tout du plan Pro',1),(18,'Campagnes payantes incluses',2),(18,'Partenariats influenceurs locaux',3),(18,'24 publications/mois',4),(18,'Shooting photo mensuel',5),(18,'Rapport analytique détaillé',6)`,
 ];
 
-// ALTER TABLE migrations — run individually after main batch (idempotent: ignore "duplicate column" errors)
+// ALTER TABLE migrations — run individually after main batch (idempotent: ignore errors)
 const MIGRATIONS = [
   `ALTER TABLE estimator_leads ADD COLUMN lead_source TEXT`,
   `ALTER TABLE estimator_leads ADD COLUMN referrer_url TEXT`,
   `ALTER TABLE estimator_leads ADD COLUMN utm_campaign TEXT`,
   `ALTER TABLE bookings ADD COLUMN lead_source TEXT`,
   `ALTER TABLE bookings ADD COLUMN referrer_url TEXT`,
+  // stat_main/stat_sub : ADD first, then seed — errors ignored if already exist
   `ALTER TABLE realisations ADD COLUMN stat_main TEXT`,
   `ALTER TABLE realisations ADD COLUMN stat_sub TEXT`,
+  `UPDATE realisations SET stat_main='Top 3', stat_sub='sur Google en 3 mois' WHERE id=1 AND stat_main IS NULL`,
+  `UPDATE realisations SET stat_main='+280%', stat_sub='de devis depuis la refonte' WHERE id=2 AND stat_main IS NULL`,
+  `UPDATE realisations SET stat_main='200+', stat_sub='avis positifs en ligne' WHERE id=3 AND stat_main IS NULL`,
+  `UPDATE realisations SET stat_main='×4', stat_sub='leads qualifiés en 6 mois' WHERE id=4 AND stat_main IS NULL`,
+  `UPDATE realisations SET stat_main='50+', stat_sub='commandes par mois' WHERE id=5 AND stat_main IS NULL`,
+  `UPDATE realisations SET stat_main='2 mois', stat_sub='calendrier complet' WHERE id=26 AND stat_main IS NULL`,
 ];
 
 export const POST: APIRoute = async ({ request, locals, cookies }) => {
