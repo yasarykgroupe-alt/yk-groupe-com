@@ -95,8 +95,6 @@ const SCHEMA = [
     is_published INTEGER NOT NULL DEFAULT 1,
     created_at   TEXT    NOT NULL DEFAULT (datetime('now'))
   )`,
-  `ALTER TABLE realisations ADD COLUMN IF NOT EXISTS stat_main TEXT`,
-  `ALTER TABLE realisations ADD COLUMN IF NOT EXISTS stat_sub TEXT`,
   `INSERT OR IGNORE INTO settings (key, value) VALUES
     ('slot_duration','30'),('advance_booking_days','60'),
     ('min_notice_hours','24'),('buffer_minutes','0')`,
@@ -335,6 +333,8 @@ const MIGRATIONS = [
   `ALTER TABLE estimator_leads ADD COLUMN utm_campaign TEXT`,
   `ALTER TABLE bookings ADD COLUMN lead_source TEXT`,
   `ALTER TABLE bookings ADD COLUMN referrer_url TEXT`,
+  `ALTER TABLE realisations ADD COLUMN stat_main TEXT`,
+  `ALTER TABLE realisations ADD COLUMN stat_sub TEXT`,
 ];
 
 export const POST: APIRoute = async ({ request, locals, cookies }) => {
