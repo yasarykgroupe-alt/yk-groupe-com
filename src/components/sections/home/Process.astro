@@ -61,20 +61,6 @@ const steps = [
     <!-- ── STEPS ── -->
     <div class="proc-steps" role="list">
 
-      <!-- ── TIMELINE DESKTOP (SVG connector, absolute overlay) ── -->
-      <div class="proc-connector" aria-hidden="true">
-        <svg class="proc-svg" viewBox="0 0 800 4" preserveAspectRatio="none">
-          <line x1="0" y1="2" x2="800" y2="2" stroke="var(--proc-line-bg)" stroke-width="1"/>
-          <line
-            class="proc-progress-line"
-            x1="0" y1="2" x2="800" y2="2"
-            stroke="var(--yk-accent)"
-            stroke-width="2"
-            stroke-dasharray="800"
-            stroke-dashoffset="800"
-          />
-        </svg>
-      </div>
       {steps.map((step, i) => (
         <article class="proc-step" data-proc-step={i} role="listitem">
 
@@ -219,30 +205,6 @@ const steps = [
     color: var(--yk-text-muted);
     max-width: 480px;
     margin: 0;
-  }
-
-  /* ─── SVG connector (desktop only, absolute inside proc-steps) ─── */
-  .proc-connector {
-    display: none;
-  }
-  @media (min-width: 1024px) {
-    .proc-connector {
-      display: block;
-      position: absolute;
-      top: 26px; /* center of 52px circle */
-      left: calc(12.5% - 0.75rem); /* center of first circle: (25% - 1.5rem) / 2 */
-      right: calc(12.5% - 0.75rem); /* center of last circle: symmetric */
-      pointer-events: none;
-      z-index: 0;
-    }
-  }
-  .proc-svg {
-    width: 100%;
-    height: 4px;
-    overflow: visible;
-  }
-  .proc-progress-line {
-    transition: stroke-dashoffset 1.2s cubic-bezier(0.25, 1, 0.5, 1);
   }
 
   /* ─── Steps container ─── */
@@ -486,7 +448,6 @@ const steps = [
       transition: none !important;
     }
     .proc-card::before { animation: none !important; }
-    .proc-progress-line { transition: none !important; stroke-dashoffset: 0 !important; }
   }
 </style>
 
@@ -497,13 +458,11 @@ const steps = [
     const header   = document.querySelector('[data-proc-reveal="header"]');
     const steps    = document.querySelectorAll<HTMLElement>('[data-proc-step]');
     const cta      = document.querySelector('[data-proc-reveal="cta"]');
-    const progLine = document.querySelector<SVGLineElement>('.proc-progress-line');
 
     if (reduced) {
       header?.classList.add('is-visible');
       steps.forEach((s) => s.classList.add('is-visible'));
       cta?.classList.add('is-visible');
-      if (progLine) progLine.style.strokeDashoffset = '0';
       return;
     }
 
@@ -517,11 +476,6 @@ const steps = [
           if (idx >= 0) {
             setTimeout(() => {
               el.classList.add('is-visible');
-              /* Animate SVG progress line to reach this step */
-              if (progLine) {
-                const fraction = (idx + 1) / steps.length;
-                progLine.style.strokeDashoffset = String(800 * (1 - fraction));
-              }
             }, idx * 130);
           } else {
             el.classList.add('is-visible');
