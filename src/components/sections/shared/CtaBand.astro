@@ -1,4 +1,6 @@
 ---
+import SectionCorners from '@components/ui/SectionCorners.astro';
+
 interface Props {
   title?: string;
   ctaLabel?: string;
@@ -28,10 +30,22 @@ const {
       class="yk-cta-band relative overflow-hidden rounded-2xl px-5 py-10 sm:px-8 sm:py-12 md:px-16 md:py-20 lg:px-20"
       style="background: linear-gradient(135deg, #07080D 0%, #0D1019 40%, #0A0F1E 70%, #07080D 100%);"
     >
-      <!-- ░ Un seul glow — accent bleu, position gauche, sobre -->
-      <span class="pointer-events-none absolute -left-16 top-1/2 -translate-y-1/2 h-64 w-64 rounded-full"
+      <!-- ░ Grille de fond très subtile -->
+      <div class="pointer-events-none absolute inset-0 rounded-2xl" style="background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:44px 44px;" aria-hidden="true"></div>
+      <!-- ░ Glow cyan gauche — animé breathe -->
+      <span class="pointer-events-none absolute -left-20 top-1/2 -translate-y-1/2 h-80 w-80 rounded-full"
         aria-hidden="true"
-        style="background:radial-gradient(circle,rgba(0,71,255,0.18) 0%,transparent 65%);filter:blur(48px);"></span>
+        style="background:radial-gradient(circle,rgba(0,224,255,0.22) 0%,transparent 70%);filter:blur(8px);animation:breathe 4s ease-in-out infinite;"></span>
+      <!-- ░ Glow violet droite — animé décalé -->
+      <span class="pointer-events-none absolute -right-20 top-1/2 -translate-y-1/2 h-80 w-80 rounded-full"
+        aria-hidden="true"
+        style="background:radial-gradient(circle,rgba(167,139,250,0.18) 0%,transparent 70%);filter:blur(8px);animation:breathe 4s ease-in-out 2s infinite;"></span>
+      <!-- ░ Aurora blob center-top — yk-aurora animation -->
+      <span class="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 h-72 w-72 rounded-full yk-aurora"
+        aria-hidden="true"
+        style="background:radial-gradient(circle,rgba(0,224,255,0.10) 0%,rgba(167,139,250,0.08) 50%,transparent 70%);filter:blur(24px);"></span>
+      <!-- ░ Coins décoratifs viseur (blancs sur fond sombre) -->
+      <SectionCorners opacity={15} size={22} />
       <!-- ░ YkMark géant — élément décoratif background, opacity ultra-basse -->
       <img
         src="/images/logo-yk-groupe-white.svg"

@@ -46,7 +46,7 @@ const currentPath = Astro.url.pathname;
 
 <header
   id="site-header"
-  class="sticky top-0 z-50 hdr"
+  class="sticky top-0 z-50 border-b border-gray-100 bg-white transition-shadow duration-300"
   role="banner"
 >
   <div class="yk-container flex h-[68px] items-center gap-3">
@@ -182,7 +182,7 @@ const currentPath = Astro.url.pathname;
     <!-- ── CTA desktop ── -->
     <a
       href="/contact/"
-      class="hdr-cta hidden flex-shrink-0 yk-btn-primary lg:flex !rounded-xl !px-4 !py-2 !text-[13px] !font-semibold"
+      class="hidden flex-shrink-0 yk-btn-primary lg:flex !rounded-xl !px-4 !py-2 !text-[13px] !font-semibold"
     >
       Contactez-nous
     </a>
@@ -191,7 +191,7 @@ const currentPath = Astro.url.pathname;
     <button
       id="menu-btn"
       type="button"
-      class="hdr-menu-btn ml-auto rounded-xl p-2.5 text-yk-text-muted transition-colors hover:bg-yk-surface-2 hover:text-yk-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent min-h-[44px] min-w-[44px] flex items-center justify-center lg:hidden"
+      class="ml-auto rounded-xl p-2.5 text-yk-text-muted transition-colors hover:bg-yk-surface-2 hover:text-yk-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent min-h-[44px] min-w-[44px] flex items-center justify-center lg:hidden"
       aria-label="Ouvrir le menu"
       aria-expanded="false"
       aria-controls="mobile-menu"
@@ -299,53 +299,6 @@ const currentPath = Astro.url.pathname;
     </div>
   </nav>
 </header>
-
-<style>
-  /* Base header — transition fluide entre états */
-  .hdr {
-    background: #ffffff;
-    border-bottom: 1px solid #E5E7EE;
-    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  }
-  /* Sur homepage : fond transparent au-dessus du hero sombre */
-  .hdr--transparent {
-    background: transparent !important;
-    border-color: transparent !important;
-    box-shadow: none !important;
-  }
-  /* Après scroll : blanc + blur discret */
-  .hdr--solid {
-    background: rgba(255, 255, 255, 0.96) !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-color: rgba(229, 231, 238, 0.8) !important;
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06) !important;
-  }
-  /* Logo blanc quand header transparent (dark hero) */
-  .hdr--transparent img[src*="black"] {
-    filter: invert(1);
-  }
-  /* Texte nav blanc en mode transparent */
-  .hdr--transparent .hdr-nav-link {
-    color: rgba(255, 255, 255, 0.80) !important;
-  }
-  .hdr--transparent .hdr-nav-link:hover {
-    color: #ffffff !important;
-    background: rgba(255, 255, 255, 0.08) !important;
-  }
-  .hdr--transparent .hdr-cta {
-    background: rgba(255, 255, 255, 0.12) !important;
-    color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.25) !important;
-    box-shadow: none !important;
-  }
-  .hdr--transparent .hdr-cta:hover {
-    background: rgba(255, 255, 255, 0.20) !important;
-  }
-  .hdr--transparent .hdr-menu-btn {
-    color: rgba(255, 255, 255, 0.85) !important;
-  }
-</style>
 
 <script>
   /* ── Menu mobile principal ── */
@@ -506,27 +459,22 @@ const currentPath = Astro.url.pathname;
   /* ── Ombre + backdrop-blur au scroll ── */
   const header = document.getElementById('site-header');
   if (header) {
-    /* Détecte si la page a un hero sombre (homepage) pour démarrer en transparent */
-    const hasDarkHero = !!document.querySelector('.hero');
-    if (hasDarkHero) header.classList.add('hdr--transparent');
-
-    let _tick = false;
+    let _headerScrollTick = false;
     const onScroll = () => {
-      if (_tick) return;
-      _tick = true;
+      if (_headerScrollTick) return;
+      _headerScrollTick = true;
       requestAnimationFrame(() => {
-        if (window.scrollY > 60) {
-          header.classList.remove('hdr--transparent');
-          header.classList.add('hdr--solid');
-        } else if (hasDarkHero) {
-          header.classList.add('hdr--transparent');
-          header.classList.remove('hdr--solid');
+        if (window.scrollY > 8) {
+          header.classList.add('shadow-[0_2px_16px_rgba(0,0,0,0.08)]', 'backdrop-blur-sm', 'bg-white/95');
+          header.classList.remove('bg-white');
+        } else {
+          header.classList.remove('shadow-[0_2px_16px_rgba(0,0,0,0.08)]', 'backdrop-blur-sm', 'bg-white/95');
+          header.classList.add('bg-white');
         }
-        _tick = false;
+        _headerScrollTick = false;
       });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
   }
 
   /* ── Fermer au clic extérieur ── */

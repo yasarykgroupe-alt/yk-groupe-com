@@ -57,11 +57,6 @@
 
   --yk-orb-opacity: 0.07;
 
-  /* Ton chaud — ivoire sable, contraste avec le gris-bleu dominant */
-  --yk-warm:        #F8F4EF;
-  --yk-warm-2:      #F2EBE0;
-  --yk-warm-border: rgba(180, 140, 90, 0.18);
-
   /* Catégories blog — couleurs assombries pour ratio ≥ 4.5:1 sur fond clair (Électrique) */
   --yk-cat-creation:    #1D4ED8; /* bleu — Création web   */
   --yk-cat-seo:         #0E7C5C; /* vert — SEO            */
@@ -451,32 +446,25 @@
    UTILITAIRES VISUELS
    ══════════════════════════════════════════════════════════ */
 
-/* Texte accent — italique bleu électrique */
+/* Texte accent italique — DA cohérente avec les sections homepage */
 .yk-gradient-text {
   font-style: italic;
   color: var(--yk-accent);
+  -webkit-text-fill-color: var(--yk-accent);
+  background: none;
+  background-clip: unset;
+  -webkit-background-clip: unset;
 }
 
-/* Numéro monumental décoratif — chiffre en fond, opacité basse */
-.yk-deco-num {
-  font-size: clamp(6rem, 12vw, 12rem);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  color: var(--yk-accent);
-  opacity: 0.04;
-  pointer-events: none;
-  user-select: none;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Lueur accent sur la bordure au hover — subtile, pas de translateY systématique */
+/* Lueur accent sur la bordure au hover — pour les cartes de grille */
 .yk-card-glow {
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 .yk-card-glow:hover {
-  border-color: color-mix(in srgb, var(--yk-accent) 30%, transparent) !important;
-  box-shadow: 0 4px 20px color-mix(in srgb, var(--yk-accent) 8%, transparent);
+  border-color: color-mix(in srgb, var(--yk-accent) 40%, transparent) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--yk-accent) 20%, transparent),
+              0 8px 24px color-mix(in srgb, var(--yk-accent) 10%, transparent);
+  transform: translateY(-3px);
 }
 
 /* Badge de confiance (trust strip) */

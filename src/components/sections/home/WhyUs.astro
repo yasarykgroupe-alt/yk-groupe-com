@@ -32,6 +32,10 @@ const pricing = [
 
 <section class="wy" aria-labelledby="wy-heading">
 
+  <!-- shimmer borders top/bottom -->
+  <div class="wy-shimmer-top" aria-hidden="true"></div>
+  <div class="wy-shimmer-bottom" aria-hidden="true"></div>
+
   <div class="wy-wrap">
 
     <!-- ── HEADER ── -->
@@ -111,12 +115,34 @@ const pricing = [
 </section>
 
 <style>
-  /* ─── Section shell — fond ivoire chaud, pas de gris-bleu ─── */
+  /* ─── Section shell ─── */
   .wy {
     position: relative;
-    background: var(--yk-warm, #F8F4EF);
+    background: var(--yk-surface);
     padding-block: clamp(4rem, 8vw, 7rem);
     overflow: hidden;
+  }
+
+  /* Shimmer borders */
+  .wy-shimmer-top,
+  .wy-shimmer-bottom {
+    pointer-events: none;
+    position: absolute;
+    inset-inline: 0;
+    height: 1px;
+  }
+  .wy-shimmer-top  { top: 0; }
+  .wy-shimmer-bottom { bottom: 0; }
+  .wy-shimmer-top,
+  .wy-shimmer-bottom {
+    background: linear-gradient(
+      to right,
+      transparent,
+      color-mix(in srgb, var(--yk-accent) 18%, transparent) 35%,
+      color-mix(in srgb, var(--yk-accent) 28%, transparent) 50%,
+      color-mix(in srgb, var(--yk-accent) 18%, transparent) 65%,
+      transparent
+    );
   }
 
   /* ─── Container ─── */
@@ -170,75 +196,108 @@ const pricing = [
     color: var(--yk-accent);
   }
 
-  /* ─── Grid — séparateurs verticaux style tableau éditorial ─── */
+  /* ─── Grid ─── */
   .wy-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0;
-    border-top: 1px solid rgba(180, 140, 90, 0.25);
-    border-bottom: 1px solid rgba(180, 140, 90, 0.25);
+    gap: 2rem;
   }
   @media (min-width: 768px) {
-    .wy-grid {
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid rgba(180, 140, 90, 0.25);
-    }
-    .wy-card + .wy-card {
-      border-left: 1px solid rgba(180, 140, 90, 0.20);
-    }
+    .wy-grid { grid-template-columns: repeat(3, 1fr); }
   }
 
-  /* ─── Card — style données, pas "feature card" ─── */
+  /* ─── Card ─── */
   .wy-card {
     position: relative;
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    padding: 2rem 2rem 2rem 1.75rem;
-    border-radius: 0;
-    border: none;
-    border-left: 2px solid transparent;
-    background: transparent;
+    padding: 1.75rem;
+    border-radius: 1.25rem;
+    border: 1px solid var(--yk-border);
+    background: var(--yk-surface-2);
     overflow: hidden;
-    transition: border-color 0.25s ease;
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
 
     /* Reveal initial state */
     opacity: 0;
-    transform: translateX(-16px);
+    transform: translateY(26px);
   }
   .wy-card.is-visible {
     opacity: 1;
     transform: none;
   }
+
+  /* Shimmer ::before — identique svc-card */
+  .wy-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--yk-accent) 30%,
+      rgba(167, 139, 250, 0.8) 60%,
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+  }
+  .wy-card:hover::before {
+    opacity: 1;
+    animation: wy-shimmer 1.6s linear infinite;
+  }
+  @keyframes wy-shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
   .wy-card:hover {
-    border-left-color: var(--yk-accent);
-  }
-  /* Séparateur entre cartes */
-  .wy-card + .wy-card {
-    border-top: 1px solid rgba(180, 140, 90, 0.20);
-  }
-  @media (min-width: 768px) {
-    .wy-card + .wy-card { border-top: none; }
-    .wy-card:hover { border-left-color: var(--yk-accent); }
+    border-color: rgba(0, 71, 255, 0.35);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 48px rgba(0, 71, 255, 0.10), 0 4px 16px rgba(0, 0, 0, 0.06);
   }
 
-  /* Supprimé : shimmer bar et accent bar bottom */
-  .wy-card-bar { display: none; }
+  /* Accent bar bottom */
+  .wy-card-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--yk-accent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 0 0 1.25rem 1.25rem;
+  }
+  .wy-card:hover .wy-card-bar { opacity: 0.5; }
 
-  /* ─── Icon — petit, en accent, pas de fond coloré ─── */
+  /* ─── Icon ─── */
   .wy-icon-wrap {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
+    border-radius: 0.875rem;
+    background: color-mix(in srgb, var(--yk-accent) 10%, transparent);
     flex-shrink: 0;
+    transition: background 0.3s ease;
+  }
+  .wy-card:hover .wy-icon-wrap {
+    background: color-mix(in srgb, var(--yk-accent) 18%, transparent);
   }
   .wy-icon {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     color: var(--yk-accent);
-    opacity: 0.7;
   }
   /* Draw-on animation — triggered by .is-drawing class added in JS */
   .wy-icon-path {
@@ -250,26 +309,25 @@ const pricing = [
     stroke-dashoffset: 0;
   }
 
-  /* ─── Metric — chiffre monumental ─── */
+  /* ─── Metric counter ─── */
   .wy-metric {
     display: flex;
     flex-direction: column;
     gap: 0.125rem;
   }
   .wy-metric-num {
-    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
     font-weight: 900;
     line-height: 1;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.04em;
     color: var(--yk-accent);
     font-variant-numeric: tabular-nums;
   }
   .wy-metric-label {
     font-size: 0.75rem;
-    font-weight: 400;
+    font-weight: 500;
     color: var(--yk-text-dim);
     letter-spacing: 0.02em;
-    font-style: italic;
   }
 
   /* ─── Card text ─── */
