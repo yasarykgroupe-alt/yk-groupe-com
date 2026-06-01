@@ -37,9 +37,6 @@ const steps = [
 
 <section class="proc" aria-labelledby="proc-heading">
 
-  <!-- shimmer top -->
-  <div class="proc-shimmer-top" aria-hidden="true"></div>
-
   <div class="proc-wrap">
 
     <!-- ── HEADER ── -->
@@ -119,32 +116,9 @@ const steps = [
     overflow: hidden;
   }
 
-  /* Dot-grid background */
-  .proc::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle, color-mix(in srgb, var(--yk-accent) 15%, transparent) 1px, transparent 1px);
-    background-size: 28px 28px;
-    opacity: 0.04;
-    pointer-events: none;
-  }
-
-  /* Shimmer top */
-  .proc-shimmer-top {
-    pointer-events: none;
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    height: 1px;
-    background: linear-gradient(
-      to right,
-      transparent,
-      color-mix(in srgb, var(--yk-accent) 20%, transparent) 35%,
-      color-mix(in srgb, var(--yk-accent) 32%, transparent) 50%,
-      color-mix(in srgb, var(--yk-accent) 20%, transparent) 65%,
-      transparent
-    );
+  /* Fond ivoire chaud — contraste avec les sections grises */
+  .proc {
+    background: var(--yk-warm, #F8F4EF);
   }
 
   /* ─── Container ─── */
@@ -241,45 +215,42 @@ const steps = [
     transform: none;
   }
 
-  /* ─── Number circle ─── */
+  /* ─── Number circle — plus grand, plus impactant ─── */
   .proc-num-wrap {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 52px;
-    height: 52px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
-    border: 2px solid color-mix(in srgb, var(--yk-accent) 28%, transparent);
-    background: color-mix(in srgb, var(--yk-accent) 6%, var(--yk-surface));
-    margin-bottom: 1.25rem;
-    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    border: 1.5px solid color-mix(in srgb, var(--yk-accent) 25%, rgba(180,140,90,0.3));
+    background: var(--yk-surface);
+    margin-bottom: 1.5rem;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
     flex-shrink: 0;
-
-    /* Mobile: inline with card */
   }
   @media (max-width: 1023px) {
     .proc-num-wrap {
       position: absolute;
       left: -1px;
       top: 0;
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       margin-bottom: 0;
     }
   }
 
   .proc-num {
-    font-size: 1rem;
+    font-size: 1.125rem;
     font-weight: 900;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     color: var(--yk-accent);
     line-height: 1;
   }
 
   .proc-step:hover .proc-num-wrap {
-    background: color-mix(in srgb, var(--yk-accent) 14%, var(--yk-surface));
-    border-color: color-mix(in srgb, var(--yk-accent) 55%, transparent);
-    transform: scale(1.06);
+    border-color: var(--yk-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--yk-accent) 10%, transparent);
   }
 
   /* ─── Card ─── */
