@@ -454,14 +454,18 @@ const SERVICES = [
     switchTab('rdv');
   });
 
-  // Activer l'onglet RDV depuis l'URL : #rdv, #booking, ou ?intent=visio
-  // (liens Hero / CTA / Google Ads). Ouvre l'onglet RDV + scroll vers la section.
+  // Activer un onglet depuis l'URL :
+  //   #rdv / #booking / ?intent=visio  → onglet Rendez-vous (liens Hero / CTA / Ads)
+  //   #formulaire                      → onglet Envoyer un message (devis)
+  // Dans les deux cas : bascule l'onglet + scroll vers la section.
+  const initialHash = window.location.hash;
+  const wantsForm = initialHash === '#formulaire';
   const wantsRdv =
-    window.location.hash === '#rdv' ||
-    window.location.hash === '#booking' ||
+    initialHash === '#rdv' ||
+    initialHash === '#booking' ||
     new URLSearchParams(window.location.search).get('intent') === 'visio';
-  if (wantsRdv) {
-    switchTab('rdv');
+  if (wantsForm || wantsRdv) {
+    switchTab(wantsForm ? 'message' : 'rdv');
     document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
