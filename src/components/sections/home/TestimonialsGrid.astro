@@ -71,7 +71,15 @@ const staticTestimonials = REVIEWS;
       </a>
     </div>
 
-    <div class="relative">
+    <!-- Widget Trustindex — avis Google en direct. Le widget se rend à
+         l'emplacement du loader ci-dessous. La grille statique sert de fallback
+         et se masque automatiquement dès que Trustindex a injecté ses avis
+         (évite une section vide si le CDN Trustindex est indisponible). -->
+    <div data-ti-widget class="mb-8">
+      <script is:inline defer async src="https://cdn.trustindex.io/loader.js?944cc55707a78395e906a78d603"></script>
+    </div>
+
+    <div class="relative" data-ti-fallback>
       <div class="pointer-events-none absolute left-1/2 top-0 h-64 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20"
         style="background:radial-gradient(circle,rgba(var(--yk-accent-rgb),.18) 0%,transparent 70%);filter:blur(48px);"
         aria-hidden="true"></div>
@@ -140,6 +148,32 @@ const staticTestimonials = REVIEWS;
     </div>
   </div>
 </section>
+
+<script>
+  // Progressive enhancement : masque la grille statique de secours dès que le
+  // widget Trustindex a rendu ses avis. Si Trustindex échoue (CDN down, compte
+  // expiré), la grille statique reste visible — jamais de section vide.
+  (() => {
+    const wrap = document.querySelector<HTMLElement>('[data-ti-widget]');
+    const fallback = document.querySelector<HTMLElement>('[data-ti-fallback]');
+    if (!wrap || !fallback) return;
+    const hasWidget = () =>
+      Array.from(wrap.children).some(
+        (el) => el.tagName !== 'SCRIPT' && (el as HTMLElement).offsetHeight > 0
+      );
+    const tryHide = () => {
+      if (hasWidget()) {
+        fallback.style.display = 'none';
+        obs.disconnect();
+      }
+    };
+    const obs = new MutationObserver(tryHide);
+    obs.observe(wrap, { childList: true, subtree: true });
+    // Filet de sécurité : si Trustindex n'a rien rendu après 5 s, la grille
+    // statique reste affichée.
+    setTimeout(tryHide, 5000);
+  })();
+</script>
 
 <style>
   /* DA eyebrow — identique svc-eyebrow / pf-eyebrow */
