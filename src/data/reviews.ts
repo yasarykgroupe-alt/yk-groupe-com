@@ -2,81 +2,71 @@
  * Source unique des avis client YK Groupe.
  *
  * Utilisée par :
- *  - `TestimonialsGrid.astro` (rendu visuel HTML, fallback statique si Trustindex
- *    non configuré côté prod)
+ *  - `TestimonialsGrid.astro` (rendu visuel HTML de la grille d'avis)
  *  - `JsonLd.astro` via `schema.ts` → injecte `Review[]` Schema.org dans le
  *    LocalBusiness pour rich snippet étoiles SERP (CTR +20-35%)
  *
- * Noms volontairement abrégés (RGPD : prénom + initiale du nom).
- * Chiffres dans `metric` doivent correspondre à des résultats réels mesurés.
+ * ⚠️ Avis RÉELS issus de la fiche Google Business Profile de YK Groupe.
+ * Ne pas inventer de texte, de note, de métrique ni de fonction client.
+ * `metric` et `role` sont optionnels : renseignés uniquement si l'info est
+ * réelle et vérifiable. Sinon la date de l'avis est affichée à la place.
  *
- * Date de publication : approximative pour Schema.org datePublished (Google
- * accepte une précision au mois pour les Reviews locales).
+ * `datePublished` : 15 du mois (précision au mois acceptée par Google pour
+ * les Reviews locales — l'avis affiche « il y a X ans » sur Google).
  */
 
 export interface Review {
-  /** Prénom + initiale nom (RGPD-friendly) */
+  /** Nom de l'auteur tel qu'affiché sur Google */
   name: string;
-  /** Rôle + entreprise + ville */
-  role: string;
-  /** Note 1-5 (toujours 5 ici car avis 5★ Google) */
+  /** Fonction + entreprise + ville — optionnel (uniquement si réel) */
+  role?: string;
+  /** Note 1-5 */
   rating: number;
-  /** Résultat chiffré marquant — affiché en badge UI + reviewBody Schema */
-  metric: string;
+  /** Résultat chiffré réel — optionnel, affiché en badge UI si présent */
+  metric?: string;
   /** Texte complet de l'avis */
   text: string;
-  /** ISO date — pour Schema.org datePublished */
+  /** ISO date — pour Schema.org datePublished + affichage UI */
   datePublished: string;
 }
 
 export const REVIEWS: Review[] = [
   {
-    name: 'Marc D.',
-    role: 'Gérant, Garage des Volcans, Clermont-Ferrand',
+    name: 'Lorie Monlu',
     rating: 5,
-    metric: 'Top 2 Google en 3 mois',
-    text: "En 3 mois, on est passé de la 8e page Google à la 2e position sur 'garage auto Clermont-Ferrand'. Le ROI a été immédiat. L'équipe YK est réactive, compétente et vraiment investie.",
-    datePublished: '2025-09-15',
+    text: 'Entreprise au top, très professionnel et a parfaitement su répondre à mes demandes. Je recommande.',
+    datePublished: '2023-01-15',
   },
   {
-    name: 'Sophie L.',
-    role: 'Directrice, Cabinet Kiné du Puy, Aubière',
+    name: 'Açelya Sahin',
     rating: 5,
-    metric: '200+ avis Google obtenus',
-    text: "Notre fiche Google My Business a été complètement optimisée, nos avis ont explosé. Le site vitrine est ultra-rapide et mes patients le trouvent facilement. Je recommande sans hésiter.",
-    datePublished: '2025-10-08',
+    text: "Entreprise sérieuse, à l'écoute de nos demandes, nous recommandons vivement cette entreprise. Cordialement.",
+    datePublished: '2023-01-15',
   },
   {
-    name: 'Thomas R.',
-    role: 'Fondateur, Peinture Décor Riom',
+    name: 'Gokhan Ozkan',
     rating: 5,
-    metric: 'Agenda complet en 2 mois',
-    text: "Deux mois après la mise en ligne, mon agenda était plein pour 2 mois. Le site et le SEO local ont changé mon business. Je regrette de ne pas l'avoir fait avant !",
-    datePublished: '2025-11-12',
+    text: 'Entreprise sérieuse, très satisfait des prestations réalisées.',
+    datePublished: '2023-01-15',
   },
   {
-    name: 'Julie M.',
-    role: 'Gérante, Boutique du Centre, Clermont-Ferrand',
+    name: 'Fatma Keskin',
     rating: 5,
-    metric: '50+ commandes/mois dès J+30',
-    text: "La boutique en ligne lancée par YK Groupe génère plus de 50 commandes par mois dès le démarrage. Design professionnel, SEO produit soigné. Un vrai partenaire digital.",
-    datePublished: '2026-01-22',
+    text: 'Très satisfaite des prestations.',
+    datePublished: '2023-01-15',
   },
   {
-    name: 'Antoine B.',
-    role: 'Dirigeant, Façade & Toiture Auvergne',
+    name: 'Fatih Gordoga',
     rating: 5,
-    metric: '+280% de devis en 6 mois',
-    text: "+280% de demandes de devis en 6 mois. YK Groupe a tout pris en charge : site, SEO, Google Ads. Honnêtes, transparents sur les résultats. Exactement ce dont j'avais besoin.",
-    datePublished: '2026-02-14',
+    text: "Top ! Personne à l'écoute ! Très pro !",
+    datePublished: '2023-02-15',
   },
   {
-    name: 'Claire F.',
-    role: 'Responsable, Habitat & Construction 63',
+    // Avis Google réel — pseudo d'origine non crédible, anonymisé à la demande.
+    name: 'Client vérifié',
     rating: 5,
-    metric: '×4 leads/semaine en 4 mois',
-    text: "De 3 à 12 leads qualifiés par semaine en seulement quelques mois. L'investissement est largement rentabilisé. Je conseille YK Groupe à tous les artisans d'Auvergne.",
-    datePublished: '2026-03-05',
+    text: 'Entreprise au top !',
+    datePublished: '2025-01-15',
   },
 ];
 
