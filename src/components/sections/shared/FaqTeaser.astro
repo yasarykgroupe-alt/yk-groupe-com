@@ -29,31 +29,20 @@ const faqs = [
 ];
 ---
 
-<section class="relative overflow-hidden bg-yk-surface py-24 lg:py-32" aria-labelledby="faq-heading">
-  <!-- Ambient orb décoratif centré -->
-  <div
-    class="pointer-events-none absolute left-1/2 top-0 h-96 w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-    style="background:radial-gradient(circle,rgba(var(--yk-accent-rgb),.13) 0%,transparent 70%);filter:blur(80px);"
-    aria-hidden="true"
-  ></div>
-  <!-- Ligne shimmer top -->
-  <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+<section class="relative overflow-hidden bg-yk-bg py-24 lg:py-32" aria-labelledby="faq-heading">
+  <!-- Séparateur de section simple -->
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-yk-border" aria-hidden="true"></div>
 
   <div class="yk-container relative z-10">
     <div class="mx-auto max-w-3xl">
       <div class="text-center" data-reveal>
-        <p class="fq-eyebrow fq-eyebrow--center">
-          <span class="fq-eyebrow-rule" aria-hidden="true"></span>
-          QUESTIONS FRÉQUENTES
-          <span class="fq-eyebrow-rule" aria-hidden="true"></span>
-        </p>
         <h2
           id="faq-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
-          style="font-weight:800;letter-spacing:-0.02em;"
+          class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl"
+          style="font-weight:300;letter-spacing:-0.02em;"
         >
           Les questions qu'on nous pose<br />
-          <em style="font-style:italic;color:var(--yk-accent);">le plus souvent</em>
+          <span class="yk-h2-strong">le plus souvent</span>
         </h2>
         <div class="mt-5 flex flex-wrap justify-center gap-2">
           <span class="inline-flex items-center gap-1.5 rounded-full border border-yk-border px-3 py-1 text-xs font-medium text-yk-text-muted">

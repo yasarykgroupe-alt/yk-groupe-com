@@ -248,7 +248,8 @@ const plans = FALLBACK_PLANS[service] ?? [];
       <p class="yk-section-label mb-4">Nos tarifs</p>
       <h2
         id={`${id}-heading`}
-        class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+        class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl"
+        style="font-weight:300;letter-spacing:-0.02em;"
         set:html={heading}
       />
       {subheading && (
@@ -279,7 +280,7 @@ const plans = FALLBACK_PLANS[service] ?? [];
         return (
           <div
             class:list={[
-              'relative flex flex-col rounded-2xl border p-8 transition-transform duration-300 hover:-translate-y-1',
+              'relative flex flex-col rounded-2xl border p-8 transition-all duration-300 hover:shadow-lg',
               plan.highlight
                 ? 'border-yk-accent/40 bg-gradient-to-b from-yk-surface-2 to-yk-surface shadow-[0_0_0_1px_rgba(var(--yk-accent-rgb),.25),0_8px_40px_rgba(var(--yk-accent-rgb),.12)]'
                 : 'border-yk-border bg-yk-surface-2 hover:border-yk-border-2',

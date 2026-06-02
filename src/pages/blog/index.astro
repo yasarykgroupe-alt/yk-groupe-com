@@ -53,7 +53,7 @@ const frontmatter: SeoFrontmatter = {
       <div class="grid items-center gap-8 lg:grid-cols-[1fr_auto] lg:gap-16">
         <div>
           <p class="yk-section-label mb-4">Notre blog</p>
-          <h1 id="blog-title" class="text-3xl font-extrabold leading-[1.1] tracking-tight text-yk-text md:text-5xl lg:text-[52px]">
+          <h1 id="blog-title" class="text-3xl leading-[1.1] tracking-tight text-yk-text md:text-5xl lg:text-[52px]" style="font-weight:300;letter-spacing:-0.02em;">
             Conseils & ressources pour<br />
             <span class="yk-gradient-text">votre présence en ligne</span>
           </h1>
@@ -206,7 +206,7 @@ const frontmatter: SeoFrontmatter = {
             <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list" id="articles-grid">
               {rest.map((article) => (
                 <li data-reveal data-cat={article.category_slug ?? ''}>
-                  <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface transition-all duration-200 hover:border-yk-accent/40 hover:-translate-y-1 hover:shadow-lg">
+                  <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface transition-all duration-200 hover:border-yk-accent/40 hover:shadow-lg">
                     <!-- Image -->
                     <div class="relative overflow-hidden">
                       {article.featured_image_url ? (
@@ -278,7 +278,7 @@ const frontmatter: SeoFrontmatter = {
   <!-- ── CTA ── -->
   <section class="border-t border-yk-border bg-yk-surface-3 py-12" aria-labelledby="cta-blog-title">
     <div class="yk-container text-center">
-      <h2 id="cta-blog-title" class="mb-2 text-2xl font-extrabold text-yk-text">Vous avez un projet web à Clermont-Ferrand&nbsp;?</h2>
+      <h2 id="cta-blog-title" class="mb-2 text-2xl text-yk-text" style="font-weight:300;letter-spacing:-0.02em;">Vous avez un projet web à Clermont-Ferrand&nbsp;?</h2>
       <p class="mb-6 text-yk-text-muted">Contactez YK Groupe pour un devis gratuit sous 24h.</p>
       <a href="/contact/" class="yk-btn-primary inline-flex !rounded-xl !px-6 !py-3 !text-sm">Demander un devis gratuit →</a>
     </div>

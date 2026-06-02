@@ -1,7 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import type { SeoFrontmatter } from '@lib/seo';
-import SectionCorners from '@components/ui/SectionCorners.astro';
 
 interface Props {
   frontmatter: SeoFrontmatter;
@@ -24,28 +23,10 @@ const trust = trustItems ?? defaultTrust;
 
 <BaseLayout {frontmatter}>
   <section class="relative overflow-hidden border-b border-yk-border bg-yk-bg pb-12 pt-8 sm:pb-14 sm:pt-10 md:pb-16 md:pt-12 lg:pb-20 lg:pt-14" aria-labelledby="page-title">
-    <!-- ░ Shimmer top -->
+    <!-- ░ Shimmer top — séparateur avec le header -->
     <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
-    <!-- ░ Shimmer bottom -->
-    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-px" style="background: linear-gradient(to right, transparent, color-mix(in srgb, var(--yk-accent) 14%, transparent) 40%, color-mix(in srgb, var(--yk-accent) 20%, transparent) 50%, color-mix(in srgb, var(--yk-accent) 14%, transparent) 60%, transparent);" aria-hidden="true"></div>
-    <!-- ░ Dot-grid -->
-    <div class="pointer-events-none absolute inset-0 yk-dot-grid opacity-[0.30]" aria-hidden="true"></div>
-    <!-- ░ Orb accent top-right -->
-    <div class="pointer-events-none absolute -top-28 -right-20 h-96 w-96 rounded-full hidden md:block" style="background:radial-gradient(circle,rgba(var(--yk-accent-rgb),0.11) 0%,transparent 70%);filter:blur(56px);" aria-hidden="true"></div>
-    <!-- ░ Orb violet bottom-left -->
-    <div class="pointer-events-none absolute -bottom-20 -left-16 h-72 w-72 rounded-full" style="background:radial-gradient(circle,rgba(167,139,250,0.07) 0%,transparent 70%);filter:blur(52px);" aria-hidden="true"></div>
-    <!-- ░ Particules (desktop) -->
-    <div class="pointer-events-none absolute right-[12%] top-[20%] hidden lg:block yk-particle-a" aria-hidden="true">
-      <div class="h-2 w-2 rotate-45" style="background:rgba(var(--yk-accent-rgb),0.25);"></div>
-    </div>
-    <div class="pointer-events-none absolute left-[8%] bottom-[25%] hidden lg:block yk-particle-b" aria-hidden="true">
-      <div class="h-1.5 w-1.5 rotate-45" style="background:rgba(var(--yk-accent-rgb),0.18);"></div>
-    </div>
-    <div class="pointer-events-none absolute right-[30%] bottom-[15%] hidden lg:block yk-particle-c" aria-hidden="true">
-      <div class="h-1 w-1 rotate-45" style="background:rgba(167,139,250,0.28);"></div>
-    </div>
-    <!-- ░ Coins décoratifs -->
-    <SectionCorners />
+    <!-- ░ Orb accent — ambiance lumineuse unique, côté illustration -->
+    <div class="pointer-events-none absolute -top-20 -right-16 h-72 w-72 rounded-full hidden md:block" style="background:radial-gradient(circle,rgba(var(--yk-accent-rgb),0.09) 0%,transparent 70%);filter:blur(64px);" aria-hidden="true"></div>
 
     <!-- Container Hero plus large que yk-container (1200px) pour laisser plus de
          place aux illustrations sur 2xl/4K (jusqu'à 1500px de container). -->
@@ -92,7 +73,8 @@ const trust = trustItems ?? defaultTrust;
           {/* set:html intentionnel : title contient <br /> et <span> — données build-time uniquement, aucun input utilisateur */}
           <h1
             id="page-title"
-            class="text-3xl font-extrabold leading-[1.08] tracking-tight text-yk-text sm:text-4xl md:text-5xl lg:text-[52px]"
+            class="text-3xl leading-[1.08] tracking-tight text-yk-text sm:text-4xl md:text-5xl lg:text-[52px]"
+            style="font-weight:300;letter-spacing:-0.02em;"
             set:html={title}
           />
 

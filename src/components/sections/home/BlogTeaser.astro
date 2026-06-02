@@ -36,8 +36,8 @@ function formatDate(iso: string | null | undefined): string {
     style="background: var(--yk-gradient-alt);"
     aria-labelledby="blog-teaser-title"
   >
-    <!-- Shimmer separator top -->
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <!-- Séparateur de section simple -->
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-yk-border" aria-hidden="true"></div>
     <!-- Ambient orb top-right -->
     <div class="pointer-events-none absolute -top-16 right-0 h-64 w-96 rounded-full hidden lg:block"
       style="background:radial-gradient(circle,rgba(var(--yk-accent-rgb),.08) 0%,transparent 70%);filter:blur(56px);"
@@ -47,17 +47,13 @@ function formatDate(iso: string | null | undefined): string {
       <!-- En-tête de section -->
       <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
         <div>
-          <p class="bt-eyebrow">
-            <span class="bt-eyebrow-rule" aria-hidden="true"></span>
-            ACTUALITÉS DIGITALES
-          </p>
           <h2
             id="blog-teaser-title"
-            class="max-w-xl text-2xl font-extrabold leading-tight tracking-tight text-yk-text md:text-3xl lg:text-4xl"
-            style="font-weight:800;letter-spacing:-0.02em;"
+            class="max-w-xl text-2xl leading-tight tracking-tight text-yk-text md:text-3xl lg:text-4xl"
+            style="font-weight:300;letter-spacing:-0.02em;"
           >
             Conseils &amp; tendances<br />
-            <em style="font-style:italic;color:var(--yk-accent);">pour votre visibilité</em>
+            <span class="yk-h2-strong">pour votre visibilité</span>
           </h2>
         </div>
 
@@ -79,7 +75,7 @@ function formatDate(iso: string | null | undefined): string {
           const dateStr = formatDate(article.published_at ?? article.created_at);
           return (
             <li data-reveal data-reveal-delay={String(i + 1)}>
-              <article class="yk-blog-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface transition-all duration-300 hover:border-yk-accent/40 hover:-translate-y-1">
+              <article class="yk-blog-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-yk-border bg-yk-surface transition-all duration-300 hover:border-yk-accent/40">
 
                 <!-- Image ou placeholder -->
                 {article.featured_image_url ? (
@@ -213,22 +209,9 @@ function formatDate(iso: string | null | undefined): string {
   .blog-card-img {
     object-fit: cover;
   }
+  /* Signature hover Blog : ombre légère uniquement — l'image fait le travail visuel */
   .yk-blog-card:hover {
-    box-shadow: 0 16px 40px rgba(var(--yk-accent-rgb), 0.09),
-                0 0 0 1px color-mix(in srgb, var(--yk-accent) 18%, transparent);
-  }
-  .yk-blog-card::before {
-    content: '';
-    position: absolute;
-    inset-x: 0;
-    top: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent 0%, var(--yk-accent) 50%, transparent 100%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    z-index: 1;
-  }
-  .yk-blog-card:hover::before {
-    opacity: 1;
+    box-shadow: 0 6px 24px rgba(var(--yk-accent-rgb), 0.07),
+                0 0 0 1px color-mix(in srgb, var(--yk-accent) 14%, transparent);
   }
 </style>

@@ -106,9 +106,9 @@ const frontmatter: SeoFrontmatter = {
 
 const stats = [
   { metric: '3–4 sem.', label: 'Du brief à la mise en ligne', color: 'var(--yk-accent)' },
-  { metric: '150+', label: 'Sites livrés en Auvergne', color: 'var(--yk-stat-violet)' },
-  { metric: '100/100', label: 'Score Lighthouse performance', color: 'var(--yk-stat-amber)' },
-  { metric: '< 24h', label: 'Délai de réponse devis', color: 'var(--yk-stat-green)' },
+  { metric: '150+', label: 'Sites livrés en Auvergne', color: 'var(--yk-text)' },
+  { metric: '100/100', label: 'Score Lighthouse performance', color: 'var(--yk-text)' },
+  { metric: '< 24h', label: 'Délai de réponse devis', color: 'var(--yk-text)' },
 ];
 
 const features = [
@@ -210,16 +210,17 @@ const included = [
 
   <!-- Features -->
   <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="features-heading">
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-yk-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mb-14" data-reveal>
         <p class="yk-section-label mb-4">Ce qu'on livre</p>
         <h2
           id="features-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+          class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl"
+          style="font-weight:300;letter-spacing:-0.02em;"
         >
           Un site vitrine qui<br />
-          <span class="yk-gradient-text">travaille pour vous 24h/24</span>
+          <span class="yk-h2-strong">travaille pour vous 24h/24</span>
         </h2>
         <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
           Un site vitrine professionnel à Clermont-Ferrand, c'est votre meilleur commercial : disponible à toute heure, visible sur Google, et conçu pour transformer un visiteur inconnu en contact qualifié. Voici ce que chaque site YK Groupe embarque par défaut.
@@ -257,10 +258,11 @@ const included = [
           <p class="yk-section-label mb-4">Notre méthode</p>
           <h2
             id="process-heading"
-            class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+            class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl"
+            style="font-weight:300;letter-spacing:-0.02em;"
           >
             De zéro à en ligne<br />
-            <span class="yk-gradient-text">en 4 étapes claires</span>
+            <span class="yk-h2-strong">en 4 étapes claires</span>
           </h2>
           <p class="mt-5 text-sm leading-relaxed text-yk-text-muted">
             Créer un site vitrine ne doit pas être stressant. Chez YK Groupe, chaque projet suit un processus éprouvé avec des jalons clairs. Vous savez toujours où on en est, et vous validez chaque étape avant qu'on avance. De Gerzat à Issoire, on a livré plus de 150 sites avec cette méthode.
@@ -288,14 +290,14 @@ const included = [
 
   <!-- Ce qui est inclus -->
   <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="included-heading">
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-yk-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="grid gap-10 md:grid-cols-2 md:items-center md:gap-12 lg:gap-20">
         <div>
           <p class="yk-section-label mb-4">Contenu de l'offre</p>
-          <h2 id="included-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+          <h2 id="included-heading" class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl" style="font-weight:300;letter-spacing:-0.02em;">
             Tout est inclus.<br />
-            <span class="yk-gradient-text">Pas de surprise.</span>
+            <span class="yk-h2-strong">Pas de surprise.</span>
           </h2>
           <p class="mt-5 text-sm leading-relaxed text-yk-text-muted">
             Artisans, professions libérales, commerces, PME de Gerzat à Issoire : notre offre site
@@ -374,9 +376,9 @@ const included = [
     <div class="yk-container">
       <div class="mb-12" data-reveal>
         <p class="yk-section-label mb-4">Aide au choix</p>
-        <h2 id="compare-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+        <h2 id="compare-heading" class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl" style="font-weight:300;letter-spacing:-0.02em;">
           Site vitrine ou e-commerce ?<br />
-          <span class="yk-gradient-text">Ce qui change vraiment</span>
+          <span class="yk-h2-strong">Ce qui change vraiment</span>
         </h2>
         <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
           La question revient souvent chez nos clients à Clermont-Ferrand. Voici une comparaison honnête pour choisir la solution adaptée à votre activité et votre budget en Auvergne.
@@ -494,7 +496,7 @@ const included = [
   </section>
 
   <CtaBand
-    title="Votre site vitrine à Clermont-Ferrand en 3 semaines&nbsp;?"
+    title="Votre site vitrine<br /><span class='yk-gradient-text'>à Clermont-Ferrand en 3 semaines&nbsp;?</span>"
     ctaLabel="Devis gratuit en 24h"
     ctaHref="/contact/"
   />

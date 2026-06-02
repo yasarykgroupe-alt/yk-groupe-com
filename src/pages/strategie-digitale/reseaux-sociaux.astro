@@ -88,9 +88,9 @@ const frontmatter: SeoFrontmatter = {
 
 const stats = [
   { metric: '3–5', label: 'publications par semaine', color: 'var(--yk-accent)' },
-  { metric: '100%', label: 'Visuels créés par notre équipe', color: 'var(--yk-stat-violet)' },
-  { metric: '+62%', label: "d'engagement moyen en 3 mois", color: 'var(--yk-stat-green)' },
-  { metric: '24h', label: 'Délai de réponse aux messages', color: 'var(--yk-stat-amber)' },
+  { metric: '100%', label: 'Visuels créés par notre équipe', color: 'var(--yk-text)' },
+  { metric: '+62%', label: "d'engagement moyen en 3 mois", color: 'var(--yk-text)' },
+  { metric: '24h', label: 'Délai de réponse aux messages', color: 'var(--yk-text)' },
 ];
 
 const platforms = [
@@ -150,16 +150,17 @@ const services = [
 
   <!-- Plateformes -->
   <section class="relative overflow-hidden bg-yk-bg py-20 lg:py-28" aria-labelledby="platforms-heading">
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-yk-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mb-14" data-reveal>
         <p class="yk-section-label mb-4">Plateformes gérées</p>
         <h2
           id="platforms-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+          class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl"
+          style="font-weight:300;letter-spacing:-0.02em;"
         >
           Les bons réseaux<br />
-          <span class="yk-gradient-text">pour votre activité</span>
+          <span class="yk-h2-strong">pour votre activité</span>
         </h2>
         <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
           Chaque réseau social a sa logique, son audience et ses formats. On ne crée pas le même contenu pour Instagram et LinkedIn. Notre première étape est toujours d'identifier les plateformes où vos clients en Auvergne sont réellement présents, et de concentrer nos efforts là où ça compte.
@@ -203,10 +204,11 @@ const services = [
           <p class="yk-section-label mb-4">Ce qu'on fait pour vous</p>
           <h2
             id="services-heading"
-            class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+            class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl"
+            style="font-weight:300;letter-spacing:-0.02em;"
           >
             Une présence sociale<br />
-            <span class="yk-gradient-text">professionnelle et cohérente</span>
+            <span class="yk-h2-strong">professionnelle et cohérente</span>
           </h2>
           <p class="mt-5 text-sm leading-relaxed text-yk-text-muted">
             Gérer ses réseaux sociaux prend du temps, de la créativité et une connaissance fine des
@@ -244,13 +246,13 @@ const services = [
 
   <!-- Résultats locaux Auvergne -->
   <section class="relative overflow-hidden bg-yk-bg py-20 lg:py-24" aria-labelledby="results-sm-heading">
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-yk-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mb-12" data-reveal>
         <p class="yk-section-label mb-4">Résultats en Auvergne</p>
-        <h2 id="results-sm-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+        <h2 id="results-sm-heading" class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl" style="font-weight:300;letter-spacing:-0.02em;">
           Gestion réseaux sociaux Auvergne :<br />
-          <span class="yk-gradient-text">ce que ça change concrètement</span>
+          <span class="yk-h2-strong">ce que ça change concrètement</span>
         </h2>
         <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
           Du restaurant clermontois à la boutique artisanale d'Issoire : voici comment YK Groupe a transformé la présence sociale de nos clients en Auvergne.
@@ -354,7 +356,7 @@ const services = [
   />
 
   <CtaBand
-    title="Déléguez vos réseaux sociaux à des professionnels&nbsp;?"
+    title="Déléguez vos réseaux sociaux<br /><span class='yk-gradient-text'>à des professionnels&nbsp;?</span>"
     ctaLabel="Devis gratuit en 24h"
     ctaHref="/contact/"
   />

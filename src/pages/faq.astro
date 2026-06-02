@@ -142,14 +142,14 @@ const frontmatter: SeoFrontmatter = {
 <PageLayout
   {frontmatter}
   badge="FAQ"
-  title="Questions fréquentes<br /><em style='font-style:italic;color:var(--yk-accent);'>sur nos services</em>"
+  title="Questions fréquentes<br /><span class='yk-gradient-text'>sur nos services</span>"
   subtitle="Toutes les réponses à vos questions sur la création de site internet, le SEO et Google Ads à Clermont-Ferrand. Si vous ne trouvez pas votre réponse, contactez-nous."
 >
   <PageIllustration slot="illustration" type="faq" />
   <!-- FAQ par catégories -->
   <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="faq-heading">
     <!-- Shimmer top -->
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-yk-border" aria-hidden="true"></div>
     <!-- Ambient orb top-right (violet) -->
     <div class="pointer-events-none absolute -top-20 right-0 h-64 w-64 rounded-full hidden lg:block" style="background:radial-gradient(circle,rgba(167,139,250,0.06) 0%,transparent 70%);filter:blur(48px);" aria-hidden="true"></div>
     <div class="yk-container">
@@ -165,11 +165,11 @@ const frontmatter: SeoFrontmatter = {
         </div>
         <h2
           id="faq-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
-          style="font-weight:800;letter-spacing:-0.02em;"
+          class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl"
+          style="font-weight:300;letter-spacing:-0.02em;"
         >
           Tarifs, délais et SEO :<br />
-          <em style="font-style:italic;color:var(--yk-accent);">création de site à Clermont-Ferrand</em>
+          <span class="yk-h2-strong">création de site à Clermont-Ferrand</span>
         </h2>
         <p class="mt-5 text-sm leading-relaxed text-yk-text-muted">
           Les questions les plus fréquentes des TPE et PME d'Auvergne sur la création de site, le
@@ -345,7 +345,7 @@ const frontmatter: SeoFrontmatter = {
   </section>
 
   <CtaBand
-    title="Une question ? Parlons de votre projet à Clermont-Ferrand !"
+    title="Une question ? Parlons de votre projet<br /><span class='yk-gradient-text'>à Clermont-Ferrand&nbsp;!</span>"
     ctaLabel="Nous contacter"
     ctaHref="/contact/"
   />

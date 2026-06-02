@@ -81,9 +81,9 @@ const frontmatter: SeoFrontmatter = {
 
 const stats = [
   { metric: '4–6 sem.', label: 'Du brief à la mise en ligne', color: 'var(--yk-accent)' },
-  { metric: '100%', label: 'Sécurisé PCI-DSS', color: 'var(--yk-stat-violet)' },
-  { metric: 'Illimité', label: 'Produits dans le catalogue', color: 'var(--yk-stat-amber)' },
-  { metric: '< 1s', label: 'Temps de chargement pages', color: 'var(--yk-stat-green)' },
+  { metric: '100%', label: 'Sécurisé PCI-DSS', color: 'var(--yk-text)' },
+  { metric: 'Illimité', label: 'Produits dans le catalogue', color: 'var(--yk-text)' },
+  { metric: '< 1s', label: 'Temps de chargement pages', color: 'var(--yk-text)' },
 ];
 
 const features = [
@@ -186,16 +186,17 @@ const included = [
 
   <!-- Features -->
   <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="features-heading">
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-yk-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mb-14" data-reveal>
         <p class="yk-section-label mb-4">Fonctionnalités</p>
         <h2
           id="features-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+          class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl"
+          style="font-weight:300;letter-spacing:-0.02em;"
         >
           Une boutique qui vend<br />
-          <span class="yk-gradient-text">pendant que vous dormez</span>
+          <span class="yk-h2-strong">pendant que vous dormez</span>
         </h2>
         <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
           Vendre en ligne à Clermont-Ferrand et en Auvergne, c'est toucher vos clients locaux, mais aussi toute la France. Nos boutiques e-commerce sont conçues pour offrir une expérience d'achat fluide, rassurante et rapide, que vos clients achètent depuis un smartphone ou un ordinateur.
@@ -233,10 +234,11 @@ const included = [
           <p class="yk-section-label mb-4">Notre méthode</p>
           <h2
             id="process-heading"
-            class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+            class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl"
+            style="font-weight:300;letter-spacing:-0.02em;"
           >
             De votre catalogue<br />
-            <span class="yk-gradient-text">à vos premières ventes</span>
+            <span class="yk-h2-strong">à vos premières ventes</span>
           </h2>
           <p class="mt-5 text-sm leading-relaxed text-yk-text-muted">
             Lancer une boutique e-commerce, c'est plus qu'un site. C'est configurer les paiements, la logistique, les emails automatiques, le SEO produit, et former votre équipe à tout gérer. Chez YK Groupe, on gère chaque étape de A à Z pour que vous puissiez vous concentrer sur votre business à Clermont-Ferrand.
@@ -264,14 +266,14 @@ const included = [
 
   <!-- Ce qui est inclus + devis -->
   <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="included-ecom-heading">
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-yk-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="grid gap-10 md:grid-cols-2 md:items-center md:gap-12 lg:gap-20">
         <div>
           <p class="yk-section-label mb-4">Contenu de l'offre</p>
-          <h2 id="included-ecom-heading" class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl">
+          <h2 id="included-ecom-heading" class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl" style="font-weight:300;letter-spacing:-0.02em;">
             Tout pour vendre<br />
-            <span class="yk-gradient-text">dès le premier jour</span>
+            <span class="yk-h2-strong">dès le premier jour</span>
           </h2>
           <p class="mt-5 text-sm leading-relaxed text-yk-text-muted">
             Que vous vendiez des vêtements à Clermont-Ferrand, des produits artisanaux d'Auvergne ou
@@ -378,7 +380,7 @@ const included = [
   />
 
   <CtaBand
-    title="Lancez votre boutique en ligne en Auvergne&nbsp;?"
+    title="Lancez votre boutique en ligne<br /><span class='yk-gradient-text'>en Auvergne&nbsp;?</span>"
     ctaLabel="Devis gratuit en 24h"
     ctaHref="/contact/"
   />

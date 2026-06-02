@@ -8,14 +8,10 @@ const star = "M0,-5 L1.18,-1.62 L4.76,-1.55 L1.91,0.62 L2.94,4.05 L0,2.11 L-2.94
     <!-- ── HEADER ── -->
     <div class="svc-header" data-svc-reveal>
       <div class="svc-header-l">
-        <p class="svc-eyebrow">
-          <span class="svc-eyebrow-rule" aria-hidden="true"></span>
-          NOS SERVICES
-        </p>
         <h2 id="svc-heading" class="svc-h2">
-          Trois leviers pour transformer<br />
-          <em class="svc-h2-em">votre présence digitale</em><br />
-          en Auvergne
+          Création web, SEO et<br />
+          <span class="svc-h2-strong">marketing digital</span><br />
+          à Clermont-Ferrand
         </h2>
       </div>
       <div class="svc-header-r">
@@ -617,10 +613,13 @@ const star = "M0,-5 L1.18,-1.62 L4.76,-1.55 L1.91,0.62 L2.94,4.05 L0,2.11 L-2.94
 
   .svc-h2 {
     font-size: clamp(1.75rem, 3vw + 0.5rem, 3.5rem);
-    font-weight: 800; line-height: 1.1;
+    font-weight: 300; line-height: 1.1;
     letter-spacing: -0.02em; color: var(--yk-text); margin: 0;
   }
-  .svc-h2-em { font-style: italic; color: var(--yk-accent); }
+  .svc-h2-strong {
+    font-weight: 900;
+    color: var(--yk-text);
+  }
 
   .svc-sub {
     font-size: 0.9375rem; line-height: 1.7;
@@ -650,40 +649,22 @@ const star = "M0,-5 L1.18,-1.62 L4.76,-1.55 L1.91,0.62 L2.94,4.05 L0,2.11 L-2.94
     position: relative; overflow: hidden;
     background: var(--yk-surface);
     border: 1px solid var(--yk-border);
+    border-left: 2px solid transparent;
     border-radius: 16px;
     padding: clamp(1.5rem, 3vw, 2.25rem);
     display: flex; flex-direction: column;
     box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.04);
-    transition:
-      border-color 0.3s ease,
-      transform 0.4s cubic-bezier(0.16,1,0.3,1),
-      box-shadow 0.4s cubic-bezier(0.16,1,0.3,1);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
     /* reveal */
-    opacity: 0; transform: translateY(26px);
+    opacity: 0; transform: translateY(20px);
   }
-  .svc-card.is-visible { opacity: 1; transform: translateY(0); }
+  .svc-card.is-visible { opacity: 1; transform: translateY(0); transition: opacity 0.5s ease, transform 0.5s ease; }
 
+  /* Signature hover Services : accent line gauche */
   .svc-card:hover {
-    border-color: rgba(0,71,255,0.35);
-    transform: translateY(-5px);
-    box-shadow: 0 12px 48px rgba(0,71,255,0.10), 0 4px 16px rgba(0,0,0,0.06);
-  }
-
-  /* Shimmer top edge on hover */
-  .svc-card::before {
-    content: '';
-    position: absolute; top: 0; left: -100%; right: -100%; height: 1.5px;
-    background: linear-gradient(90deg, transparent, #0047FF 30%, rgba(167,139,250,0.8) 60%, transparent);
-    opacity: 0; transition: opacity 0.3s ease;
-  }
-  .svc-card:hover::before {
-    opacity: 1;
-    animation: svc-shimmer 1.6s linear infinite;
-    left: 0; right: 0;
-  }
-  @keyframes svc-shimmer {
-    0%   { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
+    border-left-color: var(--yk-accent);
+    border-color: color-mix(in srgb, var(--yk-accent) 18%, var(--yk-border));
+    box-shadow: 0 4px 20px rgba(0,71,255,0.07), 0 1px 4px rgba(0,0,0,0.05);
   }
 
   /* Numéro déco */

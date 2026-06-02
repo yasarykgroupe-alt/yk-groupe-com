@@ -98,7 +98,7 @@ const sectors = ['Tous', ...Array.from(new Set(projects.map((p) => p.sector)))];
 <PageLayout
   {frontmatter}
   badge="Portfolio"
-  title="Nos réalisations<br /><em style='font-style:italic;color:var(--yk-accent);'>en Auvergne</em>"
+  title="Nos réalisations<br /><span class='yk-gradient-text'>en Auvergne</span>"
   subtitle="150+ projets livrés à des entreprises de Clermont-Ferrand, Gerzat, Riom, Aubière et dans tout le Puy-de-Dôme. Des résultats concrets, mesurables, durables."
 >
   <PageIllustration slot="illustration" type="nos-realisations" />
@@ -125,17 +125,17 @@ const sectors = ['Tous', ...Array.from(new Set(projects.map((p) => p.sector)))];
 
   <!-- Projets avec filtres -->
   <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="projects-heading">
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-yk-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mx-auto mb-10 max-w-3xl text-center" data-reveal>
         <p class="nr-eyebrow mb-4"><span class="nr-eyebrow-rule" aria-hidden="true"></span>NOS PROJETS CLIENTS</p>
         <h2
           id="projects-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
-          style="font-weight:800;letter-spacing:-0.02em;"
+          class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl"
+          style="font-weight:300;letter-spacing:-0.02em;"
         >
           Nos dernières réalisations clients<br />
-          <em style="font-style:italic;color:var(--yk-accent);">à Clermont-Ferrand et en Auvergne</em>
+          <span class="yk-h2-strong">à Clermont-Ferrand et en Auvergne</span>
         </h2>
         <p class="mt-5 text-sm leading-relaxed text-yk-text-muted">
           Sites vitrine, boutiques en ligne, refontes SEO et campagnes Google Ads : un aperçu des
@@ -279,17 +279,17 @@ const sectors = ['Tous', ...Array.from(new Set(projects.map((p) => p.sector)))];
 
   <!-- Témoignages -->
   <section class="relative overflow-hidden bg-yk-bg py-20 lg:py-28" aria-labelledby="testimonials-heading">
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-yk-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mb-12 text-center" data-reveal>
         <p class="nr-eyebrow mb-4"><span class="nr-eyebrow-rule" aria-hidden="true"></span>TÉMOIGNAGES CLIENTS</p>
         <h2
           id="testimonials-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
-          style="font-weight:800;letter-spacing:-0.02em;"
+          class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl"
+          style="font-weight:300;letter-spacing:-0.02em;"
         >
           Ce que disent nos clients<br />
-          <em style="font-style:italic;color:var(--yk-accent);">en Auvergne</em>
+          <span class="yk-h2-strong">en Auvergne</span>
         </h2>
       </div>
 
@@ -349,7 +349,7 @@ const sectors = ['Tous', ...Array.from(new Set(projects.map((p) => p.sector)))];
   </section>
 
   <CtaBand
-    title="Votre projet sera notre prochaine réalisation&nbsp;?"
+    title="Votre projet<br /><span class='yk-gradient-text'>sera notre prochaine réalisation&nbsp;?</span>"
     ctaLabel="Parler de mon projet"
     ctaHref="/contact/"
   />

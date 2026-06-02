@@ -60,16 +60,17 @@ const { name, frontmatter, subtitle, services, arguments_, voisines } = ville;
 
   <!-- Services — cards enrichies avec numéros décoratifs -->
   <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="services-heading">
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-yk-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mb-14" data-reveal>
         <p class="yk-section-label mb-4">Ce qu'on propose</p>
         <h2
           id="services-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+          class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl"
+          style="font-weight:300;letter-spacing:-0.02em;"
         >
           Nos services pour les<br />
-          <span class="yk-gradient-text">{ville.servicesSubheading}</span>
+          <span class="yk-h2-strong">{ville.servicesSubheading}</span>
         </h2>
         <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
           {ville.servicesDesc}
@@ -111,10 +112,11 @@ const { name, frontmatter, subtitle, services, arguments_, voisines } = ville;
         <p class="yk-section-label mb-4">Pourquoi nous choisir</p>
         <h2
           id="arguments-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+          class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl"
+          style="font-weight:300;letter-spacing:-0.02em;"
         >
           Pourquoi choisir YK Groupe<br />
-          <span class="yk-gradient-text">à {name}&nbsp;?</span>
+          <span class="yk-h2-strong">à {name}&nbsp;?</span>
         </h2>
         <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
           {ville.argumentsDesc}
@@ -158,17 +160,18 @@ const { name, frontmatter, subtitle, services, arguments_, voisines } = ville;
 
   <!-- FAQ — style amélioré -->
   <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="faq-heading">
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-yk-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mx-auto max-w-3xl">
         <div class="mb-10" data-reveal>
           <p class="yk-section-label mb-4">Vos questions</p>
           <h2
             id="faq-heading"
-            class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+            class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl"
+            style="font-weight:300;letter-spacing:-0.02em;"
           >
             Questions fréquentes<br />
-            <span class="yk-gradient-text">agence web à {name}</span>
+            <span class="yk-h2-strong">agence web à {name}</span>
           </h2>
         </div>
         <div class="yk-page-faq space-y-3">
@@ -228,7 +231,7 @@ const { name, frontmatter, subtitle, services, arguments_, voisines } = ville;
   </section>
 
   <CtaBand
-    title={`Votre projet web à ${name} : réponse sous 24h`}
+    title={`Votre projet web à ${name} : <span class='yk-gradient-text'>réponse sous 24h</span>`}
     ctaLabel="Devis gratuit sans engagement"
     ctaHref="/contact/"
   />

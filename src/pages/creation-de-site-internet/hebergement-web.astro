@@ -78,10 +78,10 @@ const frontmatter: SeoFrontmatter = {
 };
 
 const stats = [
-  { metric: '99,9%', label: "Taux d'uptime garanti", color: 'var(--yk-stat-green)' },
+  { metric: '99,9%', label: "Taux d'uptime garanti", color: 'var(--yk-text)' },
   { metric: '< 200ms', label: 'TTFB en France', color: 'var(--yk-accent)' },
-  { metric: '24h/24', label: 'Monitoring automatisé', color: 'var(--yk-stat-violet)' },
-  { metric: '30 j.', label: 'Rétention des sauvegardes', color: 'var(--yk-stat-amber)' },
+  { metric: '24h/24', label: 'Monitoring automatisé', color: 'var(--yk-text)' },
+  { metric: '30 j.', label: 'Rétention des sauvegardes', color: 'var(--yk-text)' },
 ];
 
 const features = [
@@ -122,7 +122,7 @@ const features = [
 <PageLayout
   {frontmatter}
   badge="Création web"
-  title="Hébergement web professionnel<br /><span class='text-yk-accent'>en Auvergne</span>"
+  title="Hébergement web professionnel<br /><span class='yk-gradient-text'>en Auvergne</span>"
   subtitle="Votre site web hébergé par des professionnels à Gerzat. Serveurs rapides, SSL inclus, sauvegardes automatiques et support technique réactif : on s'occupe de tout."
 >
   <PageIllustration slot="illustration" type="hebergement" />
@@ -148,16 +148,17 @@ const features = [
 
   <!-- Features -->
   <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28" aria-labelledby="features-heading">
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-px yk-shimmer-border" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-yk-border" aria-hidden="true"></div>
     <div class="yk-container">
       <div class="mb-14" data-reveal>
         <p class="yk-section-label mb-4">Inclus dans l'hébergement</p>
         <h2
           id="features-heading"
-          class="text-3xl font-extrabold leading-tight tracking-tight text-yk-text md:text-4xl"
+          class="text-3xl leading-tight tracking-tight text-yk-text md:text-4xl"
+          style="font-weight:300;letter-spacing:-0.02em;"
         >
           Votre site en ligne<br />
-          <span class="text-yk-text-muted">sans vous en préoccuper</span>
+          <span class="yk-h2-strong">sans vous en préoccuper</span>
         </h2>
         <p class="mt-5 max-w-2xl text-sm leading-relaxed text-yk-text-muted">
           Un hébergement web professionnel, c'est la garantie que votre site est toujours disponible, sécurisé et rapide, que votre client vous cherche depuis Clermont-Ferrand, Riom ou Paris. Chez YK Groupe, l'hébergement est un service géré, pas juste un espace disque.
@@ -220,7 +221,7 @@ const features = [
   </section>
 
   <CtaBand
-    title="Hébergez votre site avec des professionnels en Auvergne&nbsp;?"
+    title="Hébergez votre site<br /><span class='yk-gradient-text'>avec des professionnels en Auvergne&nbsp;?</span>"
     ctaLabel="Demander un devis"
     ctaHref="/contact/"
   />

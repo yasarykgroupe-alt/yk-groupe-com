@@ -32,21 +32,13 @@ const pricing = [
 
 <section class="wy" aria-labelledby="wy-heading">
 
-  <!-- shimmer borders top/bottom -->
-  <div class="wy-shimmer-top" aria-hidden="true"></div>
-  <div class="wy-shimmer-bottom" aria-hidden="true"></div>
-
   <div class="wy-wrap">
 
     <!-- ── HEADER ── -->
     <div class="wy-header" data-wy-reveal="header">
-      <p class="wy-eyebrow">
-        <span class="wy-eyebrow-rule" aria-hidden="true"></span>
-        POURQUOI CHOISIR YK GROUPE
-      </p>
       <h2 id="wy-heading" class="wy-h2">
-        Ce qui change vraiment<br />
-        <em class="wy-h2-em">pour votre entreprise</em>
+        Ce qui change<br />
+        <span class="wy-h2-strong">pour votre entreprise</span>
       </h2>
     </div>
 
@@ -55,20 +47,8 @@ const pricing = [
       {reasons.map((r, i) => (
         <article class="wy-card" data-wy-card={i} role="listitem">
 
-          <!-- Icon container with draw-on SVG -->
-          <div class="wy-icon-wrap" aria-hidden="true">
-            <svg
-              class="wy-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path class="wy-icon-path" d={r.svgPath} />
-            </svg>
-          </div>
+          <!-- Numéro de fond — décoration typographique, pas une icône générique -->
+          <span class="wy-card-num" aria-hidden="true">0{i + 1}</span>
 
           <!-- Metric counter -->
           <div class="wy-metric">
@@ -185,15 +165,31 @@ const pricing = [
 
   .wy-h2 {
     font-size: clamp(1.75rem, 3vw + 0.5rem, 3rem);
-    font-weight: 800;
+    font-weight: 300;
     line-height: 1.1;
     letter-spacing: -0.02em;
     color: var(--yk-text);
     margin: 0;
   }
-  .wy-h2-em {
-    font-style: italic;
+  .wy-h2-strong {
+    font-weight: 900;
+    color: var(--yk-text);
+  }
+
+  /* Numéro de fond — typographie décorative, remplace l'icône Heroicons */
+  .wy-card-num {
+    position: absolute;
+    top: -0.5rem;
+    right: 1rem;
+    font-size: clamp(5rem, 9vw, 8rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.06em;
     color: var(--yk-accent);
+    opacity: 0.05;
+    pointer-events: none;
+    user-select: none;
+    font-variant-numeric: tabular-nums;
   }
 
   /* ─── Grid ─── */
@@ -217,52 +213,21 @@ const pricing = [
     border: 1px solid var(--yk-border);
     background: var(--yk-surface-2);
     overflow: hidden;
-    transition:
-      transform 0.3s ease,
-      border-color 0.3s ease,
-      box-shadow 0.3s ease;
+    transition: border-color 0.25s ease, background 0.25s ease;
 
     /* Reveal initial state */
     opacity: 0;
-    transform: translateY(26px);
+    transform: translateY(20px);
   }
   .wy-card.is-visible {
     opacity: 1;
     transform: none;
   }
 
-  /* Shimmer ::before — identique svc-card */
-  .wy-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1.5px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--yk-accent) 30%,
-      rgba(167, 139, 250, 0.8) 60%,
-      transparent
-    );
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    z-index: 2;
-  }
-  .wy-card:hover::before {
-    opacity: 1;
-    animation: wy-shimmer 1.6s linear infinite;
-  }
-  @keyframes wy-shimmer {
-    0%   { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
-  }
-
+  /* Signature hover WhyUs : fond légèrement teinté, pas de déplacement */
   .wy-card:hover {
-    border-color: rgba(0, 71, 255, 0.35);
-    transform: translateY(-5px);
-    box-shadow: 0 12px 48px rgba(0, 71, 255, 0.10), 0 4px 16px rgba(0, 0, 0, 0.06);
+    border-color: color-mix(in srgb, var(--yk-accent) 20%, var(--yk-border));
+    background: color-mix(in srgb, var(--yk-accent) 3%, var(--yk-surface-2));
   }
 
   /* Accent bar bottom */
