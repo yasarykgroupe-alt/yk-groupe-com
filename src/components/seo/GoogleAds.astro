@@ -1,0 +1,62 @@
+---
+/**
+ * GoogleAds.astro — Balise globale Google Ads (gtag.js) + helper de conversions.
+ *
+ * Chargée site-wide depuis BaseLayout (<head>). Sert à :
+ *   - le suivi des conversions Google Ads (campagne RDV locale)
+ *   - le remarketing (liste "Visiteurs du site" se remplit automatiquement)
+ *
+ * Compte / ID de conversion : AW-18206736865
+ *
+ * Conversions par ÉVÉNEMENT (window.ykConv(key), déclenché au succès AJAX) :
+ *   - 'rdv'        → BookingCalendar (RDV confirmé)          [OK]
+ *   - 'contact'    → formulaire /contact/ envoyé             [OK]
+ *   - 'estimateur' → estimateur complété (résultat affiché)  [OK]
+ *
+ * Conversion APPEL ("Appels à partir d'un site web") : gérée séparément par
+ * gtag('config', .../label, { phone_conversion_number }) ci-dessous. gtag
+ * remplace le numéro affiché (06 35 06 10 66) par un numéro Google de
+ * redirection pour les visiteurs venus de Google Ads, et compte les appels.
+ * Ce n'est PAS un événement de clic.
+ *
+ * Tant qu'un libellé est 'PLACEHOLDER_*', l'événement est loggé en console mais
+ * PAS envoyé. CSP : domaines Google autorisés dans public/_headers.
+ */
+---
+
+<!-- Google Ads — balise globale (gtag.js), chargée en async -->
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=AW-18206736865"></script>
+<script is:inline>
+  var GADS_ID = 'AW-18206736865';
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+  gtag('js', new Date());
+  gtag('config', GADS_ID);
+
+  // Conversion "Appels à partir d'un site web" : remplace le numéro affiché
+  // (06 35 06 10 66) par un numéro Google de redirection pour les visiteurs
+  // venus de Google Ads. Le format doit matcher le texte affiché sur le site.
+  gtag('config', 'AW-18206736865/3PS9CI6c1bccEOGD0-lD', {
+    'phone_conversion_number': '06 35 06 10 66'
+  });
+
+  // ── Conversions par événement ──────────────────────────────────────────
+  // Remplacer chaque PLACEHOLDER_* par l'étiquette réelle de Google Ads.
+  var YK_CONV = {
+    rdv: 'rnKpCNHS1LccEOGD0-lD',
+    contact: 'gir0COau67ccEOGD0-lD',
+    estimateur: 'wzCLCJaW7LccEOGD0-lD'
+  };
+
+  window.ykConv = function (key, opts) {
+    var label = YK_CONV[key];
+    if (!label || label.indexOf('PLACEHOLDER') === 0) {
+      if (window.console) console.debug('[ykConv] conversion "' + key + '" prête (libellé manquant)');
+      return;
+    }
+    var params = { send_to: GADS_ID + '/' + label };
+    if (opts) for (var k in opts) params[k] = opts[k];
+    window.gtag('event', 'conversion', params);
+  };
+</script>

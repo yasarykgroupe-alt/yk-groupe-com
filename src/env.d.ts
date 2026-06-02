@@ -101,3 +101,14 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+// ─── Globals client : gtag Google Ads + helper de conversions ────────────────
+interface Window {
+  dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
+  /** Déclenche une conversion Google Ads. Défini dans GoogleAds.astro. */
+  ykConv?: (
+    key: 'rdv' | 'contact' | 'estimateur',
+    opts?: Record<string, unknown>,
+  ) => void;
+}

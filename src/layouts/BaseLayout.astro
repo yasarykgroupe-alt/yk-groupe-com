@@ -9,6 +9,7 @@ import Seo from '@components/seo/Seo.astro';
 import JsonLd from '@components/seo/JsonLd.astro';
 import Header from '@components/layout/Header.astro';
 import Footer from '@components/layout/Footer.astro';
+import GoogleAds from '@components/seo/GoogleAds.astro';
 
 import '@styles/globals.css';
 
@@ -73,6 +74,9 @@ const needsGoogleMaps = path === '/';
     {needsTrustindex && <link rel="preconnect" href="https://cdn.trustindex.io" crossorigin />}
     {needsTurnstile && <link rel="preconnect" href="https://challenges.cloudflare.com" crossorigin />}
     {needsGoogleMaps && <link rel="dns-prefetch" href="https://maps.googleapis.com" />}
+
+    <!-- Google Ads — balise globale + suivi des conversions (campagne RDV) -->
+    <GoogleAds />
 
     <!-- Cloudflare Web Analytics (RGPD-friendly, zéro cookie) -->
     {

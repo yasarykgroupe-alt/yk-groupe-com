@@ -564,6 +564,7 @@ const SERVICES = [
         resetTurnstile();  // reset explicite après succès (form.reset seul ne suffit pas)
         formSuccess?.classList.remove('hidden');
         formSuccess?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        window.ykConv?.('contact');
       } else {
         // Erreur serveur : NE PAS réinitialiser Turnstile.
         // Le token reste valide quelques minutes — l'utilisateur peut corriger et resoummettre.

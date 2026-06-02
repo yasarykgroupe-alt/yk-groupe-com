@@ -968,6 +968,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
           document.getElementById(`${id}-step-result`)?.appendChild(warn);
         }
         showStep('result');
+        window.ykConv?.('estimateur');
       } catch {
         showError('Erreur réseau. Vérifiez votre connexion et réessayez.');
         resetTurnstile();

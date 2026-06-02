@@ -367,6 +367,7 @@ const { activeDays, advanceDays, minNoticeHours, services, turnstileSiteKey } = 
       if (res.ok) {
         document.getElementById('stepForm').style.display = 'none';
         document.getElementById('stepSuccess').style.display = 'block';
+        window.ykConv?.('rdv');
         document.getElementById('successText').textContent =
           'Votre rendez-vous du ' + fmtFR(selectedDate) + ' à ' + selectedTime + ' est confirmé. '
           + 'On vous contactera à ' + form['client_email'].value.trim() + '.';
