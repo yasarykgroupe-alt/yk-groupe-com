@@ -116,7 +116,7 @@ const SERVICES = [
     </div>
   </section>
 
-  <section class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28">
+  <section id="booking" class="relative overflow-hidden bg-yk-surface-2 py-20 lg:py-28 scroll-mt-24">
     <div class="pointer-events-none absolute -right-40 top-0 h-[480px] w-[480px] rounded-full opacity-[0.04]" style="background: radial-gradient(circle, var(--yk-accent), transparent 70%); filter: blur(60px);" aria-hidden="true"></div>
     <div class="yk-container">
 
@@ -454,8 +454,16 @@ const SERVICES = [
     switchTab('rdv');
   });
 
-  // Activer l'onglet RDV si #rdv dans l'URL
-  if (window.location.hash === '#rdv') switchTab('rdv');
+  // Activer l'onglet RDV depuis l'URL : #rdv, #booking, ou ?intent=visio
+  // (liens Hero / CTA / Google Ads). Ouvre l'onglet RDV + scroll vers la section.
+  const wantsRdv =
+    window.location.hash === '#rdv' ||
+    window.location.hash === '#booking' ||
+    new URLSearchParams(window.location.search).get('intent') === 'visio';
+  if (wantsRdv) {
+    switchTab('rdv');
+    document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   // Pré-sélectionner le service depuis ?service= (ex: depuis les cards Services)
   const serviceParam = new URLSearchParams(window.location.search).get('service');
