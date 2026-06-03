@@ -137,24 +137,24 @@ function estimateVitrine(c: EstimatorChoices): EstimateResult {
 
   // 3. Détermination du plan recommandé (cohérent classification précédente)
   let plan = 'Essentiel';
-  let reason = 'Site clé en main jusqu\'à 5 pages — plan Essentiel suffisant';
+  let reason = 'Site clé en main jusqu\'à 5 pages - plan Essentiel suffisant';
   let needsReview = false;
 
   if (pages > 25 || isYes(c.has_member_area) || isYes(c.has_api_integrations)) {
     plan = 'Sur mesure';
     reason = isYes(c.has_member_area)
-      ? 'Espace membre demandé — projet personnalisé'
+      ? 'Espace membre demandé - projet personnalisé'
       : isYes(c.has_api_integrations)
-        ? 'Intégrations tierces — architecture sur mesure'
-        : 'Projet ambitieux (plus de 25 pages) — accompagnement personnalisé';
+        ? 'Intégrations tierces - architecture sur mesure'
+        : 'Projet ambitieux (plus de 25 pages) - accompagnement personnalisé';
     needsReview = true;
   } else if (pages >= 6 || isYes(c.has_blog) || isYes(c.has_analytics)) {
     plan = 'Pro';
     reason = isYes(c.has_blog)
-      ? 'Blog intégré — plan Pro avec SEO optimisé'
+      ? 'Blog intégré - plan Pro avec SEO optimisé'
       : isYes(c.has_analytics)
-        ? 'Analytics + Google My Business — plan Pro inclus'
-        : 'Site complet de plus de 5 pages — plan Pro adapté';
+        ? 'Analytics + Google My Business - plan Pro inclus'
+        : 'Site complet de plus de 5 pages - plan Pro adapté';
   }
 
   const totalRaw = basePrice + modifiers.reduce((sum, m) => sum + m.amount, 0);
@@ -203,24 +203,24 @@ function estimateEcommerce(c: EstimatorChoices): EstimateResult {
 
   // 3. Plan recommandé
   let plan = 'Boutique';
-  let reason = 'Catalogue jusqu\'à 50 produits — plan Boutique suffisant';
+  let reason = 'Catalogue jusqu\'à 50 produits - plan Boutique suffisant';
   let needsReview = false;
 
   if (products > 1000 || isYes(c.has_erp) || isYes(c.is_b2b)) {
     plan = 'Sur mesure';
     reason = isYes(c.is_b2b)
-      ? 'B2B / marketplace / abonnements — architecture sur mesure'
+      ? 'B2B / marketplace / abonnements - architecture sur mesure'
       : isYes(c.has_erp)
-        ? 'Connexion ERP/CRM — architecture sur mesure'
-        : 'Catalogue très étendu (>1000 produits) — plan personnalisé';
+        ? 'Connexion ERP/CRM - architecture sur mesure'
+        : 'Catalogue très étendu (>1000 produits) - plan personnalisé';
     needsReview = true;
   } else if (products > 50 || isYes(c.has_marketing) || isYes(c.has_multi_payment)) {
     plan = 'E-commerce Pro';
     reason = isYes(c.has_marketing)
-      ? 'Email marketing + filtres avancés — plan E-commerce Pro'
+      ? 'Email marketing + filtres avancés - plan E-commerce Pro'
       : isYes(c.has_multi_payment)
-        ? 'Multi-paiement — plan E-commerce Pro adapté'
-        : `Catalogue de ${products} produits — plan E-commerce Pro`;
+        ? 'Multi-paiement - plan E-commerce Pro adapté'
+        : `Catalogue de ${products} produits - plan E-commerce Pro`;
   }
 
   const totalRaw = basePrice + modifiers.reduce((sum, m) => sum + m.amount, 0);
@@ -277,25 +277,25 @@ function estimateSeo(c: EstimatorChoices): EstimateResult {
 
   // 3. Plan recommandé
   let plan = 'Essentiel';
-  let reason = 'Démarrage SEO local — plan Essentiel suffisant';
+  let reason = 'Démarrage SEO local - plan Essentiel suffisant';
   let needsReview = false;
 
   if (keywords > 30 || isYes(c.needs_pr)) {
     plan = 'Autorité';
     reason = isYes(c.needs_pr)
-      ? 'Relations presse digitale — plan Autorité'
-      : `Stratégie SEO sur ${keywords} mots-clés — plan Autorité recommandé`;
+      ? 'Relations presse digitale - plan Autorité'
+      : `Stratégie SEO sur ${keywords} mots-clés - plan Autorité recommandé`;
     if (keywords > 50) {
       needsReview = true;
-      reason = `${keywords} mots-clés : stratégie ambitieuse — affinage en échange recommandé`;
+      reason = `${keywords} mots-clés : stratégie ambitieuse - affinage en échange recommandé`;
     }
   } else if (keywords > 15 || contentLabel.startsWith('4 ') || contentLabel.startsWith('8 ') || isYes(c.needs_link_building)) {
     plan = 'Pro';
     reason = isYes(c.needs_link_building)
-      ? 'Link building actif — plan Pro avec backlinks'
+      ? 'Link building actif - plan Pro avec backlinks'
       : contentLabel.startsWith('8 ')
-        ? '8 contenus/mois — plan Pro/Autorité'
-        : `Stratégie SEO sur ${keywords} mots-clés — plan Pro recommandé`;
+        ? '8 contenus/mois - plan Pro/Autorité'
+        : `Stratégie SEO sur ${keywords} mots-clés - plan Pro recommandé`;
   }
 
   const totalRaw = basePrice + modifiers.reduce((sum, m) => sum + m.amount, 0);

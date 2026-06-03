@@ -172,8 +172,12 @@ const needsGoogleMaps = path === '/';
       Aller au contenu principal
     </a>
 
-    <TopBar />
-    <Header />
+    <!-- TopBar + Header collés ensemble en sticky (topbar masquée sur mobile :
+         elle ne prend pas de place, le header reste donc en haut sur petit écran). -->
+    <div class="sticky top-0 z-50">
+      <TopBar />
+      <Header />
+    </div>
 
     <main id="main">
       <slot />

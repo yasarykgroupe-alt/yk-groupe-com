@@ -37,7 +37,7 @@ export interface BookingSettings {
 
 export function getDb(locals: App.Locals): D1Database {
   const db = locals.runtime?.env?.DB;
-  if (!db) throw new Error('D1 non configuré — ajoutez le binding DB dans Cloudflare Pages.');
+  if (!db) throw new Error('D1 non configuré - ajoutez le binding DB dans Cloudflare Pages.');
   return db;
 }
 

@@ -76,7 +76,7 @@ const YK_OPENING_HOURS = [
 const YK_SERVICE_AREA_GEOSHAPE = {
   '@type': 'GeoShape',
   '@id': `${SITE_URL}/#service-area-geoshape`,
-  name: 'Zone de service YK Groupe — 30 km autour de Gerzat',
+  name: 'Zone de service YK Groupe - 30 km autour de Gerzat',
   description: "Zone d'intervention principale de YK Groupe : agglomération clermontoise et couronne 30 km (Gerzat, Clermont-Ferrand, Aubière, Cournon-d'Auvergne, Chamalières, Beaumont, Ceyrat, Riom, Issoire, Royat, Pont-du-Château, Lempdes, Aulnat, Cébazat, Mozac).",
   box: '45.555 2.730 46.100 3.510',
 } as const;

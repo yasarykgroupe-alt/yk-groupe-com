@@ -35,7 +35,7 @@ import yasarPhoto from '@/assets/photo-yasar.webp';
           <strong>18 dans le top 10</strong>
           <span class="hero-proof-dim"> · dont </span>
           <strong class="hero-proof-gold">7 en position #1</strong>
-          <em class="hero-proof-date"> — audit du 12 mai 2026</em>
+          <em class="hero-proof-date"> - audit du 12 mai 2026</em>
         </p>
 
         <!-- Subtitle -->
@@ -130,7 +130,7 @@ import yasarPhoto from '@/assets/photo-yasar.webp';
           <div class="hero-photo-frame">
             <Image
               src={yasarPhoto}
-              alt="Yasar Keskin, fondateur de YK Groupe — agence web à Gerzat, Clermont-Ferrand"
+              alt="Yasar Keskin, fondateur de YK Groupe - agence web à Gerzat, Clermont-Ferrand"
               width={460}
               height={580}
               widths={[460, 720, 920]}
@@ -177,11 +177,15 @@ import yasarPhoto from '@/assets/photo-yasar.webp';
     position: relative;
     background: var(--h-bg);
     overflow: hidden;
-    min-height: calc(100svh - 68px); /* 68px = hauteur header fixe */
+    min-height: calc(100svh - 68px); /* mobile : header seul (topbar masquée) */
     display: flex;
     align-items: center;
     padding-top: clamp(2rem, 4.5vh, 5rem);
     padding-bottom: clamp(1.5rem, 3.5vh, 4rem);
+  }
+  /* Desktop : topbar (36px) + header (68px) sticky → 104px */
+  @media (min-width: 1024px) {
+    .hero { min-height: calc(100svh - 104px); }
   }
 
   /* Film grain overlay — SVG feTurbulence, 0 KB réseau */

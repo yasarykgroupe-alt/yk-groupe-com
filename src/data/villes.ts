@@ -162,7 +162,7 @@ export const villes: VilleData[] = [
     slug: 'chamalieres',
     name: 'Chamalières',
     frontmatter: {
-      title: 'Agence web Chamalières (63400) — Création site & SEO | YK',
+      title: 'Agence web Chamalières (63400) - Création site & SEO | YK',
       description:
         "Chamalières : création site internet, SEO local et Google Ads pour professions libérales, commerces et PME. YK Groupe, agence digitale à Gerzat, à 20 min. Devis 24h.",
       ogImage: '/og/default.jpg',
@@ -356,7 +356,7 @@ export const villes: VilleData[] = [
       "YK Groupe accompagne les TPE, PME et commerces de Cournon-d'Auvergne dans leur transformation digitale. Création de site internet, SEO local et Google Ads, à 15 min de chez vous, depuis Gerzat.",
     servicesSubheading: "entreprises de Cournon-d'Auvergne",
     servicesDesc:
-      "Cournon-d'Auvergne abrite un tissu économique varié et dense : la ZI Artière-Moissat avec ses PME industrielles et logistiques, la ZA du Brezet, les exposants de la Grande Halle d'Auvergne, et les commerces de proximité du centre-ville. Nous créons des sites internet adaptés à chaque profil — du sous-traitant industriel au commerce de détail — et pilotons votre référencement SEO pour capter les clients de Cournon, de Pérignat-lès-Sarliève, de Les Martres-d'Artière et de l'ensemble du bassin sud-est clermontois.",
+      "Cournon-d'Auvergne abrite un tissu économique varié et dense : la ZI Artière-Moissat avec ses PME industrielles et logistiques, la ZA du Brezet, les exposants de la Grande Halle d'Auvergne, et les commerces de proximité du centre-ville. Nous créons des sites internet adaptés à chaque profil - du sous-traitant industriel au commerce de détail - et pilotons votre référencement SEO pour capter les clients de Cournon, de Pérignat-lès-Sarliève, de Les Martres-d'Artière et de l'ensemble du bassin sud-est clermontois.",
     argumentsDesc:
       "Nous intervenons dans toute la zone Cournon-d'Auvergne, Aubière, Lempdes, Pérignat-lès-Sarliève et le Puy-de-Dôme. Agence de proximité, réactive et orientée résultats.",
     ctaCardStrong: "Commerce, artisan ou PME à Cournon-d'Auvergne ?",
@@ -418,7 +418,7 @@ export const villes: VilleData[] = [
     slug: 'issoire',
     name: 'Issoire',
     frontmatter: {
-      title: 'Agence web Issoire (63500) — Création site & SEO | YK Groupe',
+      title: 'Agence web Issoire (63500) - Création site & SEO | YK Groupe',
       description:
         'Issoire : création site internet professionnel, SEO local et Google Ads pour TPE/PME et sous-traitants industriels avec YK Groupe, agence digitale à Gerzat. Devis gratuit sous 24h.',
       ogImage: '/og/default.jpg',
@@ -772,7 +772,7 @@ export const villes: VilleData[] = [
     slug: 'vichy',
     name: 'Vichy',
     frontmatter: {
-      title: 'Agence web Vichy (03200) — Création site & SEO | YK Groupe',
+      title: 'Agence web Vichy (03200) - Création site & SEO | YK Groupe',
       description:
         'Vichy : création site internet, SEO local et Google Ads pour hôtels thermaux, restaurants et commerces. YK Groupe, agence digitale Auvergne, à 45 min. Devis sous 24h.',
       ogImage: '/og/default.jpg',
@@ -899,7 +899,7 @@ export const villes: VilleData[] = [
     slug: 'gerzat',
     name: 'Gerzat',
     frontmatter: {
-      title: 'Agence web Gerzat (63360) — Création site & SEO | YK Groupe',
+      title: 'Agence web Gerzat (63360) - Création site & SEO | YK Groupe',
       description:
         'YK Groupe est la seule agence web installée à Gerzat (63360). Création de site internet sur mesure, SEO local top 3 et Google Ads pour TPE/PME du Puy-de-Dôme. Devis gratuit sous 24h.',
       canonical: 'https://yk-groupe.com/agence-web-gerzat/',
@@ -1092,7 +1092,7 @@ export const villes: VilleData[] = [
       'L\'agence web de référence en Auvergne, à votre service à Clermont-Ferrand. Sites performants, SEO local, Google Ads : votre croissance digitale commence ici, depuis Gerzat à 15 min.',
     servicesSubheading: 'entreprises clermontoises',
     servicesDesc:
-      'Clermont-Ferrand (63000) est notre principal terrain d\'action. De la ZAC de La Pardieu — pôle économique tertiaire qui concentre les sièges régionaux (BNP Paribas, SNCF, AXA) — au Brezet et sa zone industrielle (ateliers mécaniques, fournisseurs Michelin), nous connaissons chaque quartier et chaque secteur d\'activité. La capitale auvergnate accueille les sièges de Michelin, CHU Gabriel-Montpied, Limagrain (4e semencier mondial), l\'Université Clermont Auvergne et l\'IFMA : un écosystème de 150 000 habitants actifs avec une forte demande en services B2B et B2C numériques. Nos clients clermontois vont des artisans du quartier des Carmes aux PME de Royat-lès-Clermont en passant par les professions libérales du quartier Saint-Jacques. Chaque site est conçu pour capter le trafic local sur Google et convertir les visiteurs en clients, pas seulement en impressions.',
+      'Clermont-Ferrand (63000) est notre principal terrain d\'action. De la ZAC de La Pardieu - pôle économique tertiaire qui concentre les sièges régionaux (BNP Paribas, SNCF, AXA) - au Brezet et sa zone industrielle (ateliers mécaniques, fournisseurs Michelin), nous connaissons chaque quartier et chaque secteur d\'activité. La capitale auvergnate accueille les sièges de Michelin, CHU Gabriel-Montpied, Limagrain (4e semencier mondial), l\'Université Clermont Auvergne et l\'IFMA : un écosystème de 150 000 habitants actifs avec une forte demande en services B2B et B2C numériques. Nos clients clermontois vont des artisans du quartier des Carmes aux PME de Royat-lès-Clermont en passant par les professions libérales du quartier Saint-Jacques. Chaque site est conçu pour capter le trafic local sur Google et convertir les visiteurs en clients, pas seulement en impressions.',
     argumentsDesc:
       'Choisir YK Groupe à Clermont-Ferrand c\'est travailler avec une agence ancrée localement depuis Gerzat (15 min du centre). Parmi nos clients clermontois : un cabinet d\'architecture du quartier Saint-Jacques qui a triplé ses demandes de devis en 5 mois, un restaurant de la place de Jaude qui a atteint le Pack Local Google en 3 mois, et une PME de La Pardieu dont le site génère 12 leads qualifiés/mois. Résultats mesurés, rapportés, améliorés chaque mois.',
     ctaCardStrong: 'Top agence web à Clermont-Ferrand',
@@ -1344,7 +1344,7 @@ export const villes: VilleData[] = [
     slug: 'royat',
     name: 'Royat',
     frontmatter: {
-      title: 'Agence web Royat (63130) — Création site & SEO tourisme | YK Groupe',
+      title: 'Agence web Royat (63130) - Création site & SEO tourisme | YK Groupe',
       description:
         'Royat (63130) : création de site internet pour hôtels thermaux, spas et commerces. SEO local, Google Ads saisonnier. YK Groupe, agence Auvergne à 15 min. Devis gratuit 24h.',
       canonical: 'https://yk-groupe.com/agence-web-royat/',
@@ -1385,12 +1385,12 @@ export const villes: VilleData[] = [
           {
             question: 'Un site internet peut-il aider à remplir un planning de cures ou de soins à Royat ?',
             answer:
-              "Oui, c'est même l'un des cas d'usage les plus rentables que nous traitons à Royat. Les curistes et les touristes recherchent 'cure thermale Royat', 'spa Clermont-Ferrand', 'hôtel Royat Puy-de-Dôme' sur Google avant de réserver. Un site rapide, bien référencé, avec un module de réservation ou un lien vers votre agenda en ligne peut multiplier vos réservations directes — sans commission d'intermédiaire. Devis gratuit sous 24h.",
+              "Oui, c'est même l'un des cas d'usage les plus rentables que nous traitons à Royat. Les curistes et les touristes recherchent 'cure thermale Royat', 'spa Clermont-Ferrand', 'hôtel Royat Puy-de-Dôme' sur Google avant de réserver. Un site rapide, bien référencé, avec un module de réservation ou un lien vers votre agenda en ligne peut multiplier vos réservations directes - sans commission d'intermédiaire. Devis gratuit sous 24h.",
           },
           {
             question: 'Quelles communes proches de Royat desservez-vous ?',
             answer:
-              "YK Groupe accompagne les professionnels de Royat et des communes limitrophes : Chamalières, Beaumont, Ceyrat, Orcines et l'ensemble de la métropole clermontoise ouest. Pour les établissements thermaux ou les hôtels de Royat qui accueillent une clientèle de Chamalières ou du centre de Clermont-Ferrand, nous optimisons votre référencement sur l'ensemble de cette zone de chalandise — pas seulement sur 'Royat'.",
+              "YK Groupe accompagne les professionnels de Royat et des communes limitrophes : Chamalières, Beaumont, Ceyrat, Orcines et l'ensemble de la métropole clermontoise ouest. Pour les établissements thermaux ou les hôtels de Royat qui accueillent une clientèle de Chamalières ou du centre de Clermont-Ferrand, nous optimisons votre référencement sur l'ensemble de cette zone de chalandise - pas seulement sur 'Royat'.",
           },
         ],
       },
@@ -1500,7 +1500,7 @@ export const villes: VilleData[] = [
           {
             question: 'Pont-du-Château est-il bien couvert par votre zone d\'intervention ?',
             answer:
-              'Oui. Pont-du-Château (63430) fait partie de l\'agglomération Clermont Auvergne Métropole, à moins de 15 km de notre agence à Gerzat. Nous intervenons régulièrement auprès des PME industrielles, des artisans et des commerces de la zone d\'activités de la Plaine et du centre-bourg. Les communes voisines — Lempdes, Aulnat, Gerzat — sont également couvertes.',
+              'Oui. Pont-du-Château (63430) fait partie de l\'agglomération Clermont Auvergne Métropole, à moins de 15 km de notre agence à Gerzat. Nous intervenons régulièrement auprès des PME industrielles, des artisans et des commerces de la zone d\'activités de la Plaine et du centre-bourg. Les communes voisines - Lempdes, Aulnat, Gerzat - sont également couvertes.',
           },
           {
             question: 'Pourquoi les entreprises de Pont-du-Château ont-elles intérêt à soigner leur SEO local ?',
@@ -1672,7 +1672,7 @@ export const villes: VilleData[] = [
     slug: 'aulnat',
     name: 'Aulnat',
     frontmatter: {
-      title: 'Agence web Aulnat (63510) — Création site, SEO & Ads | YK Groupe',
+      title: 'Agence web Aulnat (63510) - Création site, SEO & Ads | YK Groupe',
       description:
         'Agence web à Aulnat (63510) : création site internet, SEO local et Google Ads pour les entreprises de la zone aéroportuaire, ZI du Brézet et agglomération clermontoise. Devis gratuit sous 24h.',
       canonical: 'https://yk-groupe.com/agence-web-aulnat/',
@@ -1686,7 +1686,7 @@ export const villes: VilleData[] = [
         ],
         service: {
           name: 'Agence web à Aulnat (63510)',
-          description: 'Création de site internet, SEO local et Google Ads pour les entreprises d\'Aulnat — zone aéroportuaire, ZI du Brézet et agglomération clermontoise.',
+          description: 'Création de site internet, SEO local et Google Ads pour les entreprises d\'Aulnat - zone aéroportuaire, ZI du Brézet et agglomération clermontoise.',
           areaServed: ['Aulnat', 'Clermont-Ferrand', 'Gerzat', 'Lempdes', 'Cournon-d\'Auvergne', 'Puy-de-Dôme', 'Auvergne'],
         },
         faq: [
@@ -1703,7 +1703,7 @@ export const villes: VilleData[] = [
           {
             question: 'Le SEO est-il pertinent pour les entreprises d\'Aulnat ?',
             answer:
-              'Absolument. Les entreprises basées à Aulnat ont souvent une clientèle dans tout le bassin clermontois. Un bon référencement local vous positionne en tête de Google pour vos mots-clés métier sur Aulnat, Gerzat, Lempdes et Clermont-Ferrand. La concurrence SEO sur Aulnat est moins forte qu\'en centre de Clermont — idéal pour atteindre le top 3 rapidement.',
+              'Absolument. Les entreprises basées à Aulnat ont souvent une clientèle dans tout le bassin clermontois. Un bon référencement local vous positionne en tête de Google pour vos mots-clés métier sur Aulnat, Gerzat, Lempdes et Clermont-Ferrand. La concurrence SEO sur Aulnat est moins forte qu\'en centre de Clermont - idéal pour atteindre le top 3 rapidement.',
           },
           {
             question: 'Combien coûte un site internet professionnel à Aulnat ?',
@@ -1713,7 +1713,7 @@ export const villes: VilleData[] = [
           {
             question: 'Pourquoi choisir YK Groupe plutôt qu\'une agence de Clermont-Ferrand centre ?',
             answer:
-              'Basés à Gerzat (2 km d\'Aulnat), nous connaissons parfaitement le tissu économique local : entreprises de la zone aéroportuaire, prestataires ZI du Brézet, artisans et commerces de l\'est clermontois. Proximité, réactivité et tarifs compétitifs — sans les frais d\'une grande agence du centre-ville.',
+              'Basés à Gerzat (2 km d\'Aulnat), nous connaissons parfaitement le tissu économique local : entreprises de la zone aéroportuaire, prestataires ZI du Brézet, artisans et commerces de l\'est clermontois. Proximité, réactivité et tarifs compétitifs - sans les frais d\'une grande agence du centre-ville.',
           },
           {
             question: 'Proposez-vous Google Ads pour les entreprises d\'Aulnat ?',
@@ -2320,7 +2320,7 @@ export const villes: VilleData[] = [
           {
             question: 'Le SEO est-il pertinent pour une ville de la taille de Saint-Flour ?',
             answer:
-              'Très pertinent. La faible concurrence digitale à Saint-Flour est un avantage considérable : là où une agence de Clermont-Ferrand mettrait 6 mois à atteindre le top 3, vos pages locales peuvent y arriver en 2 à 3 mois. Artisans, commerces, hôtels et professionnels de santé à Saint-Flour ont quasi-gratuitement le haut du SERP Google — il faut juste un site et une stratégie correctement optimisés.',
+              'Très pertinent. La faible concurrence digitale à Saint-Flour est un avantage considérable : là où une agence de Clermont-Ferrand mettrait 6 mois à atteindre le top 3, vos pages locales peuvent y arriver en 2 à 3 mois. Artisans, commerces, hôtels et professionnels de santé à Saint-Flour ont quasi-gratuitement le haut du SERP Google - il faut juste un site et une stratégie correctement optimisés.',
           },
           {
             question: 'Proposez-vous des sites e-commerce pour les producteurs du Cantal ?',
@@ -2408,7 +2408,7 @@ export const villes: VilleData[] = [
     slug: 'billom',
     name: 'Billom',
     frontmatter: {
-      title: 'Agence web Billom (63160) — Création site & SEO | YK Groupe',
+      title: 'Agence web Billom (63160) - Création site & SEO | YK Groupe',
       description:
         'Billom (63160) : création site internet, SEO local et Google Ads pour artisans, commerçants et TPE du Billomois. Faible concurrence = top Google rapide. Devis gratuit 24h.',
       canonical: 'https://yk-groupe.com/agence-web-billom/',
@@ -2454,16 +2454,16 @@ export const villes: VilleData[] = [
           {
             question: 'Comment vous déplacez-vous jusqu\'à Billom pour un projet de site internet ?',
             answer:
-              "Billom est à environ 40 minutes de notre agence à Gerzat (63360). Nous nous déplaçons sur place pour le brief initial et la présentation des maquettes. Les réunions de suivi se font en visioconférence pour plus d'efficacité. Vous pouvez aussi nous appeler directement au 06 35 06 10 66 — réponse garantie sous 24h, intervention possible la semaine même.",
+              "Billom est à environ 40 minutes de notre agence à Gerzat (63360). Nous nous déplaçons sur place pour le brief initial et la présentation des maquettes. Les réunions de suivi se font en visioconférence pour plus d'efficacité. Vous pouvez aussi nous appeler directement au 06 35 06 10 66 - réponse garantie sous 24h, intervention possible la semaine même.",
           },
         ],
       },
     },
     subtitle:
-      'Billom (63160), ville médiévale du Billomois — YK Groupe crée votre site internet et développe votre visibilité Google pour attirer plus de clients locaux et régionaux depuis Clermont-Ferrand.',
+      'Billom (63160), ville médiévale du Billomois - YK Groupe crée votre site internet et développe votre visibilité Google pour attirer plus de clients locaux et régionaux depuis Clermont-Ferrand.',
     servicesSubheading: 'entreprises de Billom et du Billomois',
     servicesDesc:
-      "Billom est au carrefour entre la plaine de la Limagne et les premières pentes du Livradois-Forez. Artisans des métiers d'art, producteurs locaux (Billom est célèbre pour son ail et son vignoble AOC Côtes d'Auvergne), commerçants du centre médiéval, et PME de service — nous créons des sites internet qui valorisent chaque activité et attirent les clients de tout le Billomois, de Thiers et d'Ambert.",
+      "Billom est au carrefour entre la plaine de la Limagne et les premières pentes du Livradois-Forez. Artisans des métiers d'art, producteurs locaux (Billom est célèbre pour son ail et son vignoble AOC Côtes d'Auvergne), commerçants du centre médiéval, et PME de service - nous créons des sites internet qui valorisent chaque activité et attirent les clients de tout le Billomois, de Thiers et d'Ambert.",
     argumentsDesc:
       'YK Groupe intervient dans tout le Puy-de-Dôme, de Billom à Thiers et Ambert. Même rigueur, même qualité, même engagement que pour nos clients de Clermont-Ferrand.',
     ctaCardStrong: 'Votre site internet à Billom, prêt en 3 semaines',

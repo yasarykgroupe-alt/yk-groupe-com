@@ -38,7 +38,7 @@ export async function sendBookingEmails(p: BookingEmailParams): Promise<void> {
   await resend.emails.send({
     from: p.emailFrom,
     to: p.clientEmail,
-    subject: `✅ RDV confirmé — ${formattedDate} à ${p.time} | YK Groupe`,
+    subject: `✅ RDV confirmé - ${formattedDate} à ${p.time} | YK Groupe`,
     html: `
 <div style="font-family:'Montserrat Variable','Montserrat',system-ui,-apple-system,sans-serif;max-width:600px;margin:0 auto;background:#07080D;color:#F4F5FA;padding:40px 32px;border-radius:16px;border:1px solid #22253A">
   <div style="text-align:center;margin-bottom:32px">
@@ -88,7 +88,7 @@ export async function sendBookingEmails(p: BookingEmailParams): Promise<void> {
   await resend.emails.send({
     from: p.emailFrom,
     to: p.adminEmail,
-    subject: `📅 Nouveau RDV — ${p.clientName} · ${formattedDate} à ${p.time}`,
+    subject: `📅 Nouveau RDV - ${p.clientName} · ${formattedDate} à ${p.time}`,
     html: `
 <div style="font-family:sans-serif;max-width:600px;margin:0 auto">
   <h2 style="color:#0047FF">Nouveau rendez-vous 📅</h2>
