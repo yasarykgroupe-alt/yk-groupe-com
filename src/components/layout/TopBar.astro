@@ -1,0 +1,62 @@
+---
+/**
+ * TopBar.astro — barre d'informations au-dessus du header (desktop uniquement).
+ *
+ * Masquée sur mobile (`hidden lg:block`) : trop d'infos pour un petit écran,
+ * le header mobile et le sticky CTA suffisent.
+ *
+ * Contenu : baseline agence + note Google (source unique REVIEWS_STATS) +
+ * téléphone. Le numéro est affiché au format « 06 35 06 10 66 » pour que le
+ * swap gtag (phone_conversion_number, cf. GoogleAds.astro) le remplace par le
+ * numéro de redirection Google → les appels depuis la topbar sont trackés
+ * comme conversion « Appel téléphonique » Google Ads.
+ */
+import { REVIEWS_STATS } from '@/data/reviews';
+
+const GOOGLE_PROFILE = 'https://share.google/KsbGlbbG8nqofCRsN';
+const ratingFr = REVIEWS_STATS.ratingValue.toString().replace('.', ',');
+const reviewCount = REVIEWS_STATS.reviewCount;
+---
+
+<div class="hidden border-b border-yk-border bg-yk-surface-2 lg:block">
+  <div class="yk-container flex h-9 items-center justify-between gap-6">
+    <!-- Baseline agence -->
+    <p class="truncate text-[11px] font-medium uppercase tracking-[0.5px] text-yk-text-muted">
+      YK Groupe — Agence web &amp; marketing digital — Création de site internet à Clermont-Ferrand
+    </p>
+
+    <div class="flex flex-shrink-0 items-center gap-5">
+      <!-- Avis Google -->
+      <a
+        href={GOOGLE_PROFILE}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group inline-flex items-center gap-1.5 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent"
+        aria-label={`Voir nos avis Google : ${ratingFr} sur 5, ${reviewCount} avis (nouvel onglet)`}
+      >
+        <span class="text-[11px] font-semibold text-yk-text">Avis Google</span>
+        <span class="flex gap-0.5" aria-hidden="true">
+          {[1, 2, 3, 4, 5].map(() => (
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          ))}
+        </span>
+        <span class="text-[11px] font-semibold text-yk-text group-hover:underline">{ratingFr}/5</span>
+        <span class="text-[11px] text-yk-text-muted">({reviewCount} avis)</span>
+      </a>
+
+      <!-- Séparateur -->
+      <span class="h-4 w-px bg-yk-border-2" aria-hidden="true"></span>
+
+      <!-- Téléphone (numéro affiché = trackable par gtag) -->
+      <a
+        href="tel:+33635061066"
+        class="inline-flex items-center gap-1.5 text-[12px] font-bold text-yk-text transition-colors hover:text-yk-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yk-accent rounded"
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--yk-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        06 35 06 10 66
+      </a>
+    </div>
+  </div>
+</div>

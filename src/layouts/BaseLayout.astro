@@ -7,6 +7,7 @@ import type { SeoFrontmatter } from '@lib/seo';
 import { SeoFrontmatterSchema, SITE_LANG } from '@lib/seo';
 import Seo from '@components/seo/Seo.astro';
 import JsonLd from '@components/seo/JsonLd.astro';
+import TopBar from '@components/layout/TopBar.astro';
 import Header from '@components/layout/Header.astro';
 import Footer from '@components/layout/Footer.astro';
 import GoogleAds from '@components/seo/GoogleAds.astro';
@@ -171,6 +172,7 @@ const needsGoogleMaps = path === '/';
       Aller au contenu principal
     </a>
 
+    <TopBar />
     <Header />
 
     <main id="main">

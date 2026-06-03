@@ -100,7 +100,7 @@ export const organizationSchema = {
   sameAs: [
     'https://www.facebook.com/ykgroupe',
     'https://www.instagram.com/yk_groupe',
-    'https://www.linkedin.com/company/yk-groupe',
+    'https://www.linkedin.com/company/ykgroupe/',
   ],
   contactPoint: {
     '@type': 'ContactPoint',
@@ -132,7 +132,7 @@ export const localBusinessSchema = {
   sameAs: [
     'https://www.facebook.com/ykgroupe',
     'https://www.instagram.com/yk_groupe',
-    'https://www.linkedin.com/company/yk-groupe',
+    'https://www.linkedin.com/company/ykgroupe/',
     'https://share.google/KsbGlbbG8nqofCRsN',
   ],
   knowsAbout: [
@@ -338,7 +338,7 @@ export const founderPersonSchema = {
   email: 'contact@yk-groupe.com',
   telephone: '+33635061066',
   sameAs: [
-    'https://www.linkedin.com/company/yk-groupe',
+    'https://www.linkedin.com/company/ykgroupe/',
     'https://www.facebook.com/ykgroupe',
   ],
 };
