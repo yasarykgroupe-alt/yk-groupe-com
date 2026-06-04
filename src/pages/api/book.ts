@@ -6,6 +6,7 @@ import { getDb, getAvailableSlots, createBooking, getSettings } from '@lib/db';
 import { sendBookingEmails } from '@lib/booking-email';
 import { checkOrigin, checkRateLimit, verifyTurnstile } from '@lib/security';
 import { logger } from '@lib/logger';
+import { notifyLead } from '@lib/notify-webhook';
 
 const BookingSchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date invalide'),
@@ -113,6 +114,17 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 
   const { token } = booking;
+
+  // Notif n8n (automatisation 01 — Telegram + CRM Sheet) : fire-and-forget.
+  await notifyLead(locals, {
+    type: 'booking',
+    name: client_name,
+    email: client_email,
+    phone: client_phone || undefined,
+    service: service || undefined,
+    message: message || undefined,
+    page: request.headers.get('Referer') || undefined,
+  });
 
   // Envoi emails (non-bloquant)
   const resendKey = locals.runtime?.env?.RESEND_API_KEY ?? import.meta.env.RESEND_API_KEY;

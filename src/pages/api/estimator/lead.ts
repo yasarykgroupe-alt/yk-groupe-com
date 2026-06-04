@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { Resend } from 'resend';
 import { getDb } from '@lib/db';
 import { logger } from '@lib/logger';
+import { notifyLead } from '@lib/notify-webhook';
 import { checkOrigin, checkRateLimit, escapeHtml } from '@lib/security';
 import { formatPersonName } from '@lib/utils';
 import {
@@ -221,6 +222,19 @@ export const POST: APIRoute = async ({ request, locals }) => {
       hint: 'Vérifiez que /api/admin/init-db a été exécuté (avec ALLOW_DB_INIT_IN_PROD=1 en prod) pour créer la table estimator_leads',
     });
   }
+
+  // Notif n8n (automatisation 01 — Telegram + CRM Sheet) : fire-and-forget.
+  await notifyLead(locals, {
+    type: 'estimator',
+    name: formattedName,
+    email: data.email,
+    phone: data.phone || undefined,
+    service: SERVICE_LABELS[service],
+    message: data.message || undefined,
+    lead_source: leadSource || undefined,
+    utm_campaign: data.utm_campaign || undefined,
+    page: referrerUrl || undefined,
+  });
 
   // 5. Emails
   const resendKey = env?.RESEND_API_KEY ?? import.meta.env.RESEND_API_KEY;

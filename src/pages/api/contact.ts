@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { Resend } from 'resend';
 import { checkOrigin, checkRateLimit, escapeHtml } from '@lib/security';
 import { logger } from '@lib/logger';
+import { notifyLead } from '@lib/notify-webhook';
 
 const ContactSchema = z.object({
   name: z.string().min(2).max(100),
@@ -180,6 +181,17 @@ export const POST: APIRoute = async ({ request, locals }) => {
   } else {
     logger.warn('contact_resend_not_configured', { ip });
   }
+
+  // Notif n8n (automatisation 01 — Telegram + CRM Sheet) : fire-and-forget.
+  await notifyLead(locals, {
+    type: 'contact',
+    name,
+    email,
+    phone: phone || undefined,
+    service: subject || undefined,
+    message,
+    page: request.headers.get('Referer') || undefined,
+  });
 
   logger.info('contact_sent', { ip, durationMs: Math.round(performance.now() - t0) });
   return json({ success: true, message: 'Message envoyé. On vous répondra sous 24h.' });

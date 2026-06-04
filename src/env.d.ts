@@ -67,6 +67,10 @@ interface CloudflareRuntimeEnv {
   ALLOWED_ORIGINS?: string;
   ALLOW_DB_INIT_IN_PROD?: string;
   NODE_ENV?: string;
+  /** Webhook n8n (automatisation 01) — notification lead temps réel + CRM Sheet. */
+  N8N_LEAD_WEBHOOK_URL?: string;
+  /** Token partagé envoyé en header x-yk-token au webhook n8n (anti-faux-leads). */
+  N8N_WEBHOOK_TOKEN?: string;
 }
 
 type Runtime = import('@astrojs/cloudflare').Runtime<CloudflareRuntimeEnv>;
@@ -96,6 +100,8 @@ interface ImportMetaEnv {
   readonly PUBLIC_TRUSTINDEX_WIDGET_ID: string;
   readonly PUBLIC_PSI_API_KEY: string;
   readonly AUDIT_TOKEN_SECRET: string;
+  readonly N8N_LEAD_WEBHOOK_URL?: string;
+  readonly N8N_WEBHOOK_TOKEN?: string;
 }
 
 interface ImportMeta {

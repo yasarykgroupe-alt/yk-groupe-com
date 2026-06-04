@@ -50,3 +50,6 @@ secrets/
 .claude/skills/frontend-checklist/
 .claude/skills/karpathy-skills/
 .claude/skills/nodebestpractices/
+
+# Projet Automatisation n8n — workflows + tokens, jamais versionnés
+/Projet Automatisation/
