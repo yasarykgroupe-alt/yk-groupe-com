@@ -455,14 +455,18 @@ const SERVICES = [
   });
 
   // Activer un onglet depuis l'URL :
-  //   #rdv / #booking / ?intent=visio  → onglet Rendez-vous (liens Hero / CTA / Ads)
-  //   #formulaire                      → onglet Envoyer un message (devis)
+  //   #rdv / #booking / ?tab=booking|rdv / ?intent=visio  → onglet Rendez-vous
+  //       (liens Hero / CTA / Ads / SMS /rdv / bouton RDV email estimateur)
+  //   #formulaire / ?tab=message                          → onglet Envoyer un message
   // Dans les deux cas : bascule l'onglet + scroll vers la section.
   const initialHash = window.location.hash;
-  const wantsForm = initialHash === '#formulaire';
+  const tabParam = new URLSearchParams(window.location.search).get('tab');
+  const wantsForm = initialHash === '#formulaire' || tabParam === 'message';
   const wantsRdv =
     initialHash === '#rdv' ||
     initialHash === '#booking' ||
+    tabParam === 'booking' ||
+    tabParam === 'rdv' ||
     new URLSearchParams(window.location.search).get('intent') === 'visio';
   if (wantsForm || wantsRdv) {
     switchTab(wantsForm ? 'message' : 'rdv');
