@@ -1,0 +1,28 @@
+---
+// Route courte /rdv — point d'entrée des liens SMS (campagne drip).
+// Redirige vers la prise de RDV en taguant la source (utm_source=sms) pour
+// l'attribution dans la notif n8n (#01). Page statique, non indexée.
+export const prerender = true;
+const DEST = '/contact/?tab=booking&utm_source=sms';
+---
+
+<!doctype html>
+<html lang="fr-FR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <meta http-equiv="refresh" content={`0; url=${DEST}`} />
+    <link rel="canonical" href="https://yk-groupe.com/contact/" />
+    <title>Prendre rendez-vous — YK Groupe</title>
+  </head>
+  <body>
+    <p>
+      Redirection vers la prise de rendez-vous…
+      <a href={DEST}>Cliquez ici</a> si la page ne se charge pas.
+    </p>
+    <script is:inline>
+      window.location.replace('/contact/?tab=booking&utm_source=sms');
+    </script>
+  </body>
+</html>

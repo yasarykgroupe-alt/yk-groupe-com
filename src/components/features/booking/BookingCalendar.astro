@@ -356,6 +356,10 @@ const { activeDays, advanceDays, minNoticeHours, services, turnstileSiteKey } = 
         service: form['service'].value || undefined,
         message: form['message'].value.trim() || undefined,
       };
+      // Attribution : récupère utm_source (?utm_source=sms via le lien /rdv) pour
+      // taguer la source du RDV dans la notif n8n (#01 Telegram + CRM).
+      var _utm = new URLSearchParams(window.location.search).get('utm_source');
+      if (_utm) payload.utm_source = _utm.slice(0, 100);
       if (hasBkTurnstile) payload.turnstile = _bkTsToken;
 
       var res = await fetch('/api/book', {

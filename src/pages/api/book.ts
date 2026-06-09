@@ -17,6 +17,7 @@ const BookingSchema = z.object({
   service: z.string().max(100).optional(),
   message: z.string().max(1000).optional(),
   turnstile: z.string().optional(),
+  utm_source: z.string().max(100).optional(),
 });
 
 export const POST: APIRoute = async ({ request, locals }) => {
@@ -81,7 +82,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return json({ error: 'Base de données non configurée' }, 503);
   }
 
-  const { date, time, client_name, client_email, client_phone, service, message } = parsed.data;
+  const { date, time, client_name, client_email, client_phone, service, message, utm_source } = parsed.data;
 
   // Vérifier que le créneau est toujours disponible (pre-check rapide)
   const available = await getAvailableSlots(db, date);
@@ -123,6 +124,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
     phone: client_phone || undefined,
     service: service || undefined,
     message: message || undefined,
+    lead_source: utm_source || undefined,
+    utm_source: utm_source || undefined,
     page: request.headers.get('Referer') || undefined,
   });
 
