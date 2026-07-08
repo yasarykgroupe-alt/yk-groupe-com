@@ -1,0 +1,188 @@
+---
+export const prerender = true;
+
+import PageLayout from '@layouts/PageLayout.astro';
+import type { SeoFrontmatter } from '@lib/seo';
+
+const frontmatter: SeoFrontmatter = {
+  title: 'Politique de confidentialité : YK Groupe, agence digitale Gerzat',
+  description:
+    'Politique de confidentialité YK Groupe : données collectées, finalités, sous-traitants (Cloudflare, Resend, Google), cookies et vos droits RGPD. Agence digitale à Gerzat, Clermont-Ferrand.',
+  ogImage: '/og/default.jpg',
+  keywords: [
+    'politique de confidentialité YK Groupe',
+    'RGPD agence web Clermont-Ferrand',
+    'données personnelles site internet',
+    'protection des données Auvergne',
+    'vos droits RGPD',
+  ],
+  noindex: true,
+  schema: {
+    type: 'WebPage',
+    breadcrumb: [
+      { name: 'Accueil', url: '/' },
+      { name: 'Politique de confidentialité', url: '/politique-confidentialite/' },
+    ],
+  },
+};
+---
+
+<PageLayout {frontmatter} title="Politique de confidentialité">
+  <section class="bg-yk-surface-2 py-16 lg:py-20">
+    <div class="yk-container">
+      <article class="prose mx-auto max-w-3xl prose-headings:font-bold prose-headings:text-yk-text prose-p:text-yk-text-muted prose-a:text-yk-accent prose-strong:text-yk-text prose-li:text-yk-text-muted">
+
+        <p class="text-sm text-yk-text-muted">
+          La présente politique complète nos{' '}
+          <a href="/mentions-legales/">mentions légales</a> et notre{' '}
+          <a href="/politique-de-cookies/">politique de cookies</a>. Elle décrit la façon dont YK Groupe
+          collecte et traite vos données personnelles sur <strong>yk-groupe.com</strong> et
+          <strong>formulaire.yk-groupe.com</strong>.
+        </p>
+
+        <h2>1. Responsable du traitement</h2>
+        <p>
+          Le responsable du traitement des données est :<br />
+          <strong>YK Groupe</strong> — SARLU au capital de 1 000 €<br />
+          Siège social : 61 Rue des Martyrs, 63360 Gerzat<br />
+          SIRET : 917 865 321 00025 · RCS Clermont-Ferrand : 917 865 321<br />
+          TVA intracommunautaire : FR36917865321<br />
+          Directeur de la publication : Yasar KESKIN<br />
+          Contact : <a href="mailto:contact&#64;yk-groupe.com">contact&#64;yk-groupe.com</a>
+        </p>
+
+        <h2>2. Données que nous collectons</h2>
+
+        <h3>Lors d'une demande de contact ou de devis</h3>
+        <ul>
+          <li><strong>Formulaire de contact</strong> (yk-groupe.com) : nom, adresse e-mail, numéro de téléphone, message.</li>
+          <li><strong>Estimateur de projet</strong> (/estimer-mon-projet) : réponses au questionnaire et coordonnées (nom, e-mail, téléphone).</li>
+          <li><strong>Formulaire de devis</strong> (formulaire.yk-groupe.com) : prénom, e-mail, téléphone et informations sur votre projet (type de site, objectif, délai, budget estimé).</li>
+        </ul>
+        <p>
+          Ces informations sont nécessaires au traitement de votre demande. Les champs obligatoires
+          doivent être renseignés ; à défaut, nous ne pourrons pas vous répondre.
+        </p>
+
+        <h3>Données techniques de navigation</h3>
+        <p>
+          Des données techniques (type et version du navigateur, appareil, adresse IP, pages consultées)
+          peuvent être traitées par nos prestataires techniques à des fins de sécurité, de mesure
+          d'audience et d'affichage (voir sections 4 et 5). Ces données, à elles seules, ne permettent
+          pas de vous identifier directement.
+        </p>
+
+        <h2>3. Finalités et base légale</h2>
+        <ul>
+          <li><strong>Répondre à vos demandes de contact et de devis</strong> — base légale : exécution de mesures précontractuelles à votre demande (art. 6 §1 b du RGPD) et intérêt légitime (art. 6 §1 f).</li>
+          <li><strong>Suivi commercial et prospection</strong> (rappel, échange sur votre projet) — base légale : votre consentement et/ou notre intérêt légitime à développer notre activité.</li>
+          <li><strong>Sécurité et mesure d'audience</strong> — base légale : notre intérêt légitime à sécuriser le site et à mesurer sa performance.</li>
+        </ul>
+
+        <h2>4. Destinataires et sous-traitants</h2>
+        <p>
+          Vos données sont destinées à YK Groupe. Elles sont traitées en interne et{' '}
+          <strong>jamais vendues</strong>. Elles peuvent être traitées par les prestataires suivants,
+          agissant pour notre compte et sous nos instructions :
+        </p>
+        <ul>
+          <li><strong>Resend Inc.</strong> — envoi des e-mails transactionnels depuis le formulaire de contact (serveurs situés dans l'Union européenne).</li>
+          <li><strong>Cloudflare, Inc.</strong> — hébergement du site et des médias (CDN, stockage R2), sécurisation anti-bot des formulaires (Turnstile) et mesure d'audience sans cookie (Cloudflare Web Analytics).</li>
+          <li><strong>Google LLC</strong> — carte Google Maps intégrée, et mesure de conversion publicitaire (Google Ads) sur le formulaire de devis via le Consent Mode v2.</li>
+          <li><strong>Trustindex</strong> — affichage de nos avis clients Google.</li>
+        </ul>
+        <p>
+          Les demandes soumises via l'estimateur de projet et le formulaire de devis sont stockées dans
+          notre base de données (Cloudflare D1) et transmises à l'équipe YK Groupe pour traitement.
+        </p>
+
+        <h2>5. Transferts hors de l'Union européenne</h2>
+        <p>
+          Cloudflare et Google traitent des données aux États-Unis et à l'échelle mondiale. Google LLC
+          participe au <em>Data Privacy Framework</em> UE–États-Unis (décision d'adéquation de la
+          Commission européenne) et Cloudflare applique des garanties appropriées (clauses contractuelles
+          types). Resend traite les données depuis l'Union européenne. L'ensemble de ces transferts est
+          encadré afin d'assurer un niveau de protection adapté à vos données.
+        </p>
+
+        <h2>6. Durée de conservation</h2>
+        <ul>
+          <li><strong>Données de contact, de devis et de l'estimateur</strong> : 3 ans à compter du dernier échange, puis suppression (recommandation CNIL).</li>
+          <li><strong>Préférence de consentement publicitaire</strong> (formulaire de devis) : 13 mois.</li>
+          <li><strong>Logs techniques</strong> : durée strictement nécessaire à la sécurité et limitée par la loi.</li>
+        </ul>
+
+        <h2>7. Cookies et traceurs</h2>
+        <p>
+          Le site yk-groupe.com privilégie des technologies respectueuses de la vie privée :
+          <strong>Cloudflare Web Analytics</strong> ne dépose aucun cookie et ne collecte aucune donnée
+          personnelle. Le détail complet des traceurs (Cloudflare <code>__cf_bm</code>, Turnstile,
+          Google Maps, Trustindex) figure dans notre{' '}
+          <a href="/politique-de-cookies/">politique de cookies</a>.
+        </p>
+        <p>
+          Le formulaire de devis (formulaire.yk-groupe.com) applique le <strong>Consent Mode v2</strong>
+          de Google : par défaut, aucun cookie publicitaire ni donnée à caractère personnel n'est déposé
+          tant que vous n'avez pas accepté le bandeau de consentement. Vous pouvez modifier ce choix à
+          tout moment ; la désactivation n'empêche ni l'accès au site ni le dépôt d'une demande de devis.
+        </p>
+
+        <h2>8. Sécurité</h2>
+        <p>
+          Les sites sont servis en HTTPS via Cloudflare. Les formulaires sont protégés contre les robots
+          par Cloudflare Turnstile. L'accès aux données est limité aux personnes autorisées au sein de
+          YK Groupe. Nous mettons en œuvre les mesures techniques et organisationnelles raisonnables
+          pour protéger vos données contre la perte, l'accès non autorisé ou la divulgation.
+        </p>
+
+        <h2>9. Vos droits</h2>
+        <p>
+          Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d'un droit d'accès,
+          de rectification, d'effacement, d'opposition, de limitation, de portabilité de vos données,
+          ainsi que du droit de retirer votre consentement à tout moment.
+        </p>
+        <p>
+          Pour exercer ces droits, écrivez-nous à{' '}
+          <a href="mailto:contact&#64;yk-groupe.com">contact&#64;yk-groupe.com</a> en précisant l'objet
+          de votre demande. Nous vous répondons dans un délai d'un mois (éventuellement prolongé de deux
+          mois pour les demandes complexes).
+        </p>
+        <p>
+          Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez
+          introduire une réclamation auprès de la <strong>CNIL</strong> :{' '}
+          <a href="https://www.cnil.fr/fr/plaintes" rel="noopener noreferrer" target="_blank">cnil.fr/fr/plaintes</a>.
+        </p>
+
+        <h2>10. Contact</h2>
+        <p>
+          Pour toute question relative à la protection de vos données :<br />
+          <strong>YK Groupe</strong> — <a href="mailto:contact&#64;yk-groupe.com">contact&#64;yk-groupe.com</a>
+        </p>
+
+        <p class="text-xs text-yk-text-muted mt-10">
+          Dernière mise à jour : juillet 2026
+        </p>
+      </article>
+
+      <!-- Maillage interne -->
+      <div class="mx-auto mt-12 max-w-3xl">
+        <p class="mb-4 text-xs font-bold uppercase tracking-[2px] text-yk-text-muted">En savoir plus sur YK Groupe</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/mentions-legales/" class="yk-internal-link">Mentions légales <span aria-hidden="true">→</span></a>
+          <a href="/politique-de-cookies/" class="yk-internal-link">Politique de cookies <span aria-hidden="true">→</span></a>
+          <a href="/contact/" class="yk-internal-link">Nous contacter <span aria-hidden="true">→</span></a>
+          <a href="/creation-de-site-internet/" class="yk-internal-link">Création de site internet <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .prose :where(h2) {
+    @apply mt-10 text-xl;
+  }
+  .prose :where(h3) {
+    @apply text-base;
+  }
+</style>
