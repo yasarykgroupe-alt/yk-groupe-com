@@ -43,7 +43,7 @@
     "@types/marked": "^6.0.0",
     "@types/node": "^22.10.2",
     "@typescript-eslint/eslint-plugin": "^8.18.1",
-    "@typescript-eslint/parser": "^8.18.1",
+    "@typescript-eslint/parser": "^8.62.1",
     "astro-eslint-parser": "^1.4.0",
     "autoprefixer": "^10.4.20",
     "axe-core": "^4.11.4",
